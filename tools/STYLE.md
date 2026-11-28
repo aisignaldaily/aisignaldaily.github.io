@@ -717,6 +717,10 @@ Defaults from Nov 27 (cheap, no downside, so NOT counted as new tests):
 4. END CARD ASKS FOR THE FOLLOW. Last 2 s: series name + number + "Part N+1 <day>: <what>" (FOLLOW TRIGGER). Zero Reels so far converted a stranger, so this is not optional.
 5. Weekly report pulls average watch time and follows per Reel (app: Professional dashboard > Reels > tap Reel) and judges by median of 5+ Reels.
 
+## ACCOUNT DISTRIBUTION CHECK (Nov 28, 2026, 10:15 AM; Instagram web insights, last 30 days, Chrome view-only)
+213 views from 90 viewers across ~16 posts (about 13 views a post); 55% of views from our 4 followers, 45% from non-followers (~95 views in total); Reels 77% of views; 43 interactions from only 8 accounts; 15 profile visits; 4 followers. Top post 65 views (Nov 25). Profile status: no removed content, NO limits to reach, no blocked features (all green).
+Meaning: no penalty. The bottleneck is distribution, not style alone: Instagram tests each post on a tiny pool, and with 6-8 s watch time and almost no sends it never widens. More competitor research will not fix this; better retention (VISUAL FLOW v2) and real early engagement will. The Monday report repeats this check (views, non-follower %, profile visits, follows) every week.
+
 ## RESEARCH v4: big AI news accounts (Nov 27, 2026; Chrome, view only; NOTES ONLY, no new rules, not in run slices)
 Accounts read: chatgptricks (2.7M followers; 9 visible Reels 99K-1.3M, median ~223K; almost all one running "Jensen Huang / Nvidia" saga), getintoai (1M; Reels 42K-444K, median ~125K; broad "wow tech" topics, headline-above-clip layout, not only AI news), the.ai.chapter (242K; carousel ~2.8K likes), theaiautomationsociety (3.7K followers, our size; bold headline + one blue highlighted phrase + "SWIPE FOR MORE" on slide 1; most posts under 10 likes, one 297).
 Learned (for Dec 14 review, nothing activated):
