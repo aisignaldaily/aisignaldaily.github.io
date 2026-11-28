@@ -6,7 +6,7 @@
  "slides": [
   {
    "type": "herocard",
-   "kicker": "AI YOU CAN USE · SAT",
+   "kicker": "STEAL THIS SKILL · No. 1",
    "line1": "Answer every Google review",
    "line2": "in *your* voice, free",
    "sub": "Save one prompt as a Gemini Skill. Type /review-reply. Done.",
@@ -36,7 +36,7 @@
      "her name",
      "one detail"
     ],
-    "caption": "Sounds like you. 10 seconds."
+    "caption": "Sounds like you. One paste."
    },
    "note": "Example written by us (fictional customer).",
    "card_h": 420
@@ -44,7 +44,7 @@
   {
    "type": "code",
    "headline": "Step 1: make the Skill in 4 *clicks*",
-   "body": "On a computer, signed in to a personal Google account (18+):",
+   "body": "On a computer, personal Google account, 18+",
    "lines": [
     "gemini.google.com",
     "> Customize  >  Skills",
@@ -57,7 +57,7 @@
   {
    "type": "code",
    "headline": "Step 2: paste this in *Instructions*",
-   "body": "TRY THIS. Copy it, then swap in your business name + phone.",
+   "body": "TRY THIS. Copy it, swap in your name + phone.",
    "lines": [
     "Use when I paste a customer review.",
     "Reply as <my business>: warm, short.",
@@ -75,27 +75,27 @@
    "type": "shot",
    "kicker": "IF YOU USED GEMS",
    "headline": "Your *Gems* went read-only on Nov 17",
-   "body": "Dec 17: Gems are removed and Google recreates them as Skills. Want to use one before then? Recreate it by hand (same steps).",
+   "body": "Dec 17: Gems are removed. Google says it recreates them as Skills for you. Want one before then? Recreate it by hand.",
    "image": "/home/user/gem_shot.jpg",
    "note": "Screenshot: Google's Gemini help page \"About the transition from Gems to skills\", Nov 28. Work/school accounts: 2027.",
    "top": true
   },
   {
    "type": "steps",
-   "headline": "Watch out before you *post*",
+   "headline": "The /review-reply *cheatsheet*",
    "steps": [
-    "You still paste the reply into Google yourself.",
-    "Read it first: names, facts, promises.",
-    "Don't paste customers' phone or email.",
-    "Free for personal Google accounts 18+."
+    "gemini.google.com > Customize > Skills > Create manually",
+    "Paste the 8 lines from slide 4, click Create",
+    "In any chat: /review-reply + paste the review",
+    "Pick 1 of 2, read it, paste it into Google"
    ],
-   "note": "Skills don't work with Canvas or Deep Research yet."
+   "note": "Don't paste customers' phone numbers or emails."
   },
   {
    "type": "end",
    "text": "Send this to the friend whose *reviews* sit unanswered",
    "button": "Comment \"AI\" for the full Skill",
-   "follow": "Tomorrow 5:45 PM: What is X No. 1, one AI word explained simply"
+   "follow": "Steal this Skill No. 2, Sat Dec 5, 5:45 PM: a Skill that turns your notes into this week's post"
   }
  ]
 }

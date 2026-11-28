@@ -1,0 +1,26 @@
+Steal this Skill No. 1: answer every Google review in your own voice, free, with one saved Gemini Skill ⭐
+Comment "AI" and we'll DM you the full Skill text + today's tools 👇
+
+Gemini Skills save a prompt once. Then you type /review-reply in any chat and paste the review. Free for personal Google accounts (18+).
+
+How to set it up:
+1. On a computer: gemini.google.com > Customize > Skills (no "Customize"? Click More first)
+2. Create > Create manually. Name it review-reply
+3. Paste the instructions: reply as my business, warm and short, thank them by first name, mention one detail, bad review = apologize + offer a fix + our phone, max 3 sentences, give 2 versions
+4. Click Create. Then: /review-reply + paste the review
+
+Used Gemini Gems? They went read-only on Nov 17 and are removed on Dec 17. Google says it recreates them as Skills for you. To use one before then, recreate it by hand.
+
+⚠️ Watch out: you still paste the reply into Google yourself, so read it first. Don't paste customers' phone numbers or emails. Skills don't work with Canvas or Deep Research yet.
+
+Source: Google's Gemini Help page "About the transition from Gems to skills" (checked Nov 28)
+
+📌 Save this for your next review
+📤 Send this to the friend whose Google reviews sit unanswered
+
+Follow for Steal this Skill No. 2 on Sat Dec 5 at 5:45 PM: a Skill that turns your notes into this week's post.
+Comment "AI" for the full Skill + our free AI toolkit 👇
+
+Which would you answer first: the 5-star or the 1-star?
+
+Visuals: Made with AI (cover robot)
