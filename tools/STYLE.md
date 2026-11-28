@@ -564,6 +564,7 @@ Why: the GitHub explainer on @vibecodingiseasy got about 83K saves on 63K likes,
 
 ## KNOWN MISTAKES (read before building; added Nov 28, 2026, the "mistakes notebook" idea from a Claude-skills Reel, built our own way)
 Each line is a real mistake a run made. Check your post against every line. When a reviewer or look check catches a NEW repeatable mistake, add one line here (date, what, the fix) in the same commit and rebuild the slices.
+- Nov 28: a Chrome session (Claude, interactive) followed 27 accounts in ~3 min and posted 5 Stories at 9:14, right on top of the 9:15 feed post; Instagram flagged The List No. 1 as spam. Also the Stories went out at 9:14 although the preview email said 9:18. Fix: CHROME-ON ROUTINE quiet window + max ~10 follows a session; post exactly at the time the preview email states.
 - Nov 27 (found Nov 28): Price Drop No. 1 Reel held each frame 3-6 s, left ~70% of the frame empty and stacked word captions under a headline card. Fix: VISUAL FLOW v2 + the motion gate (look check k).
 - Nov 28: carousel.py highlight "*$0*." (punctuation after the closing *) printed a stray "*" and kept the highlight running. Fix: end the highlighted word with "*" and put no punctuation right after it.
 - Nov 28: AI cover robot came out with eyelashes (reads as female-coded). Fix: cover prompts with robots say "identical neutral robot models, simple eye arcs, no eyelashes"; the look check zooms on faces.
@@ -594,7 +595,8 @@ Whenever a session finds Raheel's Chrome connected (he just says "computer on"),
 1. Anything open in CLAUDE.md's Chrome TO DO.
 2. Scan every account in tools/WATCHLIST.md (method at the top of its scan log): newest 12 Reels, the top one's caption, date and why it worked; also watch 1-2 of the biggest new outliers frame by frame (contact sheet of the video) when the look matters. Log it in WATCHLIST.md "CHROME-ON SCAN LOG".
 3. Put up to 3 proposals in "WATCHLIST IDEAS" below, each with the critic check (helps followers/sends/saves? risks? cheaper option?). Apply directly only what fits an EXISTING series and rule; new tests wait for the next report date.
-4. Follow new watchlist accounts (max ~10 per session, skip "Do NOT follow"). Never like, comment, DM or unfollow.
+4. Follow new watchlist accounts (max ~10 per session, about one a minute, skip "Do NOT follow"). Never like, comment, DM or unfollow.
+6. QUIET WINDOW (learned Nov 28): no follows, Story posts or settings changes from 30 min before to 30 min after any feed slot (9:15, 12:30, 5:45, 7:45). On Nov 28 Claude's 27 follows in ~3 min + 5 Stories at 9:14 landed right on the 9:15 post, and Instagram flagged The List No. 1 as spam.
 5. Optional: refresh highlights. Never change account settings without Raheel's yes (he approved archive ON, Nov 28).
 
 ## WATCHLIST IDEAS (proposals from Chrome scans; newest first)

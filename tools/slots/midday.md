@@ -319,6 +319,7 @@ Why: voiced Reels played with the sound off still need the words. Honest status:
 
 ## KNOWN MISTAKES (read before building; added Nov 28, 2026, the "mistakes notebook" idea from a Claude-skills Reel, built our own way)
 Each line is a real mistake a run made. Check your post against every line. When a reviewer or look check catches a NEW repeatable mistake, add one line here (date, what, the fix) in the same commit and rebuild the slices.
+- Nov 28: a Chrome session (Claude, interactive) followed 27 accounts in ~3 min and posted 5 Stories at 9:14, right on top of the 9:15 feed post; Instagram flagged The List No. 1 as spam. Also the Stories went out at 9:14 although the preview email said 9:18. Fix: CHROME-ON ROUTINE quiet window + max ~10 follows a session; post exactly at the time the preview email states.
 - Nov 27 (found Nov 28): Price Drop No. 1 Reel held each frame 3-6 s, left ~70% of the frame empty and stacked word captions under a headline card. Fix: VISUAL FLOW v2 + the motion gate (look check k).
 - Nov 28: carousel.py highlight "*$0*." (punctuation after the closing *) printed a stray "*" and kept the highlight running. Fix: end the highlighted word with "*" and put no punctuation right after it.
 - Nov 28: AI cover robot came out with eyelashes (reads as female-coded). Fix: cover prompts with robots say "identical neutral robot models, simple eye arcs, no eyelashes"; the look check zooms on faces.
