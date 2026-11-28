@@ -107,10 +107,10 @@ def card(w, h, draw_fn, fill=(250, 250, 248)):
     im.alpha_composite(cd, (pad, pad)); return im
 
 def c_43(d, w, h):
-    d.text((50, 10), "43%", font=F(AN, 230), fill=INK)
-    d.text((440, 70), "of the", font=F(IB, 46), fill=INK); d.text((440, 125), "shopping", font=F(IB, 46), fill=INK)
-    d.text((440, 180), "runs failed", font=F(IB, 46), fill=(200, 40, 60))
-    d.text((52, 268), "Visa AI shopping test · Nov 5", font=F(IM, 28), fill=(110, 118, 128))
+    fa = F(AN, 210); d.text((46, 14), "43%", font=fa, fill=INK); xr = 46 + d.textlength("43%", font=fa) + 34
+    d.text((xr, 62), "of the", font=F(IB, 46), fill=INK); d.text((xr, 117), "shopping", font=F(IB, 46), fill=INK)
+    d.text((xr, 172), "runs failed", font=F(IB, 46), fill=(200, 40, 60))
+    d.text((50, 288), "Visa AI shopping test · Nov 5", font=F(IM, 28), fill=(110, 118, 128))
 def c_still(d, w, h):
     d.text((44, 30), "Over half of those fails", font=F(IB, 46), fill=WHITE)
     d.text((44, 90), "still bought something.", font=F(IB, 46), fill=MINT)
@@ -122,7 +122,7 @@ def c_res(d, w, h):
     d.text((44, 90), "TV, laptop, hair tool · Fortune, Nov 27", font=F(IM, 28), fill=MUTED)
 def chk(n, a, b):
     def fn(d, w, h):
-        d.ellipse((34, 34, 104, 104), fill=MINT); d.text((56, 38), str(n), font=F(AN, 54), fill=INK)
+        d.ellipse((34, 40, 104, 110), fill=MINT); d.text((69, 75), str(n), font=F(AN, 50), fill=INK, anchor="mm")
         d.text((130, 30), a, font=F(IB, 44), fill=INK)
         if b: d.text((130, 86), b, font=F(IM, 30), fill=(90, 98, 110))
     return fn
@@ -134,8 +134,8 @@ def c_src(d, w, h):
 
 DARK = (18, 24, 34)
 CARDS = [  # img, t_in, t_out, x, y, angle, from(dx)
-    (card(840, 320, c_43), 0.35, 3.6, 70, 820, -2.5, 1),
-    (card(800, 160, c_still, DARK), 1.6, 3.6, 150, 1190, 1.5, -1),
+    (card(840, 340, c_43), 0.35, 3.6, 70, 820, -2.5, 1),
+    (card(800, 160, c_still, DARK), 1.6, 3.6, 150, 1210, 1.5, -1),
     (card(800, 250, c_q), 4.25, 6.8, 80, 820, 2.0, 1),
     (card(820, 160, c_res, DARK), 5.4, 6.8, 120, 1140, -1.5, -1),
     (card(860, 150, chk(1, "Say your must-haves", "“PS5, 55 inch, under $500”")), 7.35, 10.6, 60, 760, -1.5, 1),
