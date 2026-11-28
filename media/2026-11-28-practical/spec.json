@@ -38,11 +38,12 @@
     ],
     "caption": "Sounds like you. 10 seconds."
    },
-   "note": "Example reply written by us (fictional customer). How to set it up: next slide."
+   "note": "Example written by us (fictional customer).",
+   "card_h": 420
   },
   {
    "type": "code",
-   "headline": "Step 1: make the Skill (*4 clicks*)",
+   "headline": "Step 1: make the Skill in 4 *clicks*",
    "body": "On a computer, signed in to a personal Google account (18+):",
    "lines": [
     "gemini.google.com",
@@ -81,7 +82,7 @@
   },
   {
    "type": "steps",
-   "headline": "Watch out *before you post*",
+   "headline": "Watch out before you *post*",
    "steps": [
     "You still paste the reply into Google yourself.",
     "Read it first: names, facts, promises.",
