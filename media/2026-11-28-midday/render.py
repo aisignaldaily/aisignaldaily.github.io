@@ -8,6 +8,7 @@ IB = R + "fonts/Inter-Bold.otf"; IM = R + "fonts/Inter-Medium.otf"; AN = R + "fo
 F = ImageFont.truetype
 BG = (6, 9, 15); MINT = (61, 245, 200); WHITE = (245, 247, 250); MUTED = (150, 162, 175); INK = (12, 16, 24)
 LOGO = Image.open(R + "logo.png").convert("RGBA")
+LOGO.putdata([(r, g, b, 0) if max(r, g, b) < 40 else (r, g, b, a) for r, g, b, a in LOGO.getdata()])
 
 def ease(x): x = max(0, min(1, x)); return 1 - (1 - x) ** 3
 def back(x):
@@ -51,7 +52,10 @@ def background(t):
                 cx = 540 + 120 * math.sin(t * 1.3); cy = 760 + 80 * math.cos(t)
                 g = Image.new("RGB", (W, H), BG); gd = ImageDraw.Draw(g)
                 gd.ellipse((cx - 520, cy - 520, cx + 520, cy + 520), fill=(16, 64, 54))
-                return g.filter(ImageFilter.GaussianBlur(160))
+                g = g.filter(ImageFilter.GaussianBlur(160))
+                ph = bgs["i2.png"]; z = 1.10 + 0.04 * (t - s); cw, chh = ph.width / z, ph.height / z
+                fr = ph.crop((int((ph.width - cw) / 2), int((ph.height - chh) * 0.6), int((ph.width + cw) / 2), int((ph.height - chh) * 0.6 + chh))).resize((W, H), Image.BILINEAR)
+                return Image.blend(g, fr, 0.33)
             im = bgs[img]; p = (t - s) / (e - s)
             z = 1.04 + 0.12 * p  # push-in
             cw, chh = im.width / (1.14) / z * 1.0, im.height / 1.14 / z
@@ -90,7 +94,8 @@ def sentence(c, d, t, txt, hi, t0, gap, y0=440, size=72):
         if t >= ta:
             a = ease((t - ta) / 0.18); dy = int(26 * (1 - a))
             if w in hi:
-                hw = ww * ease((t - ta - 0.05) / 0.25)
+                ext = sp if (i + 1 < len(words) and words[i + 1] in hi) else 0
+                hw = (ww + ext) * ease((t - ta - 0.05) / 0.25)
                 d.rectangle((x - 8, y + 4 + dy, x - 8 + hw + 16, y + lh - 6 + dy), fill=MINT)
                 d.text((x, y + dy), w, font=f, fill=INK if hw > ww * 0.6 else WHITE)
             else:
@@ -112,7 +117,7 @@ def c_43(d, w, h):
     d.text((xr, 172), "tries failed", font=F(IB, 46), fill=(200, 40, 60))
     d.text((50, 288), "Visa lab test of 22 AIs · Nov 5", font=F(IM, 28), fill=(110, 118, 128))
 def c_still(d, w, h):
-    d.text((44, 30), "Over half of those fails", font=F(IB, 46), fill=WHITE)
+    d.text((44, 30), "Over half of those failed tries", font=F(IB, 46), fill=WHITE)
     d.text((44, 90), "still bought something.", font=F(IB, 46), fill=MINT)
 def c_q(d, w, h):
     d.text((44, 28), "NEVER ASKED", font=F(IB, 28), fill=(200, 40, 60))
