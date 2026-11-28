@@ -18,11 +18,11 @@ CH = [  # start, end, image, kicker
     (0.0, 3.6, "i0.png", "01 / 03 · THE TEST"),
     (3.6, 6.8, "i1.png", "02 / 03 · WHAT WENT WRONG"),
     (6.8, 10.6, "i2.png", "03 / 03 · BEFORE CYBER MONDAY"),
-    (10.6, 12.0, None, ""),
+    (10.6, 12.8, None, ""),
 ]
-TOTAL = 12.0
+TOTAL = 12.8
 SENT = [  # sentence per chapter: words, highlighted words, start time, word gap
-    ("AI shoppers paid for the wrong stuff.", {"wrong", "stuff."}, -0.5, 0.05),
+    ("In a test, AI shoppers bought the wrong stuff.", {"wrong", "stuff."}, -0.6, 0.05),
     ("Many skipped the right question.", {"right", "question."}, 3.75, 0.12),
     ("3 checks before AI pays.", {"AI", "pays."}, 6.95, 0.12),
     ("Send this to the friend letting AI shop on Monday.", {"AI", "shop"}, 10.62, 0.05),
@@ -70,7 +70,7 @@ def stage(c, d, t):
     d.rounded_rectangle((930 - w - 36, 264, 930, 314), 25, outline=MINT, width=3); d.text((930 - w - 18, 274), chip, font=f, fill=MINT)
     for s, e, img, k in CH:
         if s <= t < e and k:
-            a = ease((t - s) / 0.25)
+            a = 1 if s == 0 else ease((t - s) / 0.25)
             d.text((70 - 40 * (1 - a), 345), k, font=F(IB, 30), fill=MINT)
             idx = CH.index((s, e, img, k))
             for j in range(3):
@@ -110,7 +110,7 @@ def c_43(d, w, h):
     fa = F(AN, 210); d.text((46, 14), "43%", font=fa, fill=INK); xr = 46 + d.textlength("43%", font=fa) + 34
     d.text((xr, 62), "of Visa's", font=F(IB, 46), fill=INK); d.text((xr, 117), "shopping", font=F(IB, 46), fill=INK)
     d.text((xr, 172), "tries failed", font=F(IB, 46), fill=(200, 40, 60))
-    d.text((50, 288), "Visa test of 22 AIs · Nov 5", font=F(IM, 28), fill=(110, 118, 128))
+    d.text((50, 288), "Visa lab test of 22 AIs · Nov 5", font=F(IM, 28), fill=(110, 118, 128))
 def c_still(d, w, h):
     d.text((44, 30), "Over half of those fails", font=F(IB, 46), fill=WHITE)
     d.text((44, 90), "still bought something.", font=F(IB, 46), fill=MINT)
@@ -128,10 +128,10 @@ def chk(n, a, b):
     return fn
 def c_send(d, w, h):
     d.text((44, 30), "Follow: tonight 7:45 PM,", font=F(IB, 40), fill=WHITE)
-    d.text((44, 84), "a free AI tool we verified", font=F(IB, 40), fill=MINT)
+    d.text((44, 84), "Free tool, verified No. 1", font=F(IB, 40), fill=MINT)
 def c_cheat(d, w, h):
     d.text((40, 24), "SCREENSHOT THIS", font=F(IB, 26), fill=MINT)
-    for i, l in enumerate(["1  Say your must-haves", "2  Set a hard limit", "3  Make it ask before it pays"]):
+    for i, l in enumerate(["1  Make it ask first", "2  Say your must-haves", "3  Approve before it pays"]):
         d.text((40, 70 + i * 52), l, font=F(IB, 38), fill=WHITE)
 def c_src(d, w, h):
     d.text((36, 22), "Source: Fortune (Nov 27) · Visa test (Nov 5)", font=F(IM, 28), fill=MUTED)
@@ -142,12 +142,12 @@ CARDS = [  # img, t_in, t_out, x, y, angle, from(dx)
     (card(800, 160, c_still, DARK), 1.6, 3.6, 150, 1210, 1.5, -1),
     (card(800, 250, c_q), 4.25, 6.8, 80, 820, 2.0, 1),
     (card(820, 160, c_res, DARK), 5.4, 6.8, 120, 1140, -1.5, -1),
-    (card(860, 160, chk(1, "Say your must-haves", "“PS5, 55 inch, under $500”")), 7.35, 10.6, 60, 760, -1.5, 1),
-    (card(860, 160, chk(2, "Set a hard limit", "\u201cNever spend over $500\u201d")), 8.05, 10.6, 90, 970, 1.2, -1),
-    (card(860, 160, chk(3, "Make it ask first", "\u201cShow me before you pay\u201d")), 8.75, 10.6, 60, 1180, -1.0, 1),
-    (card(820, 160, c_send, DARK), 10.9, 12.5, 70, 880, -1.5, 1),
-    (card(780, 90, c_src, DARK), 11.0, 12.5, 70, 1085, 1.0, -1),
-    (card(780, 240, c_cheat, DARK), 10.75, 12.5, 90, 1215, -1.0, 1),
+    (card(860, 160, chk(1, "Make it ask first", "“Ask me 3 questions before you pick”")), 7.35, 10.6, 60, 760, -1.5, 1),
+    (card(860, 160, chk(2, "Say your must-haves", "“55-inch TV that works with PS5”")), 8.05, 10.6, 90, 970, 1.2, -1),
+    (card(860, 160, chk(3, "Approve before it pays", "“Never buy without my OK. Max $500”")), 8.75, 10.6, 60, 1180, -1.0, 1),
+    (card(820, 160, c_send, DARK), 10.9, 13.0, 70, 880, -1.5, 1),
+    (card(780, 90, c_src, DARK), 11.0, 13.0, 70, 1085, 1.0, -1),
+    (card(780, 240, c_cheat, DARK), 10.75, 13.0, 90, 1215, -1.0, 1),
 ]
 CARDS = [(im.rotate(ang, resample=Image.BICUBIC, expand=True), a, b, x, y, ang, fr) for im, a, b, x, y, ang, fr in CARDS]
 STAMP = None
