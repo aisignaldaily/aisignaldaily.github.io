@@ -22,7 +22,7 @@ CH = [  # start, end, image, kicker
 ]
 TOTAL = 12.0
 SENT = [  # sentence per chapter: words, highlighted words, start time, word gap
-    ("Visa sent 22 AIs shopping.", {"22", "AIs"}, 0.0, 0.11),
+    ("Visa sent 22 AIs shopping.", {"22", "AIs"}, -0.5, 0.06),
     ("Many skipped the right question.", {"right", "question."}, 3.75, 0.12),
     ("3 checks before AI pays.", {"AI", "pays."}, 6.95, 0.12),
     ("Send this to the friend letting AI shop on Monday.", {"AI", "shop"}, 10.62, 0.05),
@@ -134,7 +134,7 @@ def c_src(d, w, h):
 
 DARK = (18, 24, 34)
 CARDS = [  # img, t_in, t_out, x, y, angle, from(dx)
-    (card(840, 340, c_43), 0.35, 3.6, 70, 820, -2.5, 1),
+    (card(840, 340, c_43), 0.12, 3.6, 70, 820, -2.5, 1),
     (card(800, 160, c_still, DARK), 1.6, 3.6, 150, 1210, 1.5, -1),
     (card(800, 250, c_q), 4.25, 6.8, 80, 820, 2.0, 1),
     (card(820, 160, c_res, DARK), 5.4, 6.8, 120, 1140, -1.5, -1),
@@ -153,7 +153,7 @@ def frame(t):
     for txt, hi, t0, gap in SENT:
         nxt = [s for s in SENT if s[2] > t0]
         tend = nxt[0][2] if nxt else 99
-        if t0 <= t < tend: sentence(c, d, t, txt, hi, t0, gap, y0=440 if t0 < 10 else 470, size=72 if t0 < 10 else 68)
+        if (t0 <= t or t0 < 0) and t < tend: sentence(c, d, t, txt, hi, t0, gap, y0=440 if t0 < 10 else 470, size=72 if t0 < 10 else 68)
     for i, (im, a, b, x, y, ang, fr) in enumerate(CARDS):
         if a <= t < b:
             p = back((t - a) / 0.35); dx = int(fr * 1100 * (1 - p))
