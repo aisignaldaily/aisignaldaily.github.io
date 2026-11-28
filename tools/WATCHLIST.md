@@ -42,5 +42,25 @@ Rules: learn the pattern, never copy (CLAUDE.md). Judge each account by its MEDI
 | @siliconvalleygirl (Marina Mogilko) | interviews with AI CEOs | list |
 | @engineerbeatsai, @deepister.tech | far more views than followers in vibe-coding (Virlo) | list |
 
+## Followed from @aisignaldaily.news: Nov 28, 2026 (all 27 in the tables above, via Chrome; @mitsloan was already followed)
+
+## CHROME-ON SCAN LOG (newest first; Raheel Nov 28: "do this almost every day or every other day when my computer is on")
+How: for each account open /reels/, read the 12 newest view counts, open the top one, read its caption and date. Note what is NEW (last ~4 weeks) and why it worked. Proposals go to STYLE.md "WATCHLIST IDEAS", never live rules without the critic check.
+### Nov 28, 2026 (top Reel of the latest 12; views, account median)
+- @engineerbeatsai 11M (median 117K): "AI agent wiped a production database" cautionary tale + what caused it + checklist. Worry + fix, a real incident. (Mar 2026, still his outlier.)
+- @saveo.house 16.4M (178K): binary-vote story series ("Comment HIDE or SPEND, the majority writes Part 2"). Confirms RESEARCH v3 item 5.
+- @jesserurka 3M (176K): agent civilisation study. Confirms WHAT HAPPENS IF.
+- @airesearches 2.9M (207K): reaction meme clip. Skip (repost, no value).
+- @canwebuildthis 2.5M (22K): "Explain it like I'm five, Part 1: what's an API" with one metaphor. Confirms WHAT IS X + named parts.
+- @sabrina_ramonov 2.3M (31K): "10 ChatGPT commands" with NAMED commands (ELI5, 80/20, Feynman) + keyword CODES. Named, numbered, copyable = saves.
+- @mitsloan 1.4M (45K): a professor's personal reading system with AI (what he does NOT outsource). Builder lesson, confirms.
+- @chatgptricks 1.3M (251K): credited funny clip. Skip.
+- @evolving.ai 4.6M (~800K): NVIDIA desk supercomputer, big spec number. News with one giant number.
+- @getintoai 460K (129K): odd physical comparison (beans test of two phone screens). Curiosity visuals.
+- @itsflxkzy 107K (20K): open-source agent that finds customers, keyword sends the repo, honest "free (MIT)". Our free-tool format.
+- @theo_the_editor 31K (383) and @aisenseii 17.5K: lists of Claude skills / Claude animation styles for video. The "Claude makes animated Reels" wave is live (also @adilet.fndr).
+- @_post2all 13K: hook formulas from 54 studied Reels, each with its view count (Disbelief, Easy + a number, Small task big result, The warning).
+- @cookin.code 154K (median low): "Comment GROW for my strategy". @rpn 6.1M is a paid Meta partnership (skip as a model). @deepister.tech 17.8M is a Jan 2025 gaming-mouse clip (skip).
+
 ## Do NOT follow
 Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girlfriend/influencer pages, accounts posting AI likenesses of real people.

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- FLOW v2 sample (Nov 28, 2026): our Price Drop No. 1 Reel rebuilt with the flow mechanics studied on @adilet.fndr
+(hook <=1.5 s, an event every 0.4-0.8 s, nothing still >1.2 s, persistent stage, karaoke caption top-left, chapter wipes).
+Our own look: dark theme, mint highlighter, Anton/Inter, no presenter, no logos. window.seek(t) is deterministic. 15 s. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../fonts/Inter-Medium.otf)}
+@font-face{font-family:Mono;src:url(../fonts/DejaVuSansMono.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f}
+#st{position:absolute;inset:0;overflow:hidden}
+.grid{position:absolute;inset:-60px;background-image:radial-gradient(#1d2a36 2.2px,transparent 2.4px);background-size:44px 44px}
+.glow{position:absolute;left:90px;top:520px;width:900px;height:900px;border-radius:50%;background:radial-gradient(#0f4a3f 0%,transparent 65%);opacity:.75}
+.hdr{position:absolute;left:70px;right:70px;top:250px;display:flex;justify-content:space-between;align-items:center;font:30px InterB;color:#f5f7fa}
+.hdr img{width:56px;height:56px;border-radius:12px;vertical-align:middle;margin-right:14px}
+.chip{background:#3df5c8;color:#06090f;padding:10px 22px;border-radius:30px;font:26px InterB;letter-spacing:1px}
+.kick{position:absolute;left:70px;top:335px;font:26px InterB;color:#7f8fa0;letter-spacing:2px}
+.dots{position:absolute;right:70px;top:338px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#22303d;display:block}
+.dots i.on{background:#3df5c8}
+#cap{position:absolute;left:70px;right:70px;top:395px;font:74px/1.12 InterB;color:#f5f7fa;letter-spacing:-1px}
+#cap span{opacity:0;display:inline-block;transform:translateY(18px);margin-right:18px;position:relative}
+#cap span.hl::before{content:"";position:absolute;left:-10px;right:-10px;top:8px;bottom:2px;background:#3df5c8;z-index:-1;transform-origin:left;transform:scaleX(var(--s,0));border-radius:8px}
+#cap span.hl{color:var(--c,#fff);isolation:isolate}
+.card{position:absolute;background:#0e1520;border:2px solid #22303d;border-radius:34px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:#f5f7fa;opacity:0}
+.tag{font:200px Anton;padding:34px 70px}
+.lbl{font:28px InterB;color:#7f8fa0;letter-spacing:2px;display:block;margin-bottom:6px}
+.strike{position:absolute;left:30px;top:52%;height:16px;width:0;background:#3df5c8;border-radius:8px;transform:rotate(-8deg)}
+.big{font:300px Anton;color:#3df5c8;position:absolute;opacity:0;text-shadow:0 0 60px rgba(61,245,200,.35)}
+.frame{width:880px;height:495px;overflow:hidden;padding:0}
+.frame .img{position:absolute;inset:0;background:linear-gradient(135deg,#3b2a1f,#8a5a35 45%,#d9b38c);}
+.frame .play{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;background:rgba(6,9,15,.7);border:4px solid #3df5c8}
+.frame .play::after{content:"";position:absolute;left:46px;top:32px;border-left:44px solid #3df5c8;border-top:28px solid transparent;border-bottom:28px solid transparent}
+.frame .tc{position:absolute;right:20px;bottom:16px;font:30px Mono;color:#fff;background:rgba(0,0,0,.55);padding:4px 12px;border-radius:8px}
+.perf{position:absolute;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,#06090f 0 22px,transparent 22px 44px);opacity:.8}
+.meter{width:880px;padding:44px 52px}
+.bar{height:46px;border-radius:23px;background:#1a2430;margin-top:18px;position:relative;overflow:hidden}
+.bar b{position:absolute;left:0;top:0;bottom:0;border-radius:23px;background:#e9edf2}
+.num{font:110px Anton}
+.rcpt{width:760px;padding:50px 60px;background:#f3efe6;color:#121820;border:none;font:42px Mono;line-height:1.7}
+.rcpt hr{border:none;border-top:3px dashed #9aa3ad;margin:10px 0}
+.pill{display:inline-block;padding:28px 44px;border-radius:60px;border:4px solid #3df5c8;font:56px InterB;color:#f5f7fa;margin:10px}
+.src{width:880px;padding:40px 50px;font:42px InterM;color:#c9d2db}
+.wipe{position:absolute;top:-200px;bottom:-200px;width:420px;background:#3df5c8;transform:skewX(-14deg);left:-700px;opacity:.95}
+.cbox{width:900px;padding:30px 36px;font:44px InterM;color:#c9d2db;display:flex;align-items:center;gap:20px}
+.cbox .ava{width:70px;height:70px;border-radius:50%;background:#22303d;flex:none}
+.cbox .typed{color:#f5f7fa;font-family:InterB}
+.caret{display:inline-block;width:4px;height:48px;background:#3df5c8;vertical-align:middle;margin-left:4px}
+.stamp{position:absolute;font:120px Anton;color:#e0493d;border:10px solid #e0493d;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px}
+.share{width:880px;padding:40px 50px}
+.share .row{display:flex;gap:34px;margin-top:24px}
+.share .p{width:150px;text-align:center;font:26px InterM;color:#9fb0c0}
+.share .p i{display:block;width:120px;height:120px;border-radius:50%;background:#22303d;margin:0 auto 12px;border:5px solid transparent}
+.plane{position:absolute;font:120px InterB;color:#3df5c8}
+</style></head><body><div id="st">
+<div class="grid" id="grid"></div><div class="glow"></div>
+<div class="hdr"><span><img src="../logo.png">AI Signal Daily</span><span class="chip">PRICE DROP No. 1</span></div>
+<div class="kick" id="kick">01 / 04 · THE PRICE</div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+<div id="cap"></div>
+
+<div class="card tag" id="old"><span class="lbl">30-SEC AD · BEFORE</span>$17.07<div class="strike" id="strk"></div></div>
+<div class="card tag" id="new" style="border-color:#3df5c8"><span class="lbl" style="color:#3df5c8">NOW</span>$2.40</div>
+<div class="big" id="x7">7x</div>
+<div class="card frame" id="clip"><div class="img"></div><div class="perf" style="top:0"></div><div class="perf" style="bottom:0"></div><div class="play"></div><div class="tc" id="tc">00:00</div></div>
+<div class="card meter" id="m1"><span class="lbl">OLD MODEL · PER 5-S CLIP</span><span class="num" id="n1">0</span><span style="font:40px InterB;color:#7f8fa0"> credits</span><div class="bar"><b id="b1"></b></div></div>
+<div class="card meter" id="m2" style="border-color:#3df5c8"><span class="lbl" style="color:#3df5c8">MAGI-2 · PER 5-S CLIP</span><span class="num" id="n2" style="color:#3df5c8">35</span><span style="font:40px InterB;color:#7f8fa0"> credits</span><div class="bar"><b id="b2" style="background:#3df5c8"></b></div></div>
+<div class="card rcpt" id="rc"><b>OUR TEST · NOV 27</b><hr>Plan ......... Plus<br>Clip ..... 5 s, 1080p<br>Model ...... MAGI-2<hr><b>Cost ... 12.5 credits</b></div>
+<div class="card" id="lim" style="background:transparent;border:none;box-shadow:none;width:900px;text-align:center"><span class="pill">not free</span><span class="pill">not open-source yet</span></div>
+<div class="card src" id="src"><span class="lbl">SOURCE</span>Sand.ai API price list, MAGI-2 launch, Nov 24, 2026</div>
+<div class="stamp" id="stamp">PAID</div>
+<div class="card share" id="sh"><span class="lbl">SEND TO</span><div class="row"><div class="p"><i></i>Sam</div><div class="p" id="pf"><i></i>the friend who pays for ads</div><div class="p"><i></i>Ana</div><div class="p"><i></i>Lee</div></div></div>
+<div class="plane" id="plane">➤</div>
+<div class="card cbox" id="cb"><div class="ava"></div><span>Add a comment… <span class="typed" id="typed"></span><span class="caret" id="caret"></span></span></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// caption beats: [start, end, words(with *accent*), chapter]
+const CAP=[
+ [0.0,3.6,"A 30-second AI ad: *$17.07* → *$2.40.*",0],
+ [3.6,7.8,"Same 5-second clip. Old model: 35 credits. New: *12.5.*",1],
+ [7.8,12.0,"We paid it ourselves. Honest limit: *not* *free.*",2],
+ [12.0,15.0,"Send this to the friend who *pays* *for* *video* *ads.*",3]];
+const KICK=["01 / 04 · THE PRICE","02 / 04 · THE PROOF","03 / 04 · OUR TEST","04 / 04 · YOUR MOVE"];
+let built=-1;
+function buildCap(i){const c=$('cap');c.innerHTML='';CAP[i][2].split(' ').forEach(w=>{const s=document.createElement('span');const acc=w.startsWith('*');s.textContent=w.replace(/\*/g,'');if(acc)s.className='hl';c.appendChild(s)});built=i}
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.15*k}
+ if(t<t0){o=0}
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;   // idle life: nothing is ever still
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';
+ e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${(t*9)%44}px,${(t*-6)%44}px)`;
+ const ci=CAP.findIndex(c=>t>=c[0]&&t<c[1]);const i=ci<0?3:ci;
+ if(built!==i)buildCap(i);
+ $('kick').textContent=KICK[i];[...$('dots').children].forEach((d,k)=>d.className=k<=i?'on':'');
+ // karaoke: one word every ~0.42 s from beat start; accent bar sweeps in
+ const spans=[...$('cap').children],t0=CAP[i][0]+0.08;
+ const st=i==0?0.17:0.36;spans.forEach((s,k)=>{const a=clamp((t-t0-k*st)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=ease((t-t0-k*st-0.1)/0.25);s.style.setProperty('--s',hs);s.style.setProperty('--c',hs>0.5?'#06090f':'#fff')});
+ // chapter 1
+ show('old',0.0,t,{y:950,rot:-4,from:1.35,out:3.4});
+ $('strk').style.width=(clamp((t-0.75)/0.3)*92)+'%';
+ show('new',1.05,t,{x:620,y:1260,rot:5,from:1.6,out:3.4});
+ const x7=$('x7');const k7=clamp((t-1.9)/0.15)*(1-clamp((t-3.4)/0.25));x7.style.opacity=k7;
+ x7.textContent=Math.max(1,Math.round(1+6*ease((t-1.9)/0.6)))+'x';x7.style.left='90px';x7.style.top=(1130+Math.sin(t*3)*6)+'px';x7.style.transform=`rotate(-6deg) scale(${0.8+0.2*back((t-1.9)/0.4)})`;
+ // chapter 2
+ show('clip',3.75,t,{y:900,rot:-2,out:7.6});
+ const tc=clamp((t-4.0)/1.6)*5;$('tc').textContent='00:0'+Math.floor(tc);
+ show('m1',5.0,t,{y:1330,rot:2,out:7.6});const v1=35*ease((t-5.1)/0.6);$('n1').textContent=Math.round(v1);$('b1').style.width=(v1/35*100)+'%';
+ show('m2',6.5,t,{y:1330,rot:-2,from:1.1,out:7.6});const v2=35-22.5*ease((t-6.7)/0.7);$('n2').textContent=(Math.round(v2*2)/2).toString();$('b2').style.width=(v2/35*100)+'%';
+ if(t>6.5)$('m1').style.opacity=0;
+ // chapter 3
+ const rc=$('rc');show('rc',8.0,t,{y:1050,rot:-3,from:1,dur:.6,out:10.2});if(t>=8&&t<10.5){rc.style.clipPath=`inset(0 0 ${100-100*ease((t-8.0)/0.8)}% 0)`}
+ show('lim',10.0,t,{y:950,rot:0,from:1.5,out:11.8});
+ show('src',10.9,t,{y:1250,rot:1.5,out:11.8});
+ const sp=$('stamp');const ks=clamp((t-9.0)/0.12)*(1-clamp((t-10.2)/0.3));sp.style.opacity=ks;sp.style.left='560px';sp.style.top='1150px';sp.style.transform=`rotate(-14deg) scale(${1+1.2*(1-back((t-9.0)/0.35))})`;
+ // chapter 4
+ show('sh',12.15,t,{y:1000,rot:-1.5,out:13.2});$('pf').firstChild.style.borderColor=t>12.7?'#3df5c8':'transparent';$('pf').style.color=t>12.7?'#3df5c8':'#9fb0c0';
+ const pl=$('plane');const kp=clamp((t-12.8)/0.6);pl.style.opacity=t>12.8&&t<13.4?1:0;pl.style.left=(440+500*ease(kp))+'px';pl.style.top=(1000-300*ease(kp)+Math.sin(t*9)*8)+'px';pl.style.transform=`rotate(${-25+10*kp}deg) scale(${0.7+0.5*kp})`;
+ show('cb',13.3,t,{y:1100,rot:-1});
+ const typed='AI'.slice(0,Math.floor(clamp((t-13.9)/0.5)*2+0.0001));$('typed').textContent=typed;$('caret').style.opacity=(Math.floor(t*3)%2)?1:0;
+ // chapter wipes at 3.6, 7.8, 12.0
+ const W=$('wipe');let wx=-700;[3.6,7.8,12.0].forEach(c=>{const p=(t-(c-0.22))/0.44;if(p>=0&&p<=1)wx=-700+2400*p});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM','40px Mono'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
