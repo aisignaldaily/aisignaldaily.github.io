@@ -46,7 +46,8 @@
     14
    ],
    "task": "Paste your last 5 customer emails. Ask for 3 reply templates you can reuse.",
-   "next": "Next: the designer that makes your posts →"
+   "next": "Next: the designer that makes your posts →",
+   "top": true
   },
   {
    "type": "list",
@@ -77,7 +78,8 @@
     14
    ],
    "task": "Type this week's offer. Ask for one Instagram post and one printable flyer.",
-   "next": "Next: a researcher that reads your files →"
+   "next": "Next: a researcher that reads your files →",
+   "top": true
   },
   {
    "type": "list",
@@ -108,7 +110,8 @@
     14
    ],
    "task": "Upload your price list + FAQ. Ask what customers will still be confused about.",
-   "next": "Next: the front desk that answers at 2 AM →"
+   "next": "Next: the front desk that answers at 2 AM →",
+   "top": true
   },
   {
    "type": "list",
@@ -146,7 +149,8 @@
     14
    ],
    "task": "Set one auto-reply: when someone DMs \"price\", send your price list.",
-   "next": "Next: what this team costs if you outgrow free →"
+   "next": "Next: what this team costs if you outgrow free →",
+   "top": true
   },
   {
    "type": "bill",
@@ -180,12 +184,13 @@
      "price": 5
     }
    ],
-   "note": "Every tool on this list has a free plan; you only pay if you outgrow it. Lowest listed prices (yearly billing where offered), official pages, Nov 28, 2026."
+   "note": "Every tool here has a free plan; you pay only if you outgrow it. Lowest listed prices, yearly billing where offered. Official pages, Nov 28."
   },
   {
    "type": "end",
    "text": "SEND THIS TO THE FRIEND WHO *RUNS THEIR SHOP ALONE*",
-   "follow": "The List No. 2, Sat Dec 5: 9 ways a small business can use AI to tell its story"
+   "follow": "The List No. 2, Sat Dec 5: 9 ways a small business can use AI to tell its story",
+   "button": "Follow + comment \"AI\" for all 14 links"
   }
  ]
 }

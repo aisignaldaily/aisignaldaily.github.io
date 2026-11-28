@@ -115,7 +115,7 @@ def quote(s,n,T):
 def end(s,n,T):
     img,d=layer(); img.alpha_composite(LOGO.resize((120,120)),(int(W/2-60),100)); d=ImageDraw.Draw(img)
     y=head(d,s["text"],290,108)
-    d.rounded_rectangle((130,y+50,W-130,y+160),55,fill=ACC); t='Comment "AI" for today\'s tools'; tf=F(IB,40); d.text(((W-d.textlength(t,font=tf))/2,y+80),t,font=tf,fill=BG)
+    d.rounded_rectangle((130,y+50,W-130,y+160),55,fill=ACC); t=s.get("button",'Comment "AI" for today\'s tools'); tf=F(IB,40); d.text(((W-d.textlength(t,font=tf))/2,y+80),t,font=tf,fill=BG)
     y=para(d,"+ our free AI toolkit, straight to your DMs",y+190,32,WHITE)
     t="Follow @aisignaldaily.news"; d.text(((W-d.textlength(t,font=tf))/2,y+40),t,font=tf,fill=WHITE)
     if s.get("follow"): para(d,s["follow"],y+110,30,MUTED)
@@ -305,7 +305,7 @@ def main(p):
         f=f"{out}/{n:02d}.jpg"
         bg,_=base(n,T,swipe=sl["type"]!="end"); L=R[sl["type"]](sl,n,T); bb=L.getbbox() or (0,0,W,H)
         top,bot=130,H-140; h=bb[3]-bb[1]; y0=top+max(0,((bot-top)-h)//2)
-        if THEME=="paper" and sl["type"] in ("versus","titlecard"): y0=top
+        if (THEME=="paper" and sl["type"] in ("versus","titlecard")) or sl.get("top"): y0=top
         bg.alpha_composite(L.crop((0,bb[1],W,bb[3])),(0,y0)); bg.convert("RGB").save(f,quality=92); files.append(f); n+=1
     print(json.dumps(files))
 if __name__=="__main__": main(sys.argv[1])
