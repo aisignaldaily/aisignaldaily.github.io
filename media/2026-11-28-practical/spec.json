@@ -1,0 +1,100 @@
+{
+ "theme": "paper",
+ "total": 7,
+ "start": 1,
+ "outdir": "/home/user/out",
+ "slides": [
+  {
+   "type": "herocard",
+   "kicker": "AI YOU CAN USE · SAT",
+   "line1": "Answer every Google review",
+   "line2": "in *your* voice, free",
+   "sub": "Save one prompt as a Gemini Skill. Type /review-reply. Done.",
+   "size": 104,
+   "top": true
+  },
+  {
+   "type": "versus",
+   "num": "01",
+   "line1": "Same 5-star review.",
+   "line2": "Two very different replies",
+   "problem": "Retyping a long prompt for every review gets old.",
+   "fix": "Save it once as a Skill. Call it with /review-reply.",
+   "before": {
+    "label": "Before",
+    "title": "Thanks for the review!",
+    "lines": [
+     "no name",
+     "no detail"
+    ],
+    "caption": "Looks copy-pasted."
+   },
+   "after": {
+    "label": "After",
+    "title": "Thank you, Maria! Glad the new haircut was worth the wait. See you next month.",
+    "lines": [
+     "her name",
+     "one detail"
+    ],
+    "caption": "Sounds like you. 10 seconds."
+   },
+   "note": "Example reply written by us (fictional customer). How to set it up: next slide."
+  },
+  {
+   "type": "code",
+   "headline": "Step 1: make the Skill (*4 clicks*)",
+   "body": "On a computer, signed in to a personal Google account (18+):",
+   "lines": [
+    "gemini.google.com",
+    "> Customize  >  Skills",
+    "> Create  >  Create manually",
+    "Name:  review-reply"
+   ],
+   "note": "No \"Customize\"? Click More first. Menu names: Google's help page, checked Nov 28.",
+   "font": 38
+  },
+  {
+   "type": "code",
+   "headline": "Step 2: paste this in *Instructions*",
+   "body": "TRY THIS. Copy it, then swap in your business name + phone.",
+   "lines": [
+    "Use when I paste a customer review.",
+    "Reply as <my business>: warm, short.",
+    "Thank them by first name.",
+    "Mention one detail they wrote.",
+    "Bad review: apologize, no excuses,",
+    "offer a fix + call <my phone>.",
+    "Max 3 sentences. No emojis.",
+    "> Give me 2 versions to pick from."
+   ],
+   "note": "Click Create. Then in any chat: /review-reply + paste the review. Used Gems? Read the next slide.",
+   "font": 31
+  },
+  {
+   "type": "shot",
+   "kicker": "IF YOU USED GEMS",
+   "headline": "Your *Gems* went read-only on Nov 17",
+   "body": "Dec 17: Gems are removed and Google recreates them as Skills. Want to use one before then? Recreate it by hand (same steps).",
+   "image": "/home/user/gem_shot.jpg",
+   "note": "Screenshot: Google's Gemini help page \"About the transition from Gems to skills\", Nov 28. Work/school accounts: 2027.",
+   "top": true
+  },
+  {
+   "type": "steps",
+   "headline": "Watch out *before you post*",
+   "steps": [
+    "You still paste the reply into Google yourself.",
+    "Read it first: names, facts, promises.",
+    "Don't paste customers' phone or email.",
+    "Free for personal Google accounts 18+."
+   ],
+   "note": "Skills don't work with Canvas or Deep Research yet."
+  },
+  {
+   "type": "end",
+   "text": "Send this to the friend whose *reviews* sit unanswered",
+   "button": "Comment \"AI\" for the full Skill",
+   "follow": "Tomorrow 5:45 PM: What is X No. 1, one AI word explained simply"
+  }
+ ]
+}
