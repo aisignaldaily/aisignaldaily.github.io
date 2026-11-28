@@ -56,6 +56,7 @@ PREVENT (every run and every interactive session):
 5. CAPTION HYGIENE: no links in captions (links live on the links page), max 3 hashtags, never "#" + number, no identical caption text reused from an earlier post; vary the keyword line wording a little each post.
 6. Post at the exact minute the preview email states.
 RESPOND (when Buffer shows "flagged as potential spam" or "limiting this post"):
+0) FIRST CHECK IT IS NOT ALREADY LIVE (Nov 28: Buffer said "flagged as spam" but Instagram had published The List No. 1 at 9:19 anyway). Check the profile grid (Chrome if on), or the Higgsfield sandbox fetch of the public profile, or email Raheel "is it on the grid?" and wait. Never repost while unsure: a duplicate is worse than a gap.
 a) Never press retry on the same post, and never more than ONE new attempt per flagged post per day.
 b) Wait at least 2-3 hours of quiet (nothing published, no follows) and pick a time 30+ min away from every slot; if the next quiet time is after 8:30 PM, move it to the next day's free gap instead.
 c) Make a NEW post: same slides, REWRITTEN caption (same facts, new wording, shorter), and re-export the cover once (new file name). Send the preview email for the new time.
