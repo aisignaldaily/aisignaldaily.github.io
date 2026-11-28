@@ -1,0 +1,191 @@
+{
+ "total": 8,
+ "start": 2,
+ "outdir": "media/2026-11-28-morning",
+ "theme": "dark",
+ "slides": [
+  {
+   "type": "point",
+   "headline": "START WITH ONE: *CHIEF OF STAFF, DESIGNER, RESEARCHER OR FRONT DESK*",
+   "size": 100,
+   "body": "14 free AI tools, sorted by the job they do. Don't sign up for all 14: pick the row that matches your busiest week and give that hire one task.",
+   "note": "Every tool here has a free plan. Official sites, checked Nov 28, 2026."
+  },
+  {
+   "type": "list",
+   "kicker": "ROW 01 · CHIEF OF STAFF",
+   "headline": "WRITES + *PLANS* FOR YOU",
+   "items": [
+    {
+     "name": "ChatGPT",
+     "sub": "OpenAI",
+     "desc": "Emails, quotes, your weekly plan",
+     "badge": "Free plan"
+    },
+    {
+     "name": "Claude",
+     "sub": "Anthropic",
+     "desc": "Long documents, careful rewrites",
+     "badge": "Free plan"
+    },
+    {
+     "name": "Gemini",
+     "sub": "Google",
+     "desc": "Drafts, summaries, quick answers",
+     "badge": "Free plan"
+    },
+    {
+     "name": "Copilot",
+     "sub": "Microsoft",
+     "desc": "Built into Windows and Edge",
+     "badge": "Free plan"
+    }
+   ],
+   "progress": [
+    4,
+    14
+   ],
+   "task": "Paste your last 5 customer emails. Ask for 3 reply templates you can reuse.",
+   "next": "Next: the designer that makes your posts →"
+  },
+  {
+   "type": "list",
+   "kicker": "ROW 02 · DESIGNER",
+   "headline": "POSTS, FLYERS, *MENUS*",
+   "items": [
+    {
+     "name": "Canva",
+     "sub": "Magic Studio",
+     "desc": "Posts, flyers, menus from a template",
+     "badge": "Free plan"
+    },
+    {
+     "name": "Adobe Express",
+     "sub": "Adobe",
+     "desc": "Quick graphics and short videos",
+     "badge": "Free plan"
+    },
+    {
+     "name": "Gamma",
+     "sub": "gamma.app",
+     "desc": "A pitch deck or one-page site from notes",
+     "badge": "400 credits at signup"
+    }
+   ],
+   "progress": [
+    7,
+    14
+   ],
+   "task": "Type this week's offer. Ask for one Instagram post and one printable flyer.",
+   "next": "Next: a researcher that reads your files →"
+  },
+  {
+   "type": "list",
+   "kicker": "ROW 03 · RESEARCHER + NOTE-TAKER",
+   "headline": "READS, SEARCHES, *TAKES NOTES*",
+   "items": [
+    {
+     "name": "Gemini Notebook",
+     "sub": "was NotebookLM",
+     "desc": "Answers only from files you upload",
+     "badge": "Free plan"
+    },
+    {
+     "name": "Perplexity",
+     "sub": "perplexity.ai",
+     "desc": "Web answers with the sources linked",
+     "badge": "Free plan"
+    },
+    {
+     "name": "Fathom",
+     "sub": "fathom.ai",
+     "desc": "Records calls, writes the summary",
+     "badge": "Free plan"
+    }
+   ],
+   "progress": [
+    10,
+    14
+   ],
+   "task": "Upload your price list + FAQ. Ask what customers will still be confused about.",
+   "next": "Next: the front desk that answers at 2 AM →"
+  },
+  {
+   "type": "list",
+   "kicker": "ROW 04 · FRONT DESK + ADMIN",
+   "headline": "ANSWERS + *RUNS THE BORING STUFF*",
+   "size": 84,
+   "items": [
+    {
+     "name": "ManyChat",
+     "sub": "Instagram DMs",
+     "desc": "Auto-replies to DMs and comments",
+     "badge": "Free: 25 contacts/mo"
+    },
+    {
+     "name": "Tidio",
+     "sub": "website chat",
+     "desc": "Lyro AI answers site chat questions",
+     "badge": "50 AI chats, one-time"
+    },
+    {
+     "name": "Zapier",
+     "sub": "zapier.com",
+     "desc": "New form lead → Google Sheet, automatically",
+     "badge": "Free plan"
+    },
+    {
+     "name": "Buffer",
+     "sub": "we post with it",
+     "desc": "Schedules your posts ahead",
+     "badge": "Free: 3 channels"
+    }
+   ],
+   "progress": [
+    14,
+    14
+   ],
+   "task": "Set one auto-reply: when someone DMs \"price\", send your price list.",
+   "next": "Next: what this team costs if you outgrow free →"
+  },
+  {
+   "type": "bill",
+   "headline": "START AT *$0* INSTEAD OF $55.98 A MONTH",
+   "size": 96,
+   "total_label": "Paid plans, later",
+   "items": [
+    {
+     "name": "Claude",
+     "plan": "Pro",
+     "price": 17
+    },
+    {
+     "name": "Gamma",
+     "plan": "Plus",
+     "price": 9
+    },
+    {
+     "name": "Gemini Notebook",
+     "plan": "in Google AI Plus",
+     "price": 4.99
+    },
+    {
+     "name": "Zapier",
+     "plan": "Professional, from",
+     "price": 19.99
+    },
+    {
+     "name": "Buffer",
+     "plan": "Essentials, 1 channel",
+     "price": 5
+    }
+   ],
+   "note": "Every tool on this list has a free plan; you only pay if you outgrow it. Lowest listed prices (yearly billing where offered), official pages, Nov 28, 2026."
+  },
+  {
+   "type": "end",
+   "text": "SEND THIS TO THE FRIEND WHO *RUNS THEIR SHOP ALONE*",
+   "follow": "The List No. 2, Sat Dec 5: 9 ways a small business can use AI to tell its story"
+  }
+ ]
+}

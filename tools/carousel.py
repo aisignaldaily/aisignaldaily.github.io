@@ -212,7 +212,7 @@ def listing(s,n,T):
     "progress":[12,30]}  First item is highlighted as the pick of the row. badge = short verified fact (e.g. "49k+ stars", "Free", "$10/mo")."""
     img,d=layer(); y=170
     if s.get("kicker"): d.text((70,y),s["kicker"],font=F(IB,28),fill=ACC); y+=50
-    y=head(d,s["headline"],y,s.get("size",92),center=False,x0=70)+24
+    y=head(d,s["headline"],y,s.get("size",92),center=False,x0=70)+40
     for i,it in enumerate(s["items"][:7]):
         hl=(i==0); h=112
         d.rounded_rectangle((70,y,W-70,y+h),22,fill=(20,64,56) if hl else CARD, outline=ACC if hl else None, width=3 if hl else 0)
@@ -229,6 +229,14 @@ def listing(s,n,T):
         for k in range(b):
             if x>W-80: break
             d.ellipse((x,y+24,x+2*r,y+24+2*r),fill=ACC if k<a else (50,62,76)); x+=2*r+6
+        y+=70
+    if s.get("task"):  # optional "first task" card: {"task":"Paste your last 5 customer emails..."}
+        lines=wrap(d,s["task"],F(IM,30),W-200); hh=64+40*len(lines)
+        d.rounded_rectangle((70,y,W-70,y+hh),22,outline=ACC,width=3)
+        d.text((100,y+16),s.get("task_label","FIRST TASK FOR THIS HIRE"),font=F(IB,24),fill=ACC)
+        for k,l in enumerate(lines): d.text((100,y+52+40*k)," ".join(l),font=F(IM,30),fill=WHITE)
+        y+=hh+20
+    if s.get("next"): d.text((70,y),s["next"],font=F(IB,28),fill=MUTED)
     return img
 
 def tone(d,l1,l2,y,size=88,x0=70,maxw=940):
