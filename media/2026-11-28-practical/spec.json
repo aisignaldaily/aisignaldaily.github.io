@@ -82,7 +82,7 @@
   },
   {
    "type": "steps",
-   "headline": "The /review-reply *cheatsheet*",
+   "headline": "Your /review-reply cheat *sheet*",
    "steps": [
     "gemini.google.com > Customize > Skills > Create manually",
     "Paste the 8 lines from slide 4, click Create",
