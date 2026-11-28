@@ -1,1 +1,2 @@
 cloud Morning 2026-11-28 07:48 CT
+watchdog 2026-11-28 09:40 CT: Buffer post 6b0af0e687a1e2d7ec7064eb errored (Instagram spam flag). No rescue posted (STYLE.md known mistake: don't hammer after a spam flag). Raheel emailed.
