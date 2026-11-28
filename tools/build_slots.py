@@ -16,7 +16,7 @@ CORE = [
     "Working with Raheel", "FOLLOW TRIGGER", "FOLLOW-GATE", "\"Real, not AI\"", "Real people",
     "Captions", "Hook formulas", "PRE-FLIGHT REVIEW", "VIRAL PLAYBOOK", "Research notes",
     "WEEKLY SIGNATURE CALENDAR", "Weekly report rules", "Planned queue", "Links-page entries",
-    "VIEWER PSYCHOLOGY", "RESEARCH v3", "OUR OWN REEL NUMBERS", "VISUAL FLOW v1", "VISUAL FLOW v2", "KNOWN MISTAKES", "WATCHLIST IDEAS",
+    "VIEWER PSYCHOLOGY", "RESEARCH v3", "OUR OWN REEL NUMBERS", "VISUAL FLOW v1", "VISUAL FLOW v2", "KNOWN MISTAKES", "WATCHLIST IDEAS", "SPAM-FLAG PROTOCOL",
 ]
 SLOTS = {
     "morning": ["\"Free swaps\"", "\"The List\"", "\"Idea gallery\"", "Trend radar", "Pick stories",
@@ -39,7 +39,7 @@ SLOTS = {
 }
 # Stories only needs a tiny core; breaking needs the content rules.
 CORE_BY_SLOT = {
-    "stories": ["Working with Raheel", "FOLLOW-GATE", "Links-page entries", "\"Real, not AI\"", "Real people"],
+    "stories": ["SPAM-FLAG PROTOCOL", "Working with Raheel", "FOLLOW-GATE", "Links-page entries", "\"Real, not AI\"", "Real people"],
 }
 
 def split(text):

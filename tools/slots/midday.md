@@ -345,6 +345,22 @@ Evidence grades: [IG] = Instagram's own guidance, [STUDY] = peer-reviewed or lar
 8. CAROUSEL FLOW [STUDY + PRAC]: slide 1 earns the swipe and shows a 1/N or swipe cue (a 22M-post Socialinsider study found "swipe" messaging lifted engagement slightly); slide 2 stands alone (re-shown first); every middle slide ends on an open loop (a teaser line, an unfinished list, "the 3rd one is free"); text block, margins and footer sit in exactly the same place on every slide so the eye does not hunt; 7-10 slides when each adds something. Mixed carousels (images + one short video slide) had the highest engagement rate in that older Socialinsider study (2.33%): CANDIDATE for after the Dec 14 report (one 5-8 s screen-recording slide in a how-to carousel), not before; check that Buffer accepts mixed carousels first.
 9. LOOP ENDING stays PARKED (practitioner claims only, and our end card carries the follow trigger). Keep the end card short (0.6-1.4 s per MOTION CHECKLIST) so the replay starts quickly.
 
+## SPAM-FLAG PROTOCOL (Raheel asked Nov 28, 2026 after The List No. 1 was flagged; sources: Buffer + Meta error docs)
+What we know: Instagram never says why it flags a post (Buffer docs); its anti-spam looks at the ACCOUNT'S recent activity as well as the post. API publishing is capped at 25 posts per 24 h (Stories count, a carousel counts once). Buffer's advice: change the caption/media and make a NEW post; some tools advise waiting hours, ideally 24 h, before the same content goes again. Our Nov 28 case: 27 follows in ~3 min + 5 Stories at 9:14 + a failed first attempt (PNG cover), then the 9:19 carousel was flagged.
+PREVENT (every run and every interactive session):
+1. QUIET WINDOW: no follows, Story bursts, settings changes or retries from 30 min before to 30 min after any feed slot (9:15, 12:30, 5:45, 7:45). Stories only in the 8:30 PM run (max 4 cards, about 1 min apart) unless Raheel asks.
+2. HUMAN PACE: follows max ~10 a session, about one a minute; never like, comment or DM by automation.
+3. MEDIA PRE-FLIGHT before Buffer: every image a 1080x1350 (feed) or 1080x1920 (Story) sRGB JPEG under 8 MB, so a media error never forces a second attempt.
+4. API BUDGET: count API publishes in the last 24 h (Buffer list_posts, sent + error); stay under 12 (half the cap). Breaking news only if under 10.
+5. CAPTION HYGIENE: no links in captions (links live on the links page), max 3 hashtags, never "#" + number, no identical caption text reused from an earlier post; vary the keyword line wording a little each post.
+6. Post at the exact minute the preview email states.
+RESPOND (when Buffer shows "flagged as potential spam" or "limiting this post"):
+a) Never press retry on the same post, and never more than ONE new attempt per flagged post per day.
+b) Wait at least 2-3 hours of quiet (nothing published, no follows) and pick a time 30+ min away from every slot; if the next quiet time is after 8:30 PM, move it to the next day's free gap instead.
+c) Make a NEW post: same slides, REWRITTEN caption (same facts, new wording, shorter), and re-export the cover once (new file name). Send the preview email for the new time.
+d) If the new attempt is flagged too: stop, leave it in Buffer, email Raheel one line, and post nothing else for the rest of the day except the 8:30 PM Stories. Two flags in 7 days = log it in the Monday report and halve volume for 3 days.
+e) Log every flag in REVIEW_LOG.md and KNOWN MISTAKES (what happened just before it).
+
 ## WATCHLIST IDEAS (proposals from Chrome scans; newest first)
 Nov 28, 2026 (scan of 26 accounts, WATCHLIST.md log):
 1. APPLY NOW (fits The List / Build it, no new test): NAMED, numbered, copyable items. @sabrina_ramonov's "10 ChatGPT commands" (2.3M vs 31K median) names each command (ELI5, 80/20, Feynman). For our lists: every item gets a short NAME in capitals + the exact prompt to copy, so people save it and say the names.
