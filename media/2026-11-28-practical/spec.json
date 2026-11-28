@@ -9,7 +9,7 @@
    "kicker": "STEAL THIS SKILL · No. 1",
    "line1": "Answer every Google review",
    "line2": "in *your* voice, free",
-   "sub": "Save one prompt as a Gemini Skill. Type /review-reply. Done.",
+   "sub": "Save one prompt as a Gemini Skill. Paste a review, get 2 replies.",
    "size": 104,
    "top": true
   },
@@ -47,8 +47,8 @@
    "body": "On a computer, personal Google account, 18+",
    "lines": [
     "gemini.google.com",
-    "> Customize  >  Skills",
-    "> Create  >  Create manually",
+    "Customize  >  Skills",
+    "Create  >  Create manually",
     "Name:  review-reply"
    ],
    "note": "No \"Customize\"? Click More first. Menu names: Google's help page, checked Nov 28.",
@@ -66,7 +66,7 @@
     "Bad review: apologize, no excuses,",
     "offer a fix + call <my phone>.",
     "Max 3 sentences. No emojis.",
-    "> Give me 2 versions to pick from."
+    "Give me 2 versions to pick from."
    ],
    "note": "Click Create. Then in any chat: /review-reply + paste the review. Used Gems? Read the next slide.",
    "font": 31
