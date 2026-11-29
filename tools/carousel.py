@@ -208,7 +208,7 @@ def chat(s,n,T):
     return img
 def listing(s,n,T):
     """Curated list slide (one category of a big list): {"type":"list","kicker":"ROW 02 · 6 TOOLS","headline":"RESEARCH & *UNDERSTANDING*",
-    "items":[{"name":"NotebookLM","sub":"google · free","desc":"Chat with your PDFs and notes","badge":"Free"}, ...],
+    "items":[{"name":"NotebookLM","sub":"google · free","desc":"Chat with your PDFs and notes","badge":"Free","role":"librarian"}, ...],
     "progress":[12,30]}  First item is highlighted as the pick of the row. badge = short verified fact (e.g. "49k+ stars", "Free", "$10/mo")."""
     img,d=layer(); y=170
     if s.get("kicker"): d.text((70,y),s["kicker"],font=F(IB,28),fill=ACC); y+=50
@@ -217,7 +217,11 @@ def listing(s,n,T):
         hl=(i==0); h=112
         d.rounded_rectangle((70,y,W-70,y+h),22,fill=(20,64,56) if hl else CARD, outline=ACC if hl else None, width=3 if hl else 0)
         nm=it["name"]; d.text((100,y+16),nm,font=F(IB,36),fill=WHITE)
-        if it.get("sub"): d.text((100+d.textlength(nm+"  ",font=F(IB,36)),y+24),it["sub"],font=F(IM,24),fill=MUTED)
+        xs=100+d.textlength(nm+"  ",font=F(IB,36))
+        if it.get("role"):  # job-title tag, e.g. "SCOUT", "BOOKKEEPER" (team framing; @lukegarvai Nov 29)
+            rf=F(IB,20); rt=it["role"].upper(); rw=d.textlength(rt,font=rf)
+            d.rounded_rectangle((xs,y+22,xs+rw+20,y+52),8,fill=(40,52,66) if not hl else ACC); d.text((xs+10,y+26),rt,font=rf,fill=WHITE if not hl else BG); xs+=rw+34
+        if it.get("sub"): d.text((xs,y+24),it["sub"],font=F(IM,24),fill=MUTED)
         d.text((100,y+64),it.get("desc","")[:58],font=F(IM,27),fill=SOFT)
         if it.get("badge"):
             b=it["badge"]; bf=F(IB,28); bw=d.textlength(b,font=bf)
