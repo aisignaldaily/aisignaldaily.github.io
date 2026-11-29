@@ -30,7 +30,7 @@ Takeaway: broad personal outcome + proof + concrete per-slide value + send trigg
 ## Score each 1-10 (and say which line drove the score)
 1. HOOK (slide 1 + caption line 1): Would a stranger stop in 1.5 s? Specific number, outcome or surprise? Readable in one glance on a phone? No jargon? Pays off on slide 2?
 2. SEND-WORTHINESS: Name the specific person someone would forward it to. Does it make the sender look smart/helpful, or trigger surprise/humor? Is there an explicit send line?
-3. SAVE-WORTHINESS: Is there something to come back to (prompts, steps, list, prices, links)? Is it complete enough to act on?
+3. SAVE-WORTHINESS: Is there something to come back to (prompts, steps, list, prices, links)? Is it complete enough to act on? Name the ONE slide worth saving on its own (carousels); if none, SAVE is 6 or lower. Screenshot test: would any middle slide confuse someone if it were sent alone?
 4. FOLLOW TRIGGER: Does it promise more of this (series name, numbering, "follow for tomorrow's ...")? Does it fit the page's promise (AI news + AI you can use, for normal people and small business)?
 5. CLARITY: Would a non-technical small-business owner understand every slide? Flag every jargon word.
 6. CREDIBILITY & ACCURACY: Any number, date, price, quote or claim that looks unverifiable, wrong, inflated or that commenters could attack? Dates must be America/Chicago. "Made with AI" labels present where needed? Real-people rules respected?
