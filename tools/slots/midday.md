@@ -421,3 +421,25 @@ Defaults from Nov 27 (cheap, no downside, so NOT counted as new tests):
 4. END CARD ASKS FOR THE FOLLOW. Last 2 s: series name + number + "Part N+1 <day>: <what>" (FOLLOW TRIGGER). Zero Reels so far converted a stranger, so this is not optional.
 5. Weekly report pulls average watch time and follows per Reel (app: Professional dashboard > Reels > tap Reel) and judges by median of 5+ Reels.
 
+## STORY LOOP for Reels (Raheel liked @danishmoosaa's "how to make your storytelling addictive", Nov 28, 2026; learn, never copy)
+His framework: make them care, make them curious, surprise them, then make them curious again. It maps onto our 3-4 FLOW v2 chapters:
+1. CARE (0-1.5 s): the payoff for a specific person ("a 30-second ad: $17 to $2.40" for anyone who pays for video).
+2. CURIOUS: an open question before the proof ("Same clip. So what changed?").
+3. SURPRISE: the twist or proof (our own test, the receipt, the limit nobody mentions).
+4. CURIOUS AGAIN: the end opens the next loop (the next part, the keyword gift, "the 3rd tool is the one we use") instead of a flat goodbye.
+Every chapter ends on an unanswered question, so there is a reason to keep watching. The full review checks the loop (VIEWER PSYCHOLOGY "stay"). Not copied: his look (italic serif accent, phone mockup on dotted black) and his course pitch.
+
+## PROVEN FORMAT SKELETONS ("copy the skeleton, never the post"; Raheel Nov 28: "can we copy from others to get to high?")
+Allowed: copy the STRUCTURE of a proven winner (hook type, beat order, slide count, pacing, CTA mechanic) and fill it with OUR topic, OUR facts, OUR visuals. Never allowed: their text, visuals, clips, screenshots or audio (copyright + Instagram demotes reposted/aggregator content on Reels, and since Apr 2026 on carousels and photos too). Every plan in the topic check (2b) names the skeleton it borrows; the virality check compares against that winner.
+1. NAMED LIST (@sabrina_ramonov "10 ChatGPT commands" 2.3M vs 31K median; @getintoai "10 GitHub repos" 4.1K likes, 3.2K sends): cover = claim + count; one item per slide: NAME in big type, one-line benefit, real proof (our own screenshot); keyword sends all links. Series: The List, Build it, Free swaps.
+2. AGENT EXPERIMENT / WHAT HAPPENS IF (@jesserurka 3M, @koen_salo 47.8K sends): curiosity question, identical worlds, absurd specifics, named effect, one limit line. Series: Fri news Reel.
+3. EXPLAIN LIKE I'M FIVE (@canwebuildthis "what's an API? a waiter" 2.5M vs 22K): one everyday metaphor, Part 1 stands alone, vote for next word. Series: What is X.
+4. WORRY + FIX (@engineerbeatsai "AI agent deleted the database" 11M vs 117K): real incident, what caused it, 3 checks that prevent it. Series: fact-check / news (parked to Dec 14 as a new story type).
+5. BIG NUMBER PRICE CHANGE (@evolving.ai "AI video just became basically free"): before/after price + one job's math + our own test. Series: Price Drop.
+6. TRACKER (@_post2all, 0/5 to 5/5): counter on screen, one proof card per item. Series: Sat/Tue Reel.
+7. PERSONAL SYSTEM (@mitsloan professor's reading system 1.4M vs 45K): one expert's routine, what they do and do NOT hand to AI. Series: Builder lessons.
+8. BINARY VOTE (@saveo.house 16.4M): "Comment A or B, the majority decides Part 2". Parked until Dec 14.
+9. STORY LOOP (@danishmoosaa): care, curious, surprise, curious again; applies to every Reel.
+10. HOOK OPENERS with real numbers (@_post2all study of 54 Reels): Disbelief ("This shouldn't work. Watch."), Easy + a number, Small task, big result, The warning. Pick one per post; never bait.
+New skeletons come from the CHROME-ON scans (only winners at 3x+ the account's median).
+
