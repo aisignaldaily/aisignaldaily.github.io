@@ -35,10 +35,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f
 .num{font:150px/1 Anton}
 .bar{height:46px;border-radius:23px;background:#1a2430;margin-top:18px;position:relative;overflow:hidden}
 .bar b{position:absolute;left:0;top:0;bottom:0;border-radius:23px;background:#3df5c8}
-.cal{width:430px;padding:0;overflow:hidden;text-align:center;background:#f3efe6;border:none;color:#121820}
+.cal{width:490px;padding:0;overflow:hidden;text-align:center;background:#f3efe6;border:none;color:#121820}
 .cal .top{background:#e0493d;color:#fff;font:34px InterB;padding:16px;letter-spacing:3px}
 .cal .d{font:190px/1.05 Anton;padding:10px 0 0}
-.cal .y{font:30px InterB;color:#5b6570;padding:0 0 26px}
+.cal .y{font:28px InterB;color:#5b6570;padding:0 0 26px}
 .stamp{position:absolute;font:120px Anton;color:#e0493d;border:10px solid #e0493d;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(6,9,15,.55)}
 .pill{display:inline-block;white-space:nowrap;padding:22px 34px;border-radius:60px;border:4px solid #3df5c8;font:38px InterB;color:#f5f7fa;background:rgba(6,9,15,.85)}
 .src{width:860px;padding:34px 46px;font:38px/1.3 InterM;color:#c9d2db}
@@ -52,7 +52,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f
 .share .who{font:48px/1.2 InterB;margin-top:10px}
 .nxt{width:880px;padding:40px 50px;border-color:#3df5c8}
 .nxt .who{font:46px/1.2 InterB;margin-top:10px}
-.ailbl{position:absolute;right:150px;bottom:440px;font:24px InterB;color:#c9d2db;background:rgba(6,9,15,.7);padding:8px 16px;border-radius:12px}
+.ailbl{position:absolute;left:70px;top:1440px;font:24px InterB;color:#c9d2db;background:rgba(6,9,15,.7);padding:8px 16px;border-radius:12px}
 .wipe{position:absolute;top:-200px;bottom:-200px;width:420px;background:#3df5c8;transform:skewX(-14deg);left:-700px;opacity:.95}
 </style></head><body><div id="st">
 <div id="hero"></div><div id="shade"></div><div id="dim"></div><div class="grid" id="grid"></div>
@@ -76,10 +76,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f
 <div class="card" id="ok" style="background:transparent;border:none;box-shadow:none;width:880px;text-align:center"><span class="pill">✓ Still allowed: songs made WITH AI tools</span></div>
 <div class="card src" id="src"><span class="lbl">SOURCE</span>Tidal, "AI Music Is Banned", Nov 25, 2026. ~27M tracks tagged fully AI.</div>
 
-<div class="card tbl" id="tbl"><span class="lbl">WHERE YOUR APP STANDS · NOV 29</span>
+<div class="card tbl" id="tbl"><span class="lbl">WHERE YOUR APP STANDS · NOV 29, 2026 · <span style="color:#3df5c8">SAVE THIS</span></span>
  <div class="row" id="r1"><span class="n">Tidal</span><span class="v"><span class="b" style="background:#e0493d;color:#fff">REMOVES</span>from Dec 9</span></div>
  <div class="row" id="r2"><span class="n">Spotify</span><span class="v"><span class="b" style="background:#f3c04d">KEEPS</span>pulled 50M+ from recommendations</span></div>
  <div class="row" id="r3"><span class="n">Apple Music</span><span class="v"><span class="b" style="background:#f3c04d">KEEPS</span>labels AI content</span></div>
+ <div class="row" id="r4"><span class="n" style="color:#3df5c8">Made WITH AI tools</span><span class="v"><span class="b" style="background:#3df5c8">ALLOWED</span>on all three</span></div>
 </div>
 
 <div class="card share" id="sh"><span class="lbl">SEND THIS TO</span><div class="who">the friend who swears they can always spot an AI song</div></div>
@@ -96,8 +97,8 @@ const CAP=[
  [0.0,3.5,"43% of new Tidal uploads were *100%* *AI.*",0],
  [3.5,6.8,"So who was listening? *Almost* *nobody.*",1],
  [6.8,10.2,"From Dec 9, Tidal removes *fully* *AI* tracks.",2],
- [10.2,12.6,"Spotify and Apple Music *still* *keep* them.",3],
- [12.6,14.3,"Tomorrow: can AI *spot* *AI* songs?",3]];
+ [10.2,12.3,"Spotify and Apple Music *still* *keep* them.",3],
+ [12.3,13.8,"Tomorrow: can AI *spot* *AI* songs?",3]];
 const KICK=["01 / 04 · THE NUMBER","02 / 04 · THE TWIST","03 / 04 · THE DEADLINE","04 / 04 · YOUR APP","NEXT · WE ASKED AI No. 1"];
 let built=-1;
 function buildCap(i){const c=$('cap');c.innerHTML='';CAP[i][2].split(' ').forEach(w=>{const s=document.createElement('span');const acc=w.startsWith('*');s.textContent=w.replace(/\*/g,'');if(acc)s.className='hl';c.appendChild(s)});built=i}
@@ -112,39 +113,39 @@ function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
 function fade(el,t0,t1,t){const e=$(el);e.style.opacity=clamp((t-t0)/0.2)*(1-clamp((t-t1)/0.3))}
 window.seek=function(t){
  // hero: slow push-in, dimmed in chapters 2 and 4
- const z=1.02+0.07*(t/14.3);$('hero').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*6}px,${-t*3}px)`;
- let d=0;if(t>3.5&&t<6.8)d=0.7*clamp((t-3.5)/0.3)*(1-clamp((t-6.5)/0.3));if(t>=10.2)d=0.72*clamp((t-10.2)/0.3);$('dim').style.opacity=d;
+ const z=1.02+0.07*(t/13.8);$('hero').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*6}px,${-t*3}px)`;
+ let d=0;if(t>3.5&&t<6.8)d=0.7*clamp((t-3.5)/0.3)*(1-clamp((t-6.5)/0.3));if(t>=10.2)d=0.55*clamp((t-10.2)/0.3);$('dim').style.opacity=d;
  $('grid').style.opacity=d*0.8;$('grid').style.transform=`translate(${(t*9)%44}px,${(t*-6)%44}px)`;
  const ci=CAP.findIndex(c=>t>=c[0]&&t<c[1]);const i=ci<0?4:ci;
  if(built!==i)buildCap(i);
  $('kick').textContent=KICK[i];[...$('dots').children].forEach((dd,k)=>dd.className=k<=CAP[i][3]?'on':'');
  const spans=[...$('cap').children],t0=CAP[i][0]+0.06;
- const st=i==0?0:0.2;spans.forEach((s,k)=>{const a=i==0?1:clamp((t-t0-k*st)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=i==0?ease((t-0.05-k*0.06)/0.3):ease((t-t0-k*st-0.1)/0.25);s.style.setProperty('--s',hs);s.style.setProperty('--c',hs>0.5?'#06090f':'#fff')});
+ const st=i==0?0:0.2;spans.forEach((s,k)=>{const a=i==0?1:clamp((t-t0-k*st)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=i==0?1:ease((t-t0-k*st-0.1)/0.25);s.style.setProperty('--s',hs);s.style.setProperty('--c',hs>0.5?'#06090f':'#fff')});
  // chapter 1: headline wall 43% + fanned AI song cards
  const p=$('p43');const k4=1-clamp((t-3.3)/0.25);p.style.opacity=k4;
  p.textContent='43%';p.style.left='80px';p.style.top=(760+Math.sin(t*3)*6)+'px';
  p.style.transform=`rotate(-5deg) scale(${1.12-0.12*ease(t/0.5)+0.02*Math.sin(t*4)})`;
- const s4=$('s43');s4.style.opacity=clamp((t-0.5)/0.2)*(1-clamp((t-3.3)/0.25));s4.style.left='90px';s4.style.top=(1085+Math.sin(t*2)*5)+'px';
- show('sA',-0.6,t,{x:700,y:1275,rot:-8,out:3.3});
- show('sB',0.55,t,{x:560,y:1385,rot:5,from:1.4,out:3.3});
- show('sC',1.15,t,{x:720,y:1495,rot:-3,from:1.4,out:3.3});
+ const s4=$('s43');s4.style.opacity=clamp((t-0.5)/0.2)*(1-clamp((t-3.3)/0.25));s4.style.left='90px';s4.style.top=(1045+Math.sin(t*2)*5)+'px';
+ show('sA',-0.6,t,{x:700,y:1215,rot:-8,out:3.3});
+ show('sB',0.55,t,{x:560,y:1320,rot:5,from:1.4,out:3.3});
+ show('sC',1.15,t,{x:720,y:1425,rot:-3,from:1.4,out:3.3});
  // chapter 2: 96% zero streams
  show('m1',3.65,t,{y:880,rot:-2,out:6.6});const v=96*ease((t-3.85)/0.9);$('n1').textContent=Math.round(v)+'%';$('b1').style.width=v+'%';
  show('sD',4.9,t,{x:480,y:1220,rot:4,out:6.6});$('plD').style.background=(t>5.2&&Math.floor(t*4)%2)?'#e0493d':'#121820';
  show('sE',5.6,t,{x:640,y:1380,rot:-5,from:1.4,out:6.6});
  // chapter 3: Dec 9 + removed stamp + allowed + source
- show('cal',6.95,t,{x:330,y:1020,rot:-6,out:10.0});
- const sp=$('stamp');const ks=clamp((t-7.6)/0.12)*(1-clamp((t-10.0)/0.3));sp.style.opacity=ks;sp.style.left='520px';sp.style.top='1000px';sp.style.transform=`rotate(-12deg) scale(${1+1.2*(1-back((t-7.6)/0.35))})`;
- show('ok',8.3,t,{y:1250,rot:0,from:1.4,out:10.0});
- show('src',9.0,t,{y:1420,rot:1.5,out:10.0});
+ show('cal',6.95,t,{x:330,y:960,rot:-6,out:10.0});
+ const sp=$('stamp');const ks=clamp((t-7.6)/0.12)*(1-clamp((t-10.0)/0.3));sp.style.opacity=ks;sp.style.left='520px';sp.style.top='950px';sp.style.transform=`rotate(-12deg) scale(${1+1.2*(1-back((t-7.6)/0.35))})`;
+ show('ok',8.3,t,{y:1170,rot:0,from:1.4,out:10.0});
+ show('src',9.0,t,{y:1320,rot:1.5,out:10.0});
  // chapter 4: where your app stands (save card)
- show('tbl',10.3,t,{y:1060,rot:-1.5,out:12.45});
- ['r1','r2','r3'].forEach((r,k)=>{const a=clamp((t-10.6-k*0.45)/0.2);$(r).style.opacity=a;$(r).style.transform=`translateX(${40*(1-ease(a))}px)`});
+ show('tbl',10.3,t,{y:1060,rot:-1.5,out:12.15});
+ ['r1','r2','r3','r4'].forEach((r,k)=>{const a=clamp((t-10.5-k*0.35)/0.2);$(r).style.opacity=a;$(r).style.transform=`translateX(${40*(1-ease(a))}px)`});
  // end: send + follow
- show('sh',12.65,t,{y:900,rot:-2});
- show('nx',13.15,t,{y:1240,rot:1.5,from:1.4});
- $('ailbl').style.opacity=(t<3.5||(t>6.8&&t<10.2))?1:0;
- const W=$('wipe');let wx=-700;[3.5,6.8,10.2,12.6].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+ show('sh',12.35,t,{y:900,rot:-2});
+ show('nx',12.8,t,{y:1240,rot:1.5,from:1.4});
+ $('ailbl').style.opacity=1;
+ const W=$('wipe');let wx=-700;[3.5,6.8,10.2,12.3].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
 </script></body></html>
