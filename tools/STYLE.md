@@ -602,6 +602,9 @@ Why: the GitHub explainer on @vibecodingiseasy got about 83K saves on 63K likes,
 7. TOOLS WE DID NOT TEST: "Every tool tested by us" must stay true. A post may explain a tool we did not test only if it says so in the slide or caption ("Read from the official docs, not tested by us yet"). Never place an untested tool in the "tested" list or the bio.
 8. LOG: "series: what-is-x", "saves", "sends", "follows". Compare against the other Sunday posts at the Dec 14 report. If saves are not above the median of the other carousels, drop the series.
 
+## "FREE" BADGE RULE (Raheel caught a sample, Nov 29, 2026)
+A "Free" badge or word means the JOB shown on that row/slide costs $0 today on the official pricing page. If only a trial, limited minutes/credits or a basic tier is free, say exactly that ("Free trial", "Free: 30 min", "Free plan: 3 projects"). Phone numbers, call minutes and API usage are usually paid: check before claiming. Sample/placeholder badges from tools/examples or earlier chats are never facts. The look check and reviewer verify every price/Free badge against the source.
+
 ## KNOWN MISTAKES (read before building; added Nov 28, 2026, the "mistakes notebook" idea from a Claude-skills Reel, built our own way)
 Each line is a real mistake a run made. Check your post against every line. When a reviewer or look check catches a NEW repeatable mistake, add one line here (date, what, the fix) in the same commit and rebuild the slices.
 - Nov 29 (9:15 AM): Free swaps No. 2 failed the virality check 3 times (send 6 each time) and the slot was skipped. Cause: a 5-app bill where few people pay for all 5 apps, plus a send target that changed every round (friend / coworker / Speechify user). Fix: pick the send person BEFORE choosing the apps (e.g. 'the coworker who pays for Grammarly'), lead with the most-paid app, and use a cover that lists each app with its price so readers spot their own bill.
