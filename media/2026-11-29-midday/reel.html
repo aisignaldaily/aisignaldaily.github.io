@@ -40,7 +40,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f
 .cal .d{font:190px/1.05 Anton;padding:10px 0 0}
 .cal .y{font:30px InterB;color:#5b6570;padding:0 0 26px}
 .stamp{position:absolute;font:120px Anton;color:#e0493d;border:10px solid #e0493d;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(6,9,15,.55)}
-.pill{display:inline-block;padding:24px 40px;border-radius:60px;border:4px solid #3df5c8;font:44px InterB;color:#f5f7fa;background:rgba(6,9,15,.85)}
+.pill{display:inline-block;white-space:nowrap;padding:22px 34px;border-radius:60px;border:4px solid #3df5c8;font:38px InterB;color:#f5f7fa;background:rgba(6,9,15,.85)}
 .src{width:860px;padding:34px 46px;font:38px/1.3 InterM;color:#c9d2db}
 .tbl{width:900px;padding:40px 46px}
 .row{display:flex;align-items:center;gap:24px;padding:22px 0;border-top:2px solid #22303d;opacity:0}
@@ -73,7 +73,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f
 
 <div class="card cal" id="cal"><div class="top">STARTS</div><div class="d">DEC 9</div><div class="y">2026 · fully AI tracks out</div></div>
 <div class="stamp" id="stamp">REMOVED</div>
-<div class="card" id="ok" style="background:transparent;border:none;box-shadow:none"><span class="pill">✓ Still allowed: songs made WITH AI tools</span></div>
+<div class="card" id="ok" style="background:transparent;border:none;box-shadow:none;width:880px;text-align:center"><span class="pill">✓ Still allowed: songs made WITH AI tools</span></div>
 <div class="card src" id="src"><span class="lbl">SOURCE</span>Tidal, "AI Music Is Banned", Nov 25, 2026. ~27M tracks tagged fully AI.</div>
 
 <div class="card tbl" id="tbl"><span class="lbl">WHERE YOUR APP STANDS · NOV 29</span>
@@ -119,15 +119,15 @@ window.seek=function(t){
  if(built!==i)buildCap(i);
  $('kick').textContent=KICK[i];[...$('dots').children].forEach((dd,k)=>dd.className=k<=CAP[i][3]?'on':'');
  const spans=[...$('cap').children],t0=CAP[i][0]+0.06;
- const st=i==0?0.12:0.2;spans.forEach((s,k)=>{const a=clamp((t-t0-k*st)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=ease((t-t0-k*st-0.1)/0.25);s.style.setProperty('--s',hs);s.style.setProperty('--c',hs>0.5?'#06090f':'#fff')});
+ const st=i==0?0:0.2;spans.forEach((s,k)=>{const a=i==0?1:clamp((t-t0-k*st)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=i==0?ease((t-0.05-k*0.06)/0.3):ease((t-t0-k*st-0.1)/0.25);s.style.setProperty('--s',hs);s.style.setProperty('--c',hs>0.5?'#06090f':'#fff')});
  // chapter 1: headline wall 43% + fanned AI song cards
- const p=$('p43');const k4=clamp((t-0.15)/0.12)*(1-clamp((t-3.3)/0.25));p.style.opacity=k4;
- p.textContent=Math.round(43*ease((t-0.15)/0.7))+'%';p.style.left='80px';p.style.top=(760+Math.sin(t*3)*6)+'px';
- p.style.transform=`rotate(-5deg) scale(${0.75+0.25*back((t-0.15)/0.4)})`;
- const s4=$('s43');s4.style.opacity=clamp((t-0.9)/0.2)*(1-clamp((t-3.3)/0.25));s4.style.left='90px';s4.style.top=(1110+Math.sin(t*2)*5)+'px';
- show('sA',0.45,t,{x:700,y:1230,rot:-8,out:3.3});
- show('sB',0.95,t,{x:560,y:1340,rot:5,from:1.4,out:3.3});
- show('sC',1.45,t,{x:720,y:1450,rot:-3,from:1.4,out:3.3});
+ const p=$('p43');const k4=1-clamp((t-3.3)/0.25);p.style.opacity=k4;
+ p.textContent='43%';p.style.left='80px';p.style.top=(760+Math.sin(t*3)*6)+'px';
+ p.style.transform=`rotate(-5deg) scale(${1.12-0.12*ease(t/0.5)+0.02*Math.sin(t*4)})`;
+ const s4=$('s43');s4.style.opacity=clamp((t-0.5)/0.2)*(1-clamp((t-3.3)/0.25));s4.style.left='90px';s4.style.top=(1085+Math.sin(t*2)*5)+'px';
+ show('sA',-0.6,t,{x:700,y:1275,rot:-8,out:3.3});
+ show('sB',0.55,t,{x:560,y:1385,rot:5,from:1.4,out:3.3});
+ show('sC',1.15,t,{x:720,y:1495,rot:-3,from:1.4,out:3.3});
  // chapter 2: 96% zero streams
  show('m1',3.65,t,{y:880,rot:-2,out:6.6});const v=96*ease((t-3.85)/0.9);$('n1').textContent=Math.round(v)+'%';$('b1').style.width=v+'%';
  show('sD',4.9,t,{x:480,y:1220,rot:4,out:6.6});$('plD').style.background=(t>5.2&&Math.floor(t*4)%2)?'#e0493d':'#121820';
