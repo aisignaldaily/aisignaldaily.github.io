@@ -370,6 +370,13 @@ Diagnosis of OUR Reels (Price Drop No. 1, Nov 27, frames every 0.95 s): only 4 d
 9. Clip-based Reels (MAGI-2 Mon/Wed/Fri) keep the clip as the hero but follow items 2-4: cut or push every 1-1.5 s, overlay cards land on the beats, no frame held over 1.2 s.
 Evidence: practitioner (his 231-247K Reels vs a 22K median on his account; our own 6-8 s average watch time) + our side-by-side sample. Not yet proven on our numbers: log "flow: v2/v1" per Reel; judged in the Dec 14 report together with the cookin.code test.
 
+
+### Motion moves library + carousel menu slide (from @notionlabs "7 Claude motions" carousel, Nov 14, 2026: 709 comments, 403 sends; Raheel's screenshots Nov 29)
+- MOTION MOVES for Reel chapters (code-made in the flow v2 template, 0 credits; pick 1-2 per Reel, name them in the plan): (1) RANKING COUNTDOWN: #5 -> #1 with a big rank badge sliding in per item (The List / tracker Reels); (2) EXPLAINER PANEL: a numbered step panel (01/02/03) slides in beside the main visual while it keeps moving (how-to Reels); (3) CUTOUT GRID: one visual split into 4-6 tiles that stagger in (same input, N outputs); (4) HEADLINE WALL: the key number/word stamped in huge type across the frame for the payoff beat (Price Drop, big numbers). Never the paper-cut/doodle styles with people in them.
+- MENU SLIDE: list carousels (The List, Free swaps, skeleton 1/13) may use slide 2 as a numbered MENU: every item as one row (number, NAME, one-line benefit, arrow). It is the second cover (Instagram re-shows carousels from slide 2) and a save magnet. Max 7 rows; still follow the screenshot test.
+- 3-STEP STRIP: item slides of how-to carousels may end with a fixed bottom strip "01 <verb> | 02 <verb> | 03 <verb>" in the same place on every slide.
+- REJECTED from that post: fake product UI (their "Claude" screens show timeline/retention features Claude does not have: invented screenshots break our credibility rule; we show only real screenshots or clearly labelled illustrations), invented metrics ("est. retention 72%"), AI women, the suggestive cover, music, the comment-gate with no shown value.
+
 ## RESEARCH v3: what the winners do (Nov 27, 2026; Raheel asked for a full study; Instagram viewed logged-in in Chrome + web sources)
 Accounts checked live on Nov 27: saveo.house (237K, 20 posts), cookin.code (13.2K, 29 posts), itsflxkzy (9.6K, 42 posts), aisenseii (9K, 25 posts), evolving.ai (4.9M), godofprompt (387K, 802 posts), sabrina_ramonov (1.2M, 2,328 posts). Public numbers only (views, likes, comments); saves/sends are not visible except where shown.
 What we saw:
