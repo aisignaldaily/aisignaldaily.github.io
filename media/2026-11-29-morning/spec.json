@@ -9,8 +9,10 @@
    "kicker": "FREE SWAPS · No. 2",
    "line1": "*$732* a year on 5 apps.",
    "line2": "Here are the free twins.",
-   "sub": "Paying for one of these? Grammarly · Loom · Speechify · Smallpdf · Topaz. Prices checked Nov 29.",
-   "size": 78
+   "sub": "Speechify · Smallpdf · Loom · Topaz · Grammarly",
+   "size": 78,
+   "sub_bold": true,
+   "sub2": "Prices checked Nov 29 on each official pricing page."
   },
   {
    "type": "bill2",
@@ -46,41 +48,28 @@
     }
    ],
    "note": "Regular prices, 1 user, billed yearly, from each official pricing page on Nov 29, 2026 (Topaz has a Black Friday sale right now).",
-   "teaser": "Swap 01: small photos, made up to 16x bigger →"
+   "teaser": "Swap 01: the $139 app your browser already has →"
   },
   {
    "type": "swap2",
    "num": "01",
-   "paid": "Topaz Gigapixel",
-   "free": "Upscayl",
-   "price": "$149/yr",
-   "headline": "Small photo? *Upscayl* makes it up to 16x bigger",
-   "body": "Free, open-source AI upscaler for Mac, Windows and Linux. Before → after:",
-   "image": "/home/user/fs2/ui_upscayl.png",
+   "paid": "Speechify Premium",
+   "free": "Edge Read aloud",
+   "price": "$139/yr",
+   "headline": "Your browser reads pages out loud, *free*",
+   "body": "Microsoft Edge (free) reads any page in natural-sounding voices. Select text, right-click, Read aloud selection.",
+   "image": "/home/user/fs2/about_edge.png",
    "pills": [
     [
-     "FREE $0",
+     "BUILT IN $0",
      null,
      null
-    ],
-    [
-     "53k+ GitHub stars",
-     [
-      232,
-      229,
-      221
-     ],
-     [
-      16,
-      19,
-      24
-     ]
     ]
    ],
-   "catch": "it runs on your computer and needs a graphics card that supports Vulkan.",
-   "src": "Image: Upscayl's own demo on upscayl.org (left: before, right: after), Nov 29.",
+   "catch": "only inside Edge. iPhone and Mac: Settings > Accessibility > Spoken Content.",
+   "src": "Screenshot: Microsoft's official Edge Read aloud page, Nov 29.",
    "teaser": "Next: the free twin of a $120 PDF app →",
-   "img_h": 370
+   "img_h": 380
   },
   {
    "type": "swap2",
@@ -113,33 +102,12 @@
    ],
    "catch": "AI tools and automations use credits (1,000 free a month). The tools you run by hand don't.",
    "src": "Screenshot: Stirling PDF's editor on stirling.com. Plan: Stirling pricing page, Nov 29.",
-   "teaser": "Next: a $139 app your browser already has →",
+   "teaser": "Next: a Loom twin, with one honest catch →",
    "img_h": 370
   },
   {
    "type": "swap2",
    "num": "03",
-   "paid": "Speechify Premium",
-   "free": "Edge Read aloud",
-   "price": "$139/yr",
-   "headline": "Your browser reads pages out loud, *free*",
-   "body": "Microsoft Edge (free) reads any page in natural-sounding voices. Select text, right-click, Read aloud selection.",
-   "image": "/home/user/fs2/about_edge.png",
-   "pills": [
-    [
-     "BUILT IN $0",
-     null,
-     null
-    ]
-   ],
-   "catch": "only inside Edge. iPhone and Mac: Settings > Accessibility > Spoken Content.",
-   "src": "Screenshot: Microsoft's official Edge Read aloud page, Nov 29.",
-   "teaser": "Next: a Loom twin, with one honest catch →",
-   "img_h": 380
-  },
-  {
-   "type": "swap2",
-   "num": "04",
    "paid": "Loom Business",
    "free": "Cap",
    "price": "$180/yr",
@@ -168,6 +136,40 @@
    ],
    "catch": "for business use you need the $58 one-time license. Still less than 1 year of Loom Business.",
    "src": "Screenshot: Cap's recorder on cap.so. Prices: Cap + Loom pricing pages, Nov 29.",
+   "teaser": "Next: small photos, made up to 16x bigger →",
+   "img_h": 370
+  },
+  {
+   "type": "swap2",
+   "num": "04",
+   "paid": "Topaz Gigapixel",
+   "free": "Upscayl",
+   "price": "$149/yr",
+   "headline": "Small photo? *Upscayl* makes it up to 16x bigger",
+   "body": "Free, open-source AI upscaler for Mac, Windows and Linux. Before → after:",
+   "image": "/home/user/fs2/ui_upscayl.png",
+   "pills": [
+    [
+     "FREE $0",
+     null,
+     null
+    ],
+    [
+     "53k+ GitHub stars",
+     [
+      232,
+      229,
+      221
+     ],
+     [
+      16,
+      19,
+      24
+     ]
+    ]
+   ],
+   "catch": "it runs on your computer and needs a graphics card that supports Vulkan.",
+   "src": "Image: Upscayl's own demo on upscayl.org (left: before, right: after), Nov 29.",
    "teaser": "Next: a grammar checker that stays private →",
    "img_h": 370
   },
@@ -211,10 +213,10 @@
    "headline": "All 5 swaps, *one* screen",
    "rows": [
     [
-     "Topaz Gigapixel",
-     "$149/yr",
-     "Upscayl  ·  $0",
-     "Needs a Vulkan graphics card"
+     "Speechify Premium",
+     "$139/yr",
+     "Edge Read aloud  ·  $0",
+     "Only inside the Edge browser"
     ],
     [
      "Smallpdf Pro",
@@ -223,16 +225,16 @@
      "AI tools use free monthly credits"
     ],
     [
-     "Speechify Premium",
-     "$139/yr",
-     "Edge Read aloud  ·  $0",
-     "Only inside the Edge browser"
-    ],
-    [
      "Loom Business",
      "$180/yr",
      "Cap  ·  $0 personal",
      "Work use: $58 one-time license"
+    ],
+    [
+     "Topaz Gigapixel",
+     "$149/yr",
+     "Upscayl  ·  $0",
+     "Needs a Vulkan graphics card"
     ],
     [
      "Grammarly Pro",
@@ -248,8 +250,8 @@
   {
    "type": "end2",
    "kicker": "FREE SWAPS · No. 2",
-   "line1": "Send this to the coworker",
-   "line2": "still paying for *Grammarly* or Loom.",
+   "line1": "Send this to the friend",
+   "line2": "still paying for *Speechify* or a PDF app.",
    "size": 74,
    "button": "Comment \"AI\" for all 5 links",
    "button_sub": "We'll DM you every link + our free AI toolkit. Follow first so the DM reaches you.",

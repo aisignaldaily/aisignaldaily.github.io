@@ -21,7 +21,8 @@ def herocard(s,n,T):
     img,d=c.layer(); y=150
     c.pill(d,70,y,s["kicker"],c.HL,INK,32,26); y+=130
     y=tone_lines(d,s,y,s.get("size",104))
-    if s.get("sub"): y=c.para(d,s["sub"],y+20,34,c.MUTED,940,False,70)
+    if s.get("sub"): y=c.para(d,s["sub"],y+20,40 if s.get("sub_bold") else 34,c.WHITE if s.get("sub_bold") else c.MUTED,940,False,70,font=c.IB if s.get("sub_bold") else c.IM)
+    if s.get("sub2"): y=c.para(d,s["sub2"],y+4,28,c.MUTED,940,False,70)
     sz=int(min(1180-(y+20),640)); hero=Image.open(HERO).convert("RGBA").resize((sz,sz))
     m=Image.new("L",(sz,sz),0); ImageDraw.Draw(m).rounded_rectangle((0,0,sz-1,sz-1),40,fill=255); hero.putalpha(m)
     img.alpha_composite(hero,(int(c.W/2-sz/2),y+20)); d=ImageDraw.Draw(img)
@@ -45,7 +46,7 @@ def bill2(s,n,T):
 def frame(img,path,y,maxh,maxw=None):
     im=Image.open(path).convert("RGB"); maxw=maxw or c.W-140; r=min(maxw/im.width,maxh/im.height); im=im.resize((int(im.width*r),int(im.height*r)),Image.LANCZOS)
     fr=Image.new("RGBA",(im.width+12,im.height+12),(0,0,0,0)); ImageDraw.Draw(fr).rounded_rectangle((0,0,fr.width-1,fr.height-1),20,fill=(200,196,186))
-    fr.paste(im,(6,6)); img.alpha_composite(fr,(70,int(y))); return y+fr.height
+    fr.paste(im,(6,6)); img.alpha_composite(fr,(70 if fr.width>700 else int((c.W-fr.width)/2),int(y))); return y+fr.height
 def swap2(s,n,T):
     img,d=c.layer(); y=150
     x=c.pill(d,70,y,f'SWAP {s["num"]}',c.HL,INK,28,22)
