@@ -1,0 +1,84 @@
+{
+ "theme": "paper",
+ "total": 9,
+ "start": 1,
+ "outdir": "/home/user/fs2/out",
+ "slides": [
+  {"type": "herocard", "kicker": "FREE SWAPS · No. 2",
+   "line1": "*$732* a year on 5 apps.", "line2": "Free twins do most of it.",
+   "sub": "Prices checked Nov 29 on each official pricing page.", "size": 100},
+
+  {"type": "bill2", "kicker": "THE BILL · CHECKED NOV 29",
+   "line1": "5 popular paid apps.", "line2": "One yearly bill: *$732*", "size": 80,
+   "items": [
+    {"name": "Grammarly", "plan": "Pro", "price": 144},
+    {"name": "Topaz Gigapixel", "plan": "", "price": 149},
+    {"name": "Loom", "plan": "Business", "price": 180},
+    {"name": "Smallpdf", "plan": "Pro", "price": 120},
+    {"name": "Speechify", "plan": "Premium", "price": 139}
+   ],
+   "note": "Regular prices, 1 user, billed yearly, from each official pricing page on Nov 29, 2026 (Topaz has a Black Friday sale right now).",
+   "teaser": "Swap 01: blurry photos, fixed free →"},
+
+  {"type": "swap2", "num": "01", "paid": "Topaz Gigapixel", "free": "Upscayl", "price": "$149/yr",
+   "headline": "Blurry photo? *Upscayl* sharpens it free",
+   "body": "Open-source AI upscaler for Mac, Windows and Linux. Makes small photos up to 16x bigger.",
+   "image": "/home/user/fs2/crop_upscayl.png",
+   "pills": [["FREE $0", null, null], ["53k+ GitHub stars", [232,229,221], [16,19,24]]],
+   "catch": "it runs on your computer and needs a graphics card that supports Vulkan.",
+   "src": "Screenshot: Upscayl's official GitHub page, Nov 29.",
+   "teaser": "Next: the free twin of a $120 PDF app →"},
+
+  {"type": "swap2", "num": "02", "paid": "Smallpdf Pro", "free": "Stirling PDF", "price": "$120/yr",
+   "headline": "100+ PDF tools, *free* when you click them",
+   "body": "Merge, split, compress, OCR, convert. In the browser, as a desktop app or on your own server.",
+   "image": "/home/user/fs2/crop_stirling.png",
+   "pills": [["FREE PLAN $0", null, null], ["97k+ stars", [232,229,221], [16,19,24]]],
+   "catch": "AI tools and automations use credits (1,000 free a month). The tools you run by hand don't.",
+   "src": "Screenshot: Stirling PDF's official GitHub page. Plan: stirling.com/pricing, Nov 29.",
+   "teaser": "Next: a $139 app your browser already has →"},
+
+  {"type": "swap2", "num": "03", "paid": "Speechify Premium", "free": "Edge Read aloud", "price": "$139/yr",
+   "headline": "Your browser reads pages *out loud*, free",
+   "body": "Microsoft Edge (free) reads any page in natural-sounding voices. Select text, right-click, Read aloud selection.",
+   "image": "/home/user/fs2/crop_edge.png",
+   "pills": [["BUILT IN $0", null, null]],
+   "catch": "only inside Edge. iPhone and Mac: Settings > Accessibility > Spoken Content.",
+   "src": "Screenshot: Microsoft's official Edge Read aloud page, Nov 29.",
+   "teaser": "Next: a Loom twin, with one honest catch →"},
+
+  {"type": "swap2", "num": "04", "paid": "Loom Business", "free": "Cap", "price": "$180/yr",
+   "headline": "Screen recordings like Loom, *free* for personal use",
+   "body": "Open-source recorder + editor: unlimited recording on your computer, 4K export, 25 share links a month.",
+   "image": "/home/user/fs2/crop_cap.png",
+   "pills": [["FREE: personal", null, null], ["WORK: $58 once", [16,19,24], [246,244,239]]],
+   "catch": "for business use you need the $58 one-time license. Still less than 1 year of Loom Business.",
+   "src": "Screenshot: Cap's official GitHub page. Prices: cap.so/pricing, loom.com/pricing, Nov 29.",
+   "teaser": "Next: a grammar checker that stays private →"},
+
+  {"type": "swap2", "num": "05", "paid": "Grammarly Pro", "free": "Harper", "price": "$144/yr",
+   "headline": "A grammar check that stays *private*",
+   "body": "Free, open-source checker from Automattic (the WordPress.com company). It runs on your device: Chrome, Edge, Firefox, Mac.",
+   "image": "/home/user/fs2/crop_harper.png",
+   "pills": [["FREE $0", null, null], ["18k+ stars", [232,229,221], [16,19,24]]],
+   "catch": "spelling + grammar only, no AI rewrites. Grammarly also has a free plan.",
+   "src": "Screenshot: Harper's official GitHub page, Nov 29.",
+   "teaser": "Next: all 5 on one screen →"},
+
+  {"type": "sheet", "kicker": "SAVE THIS SLIDE", "headline": "All 5 swaps on *one* screen",
+   "rows": [
+    ["Topaz Gigapixel", "$149/yr", "Upscayl  ·  $0", "Needs a Vulkan graphics card"],
+    ["Smallpdf Pro", "$120/yr", "Stirling PDF  ·  $0", "AI tools use free monthly credits"],
+    ["Speechify Premium", "$139/yr", "Edge Read aloud  ·  $0", "Only inside the Edge browser"],
+    ["Loom Business", "$180/yr", "Cap  ·  $0 personal", "Work use: $58 one-time license"],
+    ["Grammarly Pro", "$144/yr", "Harper  ·  $0", "Grammar only, no AI rewrites"]
+   ],
+   "note": "Free isn't identical: test the free one for a week, export your files, then cancel."},
+
+  {"type": "end2", "kicker": "FREE SWAPS · No. 2",
+   "line1": "Send this to the friend", "line2": "who pays for *every* app.", "size": 88,
+   "button": "Comment \"AI\" for all 5 links",
+   "button_sub": "We'll DM you every link + our free AI toolkit. Follow first so the DM reaches you.",
+   "follow": "Free swaps No. 3: Wed Dec 2, 9:15 AM. Free swaps for paid photo + design apps."}
+ ]
+}
