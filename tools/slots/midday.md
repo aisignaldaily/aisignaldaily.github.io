@@ -309,6 +309,17 @@ DO NOT copy: licensed music (our no-music rule), their orange-starburst look (br
 5. TRY-THIS CARD ON REELS (explainers and code-animated Reels): the last 2 s show one copyable prompt card (max about 12 words), the full prompt goes via the comment keyword DM. Log "try-card: yes/no".
 PARKED (not tested yet, Nov 27; run at most 2 new tests at once): recurring non-human hero object (fold into the mascot test), loop ending (last frame returns to first), our own screen recordings as the hero inside the camera-world scene (first try: a Wed "Built with AI" demo).
 
+## STORY IMAGE DEVICES for AI covers and scenes (Raheel liked @growithalex "storytelling imagery formula", Nov 28, 2026)
+Idea: a pretty AI image gets looked at; an image where SOMETHING HAPPENED gets stopped on. Every AI-generated cover or Reel scene (Higgsfield) uses exactly ONE of these six devices, named in the image prompt and in the topic plan:
+1. AFTERMATH: show the result, not the event (a desk after the AI finished the job: invoices stacked and stamped, an empty coffee cup).
+2. MID ACTION: catch it halfway (the robot mid-reach, papers mid-air, a counter mid-spin).
+3. INTRUDER: one thing that does not belong (a small robot quietly filing receipts in a bakery).
+4. OFF-FRAME LOOK: the subject looks at something we cannot see yet (the robot staring at a screen just out of frame; the next slide shows it).
+5. TRACE: show who was here by what they left (a half-written list, a still-warm mug, a note "done at 3:12 AM").
+6. SCALE: the subject tiny against something enormous (one small shop next to a wall of 1,000 unanswered emails).
+Rules: our people rules still apply (no real-person likeness, no women/female figures, fictional men only and fully dressed; robots and objects are preferred); "Made with AI" label; the device must fit the post's real message (no clickbait scene the post does not pay off). Look check item f now also asks "which device, and does the image read in under 1 second?".
+Honest status: his own post did weakly (97 likes, 17 sends on a 41.7K account), so this is a craft rule for our images, not a proven post format. Not copied: his italic-serif covers and orange gradients (sold template look).
+
 ## SOUND DESIGN v2 (Raheel Nov 27, 2026: "no music, it deviates; use nature or something suitable, be creative")
 Why: music pulls attention away from the point, so sound must serve the picture. Honest status: this is a first draft built by code; nobody has measured it and the research found no data on foley vs silence for Reels. It is a taste and watch-time test, not a proven lever. Carousels cannot carry sound through Buffer, so they stay silent; this is for Reels only.
 1. TOOL: tools/sound.py makes everything from maths (no samples, no licences, 0 credits). Spec = duration, a bed ("night", "air", "rain", "none") and cues [time, name]. Cues: pop, pop_hi, tick, click, whoosh, chime, stamp (thud + chime), ring, swell. Example: tools/examples/camera_world_sound.json (the law-firm scene). Run: python3 tools/sound.py spec.json out.wav, then mux: ffmpeg -i video.mp4 -i out.wav -map 0:v -map 1:a -af "loudnorm=I=-16:TP=-1.5:LRA=7" -c:v copy -c:a aac -b:a 160k -shortest final.mp4.

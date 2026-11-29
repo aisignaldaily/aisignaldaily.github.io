@@ -251,6 +251,17 @@ Inspiration (not to copy): @gg.designhub "How to fix a boring design", 8 slides,
 6. TEST (honest version): per-post noise is huge, so this will not be proven by a handful of posts. Log "theme: paper/dark" and "layout: versus/plain" in REVIEW_LOG. Compare paper how-to carousels against the previous two weeks of dark how-to carousels (sends per reach, saves per reach, follows per reach), 10+ posts each before any conclusion; keep gated-keyword posts out of the comparison. Decide in the Dec 21 report. Do not stack this with the carousel mix and named-title tests on the same post when judging; log all tags so the report can separate them.
 7. (Nov 28: the panorama / seamless line is UNPARKED as "CONNECTED CAROUSEL", Raheel's call.) STILL PARKED: swipe-to-reveal. Evidence says no proof yet. Panorama (seamless line, see "Swipe mechanics") is the first to test, only after the paper look has 15 posts; reveal only if the last slide is truly better than the first. Music is the one reach lever Instagram has endorsed for carousels; our no-music rule stands until Raheel changes it.
 
+## STORY IMAGE DEVICES for AI covers and scenes (Raheel liked @growithalex "storytelling imagery formula", Nov 28, 2026)
+Idea: a pretty AI image gets looked at; an image where SOMETHING HAPPENED gets stopped on. Every AI-generated cover or Reel scene (Higgsfield) uses exactly ONE of these six devices, named in the image prompt and in the topic plan:
+1. AFTERMATH: show the result, not the event (a desk after the AI finished the job: invoices stacked and stamped, an empty coffee cup).
+2. MID ACTION: catch it halfway (the robot mid-reach, papers mid-air, a counter mid-spin).
+3. INTRUDER: one thing that does not belong (a small robot quietly filing receipts in a bakery).
+4. OFF-FRAME LOOK: the subject looks at something we cannot see yet (the robot staring at a screen just out of frame; the next slide shows it).
+5. TRACE: show who was here by what they left (a half-written list, a still-warm mug, a note "done at 3:12 AM").
+6. SCALE: the subject tiny against something enormous (one small shop next to a wall of 1,000 unanswered emails).
+Rules: our people rules still apply (no real-person likeness, no women/female figures, fictional men only and fully dressed; robots and objects are preferred); "Made with AI" label; the device must fit the post's real message (no clickbait scene the post does not pay off). Look check item f now also asks "which device, and does the image read in under 1 second?".
+Honest status: his own post did weakly (97 likes, 17 sends on a 41.7K account), so this is a craft rule for our images, not a proven post format. Not copied: his italic-serif covers and orange gradients (sold template look).
+
 ## WORD-HIGHLIGHT CAPTIONS (Raheel Nov 27, 2026: "if it's good, adopt it"; sample built and judged the same day)
 Why: voiced Reels played with the sound off still need the words. Honest status: one visual sample, no performance data. It is a quality improvement, not a proven lever; judged Dec 14 with the other tests (no new test was added).
 1. WHEN: VOICED Reels only (explainers, Build it, We tested it, Mon/Wed/Fri voiced news Reels). NEVER on silent Reels or carousels.

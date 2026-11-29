@@ -542,6 +542,17 @@ Inspiration (not to copy): @gg.designhub "How to fix a boring design", 8 slides,
 6. TEST (honest version): per-post noise is huge, so this will not be proven by a handful of posts. Log "theme: paper/dark" and "layout: versus/plain" in REVIEW_LOG. Compare paper how-to carousels against the previous two weeks of dark how-to carousels (sends per reach, saves per reach, follows per reach), 10+ posts each before any conclusion; keep gated-keyword posts out of the comparison. Decide in the Dec 21 report. Do not stack this with the carousel mix and named-title tests on the same post when judging; log all tags so the report can separate them.
 7. (Nov 28: the panorama / seamless line is UNPARKED as "CONNECTED CAROUSEL", Raheel's call.) STILL PARKED: swipe-to-reveal. Evidence says no proof yet. Panorama (seamless line, see "Swipe mechanics") is the first to test, only after the paper look has 15 posts; reveal only if the last slide is truly better than the first. Music is the one reach lever Instagram has endorsed for carousels; our no-music rule stands until Raheel changes it.
 
+## STORY IMAGE DEVICES for AI covers and scenes (Raheel liked @growithalex "storytelling imagery formula", Nov 28, 2026)
+Idea: a pretty AI image gets looked at; an image where SOMETHING HAPPENED gets stopped on. Every AI-generated cover or Reel scene (Higgsfield) uses exactly ONE of these six devices, named in the image prompt and in the topic plan:
+1. AFTERMATH: show the result, not the event (a desk after the AI finished the job: invoices stacked and stamped, an empty coffee cup).
+2. MID ACTION: catch it halfway (the robot mid-reach, papers mid-air, a counter mid-spin).
+3. INTRUDER: one thing that does not belong (a small robot quietly filing receipts in a bakery).
+4. OFF-FRAME LOOK: the subject looks at something we cannot see yet (the robot staring at a screen just out of frame; the next slide shows it).
+5. TRACE: show who was here by what they left (a half-written list, a still-warm mug, a note "done at 3:12 AM").
+6. SCALE: the subject tiny against something enormous (one small shop next to a wall of 1,000 unanswered emails).
+Rules: our people rules still apply (no real-person likeness, no women/female figures, fictional men only and fully dressed; robots and objects are preferred); "Made with AI" label; the device must fit the post's real message (no clickbait scene the post does not pay off). Look check item f now also asks "which device, and does the image read in under 1 second?".
+Honest status: his own post did weakly (97 likes, 17 sends on a 41.7K account), so this is a craft rule for our images, not a proven post format. Not copied: his italic-serif covers and orange gradients (sold template look).
+
 ## CONNECTED CAROUSEL (Raheel Nov 28, 2026: "connect carousel by carousel with a line, stunning visuals"; UNPARKS the seamless-line idea from "Swipe mechanics")
 One mint SIGNAL LINE (our logo's idea: a signal travelling) runs across every slide, a numbered node marks each step, and a white "next" card straddles each seam, so slide 1 visibly continues into slide 2 and people swipe to follow it. Tool: `tools/connected.py` (one wide canvas cut into 1080x1350 slides, paper theme); sample sent to Raheel Nov 28.
 1. WHERE: step-by-step and list posts only: Build it (Tue/Thu), The List, What is X, Free swaps with steps. Max about half of practical carousels, so it stays special. Never on news (dark theme, one fact per slide).
