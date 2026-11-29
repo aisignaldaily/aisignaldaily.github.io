@@ -108,13 +108,13 @@ for k,s in enumerate(swaps):
     FH=f(IB,88)
     d.text((x0+70,250),s['l1'][0],font=FH,fill=INK)
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
-    im=ui(s['img'],940,500) if 'crop' not in s else Image.open(s['img']).convert('RGBA').crop(s['crop'])
-    if 'crop' in s: im=im.resize((960,int(960*im.height/im.width)),Image.LANCZOS)
-    c=shadow_card(im.width+24,im.height+24,r=30); c.alpha_composite(im,(52,52)); paste_rot(c,angles[k],x0+560,790)
+    im=ui(s['img'],900,420) if 'crop' not in s else Image.open(s['img']).convert('RGBA').crop(s['crop'])
+    if 'crop' in s: im=im.resize((940,int(960*im.height/im.width)),Image.LANCZOS)
+    c=shadow_card(im.width+24,im.height+24,r=30); c.alpha_composite(im,(52,52)); paste_rot(c,angles[k],x0+560,770)
     tag=shadow_card(320,130,r=26,fill=RED); td=ImageDraw.Draw(tag); td.text((70,58),s['paid'].split()[0].upper(),font=f(IB,28),fill=(255,230,230)); td.text((70,92),s['pp'],font=f(IB,44),fill=CARD); paste_rot(tag,8,x0+215,590)
     tag=shadow_card(300,130,r=26,fill=MINT); td=ImageDraw.Draw(tag); td.text((70,58),s['ft'],font=f(IB,28),fill=INK); td.text((70,92),"FREE $0",font=f(IB,44),fill=INK); paste_rot(tag,-7,x0+870,975)
     # body + catch
-    yb=1010
+    yb=1045
     words=s['body'].split(); lines=[]; cur=""
     for wd in words:
         t=(cur+" "+wd).strip()
