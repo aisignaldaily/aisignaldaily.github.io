@@ -13,6 +13,7 @@ STYLE = ROOT / "STYLE.md"
 OUT = ROOT / "slots"
 
 CORE = [
+    "\"FREE\" BADGE RULE",
     "Working with Raheel", "FOLLOW TRIGGER", "FOLLOW-GATE", "\"Real, not AI\"", "Real people",
     "Captions", "Hook formulas", "PRE-FLIGHT REVIEW", "VIRAL PLAYBOOK", "Research notes",
     "WEEKLY SIGNATURE CALENDAR", "Weekly report rules", "Planned queue", "Links-page entries",
