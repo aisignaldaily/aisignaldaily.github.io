@@ -175,6 +175,7 @@ Runs never download or rip footage/photos of real people from the web (YouTube, 
 An hourly watcher (7 AM-9 PM CT) may post ONE breaking-news Reel per day outside the schedule when something truly big is confirmed. It writes `claims/YYYY-MM-DD-breaking.txt`, and if a regular slot is due within 90 minutes it also writes that slot's claim file with the text `breaking replaced this slot`, so the slot run and the watchdog skip it. Regular runs: if today's breaking claim exists, never repeat that story.
 
 ## Weekly report rules (updated every Monday by the report run; newest first)
+- (Nov 29, Raheel) From Nov 30 the report adds FOLLOWS PER 1,000 VIEWS per post and per series (Instagram insights "Follows"; benchmark 2 per 1,000 from @kaye.creatives' 12.8M Reel) and ranks series by it next to sends per reach. It feeds the GROWTH ROADMAP Phase 1 choice on Dec 14.
 Standing instructions for the Monday report run (Raheel, Nov 26, 2026: "I trust you can do your own research"):
 - Also compare the voice test (voice yes/no) and the hashtag test (0 vs 1-3 hashtags, decide after 2 weeks from Nov 27).
 - Also compare the CLIP TEST (clip yes/no on evening Reels): plays per reach, average watch time, sends and follows if available. Decide after 2 weeks from Nov 27.

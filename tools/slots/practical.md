@@ -212,6 +212,7 @@ Runs never download or rip footage/photos of real people from the web (YouTube, 
 - Tue and Thu 5:45 PM = company post version (see "Company posts" above). Other days: no company mention unless genuinely relevant.
 
 ## Weekly report rules (updated every Monday by the report run; newest first)
+- (Nov 29, Raheel) From Nov 30 the report adds FOLLOWS PER 1,000 VIEWS per post and per series (Instagram insights "Follows"; benchmark 2 per 1,000 from @kaye.creatives' 12.8M Reel) and ranks series by it next to sends per reach. It feeds the GROWTH ROADMAP Phase 1 choice on Dec 14.
 Standing instructions for the Monday report run (Raheel, Nov 26, 2026: "I trust you can do your own research"):
 - Also compare the voice test (voice yes/no) and the hashtag test (0 vs 1-3 hashtags, decide after 2 weeks from Nov 27).
 - Also compare the CLIP TEST (clip yes/no on evening Reels): plays per reach, average watch time, sends and follows if available. Decide after 2 weeks from Nov 27.
