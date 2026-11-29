@@ -78,7 +78,7 @@ def ui(path,maxw,maxh):
     im=Image.open(path).convert("RGBA"); s=min(maxw/im.width,maxh/im.height); return im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS)
 swaps=[
  dict(paid="Grammarly Pro",free="Harper",pp="$144/yr",l1=("Grammar check,",None),l2=("Harper","stays private."),
-      img="/home/user/fs2/ui_harper.png",ft="HARPER",
+      img="/home/user/fs2/home2_harper.png",crop=(311,249,1609,567),ft="HARPER",
       body="Free + open-source, from Automattic. Runs on your device: Chrome, Edge, Firefox, Mac.",
       catch="Catch: spelling + grammar only, no AI rewrites.",src="Screenshot: Harper's live editor, writewithharper.com"),
  dict(paid="Topaz Gigapixel",free="Upscayl",pp="$149/yr",l1=("Small photo?",None),l2=("Upscayl","16x bigger."),
@@ -108,9 +108,10 @@ for k,s in enumerate(swaps):
     FH=f(IB,88)
     d.text((x0+70,250),s['l1'][0],font=FH,fill=INK)
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
-    im=ui(s['img'],900,470)
-    c=shadow_card(im.width+24,im.height+24,r=30); c.alpha_composite(im,(52,52)); paste_rot(c,angles[k],x0+560,740)
-    tag=shadow_card(320,130,r=26,fill=RED); td=ImageDraw.Draw(tag); td.text((70,58),s['paid'].split()[0].upper(),font=f(IB,28),fill=(255,230,230)); td.text((70,92),s['pp'],font=f(IB,44),fill=CARD); paste_rot(tag,8,x0+230,500)
+    im=ui(s['img'],940,500) if 'crop' not in s else Image.open(s['img']).convert('RGBA').crop(s['crop'])
+    if 'crop' in s: im=im.resize((960,int(960*im.height/im.width)),Image.LANCZOS)
+    c=shadow_card(im.width+24,im.height+24,r=30); c.alpha_composite(im,(52,52)); paste_rot(c,angles[k],x0+560,790)
+    tag=shadow_card(320,130,r=26,fill=RED); td=ImageDraw.Draw(tag); td.text((70,58),s['paid'].split()[0].upper(),font=f(IB,28),fill=(255,230,230)); td.text((70,92),s['pp'],font=f(IB,44),fill=CARD); paste_rot(tag,8,x0+215,590)
     tag=shadow_card(300,130,r=26,fill=MINT); td=ImageDraw.Draw(tag); td.text((70,58),s['ft'],font=f(IB,28),fill=INK); td.text((70,92),"FREE $0",font=f(IB,44),fill=INK); paste_rot(tag,-7,x0+870,975)
     # body + catch
     yb=1010
@@ -148,7 +149,7 @@ d.text((x0+70,250),"Send this to the",font=f(IB,80),fill=INK)
 d.text((x0+70,340),"coworker still paying",font=f(IB,80),fill=INK)
 xx=x0+70; d.text((xx,430),"for ",font=f(IB,80),fill=MUTED); xx+=d.textlength("for ",font=f(IB,80)); hl(xx,430,"Grammarly.",f(IB,80),pad=6)
 btn=shadow_card(880,170,r=40,fill=INK); bd=ImageDraw.Draw(btn)
-bd.text((80,66),'Comment "AI" for all 5 links',font=f(IB,46),fill=MINT); bd.text((80,130),"Follow first so our DM reaches you. + our free AI toolkit",font=f(IM,26),fill=(220,224,230))
+bd.text((80,66),'Comment "AI" for all 5 links',font=f(IB,46),fill=MINT); bd.text((80,130),"We DM every link + our free AI toolkit. Follow first.",font=f(IM,26),fill=(220,224,230))
 paste_rot(btn,-2,x0+540,700)
 nx=shadow_card(820,150,r=30,fill=CARD); nd=ImageDraw.Draw(nx)
 nd.text((76,66),"NEXT · FREE SWAPS No. 3",font=f(IB,26),fill=DMINT); nd.text((76,104),"Mon Nov 30, 9:15 AM CT: photo + design apps",font=f(IB,32),fill=INK)
