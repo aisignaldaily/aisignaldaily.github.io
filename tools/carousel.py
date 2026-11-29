@@ -11,7 +11,7 @@ spec = {"total": 6, "start": 2, "outdir": "out",
     {"type":"end", "text":"SEND THIS TO THE FRIEND WHO *ALWAYS PAYS FULL PRICE*"}
   ]}
 Wrap words for mint highlight in *...* (multi-word spans allowed)."""
-import json, os, sys
+import json, re, os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE=os.path.dirname(os.path.abspath(__file__))
 W,H=1080,1350; BG=(6,9,15); ACC=(61,245,200); WHITE=(245,247,250); MUTED=(139,152,165); CARD=(14,20,30)
@@ -175,15 +175,20 @@ MONO=f"{HERE}/fonts/DejaVuSansMono.ttf"
 def code(s,n,T):
     """Code/diagram card: {"type":"code","headline":"BUILD THE *MEMORY*","body":"optional 1-2 sentences",
     "lines":["vault/","├── raw/      everything captured","└── CLAUDE.md  the map"],"note":"optional tip"}
-    Use for folder trees, prompts to copy, simple flows (A → B → C). Lines starting with '>' are drawn in mint."""
-    img,d=layer(); y=head(d,s["headline"],170,s.get("size",100))
+    Use for folder trees, prompts to copy, simple flows (A → B → C). Lines starting with '>' are drawn in mint; [placeholders] inside a line are mint (fill-in-your-own). Optional "kicker":"PROMPT 2/7 · THE DRAFT" for prompt chains."""
+    img,d=layer(); y=170
+    if s.get("kicker"): d.text((70,y),s["kicker"],font=F(IB,28),fill=ACC); y+=56  # e.g. "PROMPT 2/7 · THE DRAFT"
+    y=head(d,s["headline"],y,s.get("size",100))
     if s.get("body"): y=para(d,s["body"],y+44,34,SOFT,940)
     lines=s["lines"]; fs=s.get("font",34); f=F(MONO,fs); lh=int(fs*1.5)
     top=y+40; d.rounded_rectangle((70,top,W-70,top+70+lh*len(lines)+30),26,fill=(14,18,26))
     for i,c in enumerate([(255,95,87),(254,188,46),(40,200,64)]): d.ellipse((100+i*34,top+22,120+i*34,top+42),fill=c)
     yy=top+70
     for ln in lines:
-        col=ACC if ln.startswith(">") else (225,232,240); d.text((110,yy),ln.lstrip(">").rstrip(),font=f,fill=col); yy+=lh
+        col=ACC if ln.startswith(">") else (225,232,240); t=ln.lstrip(">").rstrip(); x=110
+        for part in re.split(r"(\[[^\]]*\])",t):  # [placeholders] in mint = fill in your own
+            if part: d.text((x,yy),part,font=f,fill=HL if part.startswith("[") else col); x+=d.textlength(part,font=f)
+        yy+=lh
     if s.get("note"): para(d,s["note"],yy+60,30,MUTED,940)
     return img
 def chat(s,n,T):
