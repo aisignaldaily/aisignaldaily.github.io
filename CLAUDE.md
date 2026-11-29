@@ -117,6 +117,7 @@ Open Chrome to-do (5): watch @shanepduggan's "Steal my $10,000/month Instagram c
 - **cookin.code test (from Sat Nov 28, 2 weeks):** a MIX with AI news, not a replacement. Code-animated "free tool, verified" Reels take the Tue/Thu/Sat 7:45 slot (6 total: per week Sat + Tue "free tool, verified" and Thu "We tested it"; news stays on Mon/Wed/Fri; style vs topic is confounded, judged Dec 14), comment keyword + DM payoff. Pivot rule: if they clearly beat our news Reels (views >= 2x median OR comments >= 1% of views), make this the main Reel style (5-6/week); if mixed keep 1-2/week; if worse drop. Details: STYLE.md "Competitor study". Tracker Reel format (0/5 to 5/5 tracker + one proof card per item + keyword DM; from @_post2all, Nov 27) is tested inside this slot; STYLE.md "TRACKER REEL".
 
 ## Queued
+- Sun Nov 29, 5:45 PM practical slot: "Free swaps No. 2" (flex pass, try-2 version) replaces What is X; publish 5:50 PM or later (24 h after the last spam flag). STYLE.md Planned queue item 12.
 - Sun Nov 29, 7:45 PM Builder lessons: "AI agents test business ideas in parallel" (inspired by MIT Sloan's Paul Cheek Reel): exact credited quote card + OUR own recorded agent run for one small business; never their video; no income claims. Details: STYLE.md "Planned queue" item 9.
 - Tue Dec 1, 5:45 PM: Allyzent AI blueprint post (sales half).
 - Thu Dec 3, 5:45 PM: Latis AI blueprint post (marketing half).
