@@ -124,7 +124,7 @@
    "price": "$139/yr",
    "headline": "Your browser reads pages out loud, *free*",
    "body": "Microsoft Edge (free) reads any page in natural-sounding voices. Select text, right-click, Read aloud selection.",
-   "image": "/home/user/fs2/crop_edge.png",
+   "image": "/home/user/fs2/about_edge.png",
    "pills": [
     [
      "BUILT IN $0",
@@ -166,7 +166,7 @@
     ]
    ],
    "catch": "for business use you need the $58 one-time license. Still less than 1 year of Loom Business.",
-   "src": "Screenshot: Cap's official GitHub page. Prices: cap.so/pricing, loom.com/pricing, Nov 29.",
+   "src": "Screenshot: Cap's GitHub. Prices: Cap + Loom pricing pages, Nov 29.",
    "teaser": "Next: a grammar checker that stays private →",
    "img_h": 300
   },
@@ -249,7 +249,7 @@
    "kicker": "FREE SWAPS · No. 2",
    "line1": "Send this to the friend",
    "line2": "who pays for *every* app.",
-   "size": 80,
+   "size": 74,
    "button": "Comment \"AI\" for all 5 links",
    "button_sub": "We'll DM you every link + our free AI toolkit. Follow first so the DM reaches you.",
    "follow": "Free swaps No. 3: Wed Dec 2, 9:15 AM. Free swaps for paid photo + design apps.",

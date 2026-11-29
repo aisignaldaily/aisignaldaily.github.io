@@ -37,7 +37,7 @@ def bill2(s,n,T):
         d.text((110,yy),i["name"],font=c.F(c.IB,36),fill=c.WHITE); d.text((110+d.textlength(i["name"]+"  ",font=c.F(c.IB,36)),yy+5),i.get("plan",""),font=c.F(c.IM,30),fill=c.MUTED)
         p=f'${i["price"]:g}/yr'; d.text((c.W-110-d.textlength(p,font=c.F(c.IB,36)),yy),p,font=c.F(c.IB,36),fill=RED); yy+=78
     d.line((110,yy+4,c.W-110,yy+4),fill=(200,196,186),width=2)
-    t=f'${tot:,.0f}/yr'; d.text((110,yy+34),"Every year",font=c.F(c.IB,36),fill=c.WHITE); d.text((c.W-110-d.textlength(t,font=c.F(c.ANTON,72)),yy+14),t,font=c.F(c.ANTON,72),fill=c.WHITE)
+    t=f'${tot:,.0f}/yr'; d.text((110,yy+34),"Every year",font=c.F(c.IB,36),fill=c.WHITE); d.text((c.W-110-d.textlength(t,font=c.F(c.IB,64)),yy+18),t,font=c.F(c.IB,64),fill=c.WHITE)
     y=yy+150
     y=c.para(d,s["note"],y+10,28,c.MUTED,940,False,70)
     if s.get("teaser"): d.text((70,y+24),s["teaser"],font=c.F(c.IB,34),fill=c.ACC)
