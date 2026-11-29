@@ -85,7 +85,6 @@ def end2(s,n,T):
     d.rounded_rectangle((70,y,c.W-70,y+200),28,fill=c.CARD)
     d.text((105,y+30),"FOLLOW FOR NO. 3",font=c.F(c.IB,26),fill=c.ACC)
     c.para(d,s["follow"],y+72,34,c.WHITE,870,False,105,font=c.IB)
-    lg=c.LOGO.resize((84,84)); img.alpha_composite(lg,(c.W-70-84,150))
     return img
 for k,v in dict(herocard=herocard,bill2=bill2,swap2=swap2,sheet=sheet,end2=end2).items(): c.R[k]=v
 import os

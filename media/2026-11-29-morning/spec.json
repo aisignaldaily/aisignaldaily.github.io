@@ -9,7 +9,7 @@
    "kicker": "FREE SWAPS · No. 2",
    "line1": "*$732* a year on 5 apps.",
    "line2": "Free twins do most of it.",
-   "sub": "Prices checked Nov 29 on each official pricing page.",
+   "sub": "Grammarly · Loom · Speechify · Smallpdf · Topaz. Prices checked Nov 29.",
    "size": 78
   },
   {
@@ -54,8 +54,8 @@
    "paid": "Topaz Gigapixel",
    "free": "Upscayl",
    "price": "$149/yr",
-   "headline": "Blurry photo? *Upscayl* sharpens it free",
-   "body": "Open-source AI upscaler for Mac, Windows and Linux. Makes small photos up to 16x bigger.",
+   "headline": "Small photo? *Upscayl* makes it 16x bigger",
+   "body": "Free, open-source AI upscaler for Mac, Windows and Linux. Up to 16x the size.",
    "image": "/home/user/fs2/about_upscayl.png",
    "pills": [
     [
@@ -88,7 +88,7 @@
    "paid": "Smallpdf Pro",
    "free": "Stirling PDF",
    "price": "$120/yr",
-   "headline": "100+ PDF tools, *free* when you click them",
+   "headline": "100+ PDF tools, *free* to use by hand",
    "body": "Merge, split, compress, OCR, convert. In the browser, as a desktop app or on your own server.",
    "image": "/home/user/fs2/about_stirling.png",
    "pills": [
@@ -143,7 +143,7 @@
    "free": "Cap",
    "price": "$180/yr",
    "headline": "Like Loom, *free* for personal use",
-   "body": "Open-source recorder + editor: unlimited recording on your computer, 4K export, 25 share links a month.",
+   "body": "Open-source recorder + editor, free for personal use: 4K export, 25 share links a month (up to 5 min each).",
    "image": "/home/user/fs2/about_cap.png",
    "pills": [
     [
@@ -252,7 +252,8 @@
    "size": 80,
    "button": "Comment \"AI\" for all 5 links",
    "button_sub": "We'll DM you every link + our free AI toolkit. Follow first so the DM reaches you.",
-   "follow": "Free swaps No. 3: Wed Dec 2, 9:15 AM. Free swaps for paid photo + design apps."
+   "follow": "Free swaps No. 3: Wed Dec 2, 9:15 AM. Free swaps for paid photo + design apps.",
+   "top": false
   }
  ]
 }
