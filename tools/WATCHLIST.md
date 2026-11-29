@@ -35,6 +35,7 @@ Rules: learn the pattern, never copy (CLAUDE.md). Judge each account by its MEDI
 | @gg.designhub | Before/After carousel pairs, 8.5K sends | checked |
 | @yoursocialteam | swipe mechanics (seamless line, reveal) | checked |
 | @savoycollective | storytelling types lens | checked |
+| @kaye.creatives | AI fantasy Reels (1.1M followers; portal Reel 28.3M views, 188K sends, 198K saves; "Comment FANTASY for the prompts"; Higgsfield affiliate). Uses her own face + Disney/IP: device and keyword mechanics only. SCAN queued (CLAUDE.md Chrome to-do 4) | not yet followed |
 | @justyn.ai | Claude video-editing Reels for solo founders (250K followers, 500 posts; "built by Claude" effect-list covers, model battles, contrarian hooks). Face-led + sells a course: format only, never his income proofs. DEEP SCAN queued (CLAUDE.md Chrome to-do 3) | not yet followed |
 | @viashaan | AI editing + Claude animation Reels (73.3K followers; "Raw vs edited by AI" 1.2M, "My Claude animations Pt. 2" 1.1M). DEEP SCAN queued (CLAUDE.md Chrome to-do 2) | not yet followed |
 | @growithalex | carousel craft + series cover system (41.7K followers, 117 posts, 230K YouTube; 3 posts studied from Raheel's screenshots Nov 28: story image devices, skeleton 13, screenshot test + save slide). DEEP SCAN queued (CLAUDE.md Chrome to-do) | not yet followed |
