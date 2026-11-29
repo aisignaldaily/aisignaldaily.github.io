@@ -724,6 +724,13 @@ Defaults from Nov 27 (cheap, no downside, so NOT counted as new tests):
 213 views from 90 viewers across ~16 posts (about 13 views a post); 55% of views from our 4 followers, 45% from non-followers (~95 views in total); Reels 77% of views; 43 interactions from only 8 accounts; 15 profile visits; 4 followers. Top post 65 views (Nov 25). Profile status: no removed content, NO limits to reach, no blocked features (all green).
 Meaning: no penalty. The bottleneck is distribution, not style alone: Instagram tests each post on a tiny pool, and with 6-8 s watch time and almost no sends it never widens. More competitor research will not fix this; better retention (VISUAL FLOW v2) and real early engagement will. The Monday report repeats this check (views, non-follower %, profile visits, follows) every week.
 
+## FOLLOWER MILESTONES: what unlocks when (checked Nov 28, 2026; re-check the Help Centre when we get close)
+- 200 followers: Trial Reels (shown to non-followers first; Instagram Help says 200 for professional accounts, several guides say 1,000; the toggle is the real test). Plan: use them to test 2 hooks per idea. Check whether Buffer supports the trial flag (Meta added it to the API Dec 2025).
+- ~400-500: company posts resume (COMPANY_POSTS.txt); 500: Gifts on Reels (small money).
+- 1,000: Creator Marketplace (brands find us), HeyGen affiliate needs 5,000.
+- 10,000: Subscriptions and Badges.
+Money until then: leads to Allyzent AI / Latis AI (blueprint posts), the approved affiliates (Higgsfield needs Raheel's payout + tax form), and growing the beehiiv list from the toolkit. The weekly report says which milestone is next and how far away it is.
+
 ## RESEARCH v4: big AI news accounts (Nov 27, 2026; Chrome, view only; NOTES ONLY, no new rules, not in run slices)
 Accounts read: chatgptricks (2.7M followers; 9 visible Reels 99K-1.3M, median ~223K; almost all one running "Jensen Huang / Nvidia" saga), getintoai (1M; Reels 42K-444K, median ~125K; broad "wow tech" topics, headline-above-clip layout, not only AI news), the.ai.chapter (242K; carousel ~2.8K likes), theaiautomationsociety (3.7K followers, our size; bold headline + one blue highlighted phrase + "SWIPE FOR MORE" on slide 1; most posts under 10 likes, one 297).
 Learned (for Dec 14 review, nothing activated):
