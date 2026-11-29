@@ -39,9 +39,9 @@ for i in range(N):
 # ---------- slide 1 cover: receipt stack + $0 TWINS stamp
 d.rounded_rectangle((70,170,450,226),28,fill=MINT); d.text((96,180),"FREE SWAPS · No. 2",font=f(IB,30),fill=INK)
 F1=f(IB,104)
-d.text((70,250),"You pay",font=F1,fill=INK)
-x=70+d.textlength("You pay ",font=F1); hl(x,250,"$732",F1)
-d.text((70,362),"a year for these.",font=F1,fill=MUTED)
+d.text((70,250),"Paying",font=F1,fill=INK)
+x=70+d.textlength("Paying ",font=F1); hl(x,250,"$732",F1)
+d.text((70,362),"a year for these?",font=F1,fill=MUTED)
 d.text((70,490),"Each one has a free twin.",font=f(IB,46),fill=INK)
 apps=[("Grammarly","Pro",144),("Topaz Gigapixel","",149),("Loom","Business",180),("Smallpdf","Pro",120),("Speechify","Premium",139)]
 angs=[-5,3,-3,4,-2]
@@ -71,22 +71,22 @@ for k,(a,pr,b,fb) in enumerate(twins):
     cd.text((620,50),b,font=f(IB,32),fill=INK)
     cd.text((620,90),fb,font=f(IB,22),fill=DMINT)
     pan.alpha_composite(c,(x0+30,y-40)); y+=126
-d.text((x0+70,1100),"Swipe: one swap per slide, with the catch.",font=f(IB,30),fill=INK)
+d.text((x0+70,1100),"Swap 05 is probably already on your computer →",font=f(IB,30),fill=INK)
 
 # ---------- slides 3-7 swaps
 def ui(path,maxw,maxh):
     im=Image.open(path).convert("RGBA"); s=min(maxw/im.width,maxh/im.height); return im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS)
 swaps=[
- dict(paid="Grammarly Pro",free="Harper",pp="$144/yr",l1=("Grammar check,",None),l2=("Harper","stays private."),
+ dict(paid="Grammarly Pro",free="Harper",pp="$144/yr",l1=("Grammar check?",None),l2=("Harper","does it free."),
       img="/home/user/fs2/home2_harper.png",crop=(311,249,1609,567),ft="HARPER",
-      body="Free + open-source, from Automattic. Runs on your device: Chrome, Edge, Firefox, Mac.",
+      body="Free + open-source, from Automattic. Runs on your device, private.",
       catch="Catch: spelling + grammar only, no AI rewrites.",src="Screenshot: Harper's live editor, writewithharper.com"),
  dict(paid="Topaz Gigapixel",free="Upscayl",pp="$149/yr",l1=("Small photo?",None),l2=("Upscayl","16x bigger."),
       img="/home/user/fs2/ui_upscayl.png",ft="UPSCAYL",
       body="Free, open-source AI upscaler for Mac, Windows and Linux.",
       catch="Catch: runs on your computer, needs a Vulkan graphics card.",src="Image: Upscayl's own before/after demo, upscayl.org"),
  dict(paid="Loom Business",free="Cap",pp="$180/yr",l1=("Screen videos?",None),l2=("Cap","records free."),
-      img="/home/user/fs2/ui_cap.png",ft="CAP",
+      img="/home/user/fs2/ui_cap.png",ft="CAP",fv="PERSONAL $0",
       body="Open-source screen recorder: 100% free for personal use.",
       catch="Catch: work use needs a $58 one-time license.",src="Screenshot: Cap's recorder, cap.so"),
  dict(paid="Smallpdf Pro",free="Stirling PDF",pp="$120/yr",l1=("PDF chores?",None),l2=("Stirling","does 100+."),
@@ -94,7 +94,7 @@ swaps=[
       body="Merge, split, compress, OCR, redact. Free plan, in the browser or as an app.",
       catch="Catch: AI tools use credits (1,000 free a month).",src="Screenshot: Stirling PDF's tool menu, stirling.com"),
  dict(paid="Speechify Premium",free="Edge Read aloud",pp="$139/yr",l1=("Hear any page",None),l2=("read aloud,","free."),
-      img="/home/user/fs2/about_edge.png",ft="EDGE",
+      img="/home/user/fs2/about_edge.png",crop=(0,0,1000,545),ft="EDGE",
       body="Built into Microsoft Edge: right-click a page, pick Read aloud. Natural voices.",
       catch="Catch: only inside Edge. iPhone/Mac: Spoken Content.",src="Screenshot: Microsoft's official Read aloud page"),
 ]
@@ -108,13 +108,15 @@ for k,s in enumerate(swaps):
     FH=f(IB,88)
     d.text((x0+70,250),s['l1'][0],font=FH,fill=INK)
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
-    im=ui(s['img'],900,420) if 'crop' not in s else Image.open(s['img']).convert('RGBA').crop(s['crop'])
-    if 'crop' in s: im=im.resize((940,int(960*im.height/im.width)),Image.LANCZOS)
-    c=shadow_card(im.width+24,im.height+24,r=30); c.alpha_composite(im,(52,52)); paste_rot(c,angles[k],x0+560,770)
-    tag=shadow_card(320,130,r=26,fill=RED); td=ImageDraw.Draw(tag); td.text((70,58),s['paid'].split()[0].upper(),font=f(IB,28),fill=(255,230,230)); td.text((70,92),s['pp'],font=f(IB,44),fill=CARD); paste_rot(tag,8,x0+215,590)
-    tag=shadow_card(300,130,r=26,fill=MINT); td=ImageDraw.Draw(tag); td.text((70,58),s['ft'],font=f(IB,28),fill=INK); td.text((70,92),"FREE $0",font=f(IB,44),fill=INK); paste_rot(tag,-7,x0+870,975)
+    im=Image.open(s['img']).convert('RGBA')
+    if 'crop' in s: im=im.crop(s['crop'])
+    sc=min(900/im.width,370/im.height); im=im.resize((int(im.width*sc),int(im.height*sc)),Image.LANCZOS)
+    PADY=70
+    c=shadow_card(im.width+24,im.height+24+2*PADY,r=30); c.alpha_composite(im,(52,52+PADY)); paste_rot(c,angles[k],x0+560,800)
+    tag=shadow_card(290,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),s['paid'].split()[0].upper(),font=f(IB,24),fill=(255,230,230)); td.text((66,80),s['pp'],font=f(IB,40),fill=CARD); paste_rot(tag,7,x0+215,532)
+    tag=shadow_card(290,112,r=24,fill=MINT); td=ImageDraw.Draw(tag); td.text((66,52),s['ft'],font=f(IB,24),fill=INK); td.text((66,80),s.get('fv','FREE $0'),font=f(IB,40),fill=INK); paste_rot(tag,-6,x0+880,1045)
     # body + catch
-    yb=1045
+    yb=1092
     words=s['body'].split(); lines=[]; cur=""
     for wd in words:
         t=(cur+" "+wd).strip()
@@ -140,7 +142,7 @@ st=Image.new("RGBA",(260,260),(0,0,0,0)); sd=ImageDraw.Draw(st); sd.ellipse((8,8
 for txt,yy,fs in (("1 WEEK",62,56),("TEST",140,56)):
     ft=f(AN,fs); sd.text((130-sd.textlength(txt,font=ft)/2,yy),txt,font=ft,fill=MINT)
 paste_rot(st,10,x0+900,1000)
-d.text((x0+70,1268),"Topaz has a Black Friday sale this week, so its price is lower now.",font=f(IM,24),fill=MUTED)
+d.text((x0+70,1268),"Note: Topaz has a Black Friday sale this week, so its price is lower now.",font=f(IM,24),fill=MUTED)
 
 # ---------- slide 9: end
 x0=8*W
