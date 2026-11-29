@@ -8,15 +8,15 @@
    "type": "herocard",
    "kicker": "FREE SWAPS · No. 2",
    "line1": "*$732* a year on 5 apps.",
-   "line2": "Free twins do most of it.",
-   "sub": "Grammarly · Loom · Speechify · Smallpdf · Topaz. Prices checked Nov 29.",
+   "line2": "Here are the free twins.",
+   "sub": "Paying for one of these? Grammarly · Loom · Speechify · Smallpdf · Topaz. Prices checked Nov 29.",
    "size": 78
   },
   {
    "type": "bill2",
    "kicker": "THE BILL · CHECKED NOV 29",
-   "line1": "5 popular paid apps.",
-   "line2": "One yearly bill: *$732*",
+   "line1": "Paying for even one?",
+   "line2": "Each has a *free* twin.",
    "size": 80,
    "items": [
     {
@@ -55,8 +55,8 @@
    "free": "Upscayl",
    "price": "$149/yr",
    "headline": "Small photo? *Upscayl* makes it up to 16x bigger",
-   "body": "Free, open-source AI upscaler for Mac, Windows and Linux.",
-   "image": "/home/user/fs2/about_upscayl.png",
+   "body": "Free, open-source AI upscaler for Mac, Windows and Linux. Before → after:",
+   "image": "/home/user/fs2/ui_upscayl.png",
    "pills": [
     [
      "FREE $0",
@@ -78,9 +78,9 @@
     ]
    ],
    "catch": "it runs on your computer and needs a graphics card that supports Vulkan.",
-   "src": "Screenshot: Upscayl's official GitHub page, Nov 29.",
+   "src": "Image: Upscayl's own demo on upscayl.org (left: before, right: after), Nov 29.",
    "teaser": "Next: the free twin of a $120 PDF app →",
-   "img_h": 300
+   "img_h": 430
   },
   {
    "type": "swap2",
@@ -90,7 +90,7 @@
    "price": "$120/yr",
    "headline": "100+ PDF tools, *free* to use by hand",
    "body": "Merge, split, compress, OCR, convert. In the browser, as a desktop app or on your own server.",
-   "image": "/home/user/fs2/about_stirling.png",
+   "image": "/home/user/fs2/ui_stirling.png",
    "pills": [
     [
      "FREE PLAN $0",
@@ -112,9 +112,9 @@
     ]
    ],
    "catch": "AI tools and automations use credits (1,000 free a month). The tools you run by hand don't.",
-   "src": "Screenshot: Stirling PDF's official GitHub page. Plan: stirling.com/pricing, Nov 29.",
+   "src": "Screenshot: Stirling PDF's editor on stirling.com. Plan: Stirling pricing page, Nov 29.",
    "teaser": "Next: a $139 app your browser already has →",
-   "img_h": 300
+   "img_h": 430
   },
   {
    "type": "swap2",
@@ -134,7 +134,8 @@
    ],
    "catch": "only inside Edge. iPhone and Mac: Settings > Accessibility > Spoken Content.",
    "src": "Screenshot: Microsoft's official Edge Read aloud page, Nov 29.",
-   "teaser": "Next: a Loom twin, with one honest catch →"
+   "teaser": "Next: a Loom twin, with one honest catch →",
+   "img_h": 380
   },
   {
    "type": "swap2",
@@ -144,7 +145,7 @@
    "price": "$180/yr",
    "headline": "Like Loom, *free* for personal use",
    "body": "Open-source recorder + editor, free for personal use: 4K export, 25 share links a month (up to 5 min each).",
-   "image": "/home/user/fs2/about_cap.png",
+   "image": "/home/user/fs2/ui_cap.png",
    "pills": [
     [
      "FREE: personal",
@@ -166,9 +167,9 @@
     ]
    ],
    "catch": "for business use you need the $58 one-time license. Still less than 1 year of Loom Business.",
-   "src": "Screenshot: Cap's GitHub. Prices: Cap + Loom pricing pages, Nov 29.",
+   "src": "Screenshot: Cap's recorder on cap.so. Prices: Cap + Loom pricing pages, Nov 29.",
    "teaser": "Next: a grammar checker that stays private →",
-   "img_h": 300
+   "img_h": 430
   },
   {
    "type": "swap2",
@@ -178,7 +179,7 @@
    "price": "$144/yr",
    "headline": "A grammar check that stays *private*",
    "body": "Free, open-source checker from Automattic (the WordPress.com company). It runs on your device: Chrome, Edge, Firefox, Mac.",
-   "image": "/home/user/fs2/about_harper.png",
+   "image": "/home/user/fs2/ui_harper.png",
    "pills": [
     [
      "FREE $0",
@@ -200,9 +201,9 @@
     ]
    ],
    "catch": "spelling + grammar only, no AI rewrites. Grammarly also has a free plan.",
-   "src": "Screenshot: Harper's official GitHub page, Nov 29.",
+   "src": "Screenshot: Harper's live editor on writewithharper.com, Nov 29.",
    "teaser": "Next: all 5 on one screen →",
-   "img_h": 300
+   "img_h": 430
   },
   {
    "type": "sheet",
@@ -247,8 +248,8 @@
   {
    "type": "end2",
    "kicker": "FREE SWAPS · No. 2",
-   "line1": "Send this to the friend",
-   "line2": "who pays for *every* app.",
+   "line1": "Send this to the coworker",
+   "line2": "still paying for *Grammarly* or Loom.",
    "size": 74,
    "button": "Comment \"AI\" for all 5 links",
    "button_sub": "We'll DM you every link + our free AI toolkit. Follow first so the DM reaches you.",
