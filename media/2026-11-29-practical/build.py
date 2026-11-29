@@ -94,7 +94,7 @@ swaps=[
       body="Merge, split, compress, OCR, redact. Free plan, in the browser or as an app.",
       catch="Catch: AI tools use credits (1,000 free a month).",src="Screenshot: Stirling PDF's tool menu, stirling.com"),
  dict(paid="Speechify Premium",free="Edge Read aloud",pp="$139/yr",l1=("Hear any page",None),l2=("read aloud,","free."),
-      img="/home/user/fs2/about_edge.png",crop=(0,0,1000,545),ft="EDGE",
+      img="/home/user/fs2/about_edge.png",crop=(0,110,1000,300),ft="EDGE",
       body="Built into Microsoft Edge: right-click a page, pick Read aloud. Natural voices.",
       catch="Catch: only inside Edge. iPhone/Mac: Spoken Content.",src="Screenshot: Microsoft's official Read aloud page"),
 ]
@@ -114,7 +114,7 @@ for k,s in enumerate(swaps):
     PADY=70
     c=shadow_card(im.width+24,im.height+24+2*PADY,r=30); c.alpha_composite(im,(52,52+PADY)); paste_rot(c,angles[k],x0+560,800)
     tag=shadow_card(290,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),s['paid'].split()[0].upper(),font=f(IB,24),fill=(255,230,230)); td.text((66,80),s['pp'],font=f(IB,40),fill=CARD); paste_rot(tag,7,x0+215,532)
-    tag=shadow_card(290,112,r=24,fill=MINT); td=ImageDraw.Draw(tag); td.text((66,52),s['ft'],font=f(IB,24),fill=INK); td.text((66,80),s.get('fv','FREE $0'),font=f(IB,40),fill=INK); paste_rot(tag,-6,x0+880,1045)
+    tag=shadow_card(290,112,r=24,fill=MINT); td=ImageDraw.Draw(tag); td.text((66,52),s['ft'],font=f(IB,24),fill=INK); fv=s.get('fv','FREE $0'); td.text((66,80 if len(fv)<9 else 86),fv,font=f(IB,40 if len(fv)<9 else 30),fill=INK); paste_rot(tag,-6,x0+880,1045)
     # body + catch
     yb=1092
     words=s['body'].split(); lines=[]; cur=""
