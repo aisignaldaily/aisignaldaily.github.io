@@ -756,6 +756,8 @@ Allowed: copy the STRUCTURE of a proven winner (hook type, beat order, slide cou
 8. BINARY VOTE (@saveo.house 16.4M): "Comment A or B, the majority decides Part 2". Parked until Dec 14.
 9. STORY LOOP (@danishmoosaa): care, curious, surprise, curious again; applies to every Reel.
 10. HOOK OPENERS with real numbers (@_post2all study of 54 Reels): Disbelief ("This shouldn't work. Watch."), Easy + a number, Small task, big result, The warning. Pick one per post; never bait.
+11. CAROUSEL STORY ARC (@thesenuka "How to be dangerously good at carousels", Nov 28; Raheel's screenshots): carousels are stories, not slides: open a loop, build tension, deliver the payoff. Default arc for practical/how-to carousels: 1 HOOK, 2 PROBLEM (the pain for a specific person; also our "second cover"), 3 STORY (what happened / what we tried), 4 INSIGHT (the surprise), 5 FRAMEWORK (the named steps or list), 6 SOLUTION (the Try-this card / exact prompt), 7 CTA (send + follow + next part). News and The List keep their own order but still end each middle slide on a true swipe teaser.
+12. EFFORT + FILTER HOOK (same post): "Instead of '5 tools that save you hours', say 'We tested 23 AI tools this month. Only 5 were worth keeping.'" Shows the work behind the post and promises a filtered short list. Fits our edge exactly (we test tools ourselves), so it is the FIRST hook option to try for The List, Free swaps and tool Reels. Honesty rule: the counts must be real and logged (how many we actually tested, when); never invent "12 months" or "50 items".
 New skeletons come from the CHROME-ON scans (only winners at 3x+ the account's median).
 
 ## FOLLOWER MILESTONES: what unlocks when (checked Nov 28, 2026; re-check the Help Centre when we get close)
