@@ -116,4 +116,5 @@ Open Chrome to-do (3): watch @shanepduggan's "Steal my $10,000/month Instagram c
 - Tue Dec 1, 5:45 PM: Allyzent AI blueprint post (sales half).
 - Thu Dec 3, 5:45 PM: Latis AI blueprint post (marketing half).
 - Friday explainer run (weekly, from Fri Dec 4): alternates an industry blueprint (law-firm intake first, with its own page) and a system explainer.
+- PARKING LOT (STYLE.md, not scheduled): P1 "Filmed on a phone vs edited with AI" split-screen Reel (Higgsfield Editing Room), blocked on Raheel filming one 5-10 s clip with no people; reminder set for Wed Dec 2.
 - Raheel to-do: ManyChat follow-up should skip people who tapped "Book a demo"; optional Latis AI button in the BLUEPRINT flow.
