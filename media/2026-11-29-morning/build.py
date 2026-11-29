@@ -45,7 +45,7 @@ def bill2(s,n,T):
 def frame(img,path,y,maxh,maxw=None):
     im=Image.open(path).convert("RGB"); maxw=maxw or c.W-140; r=min(maxw/im.width,maxh/im.height); im=im.resize((int(im.width*r),int(im.height*r)),Image.LANCZOS)
     fr=Image.new("RGBA",(im.width+12,im.height+12),(0,0,0,0)); ImageDraw.Draw(fr).rounded_rectangle((0,0,fr.width-1,fr.height-1),20,fill=(200,196,186))
-    fr.paste(im,(6,6)); img.alpha_composite(fr,(int((c.W-fr.width)/2),int(y))); return y+fr.height
+    fr.paste(im,(6,6)); img.alpha_composite(fr,(70,int(y))); return y+fr.height
 def swap2(s,n,T):
     img,d=c.layer(); y=150
     x=c.pill(d,70,y,f'SWAP {s["num"]}',c.HL,INK,28,22)
@@ -65,7 +65,7 @@ def sheet(s,n,T):
     img,d=c.layer(); y=150
     c.pill(d,70,y,s["kicker"],c.HL,INK,28,22); y+=110
     y=c.head(d,s["headline"],y,s.get("size",96),center=False,x0=70)+20
-    rows=s["rows"]; rh=150
+    rows=s["rows"]; rh=s.get("rh",150)
     d.rounded_rectangle((70,y,c.W-70,y+rh*len(rows)+20),28,fill=c.CARD); yy=y+22
     for k,(paid,price,free,catch) in enumerate(rows):
         d.text((105,yy),paid,font=c.F(c.IB,32),fill=c.MUTED); pw=d.textlength(paid+"  ",font=c.F(c.IB,32))
