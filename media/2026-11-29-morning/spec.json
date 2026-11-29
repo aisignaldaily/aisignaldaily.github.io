@@ -10,7 +10,7 @@
    "line1": "*$732* a year on 5 apps.",
    "line2": "Free twins do most of it.",
    "sub": "Prices checked Nov 29 on each official pricing page.",
-   "size": 86
+   "size": 78
   },
   {
    "type": "bill2",
@@ -80,7 +80,7 @@
    "catch": "it runs on your computer and needs a graphics card that supports Vulkan.",
    "src": "Screenshot: Upscayl's official GitHub page, Nov 29.",
    "teaser": "Next: the free twin of a $120 PDF app →",
-   "img_h": 400
+   "img_h": 300
   },
   {
    "type": "swap2",
@@ -114,7 +114,7 @@
    "catch": "AI tools and automations use credits (1,000 free a month). The tools you run by hand don't.",
    "src": "Screenshot: Stirling PDF's official GitHub page. Plan: stirling.com/pricing, Nov 29.",
    "teaser": "Next: a $139 app your browser already has →",
-   "img_h": 400
+   "img_h": 300
   },
   {
    "type": "swap2",
@@ -168,7 +168,7 @@
    "catch": "for business use you need the $58 one-time license. Still less than 1 year of Loom Business.",
    "src": "Screenshot: Cap's official GitHub page. Prices: cap.so/pricing, loom.com/pricing, Nov 29.",
    "teaser": "Next: a grammar checker that stays private →",
-   "img_h": 400
+   "img_h": 300
   },
   {
    "type": "swap2",
@@ -202,7 +202,7 @@
    "catch": "spelling + grammar only, no AI rewrites. Grammarly also has a free plan.",
    "src": "Screenshot: Harper's official GitHub page, Nov 29.",
    "teaser": "Next: all 5 on one screen →",
-   "img_h": 400
+   "img_h": 300
   },
   {
    "type": "sheet",
@@ -241,8 +241,8 @@
     ]
    ],
    "note": "Free isn't identical: test the free one for a week, export your files, then cancel.",
-   "size": 84,
-   "rh": 138
+   "size": 80,
+   "rh": 150
   },
   {
    "type": "end2",
