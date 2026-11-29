@@ -120,7 +120,7 @@ Open Chrome to-do (5): watch @shanepduggan's "Steal my $10,000/month Instagram c
 
 ## Queued
 - Mon Nov 30, 7:45 PM news Reel CANDIDATE: fact-check "No, AI did not solve the Riemann Hypothesis" (viral claim from a big recap page; only if no stronger fresh story). STYLE.md Planned queue item 14.
-- Sun Nov 29, 5:45 PM practical slot: "Free swaps No. 2" (flex pass, try-2 version) replaces What is X; publish 5:50 PM or later (24 h after the last spam flag). STYLE.md Planned queue item 12.
+- Mon Nov 30, 9:15 AM: "Free swaps No. 3" (photo + design apps), PROMISED on Free swaps No. 2 (posted Sun Nov 29 5:51 PM, oomph build media/2026-11-29-practical/build.py). STYLE.md Planned queue item 12.
 - Sun Nov 29, 7:45 PM Builder lessons: "AI agents test business ideas in parallel" (inspired by MIT Sloan's Paul Cheek Reel): exact credited quote card + OUR own recorded agent run for one small business; never their video; no income claims. Details: STYLE.md "Planned queue" item 9.
 - Tue Dec 1, 5:45 PM: Allyzent AI blueprint post (sales half).
 - Thu Dec 3, 5:45 PM: Latis AI blueprint post (marketing half).
