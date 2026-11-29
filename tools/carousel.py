@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """AI Signal Daily carousel slide builder (Claude-made slides, no credits).
-Slide types: cover, point, steps, chart, quote, end, swap (free-swap card with screenshot), bill (monthly-cost list with total), code (folder tree / prompt / flow card), chat (you/AI example exchange + checklist), list (one category of a curated mega-list with progress dots), titlecard (series cover with kicker pill + two-tone headline + card-stack hero), versus (Before/After card pair, two-tone headline, one problem line + one fix line); see each function docstring.
+Slide types: cover, point, steps, chart, quote, end, swap (free-swap card with screenshot), bill (monthly-cost list with total), code (folder tree / prompt / flow card), chat (you/AI example exchange + checklist), list (one category of a curated mega-list with progress dots), titlecard (series cover with kicker pill + two-tone headline + card-stack hero), versus (Before/After card pair, two-tone headline, one problem line + one fix line), variant (same-input comparison card: number, name, our own output image, What/Use it when/Skip it when, copyable Try bar); see each function docstring.
 Usage: python3 carousel.py spec.json  -> writes 02.jpg, 03.jpg ... into spec["outdir"] (default ".")
 spec = {"total": 6, "start": 2, "outdir": "out",
   "theme":"dark" or "paper" (optional; paper = VISUAL STYLE v2), "slides": [
@@ -298,14 +298,44 @@ def versus(s,n,T):
         for ln in wrap(d,c.get("caption",""),F(IM,28),cw)[:2]: d.text((x0,yc),' '.join(ln),font=F(IM,28),fill=MUTED if not good else WHITE); yc+=38
     if s.get("note"): para(d,s["note"],y+ch+175,26,MUTED,940,False,70)
     return img
-R={"titlecard":titlecard,"versus":versus,"cover":cover,"point":point,"steps":steps,"chart":chart,"quote":quote,"end":end,"swap":swap,"bill":bill,"code":code,"chat":chat,"list":listing}
+def variant(s,n,T):
+    """Same-input comparison card (PROVEN FORMAT SKELETON 13; idea from @growithalex, Nov 28): one variant per slide, same layout every slide.
+    {"type":"variant","num":"01","name":"Flux","gist":"sharp, real-looking","image":"path/to/OUR_OWN_output.jpg",
+     "what":"one line: what it did with the same input","use":"you want ... (clause only; the label says Use it when)","skip":"the label must stay readable (clause only; honest limit)",
+     "try":"Try: exact prompt or setting to copy","note":"Made with AI · same prompt, run by us Dec 2"}"""
+    img,d=layer(); y=140
+    f=F(IB,46); num=s["num"]; nw=int(d.textlength(num,font=f))+60
+    d.rounded_rectangle((70,y,70+nw,y+92),46,fill=HL if THEME=="paper" else ACC); d.text((100,y+18),num,font=f,fill=(16,19,24))
+    d.text((70+nw+28,y-10),s["name"],font=F(IB,s.get("size",104)),fill=WHITE)
+    y+=118; d.text((70+nw+30,y-8),s.get("gist",""),font=F(IM,38),fill=MUTED); y+=80
+    iw,ih=560,700
+    if s.get("image") and os.path.exists(s["image"]):
+        im=Image.open(s["image"]).convert("RGB"); r=max(iw/im.width,ih/im.height); im=im.resize((int(im.width*r)+1,int(im.height*r)+1))
+        im=im.crop(((im.width-iw)//2,(im.height-ih)//2,(im.width-iw)//2+iw,(im.height-ih)//2+ih))
+        m=Image.new("L",(iw,ih),0); ImageDraw.Draw(m).rounded_rectangle((0,0,iw-1,ih-1),28,fill=255); img.paste(im,(70,y),m)
+    else: d.rounded_rectangle((70,y,70+iw,y+ih),28,fill=CARD)
+    x=70+iw+40; cw=W-x-60; yy=y+10
+    for k,(lab,key) in enumerate((("What it did","what"),("Use it when","use"),("Skip it when","skip"))):
+        d.text((x,yy),lab.upper(),font=F(IB,24),fill=MUTED); yy+=38
+        for ln in wrap(d,s.get(key,""),F(IB,34),cw)[:4]: d.text((x,yy),' '.join(ln),font=F(IB,34),fill=WHITE); yy+=44
+        yy+=30
+        if k<2: d.line((x,yy-14,x+cw*0.75,yy-14),fill=MUTED,width=3); yy+=26
+    y+=ih+40
+    if s.get("try"):
+        tf=F(IB,36); lines=wrap(d,s["try"],tf,W-200)[:2]; bh=40+48*len(lines)
+        d.rectangle((70,y,W-70,y+bh),fill=HL if THEME=="paper" else ACC); yt=y+22
+        for ln in lines: d.text((100,yt),' '.join(ln),font=tf,fill=(16,19,24)); yt+=48
+        y+=bh+18
+    if s.get("note"): para(d,s["note"],y,24,MUTED,940,False,70)
+    return img
+R={"variant":variant,"titlecard":titlecard,"versus":versus,"cover":cover,"point":point,"steps":steps,"chart":chart,"quote":quote,"end":end,"swap":swap,"bill":bill,"code":code,"chat":chat,"list":listing}
 def main(p):
     s=json.load(open(p)); set_theme(s.get("theme","dark")); T=s["total"]; n=s.get("start",2); out=s.get("outdir","."); os.makedirs(out,exist_ok=True); files=[]
     for sl in s["slides"]:
         f=f"{out}/{n:02d}.jpg"
         bg,_=base(n,T,swipe=sl["type"]!="end"); L=R[sl["type"]](sl,n,T); bb=L.getbbox() or (0,0,W,H)
         top,bot=130,H-140; h=bb[3]-bb[1]; y0=top+max(0,((bot-top)-h)//2)
-        if (THEME=="paper" and sl["type"] in ("versus","titlecard")) or sl.get("top"): y0=top
+        if (THEME=="paper" and sl["type"] in ("versus","titlecard","variant")) or sl.get("top"): y0=top
         bg.alpha_composite(L.crop((0,bb[1],W,bb[3])),(0,y0)); bg.convert("RGB").save(f,quality=92); files.append(f); n+=1
     print(json.dumps(files))
 if __name__=="__main__": main(sys.argv[1])
