@@ -90,7 +90,7 @@ swaps=[
       body="Open-source screen recorder: 100% free for personal use.",
       catch="Catch: work use needs a $58 one-time license.",src="Screenshot: Cap's recorder, cap.so"),
  dict(paid="Smallpdf Pro",free="Stirling PDF",pp="$120/yr",l1=("PDF chores?",None),l2=("Stirling","does 100+."),
-      img="/home/user/fs2/ui_stirling.png",ft="STIRLING",
+      img="/home/user/fs2/ui_stirling.png",mh=460,pady=20,ft="STIRLING",
       body="Merge, split, compress, OCR, redact. Free plan, in the browser or as an app.",
       catch="Catch: AI tools use credits (1,000 free a month).",src="Screenshot: Stirling PDF's tool menu, stirling.com"),
  dict(paid="Speechify Premium",free="Edge Read aloud",pp="$139/yr",l1=("Hear any page",None),l2=("read aloud,","free."),
@@ -110,8 +110,8 @@ for k,s in enumerate(swaps):
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
     im=Image.open(s['img']).convert('RGBA')
     if 'crop' in s: im=im.crop(s['crop'])
-    sc=min(900/im.width,370/im.height); im=im.resize((int(im.width*sc),int(im.height*sc)),Image.LANCZOS)
-    PADY=70
+    sc=min(900/im.width,s.get('mh',370)/im.height); im=im.resize((int(im.width*sc),int(im.height*sc)),Image.LANCZOS)
+    PADY=s.get('pady',70)
     c=shadow_card(im.width+24,im.height+24+2*PADY,r=30); c.alpha_composite(im,(52,52+PADY)); paste_rot(c,angles[k],x0+560,800)
     tag=shadow_card(290,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),s['paid'].split()[0].upper(),font=f(IB,24),fill=(255,230,230)); td.text((66,80),s['pp'],font=f(IB,40),fill=CARD); paste_rot(tag,7,x0+215,532)
     tag=shadow_card(290,112,r=24,fill=MINT); td=ImageDraw.Draw(tag); td.text((66,52),s['ft'],font=f(IB,24),fill=INK); fv=s.get('fv','FREE $0'); td.text((66,80 if len(fv)<9 else 86),fv,font=f(IB,40 if len(fv)<9 else 30),fill=INK); paste_rot(tag,-6,x0+880,1045)
