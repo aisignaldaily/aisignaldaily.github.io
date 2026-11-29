@@ -101,7 +101,7 @@ Open Chrome to-do: watch @shanepduggan's "Steal my $10,000/month Instagram conte
 ## Running experiments (the Monday report decides)
 - **Voice:** explainers and how-tos are always voiced ("Grady"). News Reels are voiced Mon/Wed/Fri only, as the test.
 - **Hashtags:** max 3; zero on Tue/Thu/Sat. Log "hashtags: N".
-- **Virality predictor:** Higgsfield's tool, checked against real results each week.
+- **Virality predictor:** Higgsfield's `virality_predictor` (0 credits in our Nov 28 test) runs on every final Reel in the look check (item l), LOG ONLY, never a gate; first score: our FLOW v2 sample 52 overall, hook 37, sustain 100 (the first 3 s are our weak spot). Dec 14 report checks whether it predicts real watch time and sends.
 - **Watchlist scan (weekly):** the Monday report scans `tools/WATCHLIST.md` accounts via public web sources and adds up to 3 PROPOSALS (never live rules) to STYLE.md "Watchlist ideas"; live Chrome scans whenever Raheel's computer is on (CHROME-ON ROUTINE).
 - **Clip test (from Nov 27):** the evening Reel uses one Higgsfield video clip only Mon/Wed/Fri, model `magi_2` (12.5 credits, from Nov 28; Seedance 35 credits only as fallback, after a same-prompt test); other days use free motion (official clips, screen recordings, code animation). Log "clip: yes/no". Details: STYLE.md "Clip test".
 
