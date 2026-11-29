@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- Midday Reel Nov 29, 2026: Tidal removes fully AI-made tracks from Dec 9. FLOW v2 (from tools/explainer/flow_v2_sample.html).
+Hero still: Higgsfield gpt_image_2_6 (SCALE device). window.seek(t) deterministic. 14.2 s. Silent (foley + bed from sound.json). -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f}
+#st{position:absolute;inset:0;overflow:hidden}
+#hero{position:absolute;left:0;top:0;width:1080px;height:1920px;background:url(hero.jpg) center/cover;transform-origin:50% 70%}
+#shade{position:absolute;inset:0;background:linear-gradient(#06090f 0%,rgba(6,9,15,.92) 30%,rgba(6,9,15,.35) 55%,rgba(6,9,15,.25) 80%,rgba(6,9,15,.8) 100%)}
+#dim{position:absolute;inset:0;background:#06090f;opacity:0}
+.grid{position:absolute;inset:-60px;background-image:radial-gradient(#1d2a36 2.2px,transparent 2.4px);background-size:44px 44px;opacity:0}
+.hdr{position:absolute;left:70px;right:150px;top:250px;display:flex;justify-content:space-between;align-items:center;font:30px InterB;color:#f5f7fa}
+.hdr img{width:56px;height:56px;border-radius:12px;vertical-align:middle;margin-right:14px}
+.chip{background:#3df5c8;color:#06090f;padding:10px 22px;border-radius:30px;font:24px InterB;letter-spacing:1px}
+.kick{position:absolute;left:70px;top:335px;font:26px InterB;color:#8fa0b2;letter-spacing:2px}
+.dots{position:absolute;right:150px;top:338px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3846;display:block}
+.dots i.on{background:#3df5c8}
+#cap{position:absolute;left:70px;right:150px;top:395px;font:74px/1.12 InterB;color:#f5f7fa;letter-spacing:-1px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+#cap span{opacity:0;display:inline-block;transform:translateY(18px);margin-right:18px;position:relative}
+#cap span.hl::before{content:"";position:absolute;left:-10px;right:-10px;top:8px;bottom:2px;background:#3df5c8;z-index:-1;transform-origin:left;transform:scaleX(var(--s,0));border-radius:8px}
+#cap span.hl{color:var(--c,#fff);isolation:isolate;text-shadow:none}
+.card{position:absolute;background:#0e1520;border:2px solid #2a3846;border-radius:34px;box-shadow:0 30px 60px rgba(0,0,0,.6);color:#f5f7fa;opacity:0}
+.lbl{font:28px InterB;color:#8fa0b2;letter-spacing:2px;display:block;margin-bottom:6px}
+.big{font:330px/1 Anton;color:#3df5c8;position:absolute;opacity:0;text-shadow:0 0 60px rgba(61,245,200,.35),0 10px 30px rgba(0,0,0,.7)}
+.sub{position:absolute;font:36px InterB;color:#f5f7fa;opacity:0;background:rgba(6,9,15,.82);padding:14px 24px;border-radius:18px}
+.song{width:420px;padding:26px 28px;background:#f3efe6;color:#121820;border:none;display:flex;gap:22px;align-items:center}
+.song .art{width:96px;height:96px;border-radius:18px;background:linear-gradient(135deg,#1f3b4d,#3df5c8);flex:none;display:flex;align-items:center;justify-content:center;font:60px InterB;color:#06090f}
+.song .t{font:34px InterB;line-height:1.15}
+.song .ai{display:inline-block;margin-top:8px;background:#e0493d;color:#fff;font:24px InterB;padding:4px 14px;border-radius:10px;letter-spacing:1px}
+.song .pl{display:inline-block;margin-top:8px;margin-left:8px;background:#121820;color:#f3efe6;font:24px InterB;padding:4px 14px;border-radius:10px}
+.meter{width:860px;padding:44px 52px}
+.num{font:150px/1 Anton}
+.bar{height:46px;border-radius:23px;background:#1a2430;margin-top:18px;position:relative;overflow:hidden}
+.bar b{position:absolute;left:0;top:0;bottom:0;border-radius:23px;background:#3df5c8}
+.cal{width:430px;padding:0;overflow:hidden;text-align:center;background:#f3efe6;border:none;color:#121820}
+.cal .top{background:#e0493d;color:#fff;font:34px InterB;padding:16px;letter-spacing:3px}
+.cal .d{font:190px/1.05 Anton;padding:10px 0 0}
+.cal .y{font:30px InterB;color:#5b6570;padding:0 0 26px}
+.stamp{position:absolute;font:120px Anton;color:#e0493d;border:10px solid #e0493d;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(6,9,15,.55)}
+.pill{display:inline-block;padding:24px 40px;border-radius:60px;border:4px solid #3df5c8;font:44px InterB;color:#f5f7fa;background:rgba(6,9,15,.85)}
+.src{width:860px;padding:34px 46px;font:38px/1.3 InterM;color:#c9d2db}
+.tbl{width:900px;padding:40px 46px}
+.row{display:flex;align-items:center;gap:24px;padding:22px 0;border-top:2px solid #22303d;opacity:0}
+.row:first-of-type{border-top:none}
+.row .n{font:44px InterB;width:300px;flex:none}
+.row .v{font:36px/1.2 InterM;color:#c9d2db}
+.row .b{font:26px InterB;padding:6px 16px;border-radius:10px;margin-right:12px;color:#06090f}
+.share{width:880px;padding:40px 50px}
+.share .who{font:48px/1.2 InterB;margin-top:10px}
+.nxt{width:880px;padding:40px 50px;border-color:#3df5c8}
+.nxt .who{font:46px/1.2 InterB;margin-top:10px}
+.ailbl{position:absolute;right:150px;bottom:440px;font:24px InterB;color:#c9d2db;background:rgba(6,9,15,.7);padding:8px 16px;border-radius:12px}
+.wipe{position:absolute;top:-200px;bottom:-200px;width:420px;background:#3df5c8;transform:skewX(-14deg);left:-700px;opacity:.95}
+</style></head><body><div id="st">
+<div id="hero"></div><div id="shade"></div><div id="dim"></div><div class="grid" id="grid"></div>
+<div class="hdr"><span><img src="../../tools/logo.png">AI Signal Daily</span><span class="chip">AI NEWS · CHECKED</span></div>
+<div class="kick" id="kick">01 / 04 · THE NUMBER</div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+<div id="cap"></div>
+
+<div class="big" id="p43">43%</div>
+<div class="sub" id="s43">of tracks delivered to Tidal in 90 days</div>
+<div class="card song" id="sA"><div class="art">♪</div><div><div class="t">Lofi Rain 4471</div><span class="ai">100% AI</span></div></div>
+<div class="card song" id="sB"><div class="art">♪</div><div><div class="t">Midnight Echo v12</div><span class="ai">100% AI</span></div></div>
+<div class="card song" id="sC"><div class="art">♪</div><div><div class="t">Chill Beats 88</div><span class="ai">100% AI</span></div></div>
+
+<div class="card meter" id="m1"><span class="lbl">FULLY AI TRACKS · LAST 3 MONTHS</span><span class="num" id="n1" style="color:#3df5c8">0%</span><span style="font:44px InterB;color:#f5f7fa"> got zero streams</span><div class="bar"><b id="b1"></b></div></div>
+<div class="card song" id="sD"><div class="art">♪</div><div><div class="t">Sunset Drive 209</div><span class="ai">100% AI</span><span class="pl" id="plD">▶ 0 plays</span></div></div>
+<div class="card song" id="sE"><div class="art">♪</div><div><div class="t">Focus Waves 3310</div><span class="ai">100% AI</span><span class="pl">▶ 0 plays</span></div></div>
+
+<div class="card cal" id="cal"><div class="top">STARTS</div><div class="d">DEC 9</div><div class="y">2026 · fully AI tracks out</div></div>
+<div class="stamp" id="stamp">REMOVED</div>
+<div class="card" id="ok" style="background:transparent;border:none;box-shadow:none"><span class="pill">✓ Still allowed: songs made WITH AI tools</span></div>
+<div class="card src" id="src"><span class="lbl">SOURCE</span>Tidal, "AI Music Is Banned", Nov 25, 2026. ~27M tracks tagged fully AI.</div>
+
+<div class="card tbl" id="tbl"><span class="lbl">WHERE YOUR APP STANDS · NOV 29</span>
+ <div class="row" id="r1"><span class="n">Tidal</span><span class="v"><span class="b" style="background:#e0493d;color:#fff">REMOVES</span>from Dec 9</span></div>
+ <div class="row" id="r2"><span class="n">Spotify</span><span class="v"><span class="b" style="background:#f3c04d">KEEPS</span>pulled 50M+ from recommendations</span></div>
+ <div class="row" id="r3"><span class="n">Apple Music</span><span class="v"><span class="b" style="background:#f3c04d">KEEPS</span>labels AI content</span></div>
+</div>
+
+<div class="card share" id="sh"><span class="lbl">SEND THIS TO</span><div class="who">the friend who swears they can always spot an AI song</div></div>
+<div class="card nxt" id="nx"><span class="lbl" style="color:#3df5c8">FOLLOW · TOMORROW 12:30 PM CT</span><div class="who">We asked AI No. 1: how to spot an AI song. Then we fact-check it.</div></div>
+<div class="ailbl" id="ailbl">Image: Made with AI</div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const CAP=[
+ [0.0,3.5,"43% of new Tidal uploads were *100%* *AI.*",0],
+ [3.5,6.8,"So who was listening? *Almost* *nobody.*",1],
+ [6.8,10.2,"From Dec 9, Tidal removes *fully* *AI* tracks.",2],
+ [10.2,12.6,"Spotify and Apple Music *still* *keep* them.",3],
+ [12.6,14.3,"Tomorrow: can AI *spot* *AI* songs?",3]];
+const KICK=["01 / 04 · THE NUMBER","02 / 04 · THE TWIST","03 / 04 · THE DEADLINE","04 / 04 · YOUR APP","NEXT · WE ASKED AI No. 1"];
+let built=-1;
+function buildCap(i){const c=$('cap');c.innerHTML='';CAP[i][2].split(' ').forEach(w=>{const s=document.createElement('span');const acc=w.startsWith('*');s.textContent=w.replace(/\*/g,'');if(acc)s.className='hl';c.appendChild(s)});built=i}
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.15*k}
+ if(t<t0){o=0}
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';
+ e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function fade(el,t0,t1,t){const e=$(el);e.style.opacity=clamp((t-t0)/0.2)*(1-clamp((t-t1)/0.3))}
+window.seek=function(t){
+ // hero: slow push-in, dimmed in chapters 2 and 4
+ const z=1.02+0.07*(t/14.3);$('hero').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*6}px,${-t*3}px)`;
+ let d=0;if(t>3.5&&t<6.8)d=0.7*clamp((t-3.5)/0.3)*(1-clamp((t-6.5)/0.3));if(t>=10.2)d=0.72*clamp((t-10.2)/0.3);$('dim').style.opacity=d;
+ $('grid').style.opacity=d*0.8;$('grid').style.transform=`translate(${(t*9)%44}px,${(t*-6)%44}px)`;
+ const ci=CAP.findIndex(c=>t>=c[0]&&t<c[1]);const i=ci<0?4:ci;
+ if(built!==i)buildCap(i);
+ $('kick').textContent=KICK[i];[...$('dots').children].forEach((dd,k)=>dd.className=k<=CAP[i][3]?'on':'');
+ const spans=[...$('cap').children],t0=CAP[i][0]+0.06;
+ const st=i==0?0.12:0.2;spans.forEach((s,k)=>{const a=clamp((t-t0-k*st)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=ease((t-t0-k*st-0.1)/0.25);s.style.setProperty('--s',hs);s.style.setProperty('--c',hs>0.5?'#06090f':'#fff')});
+ // chapter 1: headline wall 43% + fanned AI song cards
+ const p=$('p43');const k4=clamp((t-0.15)/0.12)*(1-clamp((t-3.3)/0.25));p.style.opacity=k4;
+ p.textContent=Math.round(43*ease((t-0.15)/0.7))+'%';p.style.left='80px';p.style.top=(760+Math.sin(t*3)*6)+'px';
+ p.style.transform=`rotate(-5deg) scale(${0.75+0.25*back((t-0.15)/0.4)})`;
+ const s4=$('s43');s4.style.opacity=clamp((t-0.9)/0.2)*(1-clamp((t-3.3)/0.25));s4.style.left='90px';s4.style.top=(1110+Math.sin(t*2)*5)+'px';
+ show('sA',0.45,t,{x:700,y:1230,rot:-8,out:3.3});
+ show('sB',0.95,t,{x:560,y:1340,rot:5,from:1.4,out:3.3});
+ show('sC',1.45,t,{x:720,y:1450,rot:-3,from:1.4,out:3.3});
+ // chapter 2: 96% zero streams
+ show('m1',3.65,t,{y:880,rot:-2,out:6.6});const v=96*ease((t-3.85)/0.9);$('n1').textContent=Math.round(v)+'%';$('b1').style.width=v+'%';
+ show('sD',4.9,t,{x:480,y:1220,rot:4,out:6.6});$('plD').style.background=(t>5.2&&Math.floor(t*4)%2)?'#e0493d':'#121820';
+ show('sE',5.6,t,{x:640,y:1380,rot:-5,from:1.4,out:6.6});
+ // chapter 3: Dec 9 + removed stamp + allowed + source
+ show('cal',6.95,t,{x:330,y:1020,rot:-6,out:10.0});
+ const sp=$('stamp');const ks=clamp((t-7.6)/0.12)*(1-clamp((t-10.0)/0.3));sp.style.opacity=ks;sp.style.left='520px';sp.style.top='1000px';sp.style.transform=`rotate(-12deg) scale(${1+1.2*(1-back((t-7.6)/0.35))})`;
+ show('ok',8.3,t,{y:1250,rot:0,from:1.4,out:10.0});
+ show('src',9.0,t,{y:1420,rot:1.5,out:10.0});
+ // chapter 4: where your app stands (save card)
+ show('tbl',10.3,t,{y:1060,rot:-1.5,out:12.45});
+ ['r1','r2','r3'].forEach((r,k)=>{const a=clamp((t-10.6-k*0.45)/0.2);$(r).style.opacity=a;$(r).style.transform=`translateX(${40*(1-ease(a))}px)`});
+ // end: send + follow
+ show('sh',12.65,t,{y:900,rot:-2});
+ show('nx',13.15,t,{y:1240,rot:1.5,from:1.4});
+ $('ailbl').style.opacity=(t<3.5||(t>6.8&&t<10.2))?1:0;
+ const W=$('wipe');let wx=-700;[3.5,6.8,10.2,12.6].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
