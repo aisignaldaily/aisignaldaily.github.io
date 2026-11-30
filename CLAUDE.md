@@ -120,7 +120,7 @@ Open Chrome to-do (5): watch @shanepduggan's "Steal my $10,000/month Instagram c
 
 ## Queued
 - Mon Nov 30, 7:45 PM news Reel CANDIDATE: fact-check "No, AI did not solve the Riemann Hypothesis" (viral claim from a big recap page; only if no stronger fresh story). STYLE.md Planned queue item 14.
-- Mon Nov 30, 9:15 AM: "Free swaps No. 3" (photo + design apps), PROMISED on Free swaps No. 2 (posted Sun Nov 29 5:51 PM, oomph build media/2026-11-29-practical/build.py). STYLE.md Planned queue item 12.
+- Free swaps No. 3 (Adobe -> Photopea/Inkscape/darktable/Affinity) POSTED Mon Nov 30, 9:16 AM (virality flex pass 7.25). PROMISED No. 4 for Wed Dec 2, 9:15 AM (paid video + audio apps): STYLE.md Planned queue item 16.
 - Builder lessons No. 2 POSTED Sun Nov 29, 9:26 PM (voiced redo, one-time 6.63 exception). Promised No. 3 for Sun Dec 6 7:45 PM: STYLE.md Planned queue item 15.
 - Tue Dec 1, 5:45 PM: Allyzent AI blueprint post (sales half).
 - Thu Dec 3, 5:45 PM: Latis AI blueprint post (marketing half).
