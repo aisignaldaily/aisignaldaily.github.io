@@ -15,6 +15,14 @@ a = ap.parse_args()
 from faster_whisper import WhisperModel
 segs, _ = WhisperModel("base.en", device="cpu", compute_type="int8").transcribe(a.voice, word_timestamps=True, language="en")
 W = [{"w": w.word.strip(), "s": float(w.start) / a.speed, "e": float(w.end) / a.speed} for s in segs for w in s.words]
+# merge split tokens like "97" + "%" or "9" + ",000" (Nov 30 fix: whisper splits numbers)
+M = []
+for w in W:
+    if M and (re.match(r"^[%,.']", w["w"]) and not re.match(r"^\.\.", w["w"])):
+        M[-1]["w"] += w["w"]; M[-1]["e"] = w["e"]
+    else:
+        M.append(w)
+W = M
 
 chunks, cur = [], []
 for w in W:

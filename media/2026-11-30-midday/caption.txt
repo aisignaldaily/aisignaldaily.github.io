@@ -1,0 +1,22 @@
+We asked Claude how to spot an AI song. One of its tips fails the fact-check 🎧🤖
+Comment "AI" and we'll DM you the exact prompt + our free AI toolkit (follow first) 👇
+
+We asked AI No. 1. Our prompt in Claude: "How can a normal listener tell if a song on a streaming app was made fully by AI?" Claude gave 4 tips. We checked each one:
+❌ "Listen for weird vocals or slurred lyrics": OVERSTATED. In a blind listening test of about 9,000 people in 8 countries (Deezer + Ipsos, Nov 2025), 97% couldn't tell fully AI music from human-made music.
+🟡 "Look for AI labels": PARTLY TRUE. Deezer tags fully AI tracks. Spotify shows AI info in song credits only when the artist or distributor discloses it (beta since Apr 2026). Apple Music says its "Made with AI" tags will show to listeners, but they depend on labels declaring them. No tag doesn't prove a human made it.
+🟡 "Check the artist's history" (plus "dozens of songs fast, no live shows"): a clue, not proof. Brand-new human artists can look the same.
+✅ Claude's bottom line, "you often can't tell by ear": TRUE.
+
+The 2-step check: 1) look for a label, 2) look at the artist's history. Neither one is proof.
+
+Source: Deezer x Ipsos survey (Nov 12, 2025, via NME + Mixmag); Spotify AI credits (We Rave You, Apr 29, 2026); Apple Music (9to5Mac, Aug 20, 2026); Tidal, "AI Music Is Banned" (Nov 25, 2026)
+
+📤 Send this to the friend who swears they can always spot an AI song.
+📌 Save this for the next "is this AI?" argument.
+Follow: next Monday at 12:30 PM CT, We asked AI No. 2. We ask AI another everyday question and fact-check every word.
+
+Comment "AI" for the prompt + today's tools 👇
+Did you ever find out a song you liked was AI? Yes or no
+
+Voice: AI-generated · Visuals: made with code
+#AImusic #FactCheck
