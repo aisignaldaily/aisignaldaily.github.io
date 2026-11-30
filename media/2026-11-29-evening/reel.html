@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!-- Evening Reel Nov 29, 2026: Builder lessons No. 2 (Paul Cheek quote + OUR real parallel-agent run for a bakery).
+Paper theme, code-animated, no AI visuals. window.seek(t) deterministic. 28.2 s. Silent (foley + bed from sound.json).
+Real run data: one Claude agent wrote 100 ideas (39.6 s); 10 Claude agents scored the top 10 in parallel (5.7-11.1 s each). -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#F6F4EF;--ink:#101318;--mut:#7d848c;--card:#ffffff;--line:#e2ded4;--mint:#3DF5C8;--deep:#007A63;--red:#e0493d}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+.grid{position:absolute;inset:-60px;background-image:radial-gradient(#dcd7cb 2.2px,transparent 2.4px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;right:150px;top:250px;display:flex;justify-content:space-between;align-items:center}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:26px InterB;letter-spacing:1.5px}
+.brand{font:26px InterB;color:var(--ink);display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;border-radius:10px}
+.kick{position:absolute;left:70px;top:335px;font:26px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;right:150px;top:340px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d4c8;display:block}
+.dots i.on{background:var(--ink)}
+#cap{position:absolute;left:70px;right:150px;top:392px;font:70px/1.13 InterB;color:var(--ink);letter-spacing:-1.5px}
+#cap span{opacity:0;display:inline-block;transform:translateY(18px);margin-right:17px;position:relative}
+#cap span.hl{isolation:isolate}
+#cap span.hl::before{content:"";position:absolute;left:-10px;right:-10px;top:10px;bottom:4px;background:var(--mint);z-index:-1;transform-origin:left;transform:scaleX(var(--s,0));border-radius:8px}
+.card{position:absolute;z-index:2;background:var(--card);border-radius:30px;box-shadow:0 26px 50px rgba(40,34,20,.16),0 4px 10px rgba(40,34,20,.08);color:var(--ink);opacity:0}
+.lbl{font:24px InterB;color:var(--mut);letter-spacing:2px;display:block}
+/* ch1: 100-tile grid */
+#tiles{position:absolute;left:94px;top:690px;width:852px;height:690px}
+.t{position:absolute;width:78px;height:62px;border-radius:12px;background:#fff;box-shadow:0 3px 8px rgba(40,34,20,.12);font:23px InterB;color:#b3b8be;display:flex;align-items:center;justify-content:center}
+.t.top{color:var(--ink)}
+.t.kill{color:#fff}
+#badge{position:absolute;z-index:4;width:200px;height:200px;border-radius:50%;background:var(--ink);color:var(--mint);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+#badge b{font:86px/0.9 Anton}#badge span{font:22px InterB;color:#fff;letter-spacing:2px}
+#leg{position:absolute;left:130px;top:1370px;font:34px InterB;color:var(--ink);opacity:0}
+#leg em{font-style:normal;color:var(--red)}
+/* ch2 */
+#chat{width:820px;height:300px;overflow:hidden;padding:0}
+#chat .h{display:flex;justify-content:space-between;align-items:center;padding:22px 30px;border-bottom:2px solid var(--line)}
+#chat .h b{font:28px InterB}#chat .h i{font:30px Anton;font-style:normal;color:var(--deep)}
+#fw{position:absolute;left:30px;right:30px;top:80px;bottom:0;overflow:hidden}#feed{position:absolute;left:0;right:0;top:6px;font:26px/40px InterM;color:#3a4048}
+#feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#feed span{color:var(--mut);display:inline-block;width:62px}
+#lanes{width:820px;padding:24px 30px 20px}
+.ln{display:flex;align-items:center;gap:14px;height:32px;margin:2px 0}
+.ln .nm{width:300px;font:21px InterB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln .tr{flex:1;height:14px;border-radius:7px;background:#eeeae1;position:relative;overflow:hidden}
+.ln .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--ink)}
+.ln .st{width:96px;font:20px InterB;text-align:center;border-radius:8px;padding:3px 0;opacity:0;letter-spacing:1px}
+.st.k{background:var(--mint);color:var(--ink)}.st.x{background:var(--red);color:#fff}
+#clock{width:250px;padding:20px 24px;text-align:center;background:var(--ink);color:#fff}
+#clock b{font:96px/1 Anton;color:var(--mint);display:block}#clock span{font:20px InterB;letter-spacing:2px;color:#c9d2db}
+/* score cards */
+.sc{width:800px;padding:34px 40px 30px}
+.sc .ti{font:44px/1.15 InterB;margin:10px 0 18px}
+.row{display:flex;align-items:center;gap:18px;margin:10px 0}
+.row .k{width:190px;font:26px InterB;color:var(--mut);letter-spacing:1px}
+.row .br{flex:1;height:22px;border-radius:11px;background:#eeeae1;position:relative;overflow:hidden}
+.row .br b{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--ink)}
+.row .v{width:46px;font:40px Anton;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:2px solid var(--line);padding-top:14px}
+.tot span{font:26px InterB;color:var(--mut);letter-spacing:1px}.tot b{font:76px/1 Anton}
+.why{font:32px/1.3 InterM;color:#3a4048;margin-top:12px}
+.stamp{position:absolute;z-index:4;font:118px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(246,244,239,.85)}
+.stamp.x{color:var(--red);border-color:var(--red)}.stamp.k{color:var(--deep);border-color:var(--deep);background:rgba(61,245,200,.25)}
+#mini{width:560px;padding:16px 26px;background:#fff}
+#mini .ti{font:30px/1.2 InterB;margin-top:6px}#mini .x{display:inline-block;margin-top:10px;background:var(--red);color:#fff;font:24px InterB;padding:4px 14px;border-radius:8px}
+#rank{position:absolute;z-index:4;width:170px;height:170px;border-radius:50%;background:var(--mint);color:var(--ink);font:96px/170px Anton;text-align:center;opacity:0;box-shadow:0 18px 36px rgba(0,122,99,.3)}
+#note{width:640px;padding:28px 34px;background:var(--ink);color:#fff}
+#note .lbl{color:var(--mint)}#note div{font:34px/1.3 InterB;margin-top:8px}
+/* quote */
+#q{width:880px;padding:46px 50px}
+#q .mk{font:150px/1 Anton;color:var(--deep);height:90px;margin-top:6px}
+#q .tx{font:64px/1.2 InterB;margin-top:16px;letter-spacing:-.5px}
+#q .tx u{text-decoration:none;background:linear-gradient(transparent 58%,var(--mint) 58%)}
+#q .by{margin-top:26px;font:28px/1.35 InterB}#q .by span{display:block;font:24px InterM;color:var(--mut)}
+#pr{width:880px;padding:40px 46px;border:4px solid var(--ink)}#pr .ptx{font:48px/1.25 InterB;margin-top:14px}#pr u{text-decoration:none;background:var(--mint);border-radius:6px;padding:0 6px}
+#keeps{width:820px;padding:22px 30px}#keeps .kr{display:flex;gap:12px;margin-top:12px}#keeps i{font:26px InterB;font-style:normal;background:var(--mint);border-radius:10px;width:80px;height:56px;display:flex;align-items:center;justify-content:center}
+#ask{background:var(--ink);color:#fff;font:34px InterB;padding:18px 30px;border-radius:50px;white-space:nowrap}
+.stp{background:#fff;font:32px InterB;padding:18px 24px;border-radius:22px;white-space:nowrap}.stp b{color:var(--deep);margin-right:12px;font-family:Anton;font-weight:normal}
+#lim{background:var(--ink);color:#fff;font:34px InterB;padding:22px 34px;border-radius:60px;white-space:nowrap}
+.share{width:880px;padding:36px 46px}.share .who{font:46px/1.2 InterB;margin-top:10px}
+.nxt{width:880px;padding:36px 46px;background:var(--ink);color:#fff}.nxt .lbl{color:var(--mint)}.nxt .who{font:40px/1.25 InterB;margin-top:10px}
+.kw{background:var(--mint);color:var(--ink);font:36px InterB;padding:22px 34px;border-radius:60px;white-space:nowrap}
+#lab{position:absolute;z-index:1;left:150px;top:1466px;font:22px InterB;color:var(--mut)}
+/* pixel robot mascot */
+#bot{position:absolute;z-index:6;left:70px;top:1442px;width:8px;height:8px;opacity:1}
+.wipe{position:absolute;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div class="grid" id="grid"></div>
+<div class="hdr"><span class="ser">BUILDER LESSONS · No. 2</span><span class="brand"><img src="../../tools/logo.png">AI Signal Daily</span></div>
+<div class="kick" id="kick"></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="cap"></div>
+
+<div id="tiles"></div>
+<div id="badge"><b>51</b><span>SECONDS</span></div>
+<div id="leg">100 ideas → 10 judged → <em>2 killed</em></div>
+
+<div class="card" id="chat"><div class="h"><b>Agent 1 · bakery ideas · <i id="tm">0.0 s</i></b></div><div id="fw"><div id="feed"></div></div></div>
+<div class="card" id="lanes"><span class="lbl" style="margin-bottom:8px">10 JUDGE AGENTS · RUNNING AT ONCE</span><div id="lanebox"></div></div>
+<div class="card" id="clock"><b id="ck">0</b><span>SECONDS · SPED UP</span></div>
+
+<div class="card" id="mini"><span class="lbl">IDEA #91 · AGENT 10</span><div class="ti">Table QR code for quick reviews</div><span class="x">28/40 · KILL</span></div>
+<div class="card sc" id="sc1"><span class="lbl">#14 · AGENT 6 · INSTAGRAM</span><div class="ti">Reels of dough shaping</div>
+ <div class="row"><span class="k">COST</span><span class="br"><b data-v="9"></b></span><span class="v">9</span></div>
+ <div class="row"><span class="k">SPEED</span><span class="br"><b data-v="9"></b></span><span class="v">9</span></div>
+ <div class="row"><span class="k" style="color:var(--red)">WHO PAYS</span><span class="br"><b data-v="4" style="background:var(--red)"></b></span><span class="v" style="color:var(--red)">4</span></div>
+ <div class="row"><span class="k">RISK</span><span class="br"><b data-v="7"></b></span><span class="v">7</span></div>
+ <div class="tot"><span>TOTAL · KEEP NEEDS 30+</span><b>29/40</b></div>
+ <div class="why">“Views come from far away, not from local buyers.”</div></div>
+<div class="stamp x" id="st1" style="font-size:100px">KILL</div>
+
+<div class="card sc" id="sc2"><span class="lbl">IDEA #11 · JUDGE AGENT 4</span><div class="ti">Google Business Profile with weekly fresh photos</div>
+ <div class="row"><span class="k">COST</span><span class="br"><b data-v="10"></b></span><span class="v">10</span></div>
+ <div class="row"><span class="k">SPEED</span><span class="br"><b data-v="8"></b></span><span class="v">8</span></div>
+ <div class="row"><span class="k">WHO PAYS</span><span class="br"><b data-v="8"></b></span><span class="v">8</span></div>
+ <div class="row"><span class="k">RISK</span><span class="br"><b data-v="8"></b></span><span class="v">8</span></div>
+ <div class="tot"><span>TOTAL · HIGHEST OF THE 10</span><b style="color:var(--deep)">34/40</b></div></div>
+<div class="stamp k" id="st2">KEEP</div>
+<div id="rank">#1</div>
+<div class="card" id="note"><span class="lbl">THE 1-WEEK REAL TEST</span><div>Post 5 photos + 1 update. Compare calls with last week.</div></div>
+
+<div class="card" id="q"><span class="lbl">THEIR OWN WORDS</span>
+ <div class="tx">“…isn’t a substitute for <u>talking to real customers</u>…”</div>
+ <div class="by">Paul Cheek, senior lecturer, MIT Sloan<span>in his article “The 30-Minute Startup”</span></div></div>
+<div class="card" id="pr"><span class="lbl" style="color:var(--deep)">TRY THIS PROMPT · ANY AI</span><div class="ptx">“100 ideas for my <u>[business]</u>. Score the cheapest 10 on cost, speed, who pays, risk.”</div></div>
+<div class="card" id="keeps"><span class="lbl">THE 8 IDEAS THE AI KEPT</span><div class="kr"><i>01</i><i>02</i><i>09</i><i>11</i><i>13</i><i>16</i><i>42</i><i>78</i></div></div>
+<div class="card" id="ask">→ next: ask real customers</div>
+<div class="card stp" id="s1"><b>01</b>Ask for 100</div><div class="card stp" id="s2"><b>02</b>Score 10</div><div class="card stp" id="s3"><b>03</b>Test 1 week</div>
+
+<div class="card share" id="sh"><span class="lbl">SEND THIS TO</span><div class="who">your friend with a local shop</div></div>
+<div class="card nxt" id="nx"><span class="lbl">FOLLOW · NEXT SUNDAY 7:45 PM CT</span><div class="who">Builder lessons No. 3: a new rule, tested live</div></div>
+<div class="card kw" id="kw" style="background:var(--mint)">Follow + comment AI → all 8 ideas</div>
+<div id="lab">Our real run in Claude, Nov 29, 2026 · Visuals: made with code</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const IDEAS=["Coffee punch card, tenth drink free", "Post daily fresh-bake times on chalkboard", "Text alerts when sourdough leaves the oven", "Free mini pastry on first visit", "Bring-a-friend coffee at half price", "Birthday club with free pastry", "Weekly bread subscription with Friday pickup", "Monthly pastry box subscription", "Half-price pastries after 4pm", "Discounted day-old bread shelf", "Google Business Profile with weekly fresh photos", "Reply personally to every online review", "Ask happy customers for Google reviews", "Instagram Reels of morning dough shaping", "TikTok videos of oven reveals", "Sidewalk sandwich board with daily joke", "Free kids' cookie with adult purchase", "Saturday kids' cookie-decorating hour", "Monthly adult bread-baking class", "Free sourdough starter jars giveaway", "One limited seasonal pastry each month", "Pastry of the week with countdown", "School fundraiser partnership nights", "Delivered office breakfast catering trays", "Free pastry samples dropped at nearby offices", "Commuter coffee and croissant combo", "Online pre-order for skip-the-line pickup", "List on DoorDash and Uber Eats", "Curbside pickup for phone orders", "Holiday pre-order pie and bread menu", "Custom birthday cake orders", "Wedding and party dessert tables", "Feature a local coffee roaster's beans", "Sell bread wholesale to nearby cafes", "Supply bread to local restaurants", "Weekend farmers market stall", "Swap coupons with neighboring shops", "Digital loyalty stamps app", "Weekly email newsletter with specials", "SMS club with secret menu item", "Name a pastry after a regular", "Customers vote on next new pastry", "Selfie photo wall inside the shop", "Laptop-friendly corner with free Wi-Fi", "Weekly board-game morning for retirees", "Water bowl and dog treats outside", "Weekend \"pup pastries\" for dogs", "Teacher appreciation weekday discount", "Free coffee for first responders Mondays", "Student discount with school ID", "Senior early-bird discount Tuesdays", "Gift cards displayed at checkout", "Holiday gift boxes for businesses", "Corporate gifting cookie tins", "Rotating bread-flavor calendar posted monthly", "Dedicated gluten-free product line", "Weekly vegan pastry options", "Grab-and-go sandwiches on house bread", "Soup and bread lunch combo", "Friday evening pizza night hours", "Summer iced coffee specials", "Winter hot cocoa bar", "Window display changed weekly", "Outdoor seating with plants", "Free coffee refills for dine-in", "Reusable mug discount", "Branded tote bag with bread purchase", "Sponsor local little-league team", "Rotating local artist exhibits on walls", "Live acoustic music Saturday mornings", "Host a monthly book club", "Weekly posts in neighborhood Facebook groups", "Nextdoor business page with offers", "Welcome loaf card for new neighbors", "Realtor closing-gift bread basket partnership", "Breakfast supply deal with local B&Bs", "Church and community event catering", "Too Good To Go surprise bags", "Local amateur bake-off contest", "Food-holiday specials like Pi Day pies", "December pastry advent calendar", "Valentine's heart-shaped pastry boxes", "Back-to-school coffee for parents", "Rainy-day discount announced on social", "Scratch-off prize card every tenth order", "Referral card: give $3, get $3", "School field-trip bakery tours", "Invite local food creators to taste", "Pitch owner's story to local newspaper", "Enter local \"best bakery\" awards", "Table QR code for quick reviews", "Sunday grandparent-and-grandkid breakfast deal", "Shop anniversary party with free samples", "Local bike delivery of fresh bread", "Morning coffee cart at train station", "Sell take-and-bake frozen croissants", "House-made jams and spreads for retail", "Free recipe cards with bread purchase", "Wall map pinning where customers live", "Handwritten thank-you notes in pre-orders"];
+const TOP=[1,2,9,11,13,14,16,42,78,91], KILL=[14,91];
+// real per-agent results (idea no., short name, total, verdict, real seconds)
+const LANES=[[1,"Coffee punch card",32,1,7.4],[2,"Fresh-bake times board",33,1,6.2],[9,"Half-price after 4pm",30,1,8.4],[11,"Google profile photos",34,1,7.2],[13,"Ask for Google reviews",32,1,6.1],
+ [14,"Reels of dough shaping",29,0,5.8],[16,"Sandwich-board joke",32,1,5.7],[42,"Pastry vote",33,1,6.0],[78,"Too Good To Go bags",30,1,11.1],[91,"Table QR for reviews",28,0,6.0]];
+// captions: [start,end,text,chapter]  (silent Reel: >= 0.4 s/word + 1 s; hook/payoff >= 2.5 s)
+const CAP=[
+ [0.0,3.8,"AI judged 10 bakery ideas. *Instagram* lost.",0],
+ [3.8,8.0,"10 AI agents scored them *at* *once.*",1],
+ [8.0,12.8,"*Killed:* dough-shaping Reels. Viewers aren’t local buyers.",2],
+ [12.8,17.6,"*Winner:* fresh photos on your Google profile.",3],
+ [17.6,22.8,"An MIT lecturer’s catch:",4],
+ [22.8,28.2,"Want all 8 ideas it kept?",4]];
+const KICK=["01 / 05 · THE RUN","02 / 05 · THE TEST","03 / 05 · THE SURPRISE","04 / 05 · THE WINNER","05 / 05 · THE LESSON","NEXT · BUILDER LESSONS No. 3"];
+// build tiles
+const tb=$('tiles');for(let i=0;i<100;i++){const d=document.createElement('div');d.className='t'+(TOP.includes(i+1)?' top':'');d.id='t'+(i+1);d.textContent=String(i+1).padStart(2,'0');tb.appendChild(d)}
+// feed
+const fd=$('feed');IDEAS.forEach((s,i)=>{const d=document.createElement('div');d.innerHTML='<span>'+(i+1)+'.</span>'+s.replace(/</g,'&lt;');fd.appendChild(d)});
+// lanes
+const lb=$('lanebox');LANES.forEach((l,k)=>{const d=document.createElement('div');d.className='ln';d.innerHTML=`<span class="nm">#${l[0]} ${l[1]}</span><span class="tr"><b id="lb${k}"></b></span><span class="st ${l[3]?'k':'x'}" id="ls${k}">${l[3]?'KEEP':'KILL'} ${l[2]}</span>`;lb.appendChild(d)});
+// pixel robot via box-shadow
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #101318`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',');$('bot').style.background='transparent'})();
+let built=-1;
+function buildCap(i){const c=$('cap');c.innerHTML='';CAP[i][2].split(' ').forEach(w=>{const s=document.createElement('span');const acc=w.startsWith('*');s.textContent=w.replace(/\*/g,'');if(acc)s.className='hl';c.appendChild(s)});built=i}
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*6, wob=Math.sin(t*1.6+t0*3)*0.6;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+function bars(card,t0,t){[...$(card).querySelectorAll('.br b')].forEach((b,k)=>{b.style.width=(b.dataset.v*10*ease((t-t0-k*0.12)/0.5))+'%'})}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${(t*8)%44}px,${(t*-5)%44}px)`;
+ const ci=CAP.findIndex(c=>t>=c[0]&&t<c[1]);const i=ci<0?CAP.length-1:ci;
+ if(built!==i)buildCap(i);
+ $('kick').textContent=KICK[i];[...$('dots').children].forEach((dd,k)=>dd.className=k<=CAP[i][3]?'on':'');
+ const spans=[...$('cap').children],t0=CAP[i][0]+0.06;
+ spans.forEach((s,k)=>{const a=i==0?1:clamp((t-t0-k*0.07)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=i==0?1:ease((t-t0-k*0.07-0.1)/0.25);s.style.setProperty('--s',hs)});
+ // ch1: full 100-tile grid from frame 1 (top 10 mint, 2 kills red), push-in + pulses
+ const g1=1-clamp((t-3.5)/0.3);
+ const q=ease(t/3.6);$('tiles').style.transform=`scale(${1+0.04*q}) rotate(${-1.5*q}deg)`;$('tiles').style.transformOrigin='20% 30%';
+ for(let n=1;n<=100;n++){const e=$('t'+n);const r=Math.floor((n-1)/10),c=(n-1)%10;
+  const isTop=TOP.includes(n),isK=KILL.includes(n);
+  const ti=TOP.indexOf(n);const pulse=isTop?Math.max(0,Math.sin((t-0.4-ti*0.12)*3.2)):0;
+  e.style.background=isK?'#e0493d':(isTop?'#3DF5C8':'#fff');e.style.color=isK?'#fff':(isTop?'#101318':'#c4c8cc');
+  e.textContent=isK?'✕':String(n).padStart(2,'0');
+  const wig=Math.sin(t*3+n)*1.5;
+  e.style.left=(c*86)+'px';e.style.top=(r*70-8*pulse+wig)+'px';e.style.opacity=g1;
+  e.style.transform=`scale(${(isK?1.12+0.08*Math.sin(t*8):1)*(1+0.1*pulse)}) rotate(${Math.sin(n*7.1)*3}deg)`;}
+ const bd=$('badge');bd.style.opacity=t<0.5?0:g1*clamp((t-0.5)/0.1);bd.style.left='760px';bd.style.top=(1235+Math.sin(t*2)*6)+'px';bd.style.transform=`rotate(${12+Math.sin(t*1.3)*3}deg) scale(${(1+0.05*Math.sin(t*2.5))*(1+1.2*(1-back((t-0.5)/0.35)))})`;
+ // ch2: lanes + clock (3.8 - 8.0)
+ show('lanes',3.9,t,{y:1090,rot:1.2,out:7.75});
+ LANES.forEach((l,k)=>{const st=4.1,du=l[4]*0.26;const p=clamp((t-st)/du);$('lb'+k).style.width=(p*100)+'%';$('lb'+k).style.background=p>=1?(l[3]?'#007A63':'#e0493d'):'#101318';const s=$('ls'+k);const a=clamp((t-st-du)/0.12);s.style.opacity=a;s.style.transform=`scale(${1+0.6*(1-back((t-st-du)/0.3))})`});
+ show('clock',4.0,t,{x:790,y:730,rot:5,from:1.4,out:7.75});
+ const secs=t<4.1?0:39.6+11.1*clamp((t-4.1)/2.9)-39.6*(1-clamp((t-4.1)/0.6));$('ck').textContent=Math.round(clamp(secs,0,51)/1);
+ // ch3: kill (8.0 - 12.8)
+ show('sc1',8.1,t,{y:1040,rot:-3,out:12.55});bars('sc1',8.3,t);
+ stamp('st1',9.0,t,650,720,-10,12.55);
+ // ch4: winner (12.8 - 17.6)
+ show('sc2',12.9,t,{y:1020,rot:2.5,out:17.35});bars('sc2',13.1,t);
+ const rk=$('rank');const kr=clamp((t-13.8)/0.12)*(1-clamp((t-17.35)/0.3));rk.style.opacity=t<13.8?0:kr;rk.style.left='400px';rk.style.top=(545+Math.sin(t*2.4)*5)+'px';rk.style.transform=`rotate(-10deg) scale(${1+0.8*(1-back((t-13.8)/0.35))})`;
+ // ch5: quote (17.6 - 22.8)
+ show('q',17.7,t,{y:980,rot:-1.5,out:22.55});
+ show('keeps',19.2,t,{y:1330,rot:1.2,from:1.4,out:22.55});
+ [...$('keeps').querySelectorAll('i')].forEach((e,k)=>{const a=clamp((t-19.4-k*0.1)/0.15);e.style.opacity=a;e.style.transform=`translateY(${-12*Math.max(0,Math.sin((t-20.4-k*0.15)*3))}px) scale(${0.6+0.4*back((t-19.4-k*0.1)/0.3)})`});
+ // end (22.8 - 28.2)
+ show('sh',22.9,t,{y:800,rot:-2});
+ show('nx',23.7,t,{y:1060,rot:1.5,from:1.4});
+ show('kw',24.5,t,{y:1290,rot:-1,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;$('bot').style.opacity=1;
+ const W=$('wipe');let wx=-700;[3.8,8.0,12.8,17.6,22.8].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
