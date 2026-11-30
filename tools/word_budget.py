@@ -3,7 +3,7 @@
 Usage: python3 tools/word_budget.py reel.html --secs 25 [--voiced] [--silent]
 Counts the words a viewer must READ on screen (all visible text in the Reel HTML; <script>/<style> skipped;
 elements with class "credit" or attribute data-nocount are skipped: use them only for the tiny source/label line).
-Voiced Reels (default): budget = 1.5 words per second of Reel, max 5 words per text element.
+Voiced Reels (default): budget = 1.5 words per second of Reel (max 45, Raheel Nov 29: up to 35 s is for reading time, not more words), max 5 words per text element.
 Silent Reels: budget = 2.7 words per second (~40 words in 15 s), max 8 words per text element.
 Voice captions burned in by captions.py are NOT in the HTML, so they are never counted.
 Also warns if the page script holds long quoted strings (text injected by JS is not counted; move it into HTML).
@@ -38,7 +38,7 @@ class P(HTMLParser):
 src = open(a.html, encoding="utf-8").read()
 p = P(); p.feed(src); p.flush()
 words = lambda t: len([w for w in re.split(r"\s+", t) if re.search(r"[A-Za-z0-9]", w)])
-total = sum(words(b) for b in p.blocks); budget = round(rate * a.secs)
+total = sum(words(b) for b in p.blocks); budget = min(round(rate * a.secs), 45 if not a.silent else 60)
 fails = []
 if total > budget: fails.append(f"TOTAL {total} words > budget {budget} ({rate}/s x {a.secs:g} s)")
 long_ = [b for b in p.blocks if words(b) > per_el]
