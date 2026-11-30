@@ -79,11 +79,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #chat .bub{font:58px/1.1 InterB!important;white-space:nowrap}
 #hk2{position:absolute;z-index:3;left:70px;top:420px;font:150px/1 Anton;color:var(--ink);letter-spacing:1px}
 #hk2 u{text-decoration:none;color:#0c1016;background:var(--mint);border-radius:14px;padding:0 18px}
-#trk{width:860px;padding:30px 38px}
+#trk{width:900px;padding:30px 38px}
 #trk .hd{font:26px InterB;color:var(--mut);letter-spacing:2px;margin-bottom:6px}
-.tr4{display:flex;align-items:center;justify-content:space-between;height:92px;border-top:2px solid var(--line)}
-.tr4 span{font:48px InterB;display:flex;align-items:center;gap:20px}.tr4 span b{width:22px;height:22px;border-radius:50%;background:#3a4656;display:block}
-.vd{font:40px Anton;letter-spacing:2px;padding:6px 18px;border-radius:12px;border:5px solid;white-space:nowrap;opacity:0}
+.tr4{display:flex;align-items:center;justify-content:space-between;height:104px;padding:0 10px;border-top:2px solid var(--line)}
+.tr4 span{font:56px InterB;display:flex;align-items:center;gap:20px}.tr4 span b{width:22px;height:22px;border-radius:50%;background:#3a4656;display:block}
+.vd{font:52px Anton;letter-spacing:2px;padding:6px 18px;border-radius:12px;border:5px solid;white-space:nowrap;opacity:0}
 .vd.k{color:var(--mint);border-color:var(--mint)}.vd.a{color:var(--amb);border-color:var(--amb)}.vd.x{color:#0c1016;background:var(--amb);border-color:var(--amb)}
 .vd0{width:150px;height:52px;border-radius:12px;border:4px dashed #3a4656}
 #mic{width:520px;height:300px;padding:0}#mic .bb{position:absolute;left:60px;top:60px;width:300px;height:150px;border-radius:40px 40px 40px 10px;background:#0c1016;border:3px solid var(--line)}
@@ -140,7 +140,7 @@ window.seek=function(t){
  const gh=1-clamp((t-(CH[1]-0.3))/0.3);$('hk2').style.opacity=gh;$('hk2').style.transform=`translateY(${Math.sin(t*2)*5}px) rotate(${-1+Math.sin(t*1.3)*0.6}deg)`;
  // tracker: big at y 900 during hook, then moves up to y 600 and shrinks; leaves at save
  const mv=ease((t-(CH[1]-0.3))/0.5);
- const tk=$('trk');const w=tk.offsetWidth,h=tk.offsetHeight;const ty=900-(900-640)*mv;const sc=1-0.18*mv;
+ const tk=$('trk');const w=tk.offsetWidth,h=tk.offsetHeight;const ty=900-(900-680)*mv;const sc=1-0.08*mv;
  const out=clamp((t-(CH[5]-0.3))/0.3);
  tk.style.opacity=1-out;tk.style.left=(510-w/2)+'px';tk.style.top=(ty-h/2+Math.sin(t*2.1)*6)+'px';tk.style.transform=`scale(${sc}) rotate(${-1+Math.sin(t*1.5)*0.6}deg)`;
  // rows highlight + verdicts
@@ -149,13 +149,13 @@ window.seek=function(t){
   e.style.transform=`scale(${t>=v?1+1.4*(1-back((t-v)/0.35)):1}) rotate(${k==4?-4:0}deg)`;
   $('e'+k).style.opacity=0.6+0.4*Math.sin(t*4+k)});
  // proof visuals
- show('race',CH[1]+0.1,t,{y:1150,rot:1.2,out:CH[2]-0.25});
+ show('race',CH[1]+0.1,t,{y:1200,rot:1.2,out:CH[2]-0.25});
  const p=ease((t-CH[1]-0.3)/1.1);$('b1').style.width=(40*p)+'%';$('b2').style.width=(61*p)+'%';$('n1').textContent=Math.round(40*p)+'%';$('n2').textContent=Math.round(61*p)+'%';
- show('cal',CH[2]+0.1,t,{y:1150,rot:-1.2,out:CH[3]-0.25});
+ show('cal',CH[2]+0.1,t,{y:1200,rot:-1.2,out:CH[3]-0.25});
  [0,2,6].forEach((d,k)=>{const v=CH[2]+0.4+k*0.4;const e=$('cd'+d);const on=t>=v;e.style.background=on?'#3DF5C8':'#0c1016';e.style.transform=`scale(${on?1+0.25*(1-back((t-v)/0.3)):1})`});
- show('mic',CH[3]+0.1,t,{y:1150,rot:1.5,out:CH[4]-0.25});
+ show('mic',CH[3]+0.1,t,{y:1200,rot:1.5,out:CH[4]-0.25});
  [1,2,3].forEach(k=>{$('md'+k).style.transform=`translateY(${-14*Math.max(0,Math.sin(t*6-k))}px)`});
- show('note',CH[4]+0.1,t,{y:1150,rot:2,out:CH[5]-0.25});
+ show('note',CH[4]+0.1,t,{y:1200,rot:2,out:CH[5]-0.25});
  // save + end
  show('sv2',CH[5]+0.08,t,{y:800,rot:-1.2,from:1.3});
  [...$('sv2').querySelectorAll('.sr')].forEach((r,k)=>{const v=T.steps[k];r.style.opacity=t>=v?1:0.25;r.style.color=t>=v?'#3DF5C8':'#f3f5f7';r.style.transform=`translateX(${t>=v?0:-20}px) scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
