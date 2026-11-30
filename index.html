@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Nov 30, 2026', tag:'How-to', title:'Make an app No. 1: stop pricing jobs on a notepad. Claude builds the quote app',
+     note:"New Nov 24 (beta, rolling out on all plans): in the Claude desktop app for Mac or Windows you can turn an artifact into its own app with an icon and window. 1) Describe it. Copy and swap in your prices: \"Build a quote calculator for my cleaning business. Prices: $50 base, $30 per bedroom, $20 per bathroom, deep clean +40%, inside fridge +$25, inside oven +$30. Show the total and a button to copy the quote text for the client.\" (Lawn care: $ per sq ft + edging. Handyman: $ per hour + materials.) 2) Test it in the chat and fix it in plain words. 3) Share menu -> Install as app. Watch out: you must be online and signed in to open it; keep the Default permission and give full computer access only to apps you trust (Anthropic doesn't review apps); app requests to Claude count toward your plan's usage; Claude Docs, Slides and Sheets can't be installed. Example prices are made up. Next: Make an app No. 2, Mon Dec 7, 5:45 PM CT (a ship-today order tracker).",
+     links:[
+       {label:"Read Anthropic's guide: Turn artifacts into Mac and Windows apps", sub:'claude.com · Nov 24, 2026 · beta', url:'https://claude.com/resources/articles/install-as-app'},
+       {label:'Get the Claude desktop app', sub:'claude.com/download · Mac and Windows', url:'https://claude.com/download'}
+     ]},
     {date:'Nov 30, 2026', tag:'We asked AI', title:'We asked AI No. 1: the fastest way to remember what you read, fact-checked',
      note:"Our exact prompt in Claude: \"What's the fastest way to remember what I read?\" Claude's 4 tips, checked: recall it from memory = TRUE (Roediger & Karpicke 2006: one week later 61% vs 40% for rereading, though the reread group read it ~14 times); spaced reviews = TRUE (Dunlosky et al. 2013: high utility); explain it in your own words = PARTLY TRUE (moderate utility); a one-line summary = WEAK ALONE (summaries, highlighting and rereading rated low utility; write it from memory instead). The 3-step rule: close the book, recall it, repeat a few days later. Next: We asked AI No. 2, Mon Dec 7, 12:30 PM CT: how to spot an AI photo.",
      links:[
