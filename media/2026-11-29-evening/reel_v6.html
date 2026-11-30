@@ -158,7 +158,7 @@ window.seek=function(t){
  const spans=[...$('cap').children],t0=CAP[i][0]+0.06;
  spans.forEach((s,k)=>{const a=i==0?1:clamp((t-t0-k*0.07)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=i==0?1:ease((t-t0-k*0.07-0.1)/0.25);s.style.setProperty('--s',hs)});
  // ch0 (0 - 5.2): the surprise, complete on frame 1; at 3.6 the open loop (a free fix scored higher)
- if(t<5.2){show('sc1',-1,t,{x:520,y:950,rot:-3,out:4.95,K:1.15});bars('sc1',-2,t);stamp('st1',0.5,t,600,1080,-10,4.95);
+ if(t<5.2){show('sc1',-1,t,{x:540,y:950,rot:-3,out:4.95,K:1.05});bars('sc1',-2,t);stamp('st1',0.5,t,600,1080,-10,4.95);
 }
  else {$('sc1').style.opacity=0;$('st1').style.opacity=0;}
  // ch1 (5.2 - 7.8): all 100 ideas at full strength at once
@@ -173,17 +173,17 @@ window.seek=function(t){
   e.style.left=(c*86)+'px';e.style.top=(r*70+90-8*pulse+wig)+'px';e.style.opacity=g1*pop;
   e.style.transform=`scale(${(isK?1.12+0.08*Math.sin(t*8):1)*(1+0.1*pulse)*(0.7+0.3*back(pop))}) rotate(${Math.sin(n*7.1)*3}deg)`;}
  // ch2 (7.8 - 13.4): judge panel; #14 row lights at 10.3; reason card from 9.0
- show('lanes',7.85,t,{x:525,y:950,rot:1.2,out:13.15,K:1.2});
+ show('lanes',7.85,t,{x:540,y:950,rot:1.2,out:13.15,K:1.0});
  LANES.forEach((l,k)=>{const st=8.0+k*0.1,du=l[4]*0.15;const p=clamp((t-st)/du);$('lb'+k).style.width=(p*100)+'%';$('lb'+k).style.background=p>=1?(l[3]?'#007A63':'#e0493d'):'#101318';const s=$('ls'+k);const a=clamp((t-st-du)/0.12);s.style.opacity=a;s.style.transform=`scale(${1+0.6*(1-back((t-st-du)/0.3))})`;
   const row=s.parentNode;const hi=(l[0]==14&&t>10.3)?ease((t-10.3)/0.3):0;row.style.background=`rgba(224,73,61,${0.16*hi})`;row.style.borderRadius='12px';row.style.transform=`scale(${1+0.04*hi})`;row.style.opacity=(t>10.3&&l[0]!=14)?1-0.5*ease((t-10.3)/0.3):1});
  // ch4 (13.4 - 17.0): winner + how
- show('sc2',13.45,t,{x:520,y:950,rot:2.5,out:16.75,K:1.15});bars('sc2',13.6,t);
+ show('sc2',13.45,t,{x:540,y:950,rot:2.5,out:16.75,K:1.05});bars('sc2',13.6,t);
  const rk=$('rank');const kr=clamp((t-13.6)/0.12)*(1-clamp((t-16.75)/0.3));rk.style.opacity=t<13.6?0:kr;rk.style.left='70px';rk.style.top=(455+Math.sin(t*2.4)*5)+'px';rk.style.transform=`rotate(-10deg) scale(${1+0.8*(1-back((t-13.6)/0.35))})`;
  // end (17.0 - 24.0): prompt card (save) + send + keyword + next + Cheek's rule
- show('pr',17.0,t,{x:500,y:1060,rot:-1.2,K:1});
- show('sh',17.6,t,{x:500,y:560,rot:1.5,from:1.4,K:1});
+ show('pr',17.0,t,{x:540,y:1040,rot:-1.2,K:1});
+ show('sh',17.6,t,{x:540,y:560,rot:1.5,from:1.4,K:1});
  show('kw',18.2,t,{x:330,y:780,rot:-2,from:1.4,K:1.2});
- show('nx',18.8,t,{x:500,y:1330,rot:1,from:1.4,K:1});
+ show('nx',18.8,t,{x:540,y:1235,rot:1,from:1.4,K:1});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;$('bot').style.opacity=1;
  const W=$('wipe');let wx=-700;[5.2,7.8,13.4,17.0].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
