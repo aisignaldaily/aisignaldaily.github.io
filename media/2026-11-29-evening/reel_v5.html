@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Evening Reel Nov 29, 2026: Builder lessons No. 2 (Paul Cheek quote + OUR real parallel-agent run for a bakery).
-Paper theme, code-animated, no AI visuals. window.seek(t) deterministic. 24.0 s. VOICED rebuild try 3 FINAL (surprise first, judge panel held, how-to chip) (Grady, atempo 1.12) Nov 29 8:40 PM; word-highlight captions burned by tools/captions.py at the bottom, so #cap is hidden.
+Paper theme, code-animated, no AI visuals. window.seek(t) deterministic. 25.0 s. VOICED rebuild try 3 FINAL (+ look-check reading-time fixes) (surprise first, judge panel held, how-to chip) (Grady, atempo 1.12) Nov 29 8:40 PM; word-highlight captions burned by tools/captions.py at the bottom, so #cap is hidden.
 Real run data: one Claude agent wrote 100 ideas (39.6 s); 10 Claude agents scored the top 10 in parallel (5.7-11.1 s each). -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
@@ -146,7 +146,7 @@ const TOP=[1,2,9,11,13,14,16,42,78,91], KILL=[14,91];
 const LANES=[[11,"Google photos",34,1,7.2],[2,"Bake-times board",33,1,6.2],[42,"Pastry vote",33,1,6.0],[14,"Dough Reels",29,0,5.8],[91,"Table QR code",28,0,6.0]];
 // captions: [start,end,text,chapter]  (silent Reel: >= 0.4 s/word + 1 s; hook/payoff >= 2.5 s)
 const CAP=[
- [0.0,5.2,"",0],[5.2,7.8,"",1],[7.8,10.3,"",2],[10.3,13.4,"",2],[13.4,17.0,"",3],[17.0,17.6,"",4],[17.6,24.0,"",4]];
+ [0.0,5.2,"",0],[5.2,7.8,"",1],[7.8,10.3,"",2],[10.3,13.4,"",2],[13.4,17.0,"",3],[17.0,17.6,"",4],[17.6,25.0,"",4]];
 const KICK=["01 / 05 · THE SURPRISE","02 / 05 · THE RUN","03 / 05 · THE TEST","03 / 05 · WHY REELS LOST","04 / 05 · THE WINNER","05 / 05 · THE LESSON","NEXT · BUILDER LESSONS No. 3"];
 // build tiles
 const tb=$('tiles');for(let i=0;i<100;i++){const d=document.createElement('div');d.className='t'+(TOP.includes(i+1)?' top':'');d.id='t'+(i+1);d.textContent=String(i+1).padStart(2,'0');tb.appendChild(d)}
@@ -177,7 +177,7 @@ window.seek=function(t){
  // ch0 (0 - 5.2): the surprise, complete on frame 1; at 3.6 the open loop (a free fix scored higher)
  $('leg').style.opacity=1-clamp((t-4.95)/0.25);
  if(t<5.2){show('sc1',-1,t,{x:500,y:1000,rot:-3,out:4.95,K:1.05});bars('sc1',-2,t);stamp('st1',-1,t,640,600,-10,4.95);
-  show('chip',-1,t,{x:300,y:590,rot:0,out:3.5,K:1});show('tease',3.6,t,{x:380,y:590,rot:-1.5,out:4.95,from:1.4,K:1});}
+  $('chip').style.opacity=0;show('tease',1.2,t,{x:380,y:590,rot:-1.5,out:4.95,from:1.4,K:1});}
  else {$('sc1').style.opacity=0;$('st1').style.opacity=0;$('chip').style.opacity=0;$('tease').style.opacity=0;}
  // ch1 (5.2 - 7.8): all 100 ideas at full strength at once
  const g1=clamp((t-5.2)/0.12)*(1-clamp((t-7.55)/0.25));
@@ -207,7 +207,7 @@ window.seek=function(t){
  show('sh',17.6,t,{x:500,y:540,rot:1.5,from:1.4,K:1});
  show('kw',18.2,t,{x:500,y:712,rot:-1,from:1.4,K:1});
  show('nx',18.8,t,{x:500,y:872,rot:1,from:1.4,K:1});
- show('cheek',20.3,t,{x:500,y:1385,rot:0.8,from:1.3,K:1});
+ show('cheek',19.8,t,{x:500,y:1385,rot:0.8,from:1.3,K:1});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;$('bot').style.opacity=1;
  const W=$('wipe');let wx=-700;[5.2,7.8,13.4,17.0].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
