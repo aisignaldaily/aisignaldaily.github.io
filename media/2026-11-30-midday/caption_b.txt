@@ -1,4 +1,4 @@
-Rereading 14 times lost to reading 3 times + a quiz. We asked Claude how to remember what you read, then fact-checked it 📚🤖
+We asked Claude how to remember what you read. 4 tips. 1 failed our fact-check 📚🤖
 Comment "AI" and we'll DM you the exact prompt + our free AI toolkit (follow first) 👇
 
 We asked AI No. 1. Our prompt in Claude: "What's the fastest way to remember what I read?" Claude gave 4 tips. We checked each one:
@@ -6,9 +6,9 @@ We asked AI No. 1. Our prompt in Claude: "What's the fastest way to remember wha
 ✅ "Review it after a day, a few days, a week": TRUE. A big 2013 review of 10 study techniques (Dunlosky et al.) rated spaced practice and practice testing "high utility".
 🟡 "Explain it in your own words": PARTLY TRUE. Rated "moderate utility" in the same review.
 ⚠️ "Write a one-line summary after each section": WEAK ALONE. Summarizing, highlighting and rereading were rated "low utility". Fix: write the summary from memory, book closed, so it becomes recall.
-Honest limit: the 61% vs 40% study tested students reading short science texts; your results will vary.
+Honest limit: the 61% vs 40% study tested college students on short prose passages; real life varies.
 
-📌 The 3-step rule: 1) close the book, 2) recall it from memory, 3) repeat a few days later.
+📌 The 3-step rule: 1) close the book, 2) recall it from memory, 3) repeat in 2-3 days (then again a week later).
 
 Source: Roediger & Karpicke, "Test-Enhanced Learning", Psychological Science (2006), via Washington University in St. Louis; Dunlosky et al., Psychological Science in the Public Interest (2013), via the Association for Psychological Science
 
@@ -17,7 +17,7 @@ Source: Roediger & Karpicke, "Test-Enhanced Learning", Psychological Science (20
 Follow: next Monday, Dec 7, at 12:30 PM CT, We asked AI No. 2: how to spot an AI photo. We ask AI, then fact-check every tip.
 
 Comment "AI" for the prompt + today's tools 👇
-What are you trying to learn right now? One word
+What are you learning right now?
 
 Voice: AI-generated · Visuals: made with code
 #StudyTips #FactCheck

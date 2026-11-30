@@ -96,7 +96,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="kick" id="kick"></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
-<div id="hk2">4 tips. <u>1 failed.</u></div>
+<div id="hk2">4 tips. <u id="hf" style="display:inline-block">1 failed.</u></div>
 <div class="card" id="trk"><div class="hd credit" style="font:26px InterB;letter-spacing:2px">CLAUDE’S REAL ANSWER · NOV 30, 2026</div>
  <div class="tr4"><span><b class="nb"></b>Recall</span><div class="vd0" id="e1"></div><div class="vd k" id="v1">TRUE</div></div>
  <div class="tr4"><span><b class="nb"></b>Space reviews</span><div class="vd0" id="e2"></div><div class="vd k" id="v2">TRUE</div></div>
@@ -138,6 +138,8 @@ window.seek=function(t){
  $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<Math.min(ci,5)?'on':'');
  // hook text: frame 1 to CH[1]
  const gh=1-clamp((t-(CH[1]-0.3))/0.3);$('hk2').style.opacity=gh;$('hk2').style.transform=`translateY(${Math.sin(t*2)*5}px) rotate(${-1+Math.sin(t*1.3)*0.6}deg)`;
+ const hf=$('hf');hf.style.opacity=t<0.6?0:1;hf.style.transform=`scale(${t<0.6?0:1+1.2*(1-back((t-0.6)/0.35))}) rotate(-3deg)`;
+ [1,2,3,4].forEach(k=>{const row=$('v'+k).parentNode;const f=Math.max(0,1-Math.abs(t-(2.1+k*0.18))/0.25);row.style.boxShadow=f>0?`inset 0 0 0 4px rgba(61,245,200,${f})`:'none'});
  // tracker: big at y 900 during hook, then moves up to y 600 and shrinks; leaves at save
  const mv=ease((t-(CH[1]-0.3))/0.5);
  const tk=$('trk');const w=tk.offsetWidth,h=tk.offsetHeight;const ty=900-(900-680)*mv;const sc=1-0.08*mv;
