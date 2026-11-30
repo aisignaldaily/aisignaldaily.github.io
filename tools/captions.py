@@ -27,9 +27,9 @@ for w in W:
 W = [w for w in M if w["s"] >= a.start]
 for fx in a.fix:
     sec, word = fx.split("=", 1)
-    for w in W:
-        if abs(w["s"] - float(sec) / a.speed) < 0.1:
-            w["w"] = word
+    best = min(W, key=lambda w: abs(w["s"] - float(sec) / a.speed))
+    if abs(best["s"] - float(sec) / a.speed) < 0.1:
+        best["w"] = word
 
 chunks, cur = [], []
 for w in W:

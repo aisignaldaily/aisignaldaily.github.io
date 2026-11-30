@@ -1,0 +1,23 @@
+Rereading 14 times lost to reading 3 times + a quiz. We asked Claude how to remember what you read, then fact-checked it 📚🤖
+Comment "AI" and we'll DM you the exact prompt + our free AI toolkit (follow first) 👇
+
+We asked AI No. 1. Our prompt in Claude: "What's the fastest way to remember what I read?" Claude gave 4 tips. We checked each one:
+✅ "Close the book and recall the main points from memory": TRUE. In Roediger & Karpicke's 2006 study, one week later the recall group remembered 61% of a text vs 40% for the reread-only group, even though the reread group had read it about 14 times (the recall group about 3).
+✅ "Review it after a day, a few days, a week": TRUE. A big 2013 review of 10 study techniques (Dunlosky et al.) rated spaced practice and practice testing "high utility".
+🟡 "Explain it in your own words": PARTLY TRUE. Rated "moderate utility" in the same review.
+⚠️ "Write a one-line summary after each section": WEAK ALONE. Summarizing, highlighting and rereading were rated "low utility". Fix: write the summary from memory, book closed, so it becomes recall.
+Honest limit: the 61% vs 40% study tested students reading short science texts; your results will vary.
+
+📌 The 3-step rule: 1) close the book, 2) recall it from memory, 3) repeat a few days later.
+
+Source: Roediger & Karpicke, "Test-Enhanced Learning", Psychological Science (2006), via Washington University in St. Louis; Dunlosky et al., Psychological Science in the Public Interest (2013), via the Association for Psychological Science
+
+📤 Send this to the friend studying for an exam (or the coworker learning a new skill).
+📌 Save the 3-step rule for your next book or course.
+Follow: next Monday, Dec 7, at 12:30 PM CT, We asked AI No. 2: how to spot an AI photo. We ask AI, then fact-check every tip.
+
+Comment "AI" for the prompt + today's tools 👇
+What are you trying to learn right now? One word
+
+Voice: AI-generated · Visuals: made with code
+#StudyTips #FactCheck
