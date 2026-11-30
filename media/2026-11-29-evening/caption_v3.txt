@@ -1,0 +1,21 @@
+AI told a bakery to skip Instagram Reels. Here's why 🥐🤖
+Follow + comment "AI" and we'll DM you our free AI toolkit, with all 8 ideas it kept and their 1-week tests inside 👇
+
+Builder lessons No. 2. MIT Sloan senior lecturer Paul Cheek writes that "the cycle time from idea to execution has collapsed." We tested that today, for one neighborhood bakery:
+1️⃣ Get many ideas fast: one Claude agent wrote 100 growth ideas in 39.6 seconds and picked the 10 cheapest to try.
+2️⃣ Judge them side by side: 10 Claude agents scored those 10 at the same time (cost, speed, who pays, risk). The whole run took about 51 seconds. 8 kept, 2 killed.
+3️⃣ Then ask real people: Cheek's own words, "While this isn't a substitute for talking to real customers, it's a powerful way to test assumptions fast."
+
+The surprise: the AI killed "Reels of dough shaping." Its reason: "views come from far away, not from local buyers." Top score: weekly fresh photos on your Google Business Profile (34/40).
+Try this prompt in any AI: "100 ideas for my [business]. Score the cheapest 10 on cost, speed, who pays, risk." Then run a 1-week real test on the winner. AI scores are opinions, not demand, and no idea here is promised to work.
+
+Source: Paul Cheek, "The 30-Minute Startup" (his article); MIT Sloan Ideas Made to Matter, Jul 29, 2026. Our run: Claude, Nov 29, 2026.
+🔗 Direct link to Paul Cheek's article in our Story tomorrow night.
+
+📤 Send this to your friend with a local shop.
+Follow + comment "AI" and we'll DM you the toolkit with all 8 KEEP ideas 👇
+
+Next Sunday 7:45 PM CT: Builder lessons No. 3. AI writes that bakery a week of posts, and we check every one.
+Visuals: made with code · Voice: AI-generated
+
+#smallbusiness #aiagents
