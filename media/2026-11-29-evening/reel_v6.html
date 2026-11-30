@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- Evening Reel Nov 29, 2026: Builder lessons No. 2 (Paul Cheek quote + OUR real parallel-agent run for a bakery).
+Paper theme, code-animated, no AI visuals. window.seek(t) deterministic. 23.0 s. ONE-READING-STREAM DEMO (v6, Nov 29 10 PM, not posted): same voice, on-screen words cut from 257 to the 3c budget. Was: 25.0 s. VOICED rebuild try 3 FINAL (+ look-check reading-time fixes) (surprise first, judge panel held, how-to chip) (Grady, atempo 1.12) Nov 29 8:40 PM; word-highlight captions burned by tools/captions.py at the bottom, so #cap is hidden.
+Real run data: one Claude agent wrote 100 ideas (39.6 s); 10 Claude agents scored the top 10 in parallel (5.7-11.1 s each). -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#F6F4EF;--ink:#101318;--mut:#7d848c;--card:#ffffff;--line:#e2ded4;--mint:#3DF5C8;--deep:#007A63;--red:#e0493d}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+.grid{position:absolute;inset:-60px;background-image:radial-gradient(#dcd7cb 2.2px,transparent 2.4px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;right:150px;top:250px;display:flex;justify-content:space-between;align-items:center}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:26px InterB;letter-spacing:1.5px}
+.brand{font:26px InterB;color:var(--ink);display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;border-radius:10px}
+.kick{position:absolute;left:70px;top:335px;font:26px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;right:240px;top:340px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d4c8;display:block}
+.dots i.on{background:var(--ink)}
+#cap{display:none;position:absolute;left:70px;right:150px;top:392px;font:70px/1.13 InterB;color:var(--ink);letter-spacing:-1.5px}
+#cap span{opacity:0;display:inline-block;transform:translateY(18px);margin-right:17px;position:relative}
+#cap span.hl{isolation:isolate}
+#cap span.hl::before{content:"";position:absolute;left:-10px;right:-10px;top:10px;bottom:4px;background:var(--mint);z-index:-1;transform-origin:left;transform:scaleX(var(--s,0));border-radius:8px}
+.card{position:absolute;z-index:2;background:var(--card);border-radius:30px;box-shadow:0 26px 50px rgba(40,34,20,.16),0 4px 10px rgba(40,34,20,.08);color:var(--ink);opacity:0}
+.lbl{font:24px InterB;color:var(--mut);letter-spacing:2px;display:block}
+/* ch1: 100-tile grid */
+#tiles{position:absolute;left:94px;top:560px;width:852px;height:690px}
+.t{position:absolute;width:78px;height:62px;border-radius:12px;background:#fff;box-shadow:0 3px 8px rgba(40,34,20,.12);font:23px InterB;color:#b3b8be;display:flex;align-items:center;justify-content:center}
+.t.top{color:var(--ink)}
+.t.kill{color:#fff}
+#badge{position:absolute;z-index:4;width:200px;height:200px;border-radius:50%;background:var(--ink);color:var(--mint);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+#badge b{font:86px/0.9 Anton}#badge span{font:22px InterB;color:#fff;letter-spacing:2px}
+#leg{position:absolute;left:70px;right:150px;top:400px;font:52px/1.15 InterB;color:var(--ink);opacity:0;letter-spacing:-1px}
+#leg em{font-style:normal;color:var(--red)}
+/* ch2 */
+#chat{width:820px;height:300px;overflow:hidden;padding:0}
+#chat .h{display:flex;justify-content:space-between;align-items:center;padding:22px 30px;border-bottom:2px solid var(--line)}
+#chat .h b{font:28px InterB}#chat .h i{font:30px Anton;font-style:normal;color:var(--deep)}
+#fw{position:absolute;left:30px;right:30px;top:80px;bottom:0;overflow:hidden}#feed{position:absolute;left:0;right:0;top:6px;font:26px/40px InterM;color:#3a4048}
+#feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#feed span{color:var(--mut);display:inline-block;width:62px}
+#lanes{width:820px;padding:28px 34px 24px}
+.ln{display:flex;align-items:center;gap:16px;height:62px;margin:4px 0}
+.ln .nm{width:380px;font:32px InterB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln .tr{flex:1;height:20px;border-radius:10px;background:#eeeae1;position:relative;overflow:hidden}
+.ln .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--ink)}
+.ln .st{width:150px;font:30px InterB;text-align:center;border-radius:8px;padding:3px 0;opacity:0;letter-spacing:1px}
+.st.k{background:var(--mint);color:var(--ink)}.st.x{background:var(--red);color:#fff}
+#clock{width:250px;padding:20px 24px;text-align:center;background:var(--ink);color:#fff}
+#clock b{font:96px/1 Anton;color:var(--mint);display:block}#clock span{font:28px InterB;letter-spacing:2px;color:#c9d2db}
+/* score cards */
+.sc{width:800px;padding:34px 40px 30px}
+.sc .ti{font:44px/1.15 InterB;margin:10px 0 18px}
+.row{display:flex;align-items:center;gap:18px;margin:10px 0}
+.row .k{width:220px;font:26px InterB;color:var(--mut);letter-spacing:1px}
+.row .br{flex:1;height:22px;border-radius:11px;background:#eeeae1;position:relative;overflow:hidden}
+.row .br b{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--ink)}
+.row .v{width:46px;font:40px Anton;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:2px solid var(--line);padding-top:14px}
+.tot span{font:30px InterB;color:var(--mut);letter-spacing:1px}.tot b{font:76px/1 Anton}
+.why{font:32px/1.3 InterM;color:#3a4048;margin-top:12px}
+.stamp{position:absolute;z-index:4;font:118px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(246,244,239,.85)}
+.stamp.x{color:var(--red);border-color:var(--red)}.stamp.k{color:var(--deep);border-color:var(--deep);background:rgba(61,245,200,.25)}
+#mini{width:760px;padding:22px 30px;background:#fff}
+#mini .ti{font:36px/1.25 InterB;margin-top:6px}#mini .x{display:inline-block;margin-top:10px;background:var(--red);color:#fff;font:24px InterB;padding:4px 14px;border-radius:8px}
+#rank{position:absolute;z-index:4;width:170px;height:170px;border-radius:50%;background:var(--mint);color:var(--ink);font:96px/170px Anton;text-align:center;opacity:0;box-shadow:0 18px 36px rgba(0,122,99,.3)}
+#note{width:500px;padding:22px 30px;background:var(--ink);color:#fff}
+#note .lbl{color:var(--mint)}#note div{font:34px/1.3 InterB;margin-top:8px}
+/* quote */
+#q{width:880px;padding:46px 50px}
+#q .mk{font:150px/1 Anton;color:var(--deep);height:90px;margin-top:6px}
+#q .tx{font:64px/1.2 InterB;margin-top:16px;letter-spacing:-.5px}
+#q .tx u{text-decoration:none;background:linear-gradient(transparent 58%,var(--mint) 58%)}
+#q .by{margin-top:26px;font:28px/1.35 InterB}#q .by span{display:block;font:24px InterM;color:var(--mut)}
+#pr{width:880px;padding:40px 46px;border:4px solid var(--ink)}#pr .ptx{font:48px/1.25 InterB;margin-top:14px}#pr u{text-decoration:none;background:var(--mint);border-radius:6px;padding:0 6px}
+#keeps{width:820px;padding:22px 30px}#keeps .kr{display:flex;gap:12px;margin-top:12px}#keeps i{font:26px InterB;font-style:normal;background:var(--mint);border-radius:10px;width:80px;height:56px;display:flex;align-items:center;justify-content:center}
+#ask{background:var(--ink);color:#fff;font:34px InterB;padding:18px 30px;border-radius:50px;white-space:nowrap}
+.stp{background:#fff;font:32px InterB;padding:18px 24px;border-radius:22px;white-space:nowrap}.stp b{color:var(--deep);margin-right:12px;font-family:Anton;font-weight:normal}
+#lim{background:var(--ink);color:#fff;font:34px InterB;padding:22px 34px;border-radius:60px;white-space:nowrap}
+.share{width:880px;padding:36px 46px}.share .who{font:46px/1.2 InterB;margin-top:10px}
+.nxt{width:880px;padding:36px 46px;background:var(--ink);color:#fff}.nxt .lbl{color:var(--mint)}.nxt .who{font:40px/1.25 InterB;margin-top:10px}
+.kw{background:var(--mint);color:var(--ink);font:36px InterB;padding:22px 34px;border-radius:60px;white-space:nowrap}
+#lab{position:absolute;z-index:1;left:70px;top:1880px;font:22px InterB;color:var(--mut)}
+/* pixel robot mascot */
+#bot{position:absolute;z-index:6;left:880px;top:330px;width:8px;height:8px;opacity:1}
+.wipe{position:absolute;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div class="grid" id="grid"></div>
+<div class="hdr"><span class="ser">BUILDER LESSONS · No. 2</span><span class="brand"><img src="../../tools/logo.png" style="width:64px;height:64px"></span></div>
+<div class="kick" id="kick"></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="cap"></div>
+
+<div id="tiles"></div>
+
+
+
+
+<div class="card" id="lanes"><div id="lanebox"><div class="ln"><span class="nm">Google</span><span class="tr"><b id="lb0"></b></span><span class="st k" id="ls0">34</span></div><div class="ln"><span class="nm"></span><span class="tr"><b id="lb1"></b></span><span class="st k" id="ls1">33</span></div><div class="ln"><span class="nm"></span><span class="tr"><b id="lb2"></b></span><span class="st k" id="ls2">33</span></div><div class="ln"><span class="nm">Reels</span><span class="tr"><b id="lb3"></b></span><span class="st x" id="ls3">29</span></div><div class="ln"><span class="nm"></span><span class="tr"><b id="lb4"></b></span><span class="st x" id="ls4">28</span></div></div></div>
+
+
+<div class="card sc" id="sc1"><div class="ti" style="font-size:64px">Dough Reels</div>
+ <div class="row"><span class="br" style="height:34px"><b data-v="4" style="background:var(--red)"></b></span><span class="v" style="color:var(--red);font-size:72px;width:auto">29/40</span></div></div>
+<div class="stamp x" id="st1" style="font-size:100px">KILL</div>
+
+<div class="card sc" id="sc2"><div class="ti" style="font-size:64px">Google photos</div>
+ <div class="row"><span class="br" style="height:34px"><b data-v="8.5"></b></span><span class="v" style="color:var(--deep);font-size:72px;width:auto">34/40</span></div></div>
+
+<div id="rank">#1</div>
+
+
+<div class="card" id="pr"><div class="ptx">“100 ideas for my <u>[business]</u>…”</div></div>
+
+<div class="card share" id="sh"><div class="who">Send to shop owners</div></div>
+<div class="card nxt" id="nx"><div class="who" style="font-size:48px">No. 3 Sunday</div></div>
+<div class="card kw" id="kw" style="background:var(--mint)">Comment AI</div>
+<div id="lab" class="credit">Our real run in Claude, Nov 29, 2026 · Visuals: made with code</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const TOP=[1,2,9,11,13,14,16,42,78,91], KILL=[14,91];
+// real per-agent results (idea no., short name, total, verdict, real seconds)
+const LANES=[[11,"Google photos",34,1,7.2],[2,"Bake-times board",33,1,6.2],[42,"Pastry vote",33,1,6.0],[14,"Dough Reels",29,0,5.8],[91,"Table QR code",28,0,6.0]];
+// captions: [start,end,text,chapter]  (silent Reel: >= 0.4 s/word + 1 s; hook/payoff >= 2.5 s)
+const CAP=[
+ [0.0,5.2,"",0],[5.2,7.8,"",1],[7.8,10.3,"",2],[10.3,13.4,"",2],[13.4,17.0,"",3],[17.0,17.6,"",4],[17.6,23.0,"",4]];
+const KICK=["","","","","","",""];
+// build tiles
+const tb=$('tiles');for(let i=0;i<100;i++){const d=document.createElement('div');d.className='t'+(TOP.includes(i+1)?' top':'');d.id='t'+(i+1);d.textContent=String(i+1).padStart(2,'0');tb.appendChild(d)}
+// feed
+
+// lanes
+
+// pixel robot via box-shadow
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #101318`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',');$('bot').style.background='transparent'})();
+let built=-1;
+function buildCap(i){const c=$('cap');c.innerHTML='';CAP[i][2].split(' ').forEach(w=>{const s=document.createElement('span');const acc=w.startsWith('*');s.textContent=w.replace(/\*/g,'');if(acc)s.className='hl';c.appendChild(s)});built=i}
+function show(el,t0,t,{x=520,y=1000,rot=0,from=1.25,dur=.45,out=null,K=1.1}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*6, wob=Math.sin(t*1.6+t0*3)*0.6;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s*K}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+function bars(card,t0,t){[...$(card).querySelectorAll('.br b')].forEach((b,k)=>{b.style.width=(b.dataset.v*10*ease((t-t0-k*0.12)/0.5))+'%'})}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${(t*8)%44}px,${(t*-5)%44}px)`;
+ const ci=CAP.findIndex(c=>t>=c[0]&&t<c[1]);const i=ci<0?CAP.length-1:ci;
+ if(built!==i)buildCap(i);
+ $('kick').textContent=KICK[i];[...$('dots').children].forEach((dd,k)=>dd.className=k<=CAP[i][3]?'on':'');
+ const spans=[...$('cap').children],t0=CAP[i][0]+0.06;
+ spans.forEach((s,k)=>{const a=i==0?1:clamp((t-t0-k*0.07)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=i==0?1:ease((t-t0-k*0.07-0.1)/0.25);s.style.setProperty('--s',hs)});
+ // ch0 (0 - 5.2): the surprise, complete on frame 1; at 3.6 the open loop (a free fix scored higher)
+ if(t<5.2){show('sc1',-1,t,{x:520,y:950,rot:-3,out:4.95,K:1.15});bars('sc1',-2,t);stamp('st1',0.5,t,600,1080,-10,4.95);
+}
+ else {$('sc1').style.opacity=0;$('st1').style.opacity=0;}
+ // ch1 (5.2 - 7.8): all 100 ideas at full strength at once
+ const g1=clamp((t-5.2)/0.12)*(1-clamp((t-7.55)/0.25));
+ const q=ease((t-5.2)/2.4);$('tiles').style.transform=`scale(${1+0.05*q}) rotate(${-1.5*q}deg)`;$('tiles').style.transformOrigin='20% 30%';
+ for(let n=1;n<=100;n++){const e=$('t'+n);const r=Math.floor((n-1)/10),c=(n-1)%10;
+  const isTop=TOP.includes(n)&&t>5.9,isK=KILL.includes(n)&&t>6.4;
+  const ti=TOP.indexOf(n);const pulse=isTop?Math.max(0,Math.sin((t-5.9-ti*0.12)*3.2)):0;
+  e.style.background=isK?'#e0493d':(isTop?'#3DF5C8':'#fff');e.style.color=isK?'#fff':(isTop?'#101318':'#9aa0a6');
+  e.textContent=isK?'✕':String(n).padStart(2,'0');
+  const wig=Math.sin(t*3+n)*1.5;const pop=clamp((t-5.2-(r+c)*0.012)/0.12);
+  e.style.left=(c*86)+'px';e.style.top=(r*70+90-8*pulse+wig)+'px';e.style.opacity=g1*pop;
+  e.style.transform=`scale(${(isK?1.12+0.08*Math.sin(t*8):1)*(1+0.1*pulse)*(0.7+0.3*back(pop))}) rotate(${Math.sin(n*7.1)*3}deg)`;}
+ // ch2 (7.8 - 13.4): judge panel; #14 row lights at 10.3; reason card from 9.0
+ show('lanes',7.85,t,{x:525,y:950,rot:1.2,out:13.15,K:1.2});
+ LANES.forEach((l,k)=>{const st=8.0+k*0.1,du=l[4]*0.15;const p=clamp((t-st)/du);$('lb'+k).style.width=(p*100)+'%';$('lb'+k).style.background=p>=1?(l[3]?'#007A63':'#e0493d'):'#101318';const s=$('ls'+k);const a=clamp((t-st-du)/0.12);s.style.opacity=a;s.style.transform=`scale(${1+0.6*(1-back((t-st-du)/0.3))})`;
+  const row=s.parentNode;const hi=(l[0]==14&&t>10.3)?ease((t-10.3)/0.3):0;row.style.background=`rgba(224,73,61,${0.16*hi})`;row.style.borderRadius='12px';row.style.transform=`scale(${1+0.04*hi})`;row.style.opacity=(t>10.3&&l[0]!=14)?1-0.5*ease((t-10.3)/0.3):1});
+ // ch4 (13.4 - 17.0): winner + how
+ show('sc2',13.45,t,{x:520,y:950,rot:2.5,out:16.75,K:1.15});bars('sc2',13.6,t);
+ const rk=$('rank');const kr=clamp((t-13.6)/0.12)*(1-clamp((t-16.75)/0.3));rk.style.opacity=t<13.6?0:kr;rk.style.left='70px';rk.style.top=(455+Math.sin(t*2.4)*5)+'px';rk.style.transform=`rotate(-10deg) scale(${1+0.8*(1-back((t-13.6)/0.35))})`;
+ // end (17.0 - 24.0): prompt card (save) + send + keyword + next + Cheek's rule
+ show('pr',17.0,t,{x:500,y:1060,rot:-1.2,K:1});
+ show('sh',17.6,t,{x:500,y:560,rot:1.5,from:1.4,K:1});
+ show('kw',18.2,t,{x:330,y:780,rot:-2,from:1.4,K:1.2});
+ show('nx',18.8,t,{x:500,y:1330,rot:1,from:1.4,K:1});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;$('bot').style.opacity=1;
+ const W=$('wipe');let wx=-700;[5.2,7.8,13.4,17.0].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
