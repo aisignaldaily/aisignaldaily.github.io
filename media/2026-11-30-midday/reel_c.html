@@ -142,7 +142,7 @@ window.seek=function(t){
  const mv=ease((t-(CH[1]-0.3))/0.5);
  const tk=$('trk');const w=tk.offsetWidth,h=tk.offsetHeight;const ty=900-(900-680)*mv;const sc=1-0.08*mv;
  const out=clamp((t-(CH[5]-0.3))/0.3);
- tk.style.opacity=1-out;tk.style.left=(510-w/2)+'px';tk.style.top=(ty-h/2+Math.sin(t*2.1)*6)+'px';tk.style.transform=`scale(${sc}) rotate(${-1+Math.sin(t*1.5)*0.6}deg)`;
+ tk.style.opacity=1-out;tk.style.left=(495-w/2)+'px';tk.style.top=(ty-h/2+Math.sin(t*2.1)*6)+'px';tk.style.transform=`scale(${sc}) rotate(${-1+Math.sin(t*1.5)*0.6}deg)`;
  // rows highlight + verdicts
  [1,2,3,4].forEach(k=>{const row=$('v'+k).parentNode;const on=ci==k;row.style.background=on?'rgba(61,245,200,.10)':'transparent';row.style.borderRadius='14px';
   const v=T.v[k-1];const e=$('v'+k);const a=t>=v?1:0;e.style.opacity=a;$('e'+k).style.display=t>=v?'none':'block';
