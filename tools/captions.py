@@ -42,7 +42,7 @@ for ci, c in enumerate(chunks):
         last = i + 1 == len(c)
         nxt = c[i+1]["s"] if not last else (chunks[ci+1][0]["s"] if ci + 1 < len(chunks) else w["e"] + 0.3)
         en = min(nxt, w["e"] + 0.5) if last else nxt
-        txt = " ".join((f"{{\\c{MINT}}}{x['w'].upper()}{{\\c&HFFFFFF&}}" if j == i else x["w"].upper()) for j, x in enumerate(c))
+        txt = "\\h".join((f"{{\\c{MINT}}}{x['w'].upper()}{{\\c&HFFFFFF&}}" if j == i else x["w"].upper()) for j, x in enumerate(c))
         ev.append(f"Dialogue: 0,{t(w['s'])},{t(en)},C,,0,0,0,,{txt}")
 open("/tmp/cap.ass", "w").write(hdr + "\n".join(ev))
 r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a.video, "-vf", "ass=/tmp/cap.ass:fontsdir=/usr/share/fonts",
