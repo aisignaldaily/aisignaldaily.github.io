@@ -80,7 +80,6 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 
 <div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="bub">Spot an AI song?</div></div><div class="credit" style="margin-top:18px">We asked Claude · Nov 30, 2026</div></div>
 
-<div id="ck"><div class="ci" id="c1"><i id="d1"></i>Weird vocals</div><div class="ci" id="c2"><i id="d2"></i>AI labels</div><div class="ci" id="c3"><i id="d3"></i>Artist history</div></div>
 
 <div class="card" id="wv"><div id="wvb"></div></div>
 <div class="stamp x" id="s1">OVERSTATED</div>
@@ -90,33 +89,26 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="card song" id="r2"><div class="al" style="background:linear-gradient(135deg,#ffc542,#c2456b)"></div><div class="l1"></div><div class="l2"></div><div class="tg" style="border:4px dashed #4a5a6c;color:var(--mut)">?</div></div>
 <div class="stamp a" id="s2">PARTLY TRUE</div>
 
-<div class="card" id="tl"><div class="ax"></div><div class="past"></div><div id="sbs"></div></div>
-<div id="mag"></div>
-<div class="stamp a" id="s3">A CLUE</div>
 
-<div class="card" id="ear"><div id="earw"></div><div id="strike"></div></div>
-<div class="stamp k" id="s4">TRUE</div>
 
-<div class="card" id="sv"><div class="lb2">THE 2-STEP CHECK</div><div class="sr"><b>01</b>Label</div><div class="sr"><b>02</b>Artist history</div></div>
-<div class="card nxt" id="nx"><div class="lb">MON DEC 7 · 12:30 CT</div><div class="who">Multitasking, fact-checked</div></div>
+<div class="card" id="sv"><div class="lb2">3-STEP CHECK</div><div class="sr"><b>01</b>Credits</div><div class="sr"><b>02</b>Artist history</div><div class="sr"><b>03</b>Name + “AI”</div></div>
+<div class="card nxt" id="nx"><div class="lb">NEXT · MON DEC 7</div><div class="who">AI photos, checked</div></div>
 <div id="lab" class="credit">Claude’s real answer, fact-checked by us · Visuals: made with code · Voice: AI-generated</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
 </div>
 <script>
+const T={CH:[0,2.7,5.5,11.1,16.0,23.4],END:26.0,over:6.36,blind:7.66,partly:12.34,spot:13.4,steps:[17.82,19.34,20.98]};
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const CH=[0,3.0,5.9,13.3,19.1,22.44,27.5], END=31.0;
-const KICK=["THE TEST","WE ASKED","TIP 1","TIP 2","TIP 3","THE BOTTOM LINE","NEXT EPISODE"];
+const CH=T.CH, END=T.END;
+const KICK=["THE TEST","WE ASKED","TIP 1","TIP 2","OUR CHECK","NEXT EPISODE"];
 // waveforms
 document.querySelectorAll('.trk .wv').forEach(w=>{for(let i=0;i<14;i++){const b=document.createElement('b');w.appendChild(b)}});
 for(let i=0;i<48;i++){const b=document.createElement('b');$('wvb').appendChild(b)}
-for(let i=0;i<40;i++){const b=document.createElement('b');$('earw').appendChild(b)}
-// release flood blocks on timeline
-for(let i=0;i<24;i++){const d=document.createElement('div');d.className='sb';d.id='sb'+i;$('sbs').appendChild(d)}
-[0,1,2,3,4,5,6].forEach(k=>{const d=document.createElement('div');d.className='tk';d.style.left=(50+k*122)+'px';$('tl').appendChild(d)});
+
 // pixel robot
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 function show(el,t0,t,{x=510,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
@@ -132,42 +124,30 @@ window.seek=function(t){
  let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
  $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=Math.min(ci,4)?'on':'');
  // C0 hook (0-3.19)
- const g0=1-clamp((t-2.78)/0.3);
+ const g0=1-clamp((t-(T.CH[1]-0.25))/0.3);
  const n=97;
  $('big').textContent=n+'%';$('big').style.opacity=g0;$('big').style.transform=`scale(${1+0.03*Math.sin(t*3)}) rotate(${-2+Math.sin(t*1.3)}deg)`;
  $('hk').style.opacity=g0;$('hku').style.setProperty('--s',1);$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px)`;
- [['tr1',230,-8],['tr2',510,3],['tr3',790,9]].forEach(([id,x,r],k)=>{show(id,-0.3,t,{x,y:1160,rot:r,from:1,out:2.78});
+ [['tr1',230,-8],['tr2',510,3],['tr3',790,9]].forEach(([id,x,r],k)=>{show(id,-0.3,t,{x,y:1160,rot:r,from:1,out:T.CH[1]-0.25});
   [...$(id).querySelectorAll('.wv b')].forEach((b,i)=>{b.style.height=(18+50*Math.abs(Math.sin(t*(5+k)+i*0.9+k)))+'px'});
   $(id).querySelector('.q').style.transform=`scale(${1+0.12*Math.max(0,Math.sin(t*4-k*1.3))})`});
- // C1 we asked (3.19-6.69)
- show('chat',3.08,t,{y:900,rot:-1.5,out:5.7});
+ // C1 we asked
+ show('chat',T.CH[1]+0.08,t,{y:900,rot:-1.5,out:T.CH[2]-0.2});
  $('ico').style.transform=`rotate(${Math.sin(t*3)*6}deg)`;
- const ckOn=t>=4.5;$('ck').style.opacity=ckOn?clamp((t-4.5)/0.25):0;$('ck').style.transform=`translateY(${(1-ease((t-4.5)/0.4))*40}px)`;
- [['c1','d1',5.9,13.3,'#ff5a4f',7.74],['c2','d2',13.3,19.1,'#ffc542',15.22],['c3','d3',19.1,22.44,'#ffc542',20.96]].forEach(([c,d,a,b,col,v])=>{
-  const on=t>=a&&t<b;$(c).className='ci'+(on?' on':'');$(c).style.transform=`scale(${on?1.06+0.02*Math.sin(t*4):1})`;
-  $(d).style.background=t>=v?col:(on?'#0c1016':'#2a3441');$(d).style.transform=`scale(${t>=v?1+0.8*(1-back((t-v)/0.3)):1})`});
- // in the bottom line the save steps glow: label then artist
- if(t>=26.04){$('c2').className='ci on';$('c3').className='ci on';$('c1').style.opacity=0.45}else{$('c1').style.opacity=1}
- // C2 tip 1 (6.69-14.80): weird vocals -> OVERSTATED -> 97% of 9,000
- show('wv',6.0,t,{y:860,rot:1.5,out:13.05});
- [...$('wvb').children].forEach((b,i)=>{const glitch=(i%11==3||i%13==7)&&t>6.86;b.style.height=(30+200*Math.abs(Math.sin(t*4.2+i*0.55))*(0.5+0.5*Math.sin(i*0.3)))+'px';b.style.background=glitch?(t>=7.74?'#4a5a6c':'#ff5a4f'):'#f3f5f7';b.style.transform=glitch&&t<7.74?`translateY(${Math.sin(t*20+i)*10}px)`:'none'});
- stamp('s1',7.74,t,510,620,-7,13.05);
- show('stat',8.8,t,{y:1215,rot:-1.2,from:1.4,out:13.05});
- // C3 tip 2 (14.80-20.69)
- show('r1',13.4,t,{y:800,rot:-1.5,out:18.85});show('r2',13.7,t,{y:1010,rot:1.5,out:18.85});$('r2').querySelector('.tg').style.transform=`scale(${t>16.38?1+0.15*Math.max(0,Math.sin((t-16.38)*5)):1})`;
- stamp('s2',15.22,t,520,1130,-6,18.85);
- // C4 tip 3 (20.69-24.83): empty past, then a flood of releases
- show('tl',19.2,t,{y:900,rot:-1,out:22.2});
- for(let i=0;i<24;i++){const e=$('sb'+i);const ti=19.5+i*0.05;const col=i%8,row=Math.floor(i/8);e.style.left=(540+col*36)+'px';e.style.top=(150-row*36+Math.sin(t*3+i)*3)+'px';e.style.opacity=clamp((t-ti)/0.1);e.style.transform=`scale(${back((t-ti)/0.25)}) rotate(${Math.sin(i*5)*8}deg)`}
- const mg=$('mag');const mo=clamp((t-19.4)/0.2)*(1-clamp((t-22.2)/0.3));mg.style.opacity=t<19.4?0:mo;mg.style.left=(190+330*ease((t-19.5)/1.6)+Math.sin(t*2)*10)+'px';mg.style.top=(710+Math.sin(t*2.5)*12)+'px';
- stamp('s3',20.96,t,510,1130,-6,22.2);
- // C5 bottom line (24.83-28.95)
- show('ear',22.55,t,{y:800,rot:-1.5,out:24.4});[...$('earw').children].forEach((b,i)=>{b.style.height=(20+150*Math.abs(Math.sin(t*4+i*0.7)))+'px'});$('strike').style.transform=`rotate(-8deg) scaleX(${ease((t-23.26)/0.35)})`;
- stamp('s4',23.5,t,510,960,-6,24.4);
- // end (28.95-32.4)
- show('sv',24.56,t,{y:820,rot:-1.2,from:1.3});[...$('sv').querySelectorAll('.sr')].forEach((r,k)=>{const v=[26.04,26.62][k];r.style.color=t>=v?'#3DF5C8':'#f3f5f7';r.style.transform=`scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
- show('nx',27.5,t,{y:1170,rot:1.2,from:1.4});
- $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=27.5?1.4:1})`;
+ // C2 tip 1
+ show('wv',T.CH[2]+0.1,t,{y:800,rot:1.5,out:T.CH[3]-0.25});
+ [...$('wvb').children].forEach((b,i)=>{const glitch=(i%11==3||i%13==7)&&t>T.CH[2]+0.5;b.style.height=(30+200*Math.abs(Math.sin(t*4.2+i*0.55))*(0.5+0.5*Math.sin(i*0.3)))+'px';b.style.background=glitch?(t>=T.over?'#4a5a6c':'#ff5a4f'):'#f3f5f7';b.style.transform=glitch&&t<T.over?`translateY(${Math.sin(t*20+i)*10}px)`:'none'});
+ stamp('s1',T.over,t,510,560,-7,T.CH[3]-0.25);
+ show('stat',T.blind,t,{y:1180,rot:-1.2,from:1.4,out:T.CH[3]-0.25});
+ // C3 tip 2
+ show('r1',T.CH[3]+0.1,t,{y:780,rot:-1.5,out:T.CH[4]-0.25});show('r2',T.CH[3]+0.4,t,{y:990,rot:1.5,out:T.CH[4]-0.25});$('r2').querySelector('.tg').style.transform=`scale(${t>T.spot?1+0.15*Math.max(0,Math.sin((t-T.spot)*5)):1})`;
+ stamp('s2',T.partly,t,520,1110,-6,T.CH[4]-0.25);
+ // C4 our 3-step check (save)
+ show('sv',T.CH[4]+0.08,t,{y:860,rot:-1.2,from:1.3});
+ [...$('sv').querySelectorAll('.sr')].forEach((r,k)=>{const v=T.steps[k];r.style.opacity=t>=v?1:0.25;r.style.color=t>=v?'#3DF5C8':'#f3f5f7';r.style.transform=`translateX(${t>=v?0:-20}px) scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
+ // end
+ show('nx',T.CH[5],t,{y:1210,rot:1.2,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=T.CH[5]?1.4:1})`;
  const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
