@@ -1,0 +1,27 @@
+Stop pricing jobs on a notepad. Claude can now build you a real quote app for your Mac or Windows computer 🧮
+Follow + comment "AI" and we'll DM you the full prompt + our free AI toolkit 👇
+📤 Send this to the cleaner, lawn guy or handyman still pricing jobs on a notepad
+
+New since Nov 24: Claude can turn an artifact (a mini app it builds in the chat) into a real Mac or Windows app with its own icon and window. Make an app No. 1:
+
+1️⃣ Describe it. Copy this and swap in your prices:
+"Build a quote calculator for my cleaning business. Prices: $50 base, $30 per bedroom, $20 per bathroom, deep clean +40%, inside fridge +$25, inside oven +$30. Show the total and a button to copy the quote text for the client."
+Lawn care? Swap in $ per sq ft + edging. Handyman? $ per hour + materials.
+2️⃣ Test it in the chat. Fix it in plain words ("Add a 10% repeat-client discount").
+3️⃣ Install it. Update the Claude desktop app, open the artifact, then Share menu → "Install as app". It updates itself when you edit the artifact.
+
+⚠️ Watch out: it's a beta, rolling out on all plans, so the button may not show for you yet. You need to be online and signed in to Claude to open the app. Keep the "Default" permission; give full computer access only to apps you trust (Anthropic doesn't review apps). When the app asks Claude something, it counts toward your plan's usage. Claude Docs, Slides and Sheets can't be installed.
+
+Prices in the example are made up: use your own. Steps are from Anthropic's official guide; the example calculator was built with Claude.
+
+Source: Anthropic, "Turn artifacts into Mac and Windows apps" (Nov 24, 2026)
+
+📌 Save this for when you set your prices
+
+Next Mon, Dec 7, 5:45 PM CT: Make an app No. 2, a "ship today" order tracker.
+
+Comment "AI" and we'll DM you today's tools + our free AI toolkit 👇
+Would you use an app like this? Yes or no
+
+Visuals: Made with AI (example app built with Claude)
+#claudeai #smallbusinesstips #aitools
