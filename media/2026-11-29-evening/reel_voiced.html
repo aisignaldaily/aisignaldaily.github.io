@@ -179,10 +179,10 @@ window.seek=function(t){
  const g1=1-clamp((t-3.55)/0.3);
  $('leg').style.opacity=g1;
  const q=ease(t/3.6);$('tiles').style.transform=`scale(${1+0.04*q}) rotate(${-1.5*q}deg)`;$('tiles').style.transformOrigin='20% 30%';
- const shown=Math.min(100,Math.floor(t/1.6*100)+1);
+ const shown=Math.min(100,Math.floor(t/1.1*100)+1);
  for(let n=1;n<=100;n++){const e=$('t'+n);const r=Math.floor((n-1)/10),c=(n-1)%10;
-  const isTop=TOP.includes(n)&&t>1.7,isK=KILL.includes(n)&&t>2.4;
-  const ti=TOP.indexOf(n);const pulse=isTop?Math.max(0,Math.sin((t-1.7-ti*0.12)*3.2)):0;
+  const isTop=TOP.includes(n)&&t>1.15,isK=KILL.includes(n)&&t>1.9;
+  const ti=TOP.indexOf(n);const pulse=isTop?Math.max(0,Math.sin((t-1.15-ti*0.12)*3.2)):0;
   e.style.background=isK?'#e0493d':(isTop?'#3DF5C8':'#fff');e.style.color=isK?'#fff':(isTop?'#101318':'#c4c8cc');
   e.textContent=isK?'✕':String(n).padStart(2,'0');
   const wig=Math.sin(t*3+n)*1.5;const pop=n<=shown?1:0;
