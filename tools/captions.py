@@ -10,6 +10,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("voice"); ap.add_argument("video"); ap.add_argument("out")
 ap.add_argument("--speed", type=float, default=1.0, help="if the voice in the video was sped up (atempo), pass the factor")
 ap.add_argument("--start", type=float, default=0.0, help="skip voice words before this second (e.g. when a frame-1 hook card already shows the same words)")
+ap.add_argument("--fix", action="append", default=[], help="correct a misheard word: SECONDS=WORD (word starting within 0.1 s of SECONDS)")
 ap.add_argument("--margin", type=int, default=460, help="px from bottom to the bottom of the text; keep clear of the caption/audio band (VISUAL FLOW v1)")
 a = ap.parse_args()
 
@@ -19,11 +20,16 @@ W = [{"w": w.word.strip(), "s": float(w.start) / a.speed, "e": float(w.end) / a.
 # merge split tokens like "97" + "%" or "9" + ",000" (Nov 30 fix: whisper splits numbers)
 M = []
 for w in W:
-    if M and (re.match(r"^[%,.']", w["w"]) and not re.match(r"^\.\.", w["w"])):
+    if M and (re.match(r"^[%,.'-]", w["w"]) and not re.match(r"^\.\.", w["w"])):
         M[-1]["w"] += w["w"]; M[-1]["e"] = w["e"]
     else:
         M.append(w)
 W = [w for w in M if w["s"] >= a.start]
+for fx in a.fix:
+    sec, word = fx.split("=", 1)
+    for w in W:
+        if abs(w["s"] - float(sec) / a.speed) < 0.1:
+            w["w"] = word
 
 chunks, cur = [], []
 for w in W:
