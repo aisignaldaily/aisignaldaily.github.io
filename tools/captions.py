@@ -9,6 +9,7 @@ import argparse, json, re, subprocess, sys
 ap = argparse.ArgumentParser()
 ap.add_argument("voice"); ap.add_argument("video"); ap.add_argument("out")
 ap.add_argument("--speed", type=float, default=1.0, help="if the voice in the video was sped up (atempo), pass the factor")
+ap.add_argument("--start", type=float, default=0.0, help="skip voice words before this second (e.g. when a frame-1 hook card already shows the same words)")
 ap.add_argument("--margin", type=int, default=460, help="px from bottom to the bottom of the text; keep clear of the caption/audio band (VISUAL FLOW v1)")
 a = ap.parse_args()
 
@@ -22,7 +23,7 @@ for w in W:
         M[-1]["w"] += w["w"]; M[-1]["e"] = w["e"]
     else:
         M.append(w)
-W = M
+W = [w for w in M if w["s"] >= a.start]
 
 chunks, cur = [], []
 for w in W:
