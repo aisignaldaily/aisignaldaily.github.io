@@ -176,8 +176,8 @@ window.seek=function(t){
  spans.forEach((s,k)=>{const a=i==0?1:clamp((t-t0-k*0.07)/0.14);s.style.opacity=a;s.style.transform=`translateY(${18*(1-ease(a))}px)`;const hs=i==0?1:ease((t-t0-k*0.07-0.1)/0.25);s.style.setProperty('--s',hs)});
  // ch0 (0 - 3.35): the surprise, complete on frame 1
  $('leg').style.opacity=1-clamp((t-3.1)/0.25);
- if(t<3.35){show('sc1',-1,t,{x:500,y:1000,rot:-3,out:3.1,K:1.05});bars('sc1',-2,t);stamp('st1',-1,t,610,700,-10,3.1);
-  show('chip',-1,t,{x:500,y:640,rot:0,out:3.1,K:1});}
+ if(t<3.35){show('sc1',-1,t,{x:500,y:1000,rot:-3,out:3.1,K:1.05});bars('sc1',-2,t);stamp('st1',-1,t,640,600,-10,3.1);
+  show('chip',-1,t,{x:500,y:1320,rot:0,out:3.1,K:1});}
  else {$('sc1').style.opacity=0;$('st1').style.opacity=0;$('chip').style.opacity=0;}
  // ch1 (3.35 - 5.6): 100-idea grid fills
  const g1=clamp((t-3.35)/0.15)*(1-clamp((t-5.35)/0.25));
@@ -198,11 +198,11 @@ window.seek=function(t){
   const row=s.parentNode;const hi=(l[0]==14&&t>8.95)?ease((t-8.95)/0.3):0;row.style.background=`rgba(224,73,61,${0.16*hi})`;row.style.borderRadius='12px';row.style.transform=`scale(${1+0.04*hi})`;row.style.opacity=(t>8.95&&l[0]!=14)?1-0.5*ease((t-8.95)/0.3):1});
  show('clock',5.7,t,{x:790,y:560,rot:5,from:1.4,out:8.9,K:1});
  const secs=t<5.85?0:51*clamp((t-5.85)/2.6);$('ck').textContent=Math.round(secs);
- show('mini',9.0,t,{x:500,y:1230,rot:-2,out:12.55,K:1.1});
+ show('mini',9.0,t,{x:500,y:1275,rot:-2,out:12.55,K:1.1});
  // ch4 (12.8 - 17.2): winner + how
  show('sc2',12.9,t,{x:500,y:980,rot:2.5,out:16.95,K:1.05});bars('sc2',13.1,t);
  const rk=$('rank');const kr=clamp((t-13.9)/0.12)*(1-clamp((t-16.95)/0.3));rk.style.opacity=t<13.9?0:kr;rk.style.left='420px';rk.style.top=(520+Math.sin(t*2.4)*5)+'px';rk.style.transform=`rotate(-10deg) scale(${1+0.8*(1-back((t-13.9)/0.35))})`;
- show('note',14.3,t,{x:500,y:1330,rot:-1.5,from:1.4,out:16.95,K:1});
+ show('note',14.3,t,{x:740,y:590,rot:-1.5,from:1.4,out:16.95,K:1});
  // ch5 (17.2 - 20.9): quote; prompt card joins at 18.0 and stays to the end (save)
  show('q',17.3,t,{x:500,y:720,rot:-1.5,out:20.65,K:1});
  show('pr',18.0,t,{x:500,y:1170,rot:-1.2,K:1});
