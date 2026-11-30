@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- Midday Reel Mon Nov 30, 2026: We asked AI No. 1 "How can a normal listener tell if a song on a streaming app was made fully by AI?"
+Real answer from Claude (run Nov 30, 11:15 AM CT), fact-checked. Dark theme, code-animated, 0 AI images. VOICED (Grady, atempo 1.18), word-highlight captions burned by tools/captions.py.
+window.seek(t) deterministic. Chapter times from the voice (faster-whisper, scaled to atempo 1.18). -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--deep:#007A63;--red:#ff5a4f;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 900px at 50% 45%,#16202c 0%,var(--bg) 70%)}
+.grid{position:absolute;inset:-60px;background-image:radial-gradient(#1f2a37 2.2px,transparent 2.4px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;top:250px}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;left:620px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+.card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.45);color:var(--ink);opacity:0}
+.credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
+/* hook */
+#big{position:absolute;z-index:3;left:70px;top:400px;font:330px/1 Anton;color:var(--mint);letter-spacing:-4px;text-shadow:0 20px 60px rgba(61,245,200,.25)}
+#hk{position:absolute;z-index:3;left:76px;top:760px;font:66px/1.1 InterB;color:var(--ink);letter-spacing:-1px}
+#hk u{text-decoration:none;position:relative;isolation:isolate;color:#0c1016;padding:0 8px}
+#hk u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+.trk{width:250px;height:320px;padding:0;overflow:hidden}
+.trk .art{height:180px;margin:18px;border-radius:18px}
+.trk .wv{display:flex;align-items:center;gap:5px;height:70px;margin:0 22px}
+.trk .wv b{flex:1;background:var(--mint);border-radius:4px;display:block}
+.trk .q{position:absolute;right:16px;top:14px;width:64px;height:64px;border-radius:50%;background:#0c1016;color:var(--mint);font:44px/64px Anton;text-align:center}
+/* chat */
+#chat{width:820px;padding:34px 40px}
+#chat .row{display:flex;align-items:center;gap:26px}
+#chat .bub{background:#0c1016;border:2px solid var(--line);border-radius:28px 28px 28px 8px;padding:22px 30px;font:58px/1.1 InterB}
+#chat .ico{width:96px;height:96px;border-radius:24px;background:var(--mint);position:relative;flex:none}
+/* running checklist strip */
+#ck{position:absolute;z-index:3;left:70px;top:420px;display:flex;gap:14px;opacity:0}
+.ci{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:40px;padding:14px 22px;font:30px InterB;color:var(--mut);white-space:nowrap}
+.ci i{width:22px;height:22px;border-radius:50%;background:#2a3441;display:block}
+.ci.on{color:#0c1016;background:var(--mint);border-color:var(--mint)}
+/* tip visuals */
+#wv{width:840px;height:380px;padding:0}
+#wvb{position:absolute;left:40px;right:40px;top:60px;bottom:60px;display:flex;align-items:center;gap:6px}
+#wvb b{flex:1;border-radius:5px;background:var(--ink);display:block}
+#stat{width:760px;padding:28px 40px;display:flex;align-items:baseline;gap:28px;flex-wrap:wrap}
+#stat b{font:120px/1 Anton;color:var(--mint)}#stat span{font:50px InterB}
+#stat .credit{width:100%;margin-top:4px}
+.song{width:820px;height:170px;padding:0}
+.song .al{position:absolute;left:26px;top:25px;width:120px;height:120px;border-radius:16px}
+.song .l1,.song .l2{position:absolute;left:176px;height:26px;border-radius:13px;background:#334050}
+.song .l1{top:50px;width:340px}.song .l2{top:96px;width:220px;background:#263140}
+.song .tg{position:absolute;right:34px;top:48px;font:44px/74px InterB;height:74px;min-width:110px;text-align:center;border-radius:20px;padding:0 18px}
+#tl{width:840px;height:330px;padding:0}
+#tl .ax{position:absolute;left:50px;right:50px;top:200px;height:6px;border-radius:3px;background:#334050}
+#tl .past{position:absolute;left:50px;width:440px;top:196px;height:14px;border-top:6px dashed #4a5a6c}
+#tl .tk{position:absolute;top:186px;width:6px;height:34px;background:#4a5a6c;border-radius:3px}
+.sb{position:absolute;width:30px;height:30px;border-radius:7px;background:var(--mint)}
+#mag{position:absolute;z-index:3;width:150px;height:150px;border-radius:50%;border:14px solid var(--ink);opacity:0}
+#mag::after{content:"";position:absolute;width:24px;height:90px;background:var(--ink);border-radius:12px;left:118px;top:112px;transform:rotate(-45deg)}
+#ear{width:820px;padding:40px 44px;font:70px/1.1 InterB}
+.stamp{position:absolute;z-index:5;font:112px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.85);white-space:nowrap}
+.stamp.x{color:var(--red);border-color:var(--red)}.stamp.a{color:var(--amb);border-color:var(--amb)}.stamp.k{color:var(--mint);border-color:var(--mint)}
+.nxt{width:820px;padding:40px 46px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+.nxt .lb{font:30px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:76px/1.1 Anton;margin-top:12px;letter-spacing:1px}
+#lab{position:absolute;z-index:1;left:70px;top:1860px}
+#bot{position:absolute;z-index:6;left:880px;top:250px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div class="grid" id="grid"></div>
+<div class="hdr"><span class="ser">WE ASKED AI · No. 1</span></div>
+<div class="kick" id="kick"></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div id="big">97%</div>
+<div id="hk">couldn’t spot the <u id="hku">AI song</u></div>
+<div class="card trk" id="tr1"><div class="art" style="background:linear-gradient(135deg,#3DF5C8,#1d6f8f)"></div><div class="wv"></div><div class="q">?</div></div>
+<div class="card trk" id="tr2"><div class="art" style="background:linear-gradient(135deg,#ffc542,#c2456b)"></div><div class="wv"></div><div class="q">?</div></div>
+<div class="card trk" id="tr3"><div class="art" style="background:linear-gradient(135deg,#7b8cff,#2b2f6b)"></div><div class="wv"></div><div class="q">?</div></div>
+
+<div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="bub">Spot an AI song?</div></div><div class="credit" style="margin-top:18px">Our real prompt in Claude · Nov 30, 2026</div></div>
+
+<div id="ck"><div class="ci" id="c1"><i id="d1"></i>Weird vocals</div><div class="ci" id="c2"><i id="d2"></i>AI labels</div><div class="ci" id="c3"><i id="d3"></i>Artist history</div></div>
+
+<div class="card" id="wv"><div id="wvb"></div></div>
+<div class="stamp x" id="s1">OVERSTATED</div>
+<div class="card" id="stat"><b>97%</b><span>of 9,000</span><div class="credit">Blind listening test · Deezer × Ipsos · Nov 2025</div></div>
+
+<div class="card song" id="r1"><div class="al" style="background:linear-gradient(135deg,#3DF5C8,#1d6f8f)"></div><div class="l1"></div><div class="l2"></div><div class="tg" style="background:var(--mint);color:#0c1016">AI</div></div>
+<div class="card song" id="r2"><div class="al" style="background:linear-gradient(135deg,#ffc542,#c2456b)"></div><div class="l1"></div><div class="l2"></div><div class="tg" style="border:4px dashed #4a5a6c;color:var(--mut)">?</div></div>
+<div class="stamp a" id="s2">PARTLY TRUE</div>
+
+<div class="card" id="tl"><div class="ax"></div><div class="past"></div><div id="sbs"></div></div>
+<div id="mag"></div>
+<div class="stamp a" id="s3">A CLUE</div>
+
+<div class="card" id="ear">Can’t tell by ear</div>
+<div class="stamp k" id="s4">TRUE</div>
+
+<div class="card nxt" id="nx"><div class="lb">NEXT MONDAY 12:30 PM</div><div class="who">We asked AI No. 2</div></div>
+<div id="lab" class="credit">Claude’s real answer, fact-checked by us · Visuals: made with code · Voice: AI-generated</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const CH=[0,3.19,6.69,14.80,20.69,24.83,28.95], END=32.4;
+const KICK=["01 / 05 · THE TEST","02 / 05 · WE ASKED","03 / 05 · TIP 1","04 / 05 · TIP 2","05 / 05 · TIP 3","THE BOTTOM LINE","NEXT EPISODE"];
+// waveforms
+document.querySelectorAll('.trk .wv').forEach(w=>{for(let i=0;i<14;i++){const b=document.createElement('b');w.appendChild(b)}});
+for(let i=0;i<48;i++){const b=document.createElement('b');$('wvb').appendChild(b)}
+// release flood blocks on timeline
+for(let i=0;i<24;i++){const d=document.createElement('div');d.className='sb';d.id='sb'+i;$('sbs').appendChild(d)}
+[0,1,2,3,4,5,6].forEach(k=>{const d=document.createElement('div');d.className='tk';d.style.left=(50+k*122)+'px';$('tl').appendChild(d)});
+// pixel robot
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=510,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${(t*8)%44}px,${(t*-5)%44}px)`;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=Math.min(ci,4)?'on':'');
+ // C0 hook (0-3.19)
+ const g0=1-clamp((t-2.95)/0.3);
+ const n=t<0.05?88:Math.min(97,88+Math.floor(t/0.6*9));
+ $('big').textContent=n+'%';$('big').style.opacity=g0;$('big').style.transform=`scale(${1+0.03*Math.sin(t*3)}) rotate(${-2+Math.sin(t*1.3)}deg)`;
+ $('hk').style.opacity=g0;$('hku').style.setProperty('--s',ease((t-0.4)/0.35));$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px)`;
+ [['tr1',230,-8],['tr2',510,3],['tr3',790,9]].forEach(([id,x,r],k)=>{show(id,0,t,{x,y:1160,rot:r,from:1,out:2.95});
+  [...$(id).querySelectorAll('.wv b')].forEach((b,i)=>{b.style.height=(18+50*Math.abs(Math.sin(t*(5+k)+i*0.9+k)))+'px'});
+  $(id).querySelector('.q').style.transform=`scale(${1+0.12*Math.max(0,Math.sin(t*4-k*1.3))})`});
+ // C1 we asked (3.19-6.69)
+ show('chat',3.3,t,{y:760,rot:-1.5,out:6.45});
+ $('ico').style.transform=`rotate(${Math.sin(t*3)*6}deg)`;
+ const ckOn=t>=5.2;$('ck').style.opacity=ckOn?clamp((t-5.2)/0.25):0;$('ck').style.transform=`translateY(${(1-ease((t-5.2)/0.4))*40}px)`;
+ [['c1','d1',6.69,14.80,'#ff5a4f',8.87],['c2','d2',14.80,20.69,'#ffc542',16.70],['c3','d3',20.69,24.83,'#ffc542',23.0]].forEach(([c,d,a,b,col,v])=>{
+  const on=t>=a&&t<b;$(c).className='ci'+(on?' on':'');$(c).style.transform=`scale(${on?1.06+0.02*Math.sin(t*4):1})`;
+  $(d).style.background=t>=v?col:(on?'#0c1016':'#2a3441');$(d).style.transform=`scale(${t>=v?1+0.8*(1-back((t-v)/0.3)):1})`});
+ // in the bottom line the save steps glow: label then artist
+ if(t>=26.6){$('c2').className='ci on';$('c3').className='ci on';$('c1').style.opacity=0.45}else{$('c1').style.opacity=1}
+ // C2 tip 1 (6.69-14.80): weird vocals -> OVERSTATED -> 97% of 9,000
+ show('wv',6.8,t,{y:800,rot:1.5,out:14.55});
+ [...$('wvb').children].forEach((b,i)=>{const glitch=(i%11==3||i%13==7)&&t>7.4;b.style.height=(30+200*Math.abs(Math.sin(t*4.2+i*0.55))*(0.5+0.5*Math.sin(i*0.3)))+'px';b.style.background=glitch?(t>=8.87?'#4a5a6c':'#ff5a4f'):'#f3f5f7';b.style.transform=glitch&&t<8.87?`translateY(${Math.sin(t*20+i)*10}px)`:'none'});
+ stamp('s1',8.87,t,510,560,-7,14.55);
+ show('stat',9.9,t,{y:1180,rot:-1.2,from:1.4,out:14.55});
+ // C3 tip 2 (14.80-20.69)
+ show('r1',14.95,t,{y:740,rot:-1.5,out:20.45});show('r2',15.3,t,{y:950,rot:1.5,out:20.45});
+ stamp('s2',16.70,t,520,1090,-6,20.45);
+ // C4 tip 3 (20.69-24.83): empty past, then a flood of releases
+ show('tl',20.8,t,{y:830,rot:-1,out:24.6});
+ for(let i=0;i<24;i++){const e=$('sb'+i);const ti=21.4+i*0.06;const col=i%8,row=Math.floor(i/8);e.style.left=(540+col*36)+'px';e.style.top=(150-row*36+Math.sin(t*3+i)*3)+'px';e.style.opacity=clamp((t-ti)/0.1);e.style.transform=`scale(${back((t-ti)/0.25)}) rotate(${Math.sin(i*5)*8}deg)`}
+ const mg=$('mag');const mo=clamp((t-21.0)/0.2)*(1-clamp((t-24.6)/0.3));mg.style.opacity=t<21?0:mo;mg.style.left=(190+330*ease((t-21.2)/2.2)+Math.sin(t*2)*10)+'px';mg.style.top=(640+Math.sin(t*2.5)*12)+'px';
+ stamp('s3',23.0,t,510,1080,-6,24.6);
+ // C5 bottom line (24.83-28.95)
+ show('ear',24.95,t,{y:800,rot:-1.5,out:28.7});
+ stamp('s4',25.72,t,510,940,-6,28.7);
+ // end (28.95-32.4)
+ show('nx',29.05,t,{y:900,rot:-1.5,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=29.05?1.4:1})`;
+ const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
