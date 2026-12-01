@@ -19,8 +19,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .dots i.on{background:var(--mint)}
 .card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--ink);opacity:0}
 .credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
-#big{position:absolute;z-index:4;left:70px;top:410px;font:150px/1 Anton;color:var(--ink);letter-spacing:-1px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
-#hk{position:absolute;z-index:4;left:74px;top:585px;font:68px/1.12 InterB;color:var(--ink);letter-spacing:-1px;width:900px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#big{position:absolute;z-index:4;left:70px;top:405px;width:940px;font:150px/1.02 Anton;color:var(--ink);letter-spacing:-1px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#hk{position:absolute;z-index:4;left:74px;top:735px;font:68px/1.12 InterB;color:var(--ink);letter-spacing:-1px;width:900px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
 #hk u{text-decoration:none;position:relative;isolation:isolate;color:#0c1016;padding:0 8px;text-shadow:none}
 #hk u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
 #ring{position:absolute;z-index:3;width:420px;height:420px;border-radius:50%;border:6px solid var(--mint);opacity:0;box-shadow:0 0 40px rgba(61,245,200,.5)}
@@ -40,7 +40,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #quote .q{font:80px/1.1 Anton;margin-top:10px;letter-spacing:1px}
 .nxt{width:840px;padding:44px 48px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
 .nxt .lb{font:32px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:84px/1.05 Anton;margin-top:12px;letter-spacing:1px}
-#lab{position:absolute;z-index:6;left:70px;top:1470px;width:760px}
+#lab{position:absolute;z-index:6;left:70px;top:1535px;width:760px}
 #bot{position:absolute;z-index:6;left:880px;top:250px;width:8px;height:8px}
 .wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
 </style></head><body><div id="st">
@@ -99,8 +99,8 @@ window.seek=function(t){
  $('big').style.opacity=g0;$('big').style.transform=`translateX(${(1-ease(t/0.35))*-120}px) rotate(${-1+Math.sin(t*1.3)*0.6}deg)`;
  $('hk').style.opacity=g0*clamp((t-0.15)/0.2);$('hk').style.transform=`translateY(${Math.sin(t*2)*5+(1-ease((t-0.15)/0.35))*60}px)`;
  $('hku').style.setProperty('--s',ease((t-0.45)/0.45));
- const rg=$('ring');rg.style.opacity=clamp((t-0.6)/0.2)*g0;rg.style.left=(540-210)+'px';rg.style.top=(1010-210+Math.sin(t*2)*6)+'px';rg.style.transform=`scale(${1+0.05*Math.sin(t*4)}) rotate(${t*40}deg)`;rg.style.borderStyle='dashed';
- stamp('s1',1.0,t,540,1330,-6,4.3);
+ const rg=$('ring');rg.style.opacity=clamp((t-0.6)/0.2)*g0;rg.style.left=(540-210)+'px';rg.style.top=(1110-210+Math.sin(t*2)*6)+'px';rg.style.transform=`scale(${1+0.05*Math.sin(t*4)}) rotate(${t*40}deg)`;rg.style.borderStyle='dashed';
+ stamp('s1',1.0,t,540,1345,-6,4.3);
  // C1 search 4.6-9.4: orbit rings sweep, counter climbs, 1 HIT
  for(let i=0;i<9;i++){const o=$('o'+i);const a=clamp((t-4.7-i*0.08)/0.3)*(1-clamp((t-9.1)/0.3));const rx=200+i*50,ry=90+i*26;o.style.width=2*rx+'px';o.style.height=2*ry+'px';o.style.left=-rx+'px';o.style.top=-ry+'px';o.style.opacity=t<4.7?0:a*(t>=6.6&&i!=4?0.35:1);o.style.borderColor=(t>=6.6&&i==4)?'#3DF5C8':'rgba(61,245,200,.35)';o.style.borderWidth=(t>=6.6&&i==4)?'7px':'3px';o.style.transform=`rotate(${-12+i*3+t*(6+i)*(i%2?1:-1)}deg)`}
  show('cnt',4.7,t,{y:760,rot:-1.5,out:9.1});
