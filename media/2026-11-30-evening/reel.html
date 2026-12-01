@@ -56,6 +56,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .pill i::after{content:"";position:absolute;left:12px;top:9px;width:12px;height:20px;border:solid #0c1016;border-width:0 6px 6px 0;transform:rotate(45deg)}
 #sv{width:860px;padding:40px 50px}
 #sv .sr{font:74px/1.35 InterB;display:flex;align-items:center;gap:26px}
+#sv .fl{width:44px;height:58px;position:relative;display:block;flex:none}#sv .fl::before{content:"";position:absolute;left:0;top:0;width:8px;height:58px;border-radius:3px;background:#f3f5f7}#sv .fl::after{content:"";position:absolute;left:8px;top:2px;width:34px;height:26px;background:var(--red);clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%)}
 #sv .sr b{font:74px Anton;color:var(--mint);font-weight:normal;width:50px}
 .nxt{width:820px;padding:40px 46px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
 .nxt .lb{font:30px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:76px/1.1 Anton;margin-top:12px;letter-spacing:1px}
@@ -72,6 +73,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 
 <div class="card" id="q"><div class="tx">“AI solved math’s $1M problem”</div></div>
 <div class="stamp x" id="st1">NOT SOLVED</div>
+<div class="pill" id="hp" style="border-color:var(--mint)">It broke a record instead</div>
 
 <div class="card" id="ideas"><div id="ig"></div><div class="row"><b>650</b><span>ideas</span><em id="zero">0</em></div><div class="credit" style="margin-top:8px">Claude’s first try · per Anthropic</div></div>
 
@@ -84,8 +86,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="pill" id="p1"><i></i>2 outside experts</div>
 
 
-<div class="card" id="sv"><div class="sr"><b>1</b>Find the source</div><div class="sr"><b>2</b>Check the date</div><div class="sr"><b>3</b>Look for experts</div></div>
-<div class="card nxt" id="nx"><div class="lb">MON DEC 7 · 7:45 PM</div><div class="who">Claim No. 2</div></div>
+<div class="card" id="sv"><div class="sr"><i class="fl"></i>No source</div><div class="sr"><i class="fl"></i>No date</div><div class="sr"><i class="fl"></i>No experts</div></div>
+<div class="card nxt" id="nx"><div class="lb">MON DEC 7 · 7:45 PM</div><div class="who">Next viral claim</div></div>
 <div id="lab" class="credit">Visuals: Made with AI + code · Voice: AI-generated</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
@@ -119,7 +121,8 @@ window.seek=function(t){
  const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('shade').style.opacity=co;im.style.transform=`scale(${1.02+0.05*t/5})`;
  // hook
  show('q',-0.3,t,{y:1000,rot:-2,from:1.08,dur:.3,out:CH[1]-0.35});
- stamp('st1',1.15,t,{y:1290,rot:-7,out:4.2});
+ stamp('st1',1.15,t,{y:1290,rot:-7,out:CH[1]-0.35});
+ show('hp',2.6,t,{x:540,y:700,rot:2,from:1.4,out:CH[1]-0.35});
  // try 1: 65 tiles crossed out one by one
  show('ideas',CH[1]+0.05,t,{y:1060,rot:1.2,out:CH[2]-0.3});
  for(let i=0;i<65;i++){const v=CH[1]+0.4+i*0.04;$('ii'+i).className=t>=v?'x':''}
@@ -138,7 +141,7 @@ window.seek=function(t){
  show('p1',17.7,t,{x:540,y:560,rot:-2,from:1.4,out:CH[5]-0.3});
  // save
  show('sv',CH[5]+0.05,t,{y:1000,rot:-1,from:1.2,out:CH[6]-0.3});
- [...$('sv').querySelectorAll('.sr')].forEach((r,k)=>{const v=[21.8,23.06,23.76][k];r.style.opacity=t>=v?1:0.25;r.style.color=t>=v?'#3DF5C8':'#f3f5f7';r.style.transform=`translateX(${t>=v?0:-20}px) scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
+ [...$('sv').querySelectorAll('.sr')].forEach((r,k)=>{const v=[21.8,23.06,23.76][k];r.style.opacity=t>=v?1:0.25;r.style.color='#f3f5f7';r.style.transform=`translateX(${t>=v?0:-20}px) scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
  // next
  show('nx',CH[6],t,{y:1050,rot:1.2,from:1.4});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=CH[6]?1.4:1})`;

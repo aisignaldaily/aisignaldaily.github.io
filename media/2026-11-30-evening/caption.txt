@@ -8,11 +8,11 @@ What it really did: broke a long-standing math record. The proven share of zeta 
 Honest limit: Anthropic says this won't lead to proving the hypothesis, and it was an unreleased research version of Claude, not the app you use.
 Verdict: "AI solved it" = false. "AI made real math progress" = true.
 
-Before you share any AI headline: 1) find the original source 2) check the date (this result is from Aug 10, 2026) 3) look for outside experts.
+3 red flags before you share an AI headline: 🚩 no original source 🚩 no date (this result is from Aug 10, 2026, not this week) 🚩 no outside experts. This post had all three.
 
 Source: Anthropic research blog, "The Riemann zeta function", Aug 10, 2026
-📤 Send this to the friend who shared "AI solved math"
-Viral claim, checked No. 1. Next Monday, Dec 7, 7:45 PM CT: No. 2, another viral AI claim checked. Follow so you don't miss it.
+📤 Send this to the group chat that posted "AI solved math"
+Viral claim, checked No. 1. Next Monday, Dec 7, 7:45 PM CT: No. 2, the next viral AI claim, checked against its source. Follow so you don't miss it.
 Comment "AI" for the sources + the toolkit 👇
 Did you see the "AI solved math" post too? Yes or no
 Visuals: Made with AI (robot clip) + code · Voice: AI-generated
