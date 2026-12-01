@@ -94,7 +94,6 @@ const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(
 const CH=[0,4.4,8.5,12.9,17.6], END=22.4;
 const KICK=["01 / 04 · THE FIND","02 / 04 · THE SEARCH","03 / 04 · WHAT IT IS","04 / 04 · SAVE THIS","NEXT EPISODE"];
 for(let i=0;i<9;i++){const r=document.createElement('i');r.id='o'+i;$('orb').appendChild(r)}
-for(let i=0;i<6;i++){const r=document.createElement('i');r.id='tl'+i;$('tiles').appendChild(r)}
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
  const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
