@@ -4,7 +4,7 @@ Comment "AI" and we'll DM you the original sources + our free AI toolkit 👇
 A viral post this week says AI "solved" the Riemann Hypothesis (unsolved since 1859, $1M prize). Not true.
 Anthropic's own research post says Claude took a real stab and did not succeed. Try 1: 650 ideas, none worked.
 Try 2: about 60 Claude helpers worked for a day and a half. The staff member mostly typed "keep going".
-What it really did: broke a long-standing math record. The proven share of zeta zeros on the "critical line" went from 41.6% to 67.2%. Anthropic's mathematicians checked it, two outside experts examined it, and a machine-checkable (Lean) version of the proof passes Anthropic's checker.
+What it really did: broke a long-standing math record. The proven share of zeta zeros on the "critical line" went from 41.6% to 67.2%. Anthropic's mathematicians checked it, two outside experts examined it, and a machine-checkable (Lean) version of the proof passes a standard Lean checker.
 Honest limit: Anthropic says this won't lead to proving the hypothesis, and it was an unreleased research version of Claude, not the app you use.
 Verdict: "AI solved it" = false. "AI made real math progress" = true.
 

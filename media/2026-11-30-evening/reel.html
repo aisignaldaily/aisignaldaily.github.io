@@ -70,28 +70,28 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="kick" id="kick"></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
-<div class="card" id="q"><div class="tx">“AI solved math”</div></div>
+<div class="card" id="q"><div class="tx">“AI solved math’s $1M problem”</div></div>
 <div class="stamp x" id="st1">NOT SOLVED</div>
 
 <div class="card" id="ideas"><div id="ig"></div><div class="row"><b>650</b><span>ideas</span><em id="zero">0</em></div><div class="credit" style="margin-top:8px">Claude’s first try · per Anthropic</div></div>
 
-<div class="card" id="bots"><div id="bg"></div><div class="row" style="display:flex;align-items:baseline;gap:22px;margin-top:22px"><b style="font:120px/1 Anton;color:var(--mint);font-weight:normal">60</b><span class="credit" style="font:44px InterB;color:#f3f5f7">Claude helpers</span></div><div class="credit" style="margin-top:6px">Claude’s second try, a day and a half · per Anthropic</div></div>
+<div class="card" id="bots"><div class="credit" style="margin-bottom:14px">Claude’s second try, a day and a half · per Anthropic</div><div id="bg"></div><div class="row" style="display:flex;align-items:baseline;gap:22px;margin-top:22px"><b style="font:120px/1 Anton;color:var(--mint);font-weight:normal">60</b><span class="credit" style="font:44px InterB;color:#f3f5f7">Claude helpers</span></div></div>
 <div id="bub">“keep going”</div>
 
-<div class="card" id="meter"><div class="lb">LONG-STANDING RECORD</div><div class="big" id="pct">41.6%</div><div id="bar"><b id="bo"></b><b id="bn"></b><b id="gh"></b></div><div id="ghl" style="position:relative;height:50px"><span id="ghs" style="position:absolute;font:38px InterB;color:#c3ccd6;white-space:nowrap">41.6%</span></div><div class="credit" style="margin-top:4px">Share of zeta zeros proven on the critical line · Anthropic, Aug 10, 2026</div></div>
+<div class="card" id="meter"><div class="lb">LONG-STANDING RECORD</div><div class="big" id="pct">41.6%</div><div id="bar"><b id="bo"></b><b id="bn"></b><b id="gh"></b></div><div id="ghl" style="position:relative;height:50px"><span id="ghs" class="credit" style="position:absolute;font:34px InterB;color:#c3ccd6;white-space:nowrap">was 41.6%</span></div><div class="credit" style="margin-top:4px">Share of zeta zeros proven on the critical line · Anthropic, Aug 10, 2026</div></div>
 
 <div class="card" id="shot"><img src="anthropic.png"><div class="credit">Source: anthropic.com/research, Aug 10, 2026</div></div>
 <div class="pill" id="p1"><i></i>2 outside experts</div>
 
 
 <div class="card" id="sv"><div class="sr"><b>1</b>Find the source</div><div class="sr"><b>2</b>Check the date</div><div class="sr"><b>3</b>Look for experts</div></div>
-<div class="card nxt" id="nx"><div class="lb">MON DEC 7 · 7:45 PM</div><div class="who">Viral claim No. 2</div></div>
+<div class="card nxt" id="nx"><div class="lb">MON DEC 7 · 7:45 PM</div><div class="who">Claim No. 2</div></div>
 <div id="lab" class="credit">Visuals: Made with AI + code · Voice: AI-generated</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
 </div>
 <script>
-const CH=[0,6.4,11.3,14.0,18.6,20.6,26.6];const END=29.4;
+const CH=[0,6.4,11.3,14.0,18.6,20.6,26.6];const END=29.0;
 const KICK=["CLAIM","TRY 1","TRY 2","RESULT","CHECKED","SAVE","NEXT"];
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -118,21 +118,21 @@ window.seek=function(t){
  const cf=Math.min(150,Math.max(1,Math.floor(t*30)+1));const im=$('clip');const src='clip/f'+String(cf).padStart(3,'0')+'.jpg';
  const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('shade').style.opacity=co;im.style.transform=`scale(${1.02+0.05*t/5})`;
  // hook
- show('q',-0.3,t,{y:1180,rot:-2,from:1.08,dur:.3,out:CH[1]-0.35});
- stamp('st1',1.15,t,{y:1400,rot:-7,out:4.2});
+ show('q',-0.3,t,{y:1000,rot:-2,from:1.08,dur:.3,out:CH[1]-0.35});
+ stamp('st1',1.15,t,{y:1290,rot:-7,out:4.2});
  // try 1: 65 tiles crossed out one by one
  show('ideas',CH[1]+0.05,t,{y:1060,rot:1.2,out:CH[2]-0.3});
  for(let i=0;i<65;i++){const v=CH[1]+0.4+i*0.04;$('ii'+i).className=t>=v?'x':''}
- const z=$('zero');const zv=9.25;z.style.opacity=t>=zv?1:0;z.style.transform=`scale(${t>=zv?1+1.3*(1-back((t-zv)/0.35)):1})`;
+ const z=$('zero');const zv=8.7;z.style.opacity=t>=zv?1:0;z.style.transform=`scale(${t>=zv?1+1.3*(1-back((t-zv)/0.35)):1})`;
  // try 2: 60 helpers light up
  show('bots',CH[2]+0.05,t,{y:1100,rot:-1.2,out:CH[3]-0.3});
  for(let i=0;i<60;i++){const v=CH[2]+0.35+((i*37)%60)*0.035;$('bb'+i).className=t>=v?'on':'';$('bb'+i).style.transform=`translateY(${t>=v?-4*Math.max(0,Math.sin(t*5+i)):0}px)`}
  const bb=$('bub');const bt=11.9;const bo=t>=bt?1-clamp((t-(CH[3]-0.3))/0.3):0;bb.style.opacity=bo;bb.style.left='300px';bb.style.top=(700+Math.sin(t*2.5)*6)+'px';bb.style.transform=`scale(${t>=bt?1+0.5*(1-back((t-bt)/0.35)):1}) rotate(-3deg)`;
  // result: meter 41.6 -> 67.2 lands on the voice (13.7 s)
  show('meter',CH[3]+0.05,t,{y:1040,rot:1,out:CH[4]-0.3});
- const p=ease((t-15.3)/1.0);const val=41.6+(67.2-41.6)*p;$('pct').textContent=val.toFixed(1)+'%';
- $('bo').style.width=(41.6*ease((t-CH[3]-0.3)/0.6))+'%';$('bn').style.width=val+'%';$('bn').style.opacity=t>=15.3?1:0;const gv=t>=15.0;$('gh').style.left='calc(41.6% - 4px)';$('gh').style.opacity=gv?1:0;$('ghs').style.opacity=gv?1:0;$('ghs').style.left='calc(41.6% - 60px)';$('ghs').style.transform=`translateY(${gv?8*(1-ease((t-15)/0.3)):0}px)`;
- $('pct').style.transform=`scale(${1+0.06*Math.max(0,Math.sin(Math.PI*clamp((t-16.3)/0.5)))})`;
+ const p=ease((t-14.9)/0.8);const val=41.6+(67.2-41.6)*p;$('pct').textContent=val.toFixed(1)+'%';
+ $('bo').style.width=(41.6*ease((t-CH[3]-0.3)/0.6))+'%';$('bn').style.width=val+'%';$('bn').style.opacity=t>=14.9?1:0;const gv=t>=15.7;$('gh').style.left='calc(41.6% - 4px)';$('gh').style.opacity=gv?1:0;$('ghs').style.opacity=gv?1:0;$('ghs').style.left='calc(41.6% - 60px)';$('ghs').style.transform=`translateY(${gv?8*(1-ease((t-15.7)/0.3)):0}px)`;
+ $('pct').style.transform=`scale(${1+0.06*Math.max(0,Math.sin(Math.PI*clamp((t-15.7)/0.5)))})`;
  // checked: real source screenshot + 2 pills
  show('shot',CH[4]+0.05,t,{y:1000,rot:-2,from:1.15,out:CH[5]-0.3});
  show('p1',17.7,t,{x:540,y:560,rot:-2,from:1.4,out:CH[5]-0.3});
