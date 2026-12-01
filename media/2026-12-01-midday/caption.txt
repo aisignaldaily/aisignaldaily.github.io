@@ -1,21 +1,23 @@
 Wild but true No. 1: he's a software engineer, not an astronomer. With Claude, he found a possible dwarf planet 🪐🤖
 Comment "AI" and we'll DM you both sources + today's tools + our free AI toolkit 👇
 
-Joshua Wolk and two collaborators used Claude to write code that searched free, public data from the new Rubin Observatory in Chile.
+Joshua Wolk and two collaborators used Claude to write code that searched early online data from the new Rubin Observatory in Chile.
 They tested about 50 billion possible orbits against old public telescope photos. One hit.
 The object was in 13 archive photos from 2013 to 2019, sitting in public archives for about 12 years.
 Best estimate: about 590 km wide (Pluto is about 2,380 km), now twice as far out as Pluto, one trip around the Sun takes about 410 years.
 Plot twist: mid-search, a newer Claude model caught a bug in the team's own orbit code.
 
 The honest part: it is a CANDIDATE, not official. A Rubin Observatory astronomer checked it and says it is "probably real". It has no name yet and the IAU has not recognized it. A Harvard astronomer notes it is not clear exactly how the AI search worked. (This is a different object from the candidate a Harvard-led team announced from the same Rubin data a few weeks earlier.)
-Why it matters: the sky data is free and public, and that Rubin astronomer says about 6 amateurs contacted him in a single week with AI finds from Rubin data.
+Why it matters: the old telescope photos were sitting in public archives, and that Rubin astronomer says about 6 amateurs contacted him in a single week with AI finds from Rubin data.
+
+📌 Save the 3-check test for the next "AI discovered X" headline: Who checked it? Is it official yet? What's the source and date? (This one: a Rubin astronomer checked it, not official yet, Scientific American Nov 29.)
 
 Source: Scientific American, Nov 29, 2026 ("Amateur astronomers and AI spot a potential dwarf planet") + Joshua Wolk's own write-up, Nov 11, 2026
 
-📤 Send this to your space-nerd friend
+📤 Send this to your space-nerd friend (or the one who forwards every AI headline)
 Follow for Wild but true No. 2: Thursday, Dec 3, 12:30 PM CT, the next real AI find, fact-checked
 Comment "AI" and we'll DM you both sources + today's tools + our free AI toolkit 👇
 
 What would you ask AI to search for?
 
-Visuals: Made with AI (planet = artist's impression, laptop = illustration)
+Visuals: Made with AI (planet = artist's impression)

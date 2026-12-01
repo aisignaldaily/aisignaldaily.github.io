@@ -1,7 +1,7 @@
-{"dur":22.4,"bed":"night","bed_db":-17,"foley_db":-8,
+{"dur":22.3,"bed":"night","bed_db":-17,"foley_db":-8,
  "cues":[[0.05,"ring"],[0.1,"whoosh",{"len":0.6}],[0.4,"pop"],[0.9,"stamp"],
   [4.18,"whoosh",{"len":1.0}],[4.55,"pop"],
   [4.65,"tick"],[4.85,"tick"],[5.05,"tick"],[5.25,"tick"],[5.45,"click"],[5.7,"stamp"],
   [8.28,"whoosh",{"len":1.0}],[8.65,"pop"],[9.0,"pop_hi"],[9.3,"pop"],[9.8,"pop"],[10.6,"stamp"],
   [12.68,"whoosh",{"len":1.0}],[13.05,"pop"],[13.4,"tick"],[13.7,"tick"],[13.9,"chime"],[14.0,"tick"],[14.3,"stamp"],[14.7,"chime"],
-  [17.38,"whoosh",{"len":1.0}],[17.65,"swell",{"len":1.5}],[18.3,"chime"]]}
+  [17.68,"whoosh",{"len":1.0}],[17.95,"swell",{"len":1.5}],[18.5,"chime"]]}
