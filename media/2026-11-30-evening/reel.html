@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- Evening Reel Mon Nov 30, 2026: Viral claim, checked No. 1. "AI solved math? Not quite." (Riemann hypothesis).
+Source: Anthropic research post "riemann-zeta", published Aug 10, 2026 (read Nov 30 in the Higgsfield sandbox). Dark, voiced (Grady), magi_2 hook clip (Made with AI). -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--red:#ff5a4f;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 900px at 50% 45%,#16202c 0%,var(--bg) 70%)}
+.grid{position:absolute;inset:-60px;background-image:radial-gradient(#1f2a37 2.2px,transparent 2.4px);background-size:44px 44px}
+#clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 40%}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,16,22,.55) 0%,rgba(12,16,22,.05) 30%,rgba(12,16,22,.1) 55%,rgba(12,16,22,.85) 100%)}
+.hdr{position:absolute;z-index:6;left:70px;top:250px}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:620px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+.card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.5);color:var(--ink);opacity:0}
+.credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
+#q{width:800px;padding:34px 44px;background:#f3f5f7;color:#0c1016;border-color:#f3f5f7}
+#q .lb{font:26px InterB;letter-spacing:2px;color:#56606b}
+#q .tx{font:104px/1.05 Anton;margin-top:10px;letter-spacing:1px}
+.stamp{position:absolute;z-index:5;font:118px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.9);white-space:nowrap}
+.stamp.x{color:var(--red);border-color:var(--red)}.stamp.k{color:var(--mint);border-color:var(--mint)}
+#ideas{width:840px;padding:36px 40px}
+#ig{display:grid;grid-template-columns:repeat(13,1fr);gap:9px}
+#ig i{height:44px;border-radius:8px;background:#26313f;display:block;position:relative}
+#ig i.x{background:#3a1d1f}
+#ig i.x::after{content:"";position:absolute;left:8px;right:8px;top:19px;height:6px;border-radius:3px;background:var(--red);transform:rotate(-35deg)}
+#ideas .row{display:flex;align-items:baseline;gap:22px;margin-top:26px}
+#ideas .row b{font:120px/1 Anton;color:var(--ink);font-weight:normal}
+#ideas .row span{font:52px InterB}
+#ideas .row em{font:120px/1 Anton;color:var(--red);font-style:normal;margin-left:auto}
+#bots{width:860px;padding:34px 36px}
+#bg{display:grid;grid-template-columns:repeat(10,1fr);gap:14px}
+#bg i{height:58px;border-radius:14px;background:#26313f;display:block;position:relative}
+#bg i::before,#bg i::after{content:"";position:absolute;top:22px;width:10px;height:10px;border-radius:50%;background:#0c1016}
+#bg i::before{left:18px}#bg i::after{right:18px}
+#bg i.on{background:var(--mint)}
+#bub{position:absolute;z-index:4;background:var(--mint);color:#0c1016;font:64px InterB;padding:22px 40px;border-radius:44px 44px 44px 10px;white-space:nowrap;opacity:0}
+#meter{width:880px;padding:44px 46px}
+#meter .lb{font:30px InterB;letter-spacing:2px;color:var(--mut)}
+#meter .big{font:250px/1 Anton;color:var(--mint);margin-top:6px;letter-spacing:-2px}
+#bar{position:relative;height:70px;border-radius:18px;background:#0c1016;margin-top:22px;overflow:hidden}
+#bo{position:absolute;left:0;top:0;bottom:0;background:#5b6878;border-radius:18px}
+#bn{position:absolute;left:0;top:0;bottom:0;background:var(--mint);border-radius:18px}
+#oldt{position:absolute;font:40px InterB;color:var(--mut);white-space:nowrap}
+#shot{width:700px;padding:16px;background:#f3f5f7;border-color:#f3f5f7}
+#shot img{display:block;width:668px;height:560px;object-fit:cover;object-position:top;border-radius:14px}
+#shot .credit{color:#56606b;margin-top:10px;font-size:24px}
+.pill{position:absolute;z-index:4;display:flex;align-items:center;gap:18px;background:var(--card);border:3px solid var(--mint);border-radius:50px;padding:18px 34px;font:52px InterB;color:var(--ink);white-space:nowrap;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.pill i{width:44px;height:44px;border-radius:50%;background:var(--mint);display:block;position:relative;flex:none}
+.pill i::after{content:"";position:absolute;left:12px;top:9px;width:12px;height:20px;border:solid #0c1016;border-width:0 6px 6px 0;transform:rotate(45deg)}
+#sv{width:860px;padding:40px 50px}
+#sv .sr{font:74px/1.35 InterB;display:flex;align-items:center;gap:26px}
+#sv .sr b{font:74px Anton;color:var(--mint);font-weight:normal;width:50px}
+.nxt{width:820px;padding:40px 46px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+.nxt .lb{font:30px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:76px/1.1 Anton;margin-top:12px;letter-spacing:1px}
+#lab{position:absolute;z-index:6;left:70px;top:1860px}
+#bot{position:absolute;z-index:6;left:900px;top:255px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div class="grid" id="grid"></div>
+<img id="clip" src="clip/f001.jpg">
+<div id="shade"></div>
+<div class="hdr"><span class="ser">VIRAL CLAIM, CHECKED · No. 1</span></div>
+<div class="kick" id="kick"></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="card" id="q"><div class="lb">VIRAL POST</div><div class="tx">“AI solved math”</div></div>
+<div class="stamp x" id="st1">NOT SOLVED</div>
+
+<div class="card" id="ideas"><div id="ig"></div><div class="row"><b>650</b><span>ideas</span><em id="zero">0</em></div><div class="credit" style="margin-top:8px">Claude’s first try · per Anthropic</div></div>
+
+<div class="card" id="bots"><div id="bg"></div><div class="credit" style="margin-top:18px">~60 Claude helpers, a day and a half · per Anthropic</div></div>
+<div id="bub">“keep going”</div>
+
+<div class="card" id="meter"><div class="lb credit" style="font:30px InterB;letter-spacing:2px">KEY ZEROS PROVEN ON THE LINE</div><div class="big" id="pct">41.6%</div><div id="bar"><b id="bo"></b><b id="bn"></b></div><div class="credit" style="margin-top:14px">Old record 41.6% · new 67.2% · Anthropic, Aug 10, 2026</div></div>
+
+<div class="card" id="shot"><img src="anthropic.png"><div class="credit">Source: anthropic.com/research, Aug 10, 2026</div></div>
+<div class="pill" id="p1"><i></i>2 outside experts</div>
+<div class="pill" id="p2"><i></i>Machine-checked proof</div>
+
+<div class="card" id="sv"><div class="sr"><b>1</b>Find the source</div><div class="sr"><b>2</b>Check the date</div><div class="sr"><b>3</b>Look for experts</div></div>
+<div class="card nxt" id="nx"><div class="lb">NEXT MONDAY · 7:45 PM</div><div class="who">Viral claim No. 2</div></div>
+<div id="lab" class="credit">Visuals: Made with AI + code · Voice: AI-generated</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const CH=[0,5.1,9.1,13.4,19.7,21.6,26.6];const END=29.8;
+const KICK=["CLAIM","TRY 1","TRY 2","RESULT","CHECKED","SAVE","NEXT"];
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+for(let i=0;i<65;i++){const d=document.createElement('i');d.id='ii'+i;$('ig').appendChild(d)}
+for(let i=0;i<60;i++){const d=document.createElement('i');d.id='bb'+i;$('bg').appendChild(d)}
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,{x=540,y=1000,rot=-6,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;let o=t>=t0?1:0;if(out!==null)o*=1-clamp((t-out)/0.3);
+ const s=t>=t0?1+1.6*(1-back((t-t0)/0.35)):1;e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+Math.sin(t*2.4)*5)+'px';e.style.transform=`scale(${s}) rotate(${rot}deg)`;}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${(t*8)%44}px,${(t*-5)%44}px)`;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<Math.min(ci,5)?'on':'');
+ // clip: 0-5.1 s, push-in, fades out
+ const cf=Math.min(150,Math.max(1,Math.floor(t*30)+1));const im=$('clip');const src='clip/f'+String(cf).padStart(3,'0')+'.jpg';
+ const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('shade').style.opacity=co;im.style.transform=`scale(${1.02+0.05*t/5})`;
+ // hook
+ show('q',0,t,{y:1180,rot:-2,from:1.08,dur:.3,out:CH[1]-0.35});
+ stamp('st1',1.15,t,{y:1400,rot:-7,out:CH[1]-0.35});
+ // try 1: 65 tiles crossed out one by one
+ show('ideas',CH[1]+0.05,t,{y:1060,rot:1.2,out:CH[2]-0.3});
+ for(let i=0;i<65;i++){const v=CH[1]+0.5+i*0.045;$('ii'+i).className=t>=v?'x':''}
+ const z=$('zero');const zv=8.14;z.style.opacity=t>=zv?1:0;z.style.transform=`scale(${t>=zv?1+1.3*(1-back((t-zv)/0.35)):1})`;
+ // try 2: 60 helpers light up
+ show('bots',CH[2]+0.05,t,{y:1100,rot:-1.2,out:CH[3]-0.3});
+ for(let i=0;i<60;i++){const v=CH[2]+0.35+((i*37)%60)*0.035;$('bb'+i).className=t>=v?'on':'';$('bb'+i).style.transform=`translateY(${t>=v?-4*Math.max(0,Math.sin(t*5+i)):0}px)`}
+ const bb=$('bub');const bt=11.15;const bo=t>=bt?1-clamp((t-(CH[3]-0.3))/0.3):0;bb.style.opacity=bo;bb.style.left='300px';bb.style.top=(700+Math.sin(t*2.5)*6)+'px';bb.style.transform=`scale(${t>=bt?1+0.5*(1-back((t-bt)/0.35)):1}) rotate(-3deg)`;
+ // result: meter 41.6 -> 67.2 lands on the voice (13.7 s)
+ show('meter',CH[3]+0.05,t,{y:1040,rot:1,out:CH[4]-0.3});
+ const p=ease((t-13.65)/1.1);const val=41.6+(67.2-41.6)*p;$('pct').textContent=val.toFixed(1)+'%';
+ $('bo').style.width='41.6%';$('bn').style.width=val+'%';$('bn').style.opacity=t>=13.65?1:0;
+ $('pct').style.transform=`scale(${1+0.06*Math.max(0,Math.sin(Math.PI*clamp((t-14.7)/0.5)))})`;
+ // checked: real source screenshot + 2 pills
+ show('shot',CH[4]+0.05,t,{y:1060,rot:-2,from:1.15,out:CH[5]-0.3});
+ show('p1',20.1,t,{x:520,y:640,rot:-2,from:1.4,out:CH[5]-0.3});
+ show('p2',20.7,t,{x:560,y:1420,rot:1.5,from:1.4,out:CH[5]-0.3});
+ // save
+ show('sv',CH[5]+0.05,t,{y:1000,rot:-1,from:1.2,out:CH[6]-0.3});
+ [...$('sv').querySelectorAll('.sr')].forEach((r,k)=>{const v=[23.5,24.6,25.4][k];r.style.opacity=t>=v?1:0.25;r.style.color=t>=v?'#3DF5C8':'#f3f5f7';r.style.transform=`translateX(${t>=v?0:-20}px) scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
+ // next
+ show('nx',CH[6],t,{y:1050,rot:1.2,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=CH[6]?1.4:1})`;
+ const W=$('wipe');let wx=-700;[CH[3],CH[5]].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+ if(t<CH[1]+0.1&&im.getAttribute('src')!==src){im.src=src;return im.decode().catch(()=>{})}
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
