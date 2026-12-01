@@ -452,6 +452,10 @@ d) If the new attempt is flagged too: stop, leave it in Buffer, email Raheel one
 e) Log every flag in REVIEW_LOG.md and KNOWN MISTAKES (what happened just before it).
 
 ## WATCHLIST IDEAS (proposals from Chrome scans; newest first)
+### Dec 1 (Raheel's screenshots from @artificialintelligenceupdater) - all REJECTED
+- Anthropic "6-week pretraining delay": real but old (IPO filing, Oct 26) and no send/save value for our audience. Skip.
+- "Superintelligence is arriving" after AI "proved" Riemann: false framing (it raised a lower bound, 41.6% -> 67.2%; not solved); we already fact-checked it Nov 30. Skip.
+- Lemo-Opuscar (Claude Code film-style plugin): ~7 weeks old (fails the 14-day rule), developer audience, "99 styles"/"free" not reliable. TESTED Dec 1 anyway as a look: a 16 s "Build it" Reel in its Blueprint style, made with our own code (its scripts were not run). Motion 8.6 vs our flow v2 9.3, a 3.8 s slow stretch, no brand anchor. Raheel decided: OUR STYLE IS BETTER; do not adopt the plugin or its styles, do not re-propose. Test files: not in the repo.
 ### Nov 30 (weekly report, public web only)
 No new proposals. Web search found no watchlist post from Nov 23-30 with a verifiable number that the Nov 29 logged-in Chrome scan (all 30 accounts) had not already covered; public sources (creator-stats pages, trend roundups) lag by weeks. Nobody moved to "Do NOT follow". Next live scan: CHROME-ON ROUTINE.
 
