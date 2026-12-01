@@ -20,7 +20,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--ink);opacity:0}
 .credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
 #big{position:absolute;z-index:4;left:70px;top:405px;width:940px;font:150px/1.02 Anton;color:var(--ink);letter-spacing:-1px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
-#hk{position:absolute;z-index:4;left:74px;top:735px;font:68px/1.12 InterB;color:var(--ink);letter-spacing:-1px;width:900px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hk{position:absolute;z-index:4;left:74px;top:735px;font:60px/1.15 InterB;color:var(--ink);letter-spacing:-1px;width:900px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
 #hk u{text-decoration:none;display:inline-block;white-space:nowrap;position:relative;isolation:isolate;color:#0c1016;padding:0 8px;text-shadow:none}
 #hk u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
 #ring{position:absolute;z-index:3;width:420px;height:420px;border-radius:50%;border:6px solid var(--mint);opacity:0;box-shadow:0 0 40px rgba(61,245,200,.5)}
@@ -49,12 +49,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #sz .nw{position:absolute;left:560px;top:290px;width:100px;height:100px;border-radius:50%;background:url(world.jpg) 50% 47%/330%;box-shadow:0 0 0 4px var(--mint)}
 #sz .t1{position:absolute;left:200px;top:488px;font:34px InterB;color:var(--mut)}
 #sz .t2{position:absolute;left:548px;top:405px;font:34px InterB;color:var(--mint)}
-#sz .km{position:absolute;left:520px;top:110px;font:96px/1 Anton;color:var(--ink)}
+#sz .km{position:absolute;left:500px;top:110px;font:74px/1 Anton;white-space:nowrap;color:var(--ink)}
 .pill2{position:absolute;z-index:4;background:var(--card);border:2px solid var(--mint);border-radius:40px;padding:14px 28px;font:48px InterB;color:var(--ink);opacity:0;white-space:nowrap}
 .pill2 b{color:var(--mint);font-family:Anton;font-weight:normal}
 #tiles{position:absolute;z-index:2;left:0;top:0}
 #tiles i{position:absolute;width:250px;height:250px;border-radius:24px;background:url(desk.jpg) 61% 18%/260%;box-shadow:0 20px 40px rgba(0,0,0,.5);border:3px solid var(--line)}
-#tiles i::after{content:"";position:absolute;left:95px;top:95px;width:60px;height:60px;border-radius:50%;border:5px solid var(--mint)}
+
 </style></head><body><div id="st">
 <div id="bgw"></div><div id="veil"></div>
 <div class="hdr"><span class="ser">WILD BUT TRUE · No. 1</span></div>
@@ -62,7 +62,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
 <div id="big">Not an astronomer.</div>
-<div id="hk">Used Claude. Found a possible<br><u id="hku">dwarf planet</u>.</div>
+<div id="hk">Used Claude.<br>Found a possible <u id="hku">dwarf planet</u>.</div>
 <div id="ring"></div>
 <div class="stamp k" id="s1" style="font-size:82px">IN PHOTOS SINCE 2013</div>
 
@@ -128,7 +128,7 @@ window.seek=function(t){
  stamp('s3',10.6,t,760,1235,-6,12.6);
  // C3 who can 12.9-17.6
  pill('p3',13.1,t,70,470,17.3);pill('p4',13.4,t,70,580,17.3);
- [[150,760],[420,760],[690,760],[150,1030],[420,1030],[690,1030]].forEach(([x,y],i)=>{const e=$('tl'+i);const t0=13.5+i*0.18;const o=clamp((t-t0)/0.15)*(1-clamp((t-17.3)/0.3));e.style.opacity=t<t0?0:o;e.style.left=(x-125+(i%3)*10)+'px';e.style.top=(y-125+Math.sin(t*2.5+i)*6)+'px';e.style.transform=`scale(${back((t-t0)/0.35)}) rotate(${Math.sin(i*7)*5+Math.sin(t*1.6+i)*1.2}deg)`});
+ [[150,830],[420,830],[690,830],[150,1100],[420,1100],[690,1100]].forEach(([x,y],i)=>{const e=$('tl'+i);const t0=13.5+i*0.18;const o=clamp((t-t0)/0.15)*(1-clamp((t-17.3)/0.3));e.style.opacity=t<t0?0:o;e.style.left=(x-125+(i%3)*10)+'px';e.style.top=(y-125+Math.sin(t*2.5+i)*6)+'px';e.style.transform=`scale(${back((t-t0)/0.35)}) rotate(${Math.sin(i*7)*5+Math.sin(t*1.6+i)*1.2}deg)`});
  // end 17.6-22.4
  show('nx',17.8,t,{y:960,rot:-1.2+Math.sin(t*1.5)*1.2,from:1.4});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=17.8?1.4:1})`;
