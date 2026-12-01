@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- Midday Reel Tue Dec 1, 2026: "Not an astronomer. Found a possible dwarf planet." Silent (Tue = no-voice control), dark, FLOW v2, synthesized sound (tools/sound.py).
+Facts: Scientific American Nov 29, 2026 + Joshua Wolk's write-up Nov 11, 2026. Images: world.jpg (artist's impression) + desk.jpg (illustration), both gpt_image_2_6, Made with AI.
+window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--red:#ff5a4f;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:#06090f}
+#bgw{position:absolute;left:-60px;top:-110px;width:1200px;height:2140px;background:url(world.jpg) center/cover;opacity:.5}
+#veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,15,.85) 0%,rgba(6,9,15,.25) 35%,rgba(6,9,15,.3) 65%,rgba(6,9,15,.9) 100%)}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:620px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+.card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--ink);opacity:0}
+.credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
+#big{position:absolute;z-index:4;left:70px;top:405px;width:940px;font:150px/1.02 Anton;color:var(--ink);letter-spacing:-1px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#hk{position:absolute;z-index:4;left:74px;top:735px;font:55px/1.15 InterB;color:var(--ink);letter-spacing:-1px;width:900px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hk u{text-decoration:none;display:inline-block;white-space:nowrap;position:relative;isolation:isolate;color:#0c1016;padding:0 8px;text-shadow:none}
+#hk u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+#ring{position:absolute;z-index:3;width:420px;height:420px;border-radius:50%;border:6px solid var(--mint);opacity:0;box-shadow:0 0 40px rgba(61,245,200,.5)}
+.stamp{position:absolute;z-index:5;font:104px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.88);white-space:nowrap}
+.stamp.a{color:var(--amb);border-color:var(--amb)}.stamp.k{color:var(--mint);border-color:var(--mint)}
+#cnt{width:880px;padding:40px 46px 36px}
+#cnt .num{font:124px/1 Anton;color:var(--mint);letter-spacing:1px;white-space:nowrap}
+#cnt .lb{font:60px InterB;margin-top:10px}
+#orb{position:absolute;z-index:1;left:540px;top:1000px;width:0;height:0}
+#orb i{position:absolute;border:3px solid rgba(61,245,200,.35);border-radius:50%}
+#desk{width:504px;height:900px;padding:0;overflow:hidden;background:url(desk.jpg) center/cover}
+#chip{position:absolute;z-index:4;left:70px;top:420px;background:var(--card);border:2px solid var(--mint);border-radius:40px;padding:16px 30px;font:46px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+#chip b{color:var(--mint);font-weight:normal;font-family:Anton;font-size:52px}
+#dcirc{position:absolute;z-index:3;width:120px;height:120px;border-radius:50%;border:6px solid var(--mint);opacity:0;box-shadow:0 0 30px rgba(61,245,200,.7)}
+#bug{width:820px;padding:30px 40px;border-color:var(--mint)}#bug .bl{font:30px InterB;letter-spacing:2px;color:var(--mint)}#bug .bt{font:66px/1.1 Anton;margin-top:8px;letter-spacing:1px}
+#quote{width:860px;padding:40px 46px}
+#quote .who{font:34px InterB;color:var(--mut);letter-spacing:1px}
+#quote .q{font:80px/1.1 Anton;margin-top:10px;letter-spacing:1px}
+.nxt{width:840px;padding:44px 48px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+.nxt .lb{font:32px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:84px/1.05 Anton;margin-top:12px;letter-spacing:1px}
+#lab{position:absolute;z-index:6;left:70px;top:1408px;width:760px}
+#bot{position:absolute;z-index:6;left:880px;top:250px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+#sz{width:900px;height:560px;padding:0}
+#sz .pl{position:absolute;left:70px;top:70px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9c9b6,#8a7a6a 60%,#4a4038)}
+#sz .nw{position:absolute;left:560px;top:290px;width:100px;height:100px;border-radius:50%;background:url(world.jpg) 50% 47%/330%;box-shadow:0 0 0 4px var(--mint)}
+#sz .t1{position:absolute;left:200px;top:488px;font:34px InterB;color:var(--mut)}
+#sz .t2{position:absolute;left:548px;top:405px;font:34px InterB;color:var(--mint)}
+#sz .km{position:absolute;left:500px;top:110px;font:74px/1 Anton;white-space:nowrap;color:var(--ink)}
+.pill2{position:absolute;z-index:4;background:var(--card);border:2px solid var(--mint);border-radius:40px;padding:14px 28px;font:48px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+.pill2 b{color:var(--mint);font-family:Anton;font-weight:normal}
+#tiles{position:absolute;z-index:2;left:0;top:0}
+#tiles i{position:absolute;width:250px;height:250px;border-radius:24px;background:url(desk.jpg) 61% 18%/260%;box-shadow:0 20px 40px rgba(0,0,0,.5);border:3px solid var(--line)}
+
+</style></head><body><div id="st">
+<div id="bgw"></div><div id="veil"></div>
+<div class="hdr"><span class="ser">WILD BUT TRUE · No. 1</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div id="big">Not an astronomer.</div>
+<div id="hk">Used Claude.<br>Found a possible <u id="hku">dwarf planet</u>.</div>
+<div id="ring"></div>
+<div class="stamp k" id="s1" style="font-size:82px">IN PHOTOS SINCE 2013</div>
+
+<div id="orb"></div>
+<div class="card" id="cnt"><div class="num"><span id="num">0</span></div><div class="lb">orbits tested</div></div>
+<div class="stamp k" id="s2">1 HIT</div>
+
+<div class="card" id="sz"><div class="pl"></div><div class="t1">Pluto</div><div class="nw"></div><div class="t2">New</div><div class="km">~590 km wide</div></div>
+<div class="pill2" id="p1">Now <b>2x</b> farther than Pluto</div>
+<div class="pill2" id="p2"><b>410</b>-year orbit</div>
+<div class="stamp a" id="s3">CANDIDATE</div>
+
+<div class="pill2" id="p3">Sky data is <b>free</b></div>
+<div class="pill2" id="p4">~6 amateurs sent AI finds in a week</div>
+<div id="tiles"></div>
+
+<div class="card nxt" id="nx"><div class="lb">THU 12:30 PM CT · NO. 2</div><div class="who">Next AI find, checked</div></div>
+<div id="lab" class="credit">Planet: artist’s impression · Laptop: illustration · Made with AI · Sources: Scientific American (Nov 29), J. Wolk (Nov 11)</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const CH=[0,4.4,8.5,12.9,17.6], END=22.4;
+const KICK=["01 / 04 · THE FIND","02 / 04 · THE SEARCH","03 / 04 · WHAT IT IS","04 / 04 · WHO CAN DO THIS","NEXT EPISODE"];
+for(let i=0;i<9;i++){const r=document.createElement('i');r.id='o'+i;$('orb').appendChild(r)}
+for(let i=0;i<6;i++){const r=document.createElement('i');r.id='tl'+i;$('tiles').appendChild(r)}
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function pill(el,t0,t,x,y,out){const e=$(el);const o=clamp((t-t0)/0.2)*(1-clamp((t-out)/0.3));e.style.opacity=t<t0?0:o;e.style.left=x+'px';e.style.top=(y+Math.sin(t*2.4+t0)*5)+'px';e.style.transform=`translateX(${(1-ease((t-t0)/0.35))*-90}px)`}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+window.seek=function(t){
+ const z=1+0.10*(t/END);
+ $('bgw').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*14}px,${Math.cos(t*0.4)*18}px)`;$('bgw').style.opacity=(t>=8.4&&t<17.4)?0.25:0.5;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // C0 hook 0-4.4
+ const g0=1-clamp((t-4.1)/0.3);
+ $('big').style.opacity=g0;$('big').style.transform=`translateX(${(1-ease(t/0.3))*-120}px) rotate(${-1+Math.sin(t*1.3)*0.6}deg)`;
+ $('hk').style.opacity=g0*clamp(0.6+t/0.15);$('hk').style.transform=`translateY(${Math.sin(t*2)*5+(1-ease(t/0.3))*40}px)`;
+ $('hku').style.setProperty('--s',ease((t-0.05)/0.35));
+ const rg=$('ring');rg.style.opacity=clamp((t-0.5)/0.2)*g0;rg.style.left=(540-210)+'px';rg.style.top=(1050-210+Math.sin(t*2)*6)+'px';rg.style.transform=`scale(${1+0.05*Math.sin(t*4)}) rotate(${t*40}deg)`;rg.style.borderStyle='dashed';
+ stamp('s1',0.9,t,500,1200,-5,4.1);
+ // C1 search 4.4-8.5
+ for(let i=0;i<9;i++){const o=$('o'+i);const a=clamp((t-4.5-i*0.07)/0.3)*(1-clamp((t-8.2)/0.3));const rx=200+i*50,ry=90+i*26;o.style.width=2*rx+'px';o.style.height=2*ry+'px';o.style.left=-rx+'px';o.style.top=-ry+'px';o.style.opacity=t<4.5?0:a*(t>=5.7&&i!=4?0.35:1);o.style.borderColor=(t>=5.7&&i==4)?'#3DF5C8':'rgba(61,245,200,.35)';o.style.borderWidth=(t>=5.7&&i==4)?'7px':'3px';o.style.transform=`rotate(${-12+i*3+t*(6+i)*(i%2?1:-1)}deg)`}
+ show('cnt',4.5,t,{y:760,rot:-1.5,out:8.2});
+ const p=ease((t-4.6)/1.0);$('num').textContent=(p>=0.999?'≈':'')+fmt(5e10*p);
+ stamp('s2',5.7,t,540,1230,-5,8.2);
+ // C2 what it is 8.5-12.9
+ show('sz',8.6,t,{y:740,rot:-1.2,out:12.6});
+ const nw=document.querySelector('#sz .nw');nw.style.transform=`scale(${back((t-9.0)/0.5)}) rotate(${t*20}deg)`;
+ pill('p1',9.3,t,70,1080,12.6);pill('p2',9.8,t,70,1200,12.6);
+ stamp('s3',10.6,t,680,1235,-6,12.6);
+ // C3 who can 12.9-17.6
+ pill('p3',13.1,t,70,470,17.3);pill('p4',13.4,t,70,580,17.3);
+ [[150,830],[420,830],[690,830],[150,1100],[420,1100],[690,1100]].forEach(([x,y],i)=>{const e=$('tl'+i);const t0=13.5+i*0.18;const o=clamp((t-t0)/0.15)*(1-clamp((t-17.3)/0.3));e.style.opacity=t<t0?0:o;e.style.left=(x-125+(i%3)*10)+'px';e.style.top=(y-125+Math.sin(t*2.5+i)*6)+'px';e.style.transform=`scale(${back((t-t0)/0.35)}) rotate(${Math.sin(i*7)*5+Math.sin(t*1.6+i)*1.2}deg)`});
+ // end 17.6-22.4
+ show('nx',17.8,t,{y:960,rot:-1.2+Math.sin(t*1.5)*1.2,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=17.8?1.4:1})`;
+ $('lab').style.opacity=(t>=4.4&&t<17.6)?1:0;
+ const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{const im=['world.jpg','desk.jpg'].map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=s}));return Promise.all(im)}).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
