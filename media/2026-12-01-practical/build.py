@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE=os.path.dirname(os.path.abspath(__file__)); FD=os.path.join(HERE,"../../tools/fonts/")
 def f(n,s): return ImageFont.truetype(FD+n,s)
 IB,IM,AN="Inter-Bold.otf","Inter-Medium.otf","Anton-Regular.ttf"
-W,H=1080,1350; N=9; PW=W*N
+W,H=1080,1350; N=10; PW=W*N
 BG=(6,9,15); INK=(6,9,15); WHITE=(245,247,250); MUTED=(139,152,165); SOFT=(214,222,230); MINT=(61,245,200); RED=(255,92,92); CARD=(16,23,34); CARD2=(24,33,48)
 pan=Image.new("RGBA",(PW,H),BG+(255,)); d=ImageDraw.Draw(pan)
 for x in range(0,PW,40):
@@ -87,8 +87,8 @@ def kicker(i,text,y=170): d.text((i*W+70,y),text,font=f(IB,28),fill=MINT)
 # ---------- 1 cover
 d.rounded_rectangle((W-200,128,W-64,160),16,fill=(0,0,0)); d.text((W-186,133),"Made with AI",font=f(IB,20),fill=SOFT)
 d.rounded_rectangle((70,700,640,750),25,fill=MINT); d.text((94,708),"FREE SALES BLUEPRINT · PART 1 OF 2",font=f(IB,28),fill=INK)
-y=770
-for ln in ["MISSED DMs = MISSED JOBS.","YOUR *$0* AI SALES TEAM","FIXES IT."]:
+y=790
+for ln in ["MISSED DMs = MISSED JOBS.","4 *FREE* AI HELPERS FIX IT."]:
     y=words(70,y,ln,f(AN,84),960,90)-25
 d.text((70,y+14),"Lead keeper → Booker → Closer → Coach",font=f(IB,36),fill=MINT)
 d.text((70,y+62),"Swipe for the loop  →",font=f(IB,30),fill=SOFT)
@@ -108,7 +108,7 @@ for k,(num,ti,sub) in enumerate(menu):
     paste_rot(c,[-2.5,2,-1.5,2.5][k],x0+W/2-30+(k%2)*60,y+150+k*168)
 d.text((x0+930,y+430),"↻",font=f(IB,110),fill=MINT)
 teaser(i,"Helper 1: a free list that never forgets  →")
-foot(i,"Full page: aisignaldaily.github.io/blueprints/sales-marketing")
+foot(i,"Comment BLUEPRINT for the full page: every helper, every prompt.")
 
 # ---------- 3 lead keeper
 i=2; x0=2*W
@@ -128,11 +128,32 @@ cd.text((86,174),"Maria",font=f(IM,18),fill=INK); cd.text((191,174),"IG DM",font
 cd.text((86,214),"example",font=f(IM,16),fill=MUTED)
 paste_rot(c,3,x0+770,y+170)
 prompt_card("Here are this week's new leads with their messages: [paste]. Rate each *hot / warm / cold* with one reason, and write my next message to each (under 50 words, in my voice).",900,290,-1,x0+W/2,y+500)
-teaser(i,"Next: kill the back-and-forth texts  →")
+teaser(i,"We ran this prompt on 3 DMs  →")
 foot(i,"HubSpot quote: hubspot.com/products/crm, checked Dec 1, 2026")
 
-# ---------- 4 booker: before / after
+# ---------- 4 PROOF: our own test run of the lead-keeper prompt
 i=3; x0=3*W
+kicker(i,"WE RAN THE PROMPT · 3 SAMPLE DMs")
+y=words(x0+70,214,"HOT, WARM OR *COLD?*",f(AN,104),940,112)
+runs=[("Hi! How much for a full kitchen deep clean? Are you free this Saturday?","HOT","Asks price + a date",MINT),
+      ("Do you clean gutters too?","WARM","Interested, no date yet",(255,196,92)),
+      ("cool page","COLD","No request",(120,135,150))]
+for k,(msg,lab,why,col) in enumerate(runs):
+    c=shadow_card(900,150 if k else 175,r=28,fill=CARD if k%2==0 else CARD2); cd=ImageDraw.Draw(c)
+    cd.text((80,66),"DM",font=f(IB,20),fill=MUTED)
+    wrapc(cd,80,92,msg,f(IM,30),600,40,WHITE)
+    lw=cd.textlength(lab,font=f(AN,44)); cd.rounded_rectangle((760-lw/2-25,70,760+lw/2+25,130),18,fill=col); cd.text((760-lw/2,72),lab,font=f(AN,44),fill=INK)
+    cd.text((760-cd.textlength(why,font=f(IM,20))/2,140 if k else 150),why,font=f(IM,20),fill=SOFT)
+    paste_rot(c,[-1.5,1.5,-1][k],x0+W/2,y+95+k*172+(12 if k else 0))
+c=shadow_card(900,190,r=28,fill=CARD2,outline=MINT); cd=ImageDraw.Draw(c)
+cd.text((80,68),"CLAUDE'S DRAFT REPLY TO THE HOT ONE",font=f(IB,22),fill=MINT)
+wrapc(cd,80,104,"Hi! A full kitchen deep clean is [your price]. For Saturday, pick any open time here: [booking link]",f(IM,30),800,40,WHITE)
+paste_rot(c,1,x0+W/2,y+640)
+teaser(i,"Next: kill the back-and-forth texts  →")
+foot(i,"Our own test run in Claude, Dec 1, 2026. DMs are samples we wrote.")
+
+# ---------- 5 booker: before / after
+i=4; x0=4*W
 kicker(i,"02 · BOOKER")
 y=words(x0+70,214,"ONE LINK ENDS THE *TEXTING*",f(AN,92),940,98)
 c=shadow_card(420,440,r=30,fill=(28,20,24),outline=(120,60,60)); cd=ImageDraw.Draw(c)
@@ -157,7 +178,7 @@ teaser(i,"Next: the follow-up most people skip  →")
 foot(i,"Sources: calendly.com/pricing, cal.com/pricing (checked Dec 1, 2026)")
 
 # ---------- 5 closer
-i=4; x0=4*W
+i=5; x0=5*W
 kicker(i,"03 · CLOSER")
 y=words(x0+70,214,"QUOTE. PAY LINK. *FOLLOW UP.*",f(AN,96),780,104)
 c=shadow_card(900,150,r=28,fill=CARD); cd=ImageDraw.Draw(c)
@@ -172,7 +193,7 @@ teaser(i,"Save the next one: 20 min every Monday  →")
 foot(i,"Stripe fee: stripe.com/pricing (domestic cards), checked Dec 1, 2026")
 
 # ---------- 6 coach SAVE
-i=5; x0=5*W
+i=6; x0=6*W
 d.rounded_rectangle((x0+70,166,x0+290,212),23,fill=MINT); d.text((x0+92,174),"SAVE THIS",font=f(IB,28),fill=INK)
 d.text((x0+320,174),"04 · COACH",font=f(IB,28),fill=MINT)
 y=words(x0+70,236,"THE *MONDAY* PROMPT",f(AN,110),940,118)
@@ -185,7 +206,7 @@ teaser(i,"What AI should never do for you  →")
 foot(i,"Works in ChatGPT or Claude (free plans).")
 
 # ---------- 7 still needs you
-i=6; x0=6*W
+i=7; x0=7*W
 kicker(i,"HONEST PART")
 y=words(x0+70,214,"WHAT STILL NEEDS *YOU*",f(AN,104),940,112)
 items=[("Prices + promises","Never let AI quote what you didn't set."),("Hot leads + complaints","A human answers those."),("Honesty","No fake reviews. No made-up results."),("Consent","Only message people who contacted you or opted in.")]
@@ -194,11 +215,11 @@ for k,(a,b) in enumerate(items):
     cd.ellipse((75,82,135,142),fill=MINT); cd.text((105-cd.textlength("✓",font=f(IB,34))/2,92),"✓",font=f(IB,34),fill=INK)
     cd.text((165,68),a,font=f(IB,40),fill=WHITE); cd.text((165,122),b,font=f(IM,29),fill=SOFT)
     paste_rot(c,[1.5,-2,2,-1.5][k],x0+W/2,y+110+k*175)
-teaser(i,"No time to set it up?  →")
+teaser(i,"Get every prompt free  →")
 foot(i,"AI moves the information. You run the business.")
 
 # ---------- 8 offer
-i=7; x0=7*W
+i=9; x0=9*W
 kicker(i,"WANT IT BUILT FOR YOU?")
 y=words(x0+70,214,"OR LET *ALLYZENT AI* DO IT",f(AN,100),940,108)
 c=shadow_card(900,230,r=30,fill=CARD); cd=ImageDraw.Draw(c)
@@ -210,7 +231,6 @@ cd.text((80,118),"+1 (713) 597-8651",font=f(AN,84),fill=WHITE)
 paste_rot(c,2,x0+W/2,y+400)
 d.text((x0+70,y+560),"Comment BLUEPRINT: the DM has a Book a demo button.",font=f(IB,32),fill=WHITE)
 d.rounded_rectangle((x0+70,y+625,x0+1010,y+680),27,fill=(30,40,56)); d.text((x0+96,y+636),"Full disclosure: Allyzent AI is our team.",font=f(IB,30),fill=SOFT)
-teaser(i,"Rather do it yourself? It's free  →")
 foot(i,"Not partnered with any tool named in this post.")
 
 # ---------- 9 end
@@ -220,12 +240,13 @@ y=words(x0+70,228,"COMMENT *BLUEPRINT*",f(AN,110),940,118)
 d.text((x0+70,y),"We'll DM you the page: every helper, every prompt.",font=f(IM,33),fill=SOFT)
 c=shadow_card(900,210,r=30,fill=CARD2,outline=MINT); cd=ImageDraw.Draw(c)
 cd.text((80,70),"SEND THIS TO",font=f(IB,26),fill=MINT)
-wrapc(cd,80,112,"the friend who runs a shop and answers DMs at midnight",f(IB,40),800,52,WHITE)
+wrapc(cd,80,112,"the plumber, stylist or shop owner who answers DMs at midnight",f(IB,40),800,52,WHITE)
 paste_rot(c,-2,x0+W/2,y+230)
 c=shadow_card(900,210,r=30,fill=CARD); cd=ImageDraw.Draw(c)
 cd.text((80,70),"FOLLOW · PART 2 · THU DEC 3, 5:45 PM CT",font=f(IB,26),fill=MINT)
 wrapc(cd,80,112,"The MARKETING half: Scout, Writer, Designer, Scheduler, DM helper",f(IB,36),800,48,WHITE)
 paste_rot(c,1.5,x0+W/2,y+530)
+teaser(i,"Want it built for you instead?  →")
 foot(i,"Prices: official pricing pages, checked Dec 1, 2026.")
 
 for k in range(N):
