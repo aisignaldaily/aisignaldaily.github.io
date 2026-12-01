@@ -20,7 +20,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--ink);opacity:0}
 .credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
 #big{position:absolute;z-index:4;left:70px;top:405px;width:940px;font:150px/1.02 Anton;color:var(--ink);letter-spacing:-1px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
-#hk{position:absolute;z-index:4;left:74px;top:735px;font:60px/1.15 InterB;color:var(--ink);letter-spacing:-1px;width:900px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hk{position:absolute;z-index:4;left:74px;top:735px;font:55px/1.15 InterB;color:var(--ink);letter-spacing:-1px;width:900px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
 #hk u{text-decoration:none;display:inline-block;white-space:nowrap;position:relative;isolation:isolate;color:#0c1016;padding:0 8px;text-shadow:none}
 #hk u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
 #ring{position:absolute;z-index:3;width:420px;height:420px;border-radius:50%;border:6px solid var(--mint);opacity:0;box-shadow:0 0 40px rgba(61,245,200,.5)}
@@ -125,7 +125,7 @@ window.seek=function(t){
  show('sz',8.6,t,{y:740,rot:-1.2,out:12.6});
  const nw=document.querySelector('#sz .nw');nw.style.transform=`scale(${back((t-9.0)/0.5)}) rotate(${t*20}deg)`;
  pill('p1',9.3,t,70,1080,12.6);pill('p2',9.8,t,70,1200,12.6);
- stamp('s3',10.6,t,760,1235,-6,12.6);
+ stamp('s3',10.6,t,680,1235,-6,12.6);
  // C3 who can 12.9-17.6
  pill('p3',13.1,t,70,470,17.3);pill('p4',13.4,t,70,580,17.3);
  [[150,830],[420,830],[690,830],[150,1100],[420,1100],[690,1100]].forEach(([x,y],i)=>{const e=$('tl'+i);const t0=13.5+i*0.18;const o=clamp((t-t0)/0.15)*(1-clamp((t-17.3)/0.3));e.style.opacity=t<t0?0:o;e.style.left=(x-125+(i%3)*10)+'px';e.style.top=(y-125+Math.sin(t*2.5+i)*6)+'px';e.style.transform=`scale(${back((t-t0)/0.35)}) rotate(${Math.sin(i*7)*5+Math.sin(t*1.6+i)*1.2}deg)`});
