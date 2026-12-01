@@ -1,7 +1,7 @@
-{"dur":24.0,"bed":"night","bed_db":-17,"foley_db":-8,
- "cues":[[0.1,"ring"],[0.15,"whoosh",{"len":0.6}],[0.5,"pop"],[1.0,"stamp"],
-  [4.58,"whoosh",{"len":1.0}],[4.95,"pop"],
-  [4.95,"tick"],[5.15,"tick"],[5.35,"tick"],[5.55,"tick"],[5.75,"tick"],[5.95,"tick"],[6.2,"click"],[6.8,"stamp"],
-  [9.38,"whoosh",{"len":1.0}],[9.5,"pop"],[9.95,"pop_hi"],[10.4,"chime"],[11.0,"stamp"],
-  [14.58,"whoosh",{"len":1.0}],[15.0,"stamp"],[15.25,"pop"],
-  [18.68,"whoosh",{"len":1.0}],[19.05,"swell",{"len":1.5}],[19.6,"chime"]]}
+{"dur":22.4,"bed":"night","bed_db":-17,"foley_db":-8,
+ "cues":[[0.05,"ring"],[0.1,"whoosh",{"len":0.6}],[0.4,"pop"],[0.9,"stamp"],
+  [4.18,"whoosh",{"len":1.0}],[4.55,"pop"],
+  [4.65,"tick"],[4.85,"tick"],[5.05,"tick"],[5.25,"tick"],[5.45,"click"],[5.7,"stamp"],
+  [8.28,"whoosh",{"len":1.0}],[8.65,"pop"],[9.0,"pop_hi"],[9.3,"pop"],[9.8,"pop"],[10.6,"stamp"],
+  [12.68,"whoosh",{"len":1.0}],[13.1,"pop"],[13.4,"pop"],[13.5,"tick"],[13.68,"tick"],[13.86,"tick"],[14.04,"tick"],[14.22,"tick"],[14.4,"chime"],
+  [17.38,"whoosh",{"len":1.0}],[17.85,"swell",{"len":1.5}],[18.3,"chime"]]}

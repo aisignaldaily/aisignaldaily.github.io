@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Midday Reel Tue Dec 1, 2026: "Not an astronomer. Found a possible dwarf planet." Silent (Tue = no-voice control), dark, FLOW v2, synthesized sound (tools/sound.py).
+Facts: Scientific American Nov 29, 2026 + Joshua Wolk's write-up Nov 11, 2026. Images: world.jpg (artist's impression) + desk.jpg (illustration), both gpt_image_2_6, Made with AI.
+window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--red:#ff5a4f;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:#06090f}
+#bgw{position:absolute;left:-60px;top:-110px;width:1200px;height:2140px;background:url(world.jpg) center/cover;opacity:.5}
+#veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,15,.85) 0%,rgba(6,9,15,.25) 35%,rgba(6,9,15,.3) 65%,rgba(6,9,15,.9) 100%)}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:620px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+.card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--ink);opacity:0}
+.credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
+#big{position:absolute;z-index:4;left:70px;top:405px;width:940px;font:150px/1.02 Anton;color:var(--ink);letter-spacing:-1px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#hk{position:absolute;z-index:4;left:74px;top:735px;font:68px/1.12 InterB;color:var(--ink);letter-spacing:-1px;width:900px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hk u{text-decoration:none;display:inline-block;white-space:nowrap;position:relative;isolation:isolate;color:#0c1016;padding:0 8px;text-shadow:none}
+#hk u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+#ring{position:absolute;z-index:3;width:420px;height:420px;border-radius:50%;border:6px solid var(--mint);opacity:0;box-shadow:0 0 40px rgba(61,245,200,.5)}
+.stamp{position:absolute;z-index:5;font:104px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.88);white-space:nowrap}
+.stamp.a{color:var(--amb);border-color:var(--amb)}.stamp.k{color:var(--mint);border-color:var(--mint)}
+#cnt{width:880px;padding:40px 46px 36px}
+#cnt .num{font:124px/1 Anton;color:var(--mint);letter-spacing:1px;white-space:nowrap}
+#cnt .lb{font:60px InterB;margin-top:10px}
+#orb{position:absolute;z-index:1;left:540px;top:1000px;width:0;height:0}
+#orb i{position:absolute;border:3px solid rgba(61,245,200,.35);border-radius:50%}
+#desk{width:504px;height:900px;padding:0;overflow:hidden;background:url(desk.jpg) center/cover}
+#chip{position:absolute;z-index:4;left:70px;top:420px;background:var(--card);border:2px solid var(--mint);border-radius:40px;padding:16px 30px;font:46px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+#chip b{color:var(--mint);font-weight:normal;font-family:Anton;font-size:52px}
+#dcirc{position:absolute;z-index:3;width:120px;height:120px;border-radius:50%;border:6px solid var(--mint);opacity:0;box-shadow:0 0 30px rgba(61,245,200,.7)}
+#bug{width:820px;padding:30px 40px;border-color:var(--mint)}#bug .bl{font:30px InterB;letter-spacing:2px;color:var(--mint)}#bug .bt{font:66px/1.1 Anton;margin-top:8px;letter-spacing:1px}
+#quote{width:860px;padding:40px 46px}
+#quote .who{font:34px InterB;color:var(--mut);letter-spacing:1px}
+#quote .q{font:80px/1.1 Anton;margin-top:10px;letter-spacing:1px}
+.nxt{width:840px;padding:44px 48px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+.nxt .lb{font:32px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:84px/1.05 Anton;margin-top:12px;letter-spacing:1px}
+#lab{position:absolute;z-index:6;left:70px;top:1408px;width:760px}
+#bot{position:absolute;z-index:6;left:880px;top:250px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div id="bgw"></div><div id="veil"></div>
+<div class="hdr"><span class="ser">WILD BUT TRUE</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div id="big">Not an astronomer.</div>
+<div id="hk">Used AI. Found a possible<br><u id="hku">dwarf planet</u>.</div>
+<div id="ring"></div>
+<div class="stamp k" id="s1">IN PHOTOS SINCE 2013</div>
+
+<div id="orb"></div>
+<div class="card" id="cnt"><div class="num"><span id="num">0</span></div><div class="lb">orbits tested</div></div>
+<div class="stamp k" id="s2">1 HIT</div>
+
+<div id="chip"><b>13</b> public photos · 2013→2019</div>
+<div class="card" id="desk"></div>
+<div id="dcirc"></div>
+<div class="card" id="bug"><div class="bl">PLOT TWIST</div><div class="bt">A newer AI caught a bug</div></div>
+
+<div class="stamp a" id="s3">NOT OFFICIAL YET</div>
+<div class="card" id="quote"><div class="who">RUBIN ASTRONOMER’S CHECK</div><div class="q">“Probably real”</div></div>
+
+<div class="card nxt" id="nx"><div class="lb">TOMORROW · 12:30 PM CT</div><div class="who">Built with AI, live on screen</div></div>
+<div id="lab" class="credit">Planet: artist’s impression · Desk: illustration · Made with AI · Sources: Scientific American (Nov 29), J. Wolk (Nov 11)</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const CH=[0,4.8,9.6,14.8,18.9], END=24.0;
+const KICK=["01 / 04 · THE FIND","02 / 04 · THE SEARCH","03 / 04 · THE PROOF","04 / 04 · THE CATCH","NEXT EPISODE"];
+for(let i=0;i<9;i++){const r=document.createElement('i');r.id='o'+i;$('orb').appendChild(r)}
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+window.seek=function(t){
+ // background world: slow push-in + drift; dims in the proof chapter
+ const z=1+0.10*(t/END);const bo=(t>=9.2&&t<14.6)?0.18:0.5;
+ $('bgw').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*14}px,${Math.cos(t*0.4)*18}px)`;$('bgw').style.opacity=bo;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // C0 hook 0-4.6
+ const g0=1-clamp((t-4.5)/0.3);
+ $('big').style.opacity=g0;$('big').style.transform=`translateX(${(1-ease(t/0.35))*-120}px) rotate(${-1+Math.sin(t*1.3)*0.6}deg)`;
+ $('hk').style.opacity=g0*clamp((t-0.15)/0.2);$('hk').style.transform=`translateY(${Math.sin(t*2)*5+(1-ease((t-0.15)/0.35))*60}px)`;
+ $('hku').style.setProperty('--s',ease((t-0.45)/0.45));
+ const rg=$('ring');rg.style.opacity=clamp((t-0.6)/0.2)*g0;rg.style.left=(540-210)+'px';rg.style.top=(1050-210+Math.sin(t*2)*6)+'px';rg.style.transform=`scale(${1+0.05*Math.sin(t*4)}) rotate(${t*40}deg)`;rg.style.borderStyle='dashed';
+ stamp('s1',1.0,t,540,1200,-6,4.5);
+ // C1 search 4.6-9.4: orbit rings sweep, counter climbs, 1 HIT
+ for(let i=0;i<9;i++){const o=$('o'+i);const a=clamp((t-4.9-i*0.08)/0.3)*(1-clamp((t-9.3)/0.3));const rx=200+i*50,ry=90+i*26;o.style.width=2*rx+'px';o.style.height=2*ry+'px';o.style.left=-rx+'px';o.style.top=-ry+'px';o.style.opacity=t<4.7?0:a*(t>=6.8&&i!=4?0.35:1);o.style.borderColor=(t>=6.8&&i==4)?'#3DF5C8':'rgba(61,245,200,.35)';o.style.borderWidth=(t>=6.8&&i==4)?'7px':'3px';o.style.transform=`rotate(${-12+i*3+t*(6+i)*(i%2?1:-1)}deg)`}
+ show('cnt',4.9,t,{y:760,rot:-1.5,out:9.3});
+ const p=ease((t-5.1)/1.4);$('num').textContent=(p>=0.999?'≈':'')+fmt(5e10*p);
+ stamp('s2',6.8,t,540,1230,-5,9.3);
+ // C2 proof 9.4-14.6
+ const co=clamp((t-9.9)/0.2)*(1-clamp((t-14.5)/0.3));$('chip').style.opacity=t<9.9?0:co;$('chip').style.transform=`translateX(${(1-ease((t-9.9)/0.35))*-80}px) translateY(${Math.sin(t*2.4)*4}px)`;
+ show('desk',9.65,t,{y:960,rot:2,from:1.15,out:14.5});$('desk').style.backgroundSize=(100+14*ease((t-10.2)/4))+'%';$('desk').style.backgroundPosition='61% 25%';
+ show('bug',11.0,t,{y:1250,rot:-2,from:1.4,out:14.5});
+ const dc=$('dcirc');const dk=$('desk');const dr=clamp((t-10.4)/0.15)*(1-clamp((t-14.5)/0.3));dc.style.opacity=t<10.4?0:dr;dc.style.left='535px';dc.style.top=(675+Math.sin(t*2.2+9.65)*7)+'px';dc.style.transform=`scale(${1+0.25*Math.abs(Math.sin(t*3))+1.5*(1-back((t-10.4)/0.4))})`;
+ // C3 catch 14.6-18.6
+ stamp('s3',15.0,t,540,640,-5,18.6);
+ show('quote',15.2,t,{y:1060,rot:1.2,out:18.6});
+ // end 18.6-23.4
+ show('nx',19.0,t,{y:960,rot:-1.2+Math.sin(t*1.5)*1.2,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=19.0?1.4:1})`;
+ $('lab').style.opacity=(t>=4.6&&t<18.9)?1:0;
+ const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{const im=[...['world.jpg','desk.jpg']].map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=s}));return Promise.all(im)}).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
