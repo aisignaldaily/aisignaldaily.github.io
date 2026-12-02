@@ -95,10 +95,10 @@ window.seek=function(t){
  const fi=clamp(Math.round(recT(t)*25),1,NF);const im=FR[fi-1];if(im&&im.complete){const c=$('cv').getContext('2d');c.drawImage(im,40,0,880,1283,0,0,960,1400)}
  // phone: centre; during the prompt chapter smaller + lower-right
  const k3=ease((t-9.25)/0.5)*(1-ease((t-12.05)/0.5));
- const ps=lerp(1,0.72,k3), px=lerp(540,690,k3), py=lerp(985,1130,k3);
+ const ps=lerp(1,0.72,k3), px=lerp(540,690,k3), py=lerp(972,1130,k3);
  const P=$('ph');P.style.left=(px-320)+'px';P.style.top=(py-466+Math.sin(t*1.9)*7)+'px';
  // slow push-in per chapter so the hero never sits still
- const ch0=CH.filter(c=>c<=t).pop();const push=1+0.035*clamp((t-ch0)/3);
+ const ch0=CH.filter(c=>c<=t).pop();const push=1+0.015*clamp((t-ch0)/3);
  P.style.transform=`scale(${ps*push*(0.9+0.1*back(t/0.45))}) rotate(${lerp(-2.5,3,k3)+Math.sin(t*1.3)*0.6}deg)`;
  // hook 0-2.6
  const g0=1-clamp((t-2.45)/0.25);
