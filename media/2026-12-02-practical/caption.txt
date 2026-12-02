@@ -2,7 +2,7 @@ Set it once, and Gemini's free AI agent does 3 chores for you every week: inbox 
 
 Comment "AI" and we'll DM you today's tools + our free AI toolkit 👇
 
-Hand it off No. 1. On Dec 2, Google opened Tasks in Gemini, its background AI agent, free of charge in 190 countries (US users got it free on Nov 17). A Task runs on a schedule and pings you when the results are ready.
+Hand it off No. 1. On Dec 2, Google opened Tasks in Gemini, its background AI agent, free of charge in 190 countries, rolling out (US users got it free on Nov 17). A Task runs on a schedule and pings you when the results are ready.
 
 In Gemini, switch from Chat to Task, connect Gmail/Calendar if you want, then paste:
 
@@ -12,7 +12,7 @@ In Gemini, switch from Chat to Task, connect Gmail/Calendar if you want, then pa
 
 3️⃣ SUN 6 PM (our prompt): "Every Sunday at 6 PM, check my Gmail for bills, renewals and deadlines due in the next 14 days. List them by date, with the amount if the email shows it."
 
-⚠️ Watch out: check the results (Google says to check responses for accuracy). It reads only what you connect. 18+, not in Europe yet, and the free plan has usage limits. Google says it asks for your OK before big actions like sending or booking. The to-do list, calendar and bills on the slides are illustrations, not real results.
+⚠️ Watch out: check the results (Google says to check responses for accuracy). It reads only what you connect. 18+ and not in Europe yet; Google says some features need a paid plan or extra setup. Google says it asks for your OK before big actions like sending or booking. The to-do list, calendar and bills on the slides are illustrations, not real results.
 
 Source: Google's Tasks in Gemini page + Gemini release notes (Nov 17, 2026); Gemini app announcement, Dec 2, 2026
 

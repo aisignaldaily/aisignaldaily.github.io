@@ -113,7 +113,7 @@ y = 150; d.text((60, y), "Set it once.", font=B(88), fill=INK); y += 104
 hl(d, 60, y, [("Gemini does ", False), ("3 chores", True)], B(88)); y += 104
 d.text((60, y), "every week.", font=B(88), fill=GREY); y += 118
 d.text((60, y), "Inbox recap · meeting prep · bills due", font=B(34), fill=INK); y += 50
-d.text((60, y), "Free in 190 countries since Dec 2", font=M(32), fill=GREY)
+d.text((60, y), "Free in 190 countries from Dec 2 (rolling out)", font=M(32), fill=GREY)
 card(im, os.path.join(HERE, "robot.jpg"), 450, 4, (790, 900))
 card(im, os.path.join(HERE, "off_crop.jpg"), 560, -5, (350, 860))
 stamp(im, "FREE · 190 COUNTRIES", (350, 1080), -7, 42)
@@ -130,7 +130,7 @@ note(im, (70, 450, 470, 790), ["You ask.", "It answers once.", "Then it waits", 
 note(im, (560, 440, 1000, 800), ["Runs again and", "again by itself.", "Pings you when", "results are ready."], 4, fill=(190, 250, 230), title="TASK", font=M(36))
 d.text((482, 560), "→", font=B(90), fill=INK)
 card(im, os.path.join(HERE, "sched_crop.jpg"), 780, -2, (540, 1000))
-d.rounded_rectangle((60, 1112, 700, 1158), 22, fill=INK); d.text((80, 1120), "Google's own example: runs every Monday", font=M(26), fill="white")
+d.rounded_rectangle((60, 1112, 700, 1158), 22, fill=INK); d.text((80, 1120), "Google's own example: it runs every Monday, 9 AM", font=M(26), fill="white")
 swipe(d, "Monday chore first  →"); S.append(im)
 
 # 3 MONDAY: checklist on the LEFT
@@ -190,7 +190,7 @@ y = 150; d.text((60, y), "Gemini Tasks: watch out", font=B(32), fill=RED); y += 
 hl(d, 60, y, [("Before you ", False), ("set it", True), (" and forget it", False)], B(60)); y += 116
 rules = [("?", "Check the results", "Google says: check responses for accuracy."),
          ("@", "It reads what you connect", "Connect only what you're OK with it reading."),
-         ("18+", "Who + where", "18+. Not in Europe yet. Free plan has limits."),
+         ("18+", "Who + where", "18+. Not in Europe yet. Some features need a paid plan or setup."),
          ("OK", "It asks first", "Google says it pauses for your OK before sending or booking.")]
 yy = y
 for i, (ic, t, b) in enumerate(rules):
