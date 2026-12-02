@@ -1,0 +1,28 @@
+Set it once, and Gemini's free AI agent does 3 chores for you every week 🗓️🤖
+
+Comment "AI" and we'll DM you today's tools + our free AI toolkit 👇
+
+Hand it off No. 1. On Dec 2, Google opened Tasks in Gemini, its background AI agent, free of charge in 190 countries (US users got it free on Nov 17). A Task runs on a schedule and pings you when the results are ready.
+
+In Gemini, switch from Chat to Task, connect Gmail/Calendar if you want, then paste:
+
+1️⃣ MON 9 AM (Google's own example): "Every Monday at 9:00 AM, scan my inbox and review my emails from the past week. Give me a quick recap of the most important updates and a prioritized to-do list for this week."
+
+2️⃣ FRI 4 PM (our prompt): "Every Friday at 4 PM, look at my calendar for next week. List every meeting, what I need to prepare for each one, and any clashes."
+
+3️⃣ SUN 6 PM (our prompt): "Every Sunday at 6 PM, check my Gmail for bills, renewals and deadlines due in the next 14 days. List them by date, with the amount if the email shows it."
+
+⚠️ Watch out: check the results (Google says to check responses for accuracy). It reads only what you connect. 18+, personal Google account, not in Europe yet. Google says it asks for your OK before big actions like sending or booking.
+
+Source: Google's Tasks in Gemini page + Gemini release notes (Nov 17, 2026); Gemini app announcement, Dec 2, 2026
+
+📌 Save this for Sunday night
+📤 Send this to the friend whose inbox is always on fire
+
+Next Wednesday, Dec 9, 5:45 PM CT: Hand it off No. 2, a weekly meal plan + grocery list, set once. Follow so you don't miss it.
+
+Which chore would you hand off first: Mon, Fri or Sun?
+
+Visuals: Made with AI (robot) + Google's official page
+
+#geminiai #aiagent #productivity
