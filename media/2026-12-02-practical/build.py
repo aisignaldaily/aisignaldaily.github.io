@@ -137,15 +137,15 @@ swipe(d, "Monday chore first  →"); S.append(im)
 im, d = base(3)
 y = 150; d.text((60, y), "Chore 1 · Monday", font=B(32), fill=MINTD); y += 52
 hl(d, 60, y, [("Your inbox, as a ", False), ("to-do list.", True)], B(66)); y += 80
-d.text((60, y), "Before you open a single email.", font=M(36), fill=GREY); y += 74
-trycard(im, y, ["\"Every Monday at 9:00 AM, scan my inbox", "and review my emails from the past week.", "Give me a quick recap of the most", "important updates and provide a", "suggested, prioritized to-do list for", "this week. ...\""], 500, "GOOGLE'S OWN EXAMPLE", "Quoted from Google's Tasks page (cut at ...)")
-c = panel(520, 250, (255, 255, 255, 255), 22); cd = ImageDraw.Draw(c)
+d.text((60, y), "Before you open a single email.", font=M(36), fill=GREY); y += 60
+trycard(im, y, ["\"Every Monday at 9:00 AM, scan my inbox", "and review my emails from the past week.", "Give me a quick recap of the most", "important updates and provide a", "suggested, prioritized to-do list for", "this week. ...\""], 490, "GOOGLE'S OWN EXAMPLE", "Quoted from Google's Tasks page (cut at ...)")
+c = panel(520, 216, (255, 255, 255, 255), 22); cd = ImageDraw.Draw(c)
 cd.text((28, 22), "MONDAY TO-DO", font=B(28), fill=INK)
 for i, t in enumerate(["Reply to the landlord", "Send the invoice", "Book the dentist"]):
-    yy = 70 + i*52; cd.rounded_rectangle((28, yy, 62, yy+34), 6, outline=INK, width=3)
+    yy = 64 + i*48; cd.rounded_rectangle((28, yy, 62, yy+34), 6, outline=INK, width=3)
     if i == 0: cd.text((34, yy-6), "✓", font=B(34), fill=MINTD)
     cd.text((80, yy), t, font=M(32), fill=INK)
-c = c.rotate(-3, expand=True, resample=Image.BICUBIC); drop(im, c, 60, 826, 85, 18)
+c = c.rotate(-3, expand=True, resample=Image.BICUBIC); drop(im, c, 60, 846, 85, 18)
 tag(d, 650, 860, "Needs: Gmail")
 d.text((650, 930), ILL.split(" · ")[0], font=B(24), fill=GREY); d.text((650, 962), "not a real result", font=M(24), fill=GREY)
 strip(d, 1); swipe(d, "Friday: your calendar  →"); S.append(im)
@@ -189,7 +189,7 @@ im, d = base(6)
 y = 150; d.text((60, y), "Gemini Tasks: watch out", font=B(32), fill=RED); y += 52
 hl(d, 60, y, [("Before you ", False), ("set it", True), (" and forget it", False)], B(60)); y += 116
 rules = [("?", "Check the results", "Google says: check responses for accuracy."),
-         ("@", "It reads what you connect", "Connect Gmail/Calendar only if you are OK with that."),
+         ("@", "It reads what you connect", "Connect only what you're OK with it reading."),
          ("18+", "Who + where", "18+. Not in Europe yet. Free plan has limits."),
          ("OK", "It asks first", "Google says it pauses for your OK before sending or booking.")]
 yy = y
