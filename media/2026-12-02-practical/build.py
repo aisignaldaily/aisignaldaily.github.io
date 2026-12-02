@@ -31,24 +31,25 @@ def hl(d, x, y, parts, font, gap=0):
         d.text((x, y), txt, font=font, fill=INK); x += w
     return x
 
+def drop(im, layer, x, y, alpha=85, blur=20, off=(0, 14)):
+    P = 3*blur
+    sh = Image.new("RGBA", (layer.width+2*P, layer.height+2*P), (0, 0, 0, 0))
+    sh.paste(Image.new("RGBA", layer.size, (0, 0, 0, alpha)), (P+off[0], P+off[1]), layer.split()[3]); sh = sh.filter(ImageFilter.GaussianBlur(blur))
+    im.paste(sh, (x-P, y-P), sh); im.paste(layer, (x, y), layer)
+
 def card(im, src, width, angle, center, label=None, border=14):
     c = Image.open(src).convert("RGB"); r = width / c.width; c = c.resize((int(c.width*r), int(c.height*r)), Image.LANCZOS)
     fr = Image.new("RGB", (c.width+2*border, c.height+2*border), "white"); fr.paste(c, (border, border))
     fr = fr.convert("RGBA").rotate(angle, expand=True, resample=Image.BICUBIC)
-    sh = Image.new("RGBA", (fr.width+80, fr.height+80), (0, 0, 0, 0)); a = fr.split()[3]
-    blk = Image.new("RGBA", fr.size, (0, 0, 0, 95)); sh.paste(blk, (40, 52), a); sh = sh.filter(ImageFilter.GaussianBlur(22))
-    x, y = int(center[0]-fr.width/2), int(center[1]-fr.height/2)
-    im.paste(sh, (x-40, y-40), sh); im.paste(fr, (x, y), fr)
+    x, y = int(center[0]-fr.width/2), int(center[1]-fr.height/2); drop(im, fr, x, y, 95, 22)
     return (x, y, x+fr.width, y+fr.height)
 
 def note(im, box, lines, angle, fill=(255, 236, 150), font=None, title=None):
     font = font or M(34); x0, y0, x1, y1 = box
     c = Image.new("RGBA", (x1-x0, y1-y0), fill+(255,)); d = ImageDraw.Draw(c); y = 30
-    if title: d.text((30, y), title, font=B(34), fill=INK); y += 56
+    if title: d.text((30, y), title, font=B(30), fill=INK); y += 52
     for l in lines: d.text((30, y), l, font=font, fill=INK); y += int(font.size*1.38)
-    c = c.rotate(angle, expand=True, resample=Image.BICUBIC)
-    sh = Image.new("RGBA", (c.width+80, c.height+80), (0, 0, 0, 0)); blk = Image.new("RGBA", c.size, (0, 0, 0, 80)); sh.paste(blk, (40, 50), c.split()[3]); sh = sh.filter(ImageFilter.GaussianBlur(18))
-    im.paste(sh, (x0-40, y0-40), sh); im.paste(c, (x0, y0), c)
+    c = c.rotate(angle, expand=True, resample=Image.BICUBIC); drop(im, c, x0, y0, 80, 18)
 
 def stamp(im, text, center, angle=-8, size=46, color=RED):
     f = B(size); tw = int(ImageDraw.Draw(im).textlength(text, font=f))
@@ -93,44 +94,37 @@ def strip(d, cur, y=H-250):
     for i, l in enumerate(labs):
         on = (i+1 == cur); d.rounded_rectangle((x, y, x+w, y+64), 18, fill=MINT if on else "white", outline=INK, width=3)
         d.text((x+w/2, y+32), l, font=B(30), fill=INK, anchor="mm"); x += w+12
-def shadowbox(im, box, fill, r=30):
-    x0, y0, x1, y1 = box
-    sh = Image.new("RGBA", (x1-x0+80, y1-y0+80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 52, x1-x0+40, y1-y0+52), r, fill=(0, 0, 0, 90)); sh = sh.filter(ImageFilter.GaussianBlur(20)); im.paste(sh, (x0-40, y0-40), sh)
-    ImageDraw.Draw(im).rounded_rectangle(box, r, fill=fill)
-def trycard(im, d, y, lines, h, label="TRY THIS", foot=None):
-    x0, x1 = 60, W-60; shadowbox(im, (x0, y, x1, y+h), INK)
-    lw = d.textlength(label, font=B(28)); d.rounded_rectangle((x0+36, y+34, x0+36+lw+44, y+86), 24, fill=MINT); d.text((x0+58, y+44), label, font=B(28), fill=INK)
-    yy = y+118; inb = False
-    for l in lines:
-        xx = x0+40
-        for ch in l:
-            if ch == "[": inb = True
-            d.text((xx, yy), ch, font=M(38), fill=MINT if inb else (255, 255, 255)); xx += d.textlength(ch, font=M(38))
-            if ch == "]": inb = False
-        yy += 56
-    if foot: d.text((x0+40, y+h-58), foot, font=M(28), fill=(170, 176, 184))
-def tag(d, x, y, text, fill="white"):
-    w = d.textlength(text, font=B(26)); d.rounded_rectangle((x, y, x+w+36, y+48), 24, fill=fill, outline=INK, width=2); d.text((x+18, y+10), text, font=B(26), fill=INK)
+def panel(w, h, fill, r=30, outline=None):
+    c = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(c).rounded_rectangle((0, 0, w-1, h-1), r, fill=fill, outline=outline, width=3 if outline else 0); return c
+def trycard(im, y, lines, h, label, foot):
+    c = panel(W-120, h, INK); d = ImageDraw.Draw(c)
+    lw = d.textlength(label, font=B(28)); d.rounded_rectangle((36, 34, 36+lw+44, 86), 24, fill=MINT); d.text((58, 44), label, font=B(28), fill=INK)
+    yy = 116
+    for l in lines: d.text((40, yy), l, font=M(36), fill="white"); yy += 52
+    d.text((40, h-58), foot, font=M(28), fill=(170, 176, 184)); drop(im, c, 60, y, 90, 20)
+def tag(d, x, y, text):
+    w = d.textlength(text, font=B(26)); d.rounded_rectangle((x, y, x+w+36, y+48), 24, fill="white", outline=INK, width=2); d.text((x+18, y+10), text, font=B(26), fill=INK)
+ILL = "ILLUSTRATION · not a real result"
 
 S = []
 # 1 COVER
 im, d = base(1)
-d.rounded_rectangle((W-60-190, 60, W-60, 112), 26, fill=MINT); d.text((W-60-95, 86), "SAVE THIS", font=B(28), fill=INK, anchor="mm")
 y = 150; d.text((60, y), "Set it once.", font=B(88), fill=INK); y += 104
 hl(d, 60, y, [("Gemini does ", False), ("3 chores", True)], B(88)); y += 104
 d.text((60, y), "every week.", font=B(88), fill=GREY); y += 118
-d.text((60, y), "Dec 2: Tasks in Gemini is free in 190 countries", font=M(32), fill=GREY)
-card(im, os.path.join(HERE, "robot.jpg"), 470, 4, (775, 880))
-card(im, os.path.join(HERE, "off_crop.jpg"), 560, -5, (355, 820))
-stamp(im, "FREE · 190 COUNTRIES", (360, 1060), -7, 44)
-d.rounded_rectangle((640, 1100, 1000, 1146), 22, fill=INK); d.text((660, 1108), "Robot: Made with AI", font=M(26), fill="white")
+d.text((60, y), "Inbox recap · meeting prep · bills due", font=B(34), fill=INK); y += 50
+d.text((60, y), "Free in 190 countries since Dec 2", font=M(32), fill=GREY)
+card(im, os.path.join(HERE, "robot.jpg"), 450, 4, (790, 900))
+card(im, os.path.join(HERE, "off_crop.jpg"), 560, -5, (350, 860))
+stamp(im, "FREE · 190 COUNTRIES", (350, 1080), -7, 42)
+d.rounded_rectangle((650, 1130, 1000, 1176), 22, fill=INK); d.text((670, 1138), "Robot: Made with AI", font=M(26), fill="white")
 d.text((60, 1150), "Left: Google's official page", font=M(26), fill=GREY)
-d.text((60, 1210), "Mon, Fri, Sun · swipe →", font=B(30), fill=INK); S.append(im)
+d.text((60, 1200), "Mon, Fri, Sun · swipe →", font=B(30), fill=INK); S.append(im)
 
-# 2 SECOND COVER: chat vs task
+# 2 CHAT vs TASK
 im, d = base(2)
-y = 150; d.text((60, y), "Dec 2: free in 190 countries", font=B(32), fill=MINTD); y += 52
-hl(d, 60, y, [("Gemini can now ", False)], B(70)); y += 84
+y = 150; d.text((60, y), "New: Tasks in Gemini", font=B(32), fill=MINTD); y += 52
+d.text((60, y), "Gemini can now", font=B(70), fill=INK); y += 84
 hl(d, 60, y, [("work ", False), ("on a schedule.", True)], B(70)); y += 112
 note(im, (70, 450, 470, 790), ["You ask.", "It answers once.", "Then it waits", "for you."], -5, fill=(228, 228, 226), title="CHAT", font=M(36))
 note(im, (560, 440, 1000, 800), ["Runs again and", "again by itself.", "Pings you when", "results are ready."], 4, fill=(190, 250, 230), title="TASK", font=M(36))
@@ -139,90 +133,111 @@ card(im, os.path.join(HERE, "sched_crop.jpg"), 780, -2, (540, 1000))
 d.rounded_rectangle((60, 1112, 700, 1158), 22, fill=INK); d.text((80, 1120), "Google's own example: runs every Monday", font=M(26), fill="white")
 swipe(d, "Monday chore first  →"); S.append(im)
 
-# 3 MONDAY
+# 3 MONDAY: checklist on the LEFT
 im, d = base(3)
 y = 150; d.text((60, y), "Chore 1 · Monday", font=B(32), fill=MINTD); y += 52
 hl(d, 60, y, [("Your inbox, as a ", False), ("to-do list.", True)], B(66)); y += 80
-d.text((60, y), "Before you open a single email.", font=M(36), fill=GREY); y += 80
-trycard(im, d, y, ["\"Every Monday at 9:00 AM, scan my", "inbox and review my emails from the", "past week. Give me a quick recap", "of the most important updates and", "a prioritized to-do list for this week.\""], 470, label="GOOGLE'S OWN EXAMPLE", foot="Quoted from Google's Tasks page (shortened)")
-tag(d, 60, y+500, "Needs: Gmail connected")
-note(im, (500, 830, 1000, 1060), ["1. Reply to landlord", "2. Send invoice #12", "3. Book dentist"], 4, fill=(255, 236, 150), title="EXAMPLE OUTPUT", font=M(32))
+d.text((60, y), "Before you open a single email.", font=M(36), fill=GREY); y += 74
+trycard(im, y, ["\"Every Monday at 9:00 AM, scan my inbox", "and review my emails from the past week.", "Give me a quick recap of the most", "important updates and provide a", "suggested, prioritized to-do list for", "this week. ...\""], 500, "GOOGLE'S OWN EXAMPLE", "Quoted from Google's Tasks page (cut at ...)")
+c = panel(520, 250, (255, 255, 255, 255), 22); cd = ImageDraw.Draw(c)
+cd.text((28, 22), "MONDAY TO-DO", font=B(28), fill=INK)
+for i, t in enumerate(["Reply to the landlord", "Send the invoice", "Book the dentist"]):
+    yy = 70 + i*52; cd.rounded_rectangle((28, yy, 62, yy+34), 6, outline=INK, width=3)
+    if i == 0: cd.text((34, yy-6), "✓", font=B(34), fill=MINTD)
+    cd.text((80, yy), t, font=M(32), fill=INK)
+c = c.rotate(-3, expand=True, resample=Image.BICUBIC); drop(im, c, 60, 826, 85, 18)
+tag(d, 650, 860, "Needs: Gmail")
+d.text((650, 930), ILL.split(" · ")[0], font=B(24), fill=GREY); d.text((650, 962), "not a real result", font=M(24), fill=GREY)
 strip(d, 1); swipe(d, "Friday: your calendar  →"); S.append(im)
 
-# 4 FRIDAY
+# 4 FRIDAY: calendar grid with clash on the RIGHT, prompt lower
 im, d = base(4)
 y = 150; d.text((60, y), "Chore 2 · Friday", font=B(32), fill=MINTD); y += 52
 hl(d, 60, y, [("Next week, ", False), ("prepped.", True)], B(66)); y += 80
-d.text((60, y), "No more Monday surprises.", font=M(36), fill=GREY); y += 80
-trycard(im, d, y, ["\"Every Friday at 4 PM, look at my", "calendar for [next week]. List every", "meeting, what I need to prepare", "for each one, and any [clashes].\""], 420, label="OUR PROMPT · COPY IT", foot="Swap the [mint words] for your own")
-tag(d, 60, y+450, "Needs: Google Calendar connected")
-note(im, (470, 862, 1010, 1082), ["Tue 10 AM client call:", "bring the price list", "Thu: 2 meetings clash!"], -3, fill=(190, 250, 230), title="EXAMPLE OUTPUT", font=M(32))
+d.text((60, y), "No more Monday surprises.", font=M(36), fill=GREY)
+c = panel(560, 300, (255, 255, 255, 255), 22); cd = ImageDraw.Draw(c)
+days = ["MON", "TUE", "WED", "THU", "FRI"]
+for i, dd in enumerate(days):
+    x = 24 + i*104; cd.text((x+42, 30), dd, font=B(24), fill=GREY, anchor="mm")
+    cd.line((x, 54, x, 280), fill=(225, 225, 225), width=2)
+cd.rounded_rectangle((132, 90, 220, 170), 10, fill=(190, 250, 230)); cd.text((176, 130), "Call", font=B(24), fill=INK, anchor="mm")
+cd.rounded_rectangle((340, 120, 428, 210), 10, fill=(255, 200, 190)); cd.rounded_rectangle((350, 160, 438, 250), 10, fill=(255, 170, 160), outline=RED, width=3)
+cd.text((40, 262), "example week", font=M(22), fill=GREY)
+c = c.rotate(3, expand=True, resample=Image.BICUBIC); drop(im, c, 470, 325, 85, 18)
+stamp(im, "CLASH", (930, 580), -10, 40)
+tag(d, 60, 400, "Needs: Google Calendar")
+d.text((60, 470), "Illustration,", font=B(26), fill=GREY); d.text((60, 504), "not a real result", font=M(26), fill=GREY)
+trycard(im, 690, ["\"Every Friday at 4 PM, look at my calendar", "for next week. List every meeting, what I", "need to prepare for each one, and any", "clashes.\""], 385, "OUR PROMPT · COPY IT", "Change the day or time to fit your week")
 strip(d, 2); swipe(d, "Sunday: bills + renewals  →"); S.append(im)
 
-# 5 SUNDAY
+# 5 SUNDAY: bill tickets stack on the LEFT top, prompt below
 im, d = base(5)
 y = 150; d.text((60, y), "Chore 3 · Sunday", font=B(32), fill=MINTD); y += 52
 hl(d, 60, y, [("Never miss a ", False), ("due date.", True)], B(66)); y += 80
-d.text((60, y), "Bills and renewals hide in email.", font=M(36), fill=GREY); y += 80
-trycard(im, d, y, ["\"Every Sunday at 6 PM, check my", "Gmail for bills, renewals and", "deadlines due in the next [14 days].", "List them by date, with the amount", "if the email shows it.\""], 470, label="OUR PROMPT · COPY IT", foot="This prompt only reads. It pays nothing.")
-tag(d, 60, y+500, "Needs: Gmail connected")
-note(im, (440, 830, 1010, 1060), ["Dec 9  Phone bill", "Dec 12 Car insurance renews", "Dec 15 Domain renewal"], 3, fill=(255, 255, 255), title="EXAMPLE OUTPUT", font=M(32))
+d.text((60, y), "Bills and renewals hide in email.", font=M(36), fill=GREY)
+for i, (dt, t) in enumerate([("DEC 15", "Domain renewal"), ("DEC 12", "Car insurance"), ("DEC 9", "Phone bill")]):
+    c = panel(470, 104, (255, 255, 255, 255), 14, outline=(210, 210, 210)); cd = ImageDraw.Draw(c)
+    cd.rounded_rectangle((18, 22, 150, 82), 12, fill=MINT); cd.text((84, 52), dt, font=B(28), fill=INK, anchor="mm"); cd.text((172, 32), t, font=B(32), fill=INK)
+    c = c.rotate([5, -2, -6][i], expand=True, resample=Image.BICUBIC); drop(im, c, 70+i*24, 330+i*108, 80, 16)
+stamp(im, "DUE SOON", (850, 470), 8, 40)
+tag(d, 650, 530, "Needs: Gmail"); d.text((650, 590), "Illustration,", font=B(26), fill=GREY); d.text((650, 622), "not a real result", font=M(26), fill=GREY)
+trycard(im, 690, ["\"Every Sunday at 6 PM, check my Gmail for", "bills, renewals and deadlines due in the", "next 14 days. List them by date, with the", "amount if the email shows it.\""], 385, "OUR PROMPT · COPY IT", "This prompt only reads. It pays nothing.")
 strip(d, 3); swipe(d, "4 things to know first  →"); S.append(im)
 
-# 6 WATCH OUT
+# 6 WATCH OUT with icons
 im, d = base(6)
-y = 150; d.text((60, y), "Watch out", font=B(32), fill=RED); y += 52
-hl(d, 60, y, [("Before you ", False), ("set it", True), (" and forget it", False)], B(60)); y += 120
-rules = [("Check the results", "Google's own page says: check responses for accuracy."),
-         ("It reads what you connect", "Only connect Gmail/Calendar if you're OK with that."),
-         ("Where + who", "18+, personal Google account. Not in Europe yet."),
-         ("It asks first", "Google says it pauses for your OK before big actions like sending or booking.")]
+y = 150; d.text((60, y), "Gemini Tasks: watch out", font=B(32), fill=RED); y += 52
+hl(d, 60, y, [("Before you ", False), ("set it", True), (" and forget it", False)], B(60)); y += 116
+rules = [("?", "Check the results", "Google says: check responses for accuracy."),
+         ("@", "It reads what you connect", "Connect Gmail/Calendar only if you are OK with that."),
+         ("18+", "Who + where", "18+. Not in Europe yet. Free plan has limits."),
+         ("OK", "It asks first", "Google says it pauses for your OK before sending or booking.")]
 yy = y
-for i, (t, b) in enumerate(rules):
-    ang = [1.2, -1, 0.8, -1.2][i]; lines = wrap(d, b, M(32), 780); hgt = 70 + 44*len(lines) + 20
-    c = Image.new("RGBA", (900, hgt), (255, 255, 255, 255)); cd = ImageDraw.Draw(c)
-    cd.text((36, 22), f"0{i+1}  {t}", font=B(36), fill=RED if i == 1 else INK); ly = 72
-    for l in lines: cd.text((36, ly), l, font=M(32), fill=INK); ly += 44
-    c = c.rotate(ang, expand=True, resample=Image.BICUBIC)
-    sh = Image.new("RGBA", (c.width+80, c.height+80), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", c.size, (0, 0, 0, 70)), (40, 50), c.split()[3]); sh = sh.filter(ImageFilter.GaussianBlur(16))
-    im.paste(sh, (70-40, yy-40), sh); im.paste(c, (70, yy), c); yy += hgt + 26
+for i, (ic, t, b) in enumerate(rules):
+    lines = wrap(d, b, M(31), 760); hgt = 76 + 42*len(lines) + 18
+    c = panel(950, hgt, (255, 255, 255, 255), 18); cd = ImageDraw.Draw(c)
+    cd.ellipse((26, 24, 110, 108), fill=MINT if i != 1 else (255, 200, 190)); cd.text((68, 66), ic, font=B(34 if len(ic) < 3 else 28), fill=INK, anchor="mm")
+    cd.text((136, 22), t, font=B(36), fill=RED if i == 1 else INK); ly = 74
+    for l in lines: cd.text((136, ly), l, font=M(31), fill=INK); ly += 42
+    c = c.rotate([1, -1, 0.8, -1][i], expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 70, 16); yy += hgt + 22
+stamp(im, "CHECK IT", (300, 1130), -8, 44)
 swipe(d, "Your weekly cheat sheet  →"); S.append(im)
 
-# 7 CHEAT SHEET (SAVE)
+# 7 CHEAT SHEET on a pinned, tilted paper
 im, d = base(7)
 y = 150; d.text((60, y), "Cheat sheet · screenshot this", font=B(32), fill=MINTD); y += 52
-hl(d, 60, y, [("Your week, ", False), ("on autopilot", True)], B(66)); y += 110
-d.text((60, y), "In Gemini, switch from Chat to Task. Then:", font=M(34), fill=INK); y += 70
-for i, (a, b) in enumerate([("MON 9 AM", "Inbox recap + this week's to-do list"), ("FRI 4 PM", "Next week's meetings + what to prep"), ("SUN 6 PM", "Bills + renewals due in 14 days")]):
-    shadowbox(im, (60, y, W-60, y+150), "white", 24); d.rounded_rectangle((60, y, W-60, y+150), 24, outline=INK, width=3)
-    d.rounded_rectangle((90, y+44, 300, y+106), 20, fill=MINT); d.text((195, y+75), a, font=B(32), fill=INK, anchor="mm")
-    lines = wrap(d, b, B(36), 620); ly = y+75-len(lines)*24
-    for l in lines: d.text((330, ly), l, font=B(36), fill=INK); ly += 48
-    y += 178
-y += 10
-d.text((60, y), "Full prompts in the caption.", font=M(34), fill=GREY); y += 50
-d.text((60, y), "Free in 190 countries · 18+ · not in Europe", font=M(30), fill=GREY)
-swipe(d, "Who needs this most  →"); S.append(im)
+hl(d, 60, y, [("Your week, ", False), ("on autopilot", True)], B(66)); y += 100
+c = panel(940, 720, (255, 255, 255, 255), 24); cd = ImageDraw.Draw(c)
+cd.text((44, 40), "In Gemini, switch Chat to Task. Then:", font=B(34), fill=INK)
+ry = 110
+for a, b in [("MON 9 AM", "Inbox recap + this week's to-do list"), ("FRI 4 PM", "Next week's meetings + prep"), ("SUN 6 PM", "Bills + renewals due in 14 days")]:
+    cd.rounded_rectangle((44, ry, 896, ry+150), 20, fill=(246, 244, 239)); cd.rounded_rectangle((70, ry+44, 270, ry+106), 18, fill=MINT); cd.text((170, ry+75), a, font=B(30), fill=INK, anchor="mm")
+    ls = wrap(cd, b, B(34), 590); ly = ry+75-len(ls)*23
+    for l in ls: cd.text((296, ly), l, font=B(34), fill=INK); ly += 46
+    ry += 172
+cd.text((44, 650), "Full prompts in the caption · Free in 190 countries · 18+", font=M(28), fill=GREY)
+c = c.rotate(-1.5, expand=True, resample=Image.BICUBIC); drop(im, c, 62, 330, 90, 22)
+d.ellipse((520, 316, 556, 352), fill=RED); d.ellipse((530, 324, 542, 336), fill=(255, 150, 140))
+stamp(im, "SAVE THIS", (850, 1140), -8, 44, MINTD)
+d.text((60, 1120), "Who needs this most? →", font=B(32), fill=INK); S.append(im)
 
 # 8 SEND + NEXT
 im, d = base(8)
 y = 150; d.text((60, y), "Send this to", font=B(32), fill=MINTD); y += 52
-hl(d, 60, y, [("the friend whose", False)], B(70)); y += 84
-hl(d, 60, y, [("inbox is always ", False), ("on fire.", True)], B(70)); y += 130
+d.text((60, y), "the business owner", font=B(70), fill=INK); y += 84
+hl(d, 60, y, [("who lives in ", False), ("their inbox.", True)], B(70)); y += 130
 for i, (a, b) in enumerate([("MON", "Inbox recap"), ("FRI", "Prep next week"), ("SUN", "Bills due soon")]):
-        c = Image.new("RGBA", (470, 120), (255, 255, 255, 255)); cd = ImageDraw.Draw(c)
-        cd.rounded_rectangle((20, 30, 130, 90), 18, fill=MINT); cd.text((75, 60), a, font=B(32), fill=INK, anchor="mm"); cd.text((150, 40), b, font=B(32), fill=INK)
-        c = c.rotate([-4, 3, -2][i], expand=True, resample=Image.BICUBIC)
-        sh = Image.new("RGBA", (c.width+80, c.height+80), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", c.size, (0, 0, 0, 80)), (40, 50), c.split()[3]); sh = sh.filter(ImageFilter.GaussianBlur(16))
-        x0, y0 = 70 + i*10, 520 + i*145; im.paste(sh, (x0-40, y0-40), sh); im.paste(c, (x0, y0), c)
+    c = panel(470, 120, (255, 255, 255, 255), 0); cd = ImageDraw.Draw(c)
+    cd.rounded_rectangle((20, 30, 130, 90), 18, fill=MINT); cd.text((75, 60), a, font=B(32), fill=INK, anchor="mm"); cd.text((150, 40), b, font=B(32), fill=INK)
+    c = c.rotate([-4, 3, -2][i], expand=True, resample=Image.BICUBIC); drop(im, c, 70+i*10, 520+i*145, 80, 16)
 stamp(im, "SET ONCE", (420, 470), -8, 44, MINTD)
 note(im, (560, 560, 1010, 900), ["Gemini's free agent", "does the boring", "part every week."], 5, fill=(255, 236, 150), title="3 chores, set once", font=M(34))
-y = 1010
+y = 990
 d.rounded_rectangle((60, y, W-60, y+170), 28, fill=INK)
 d.text((96, y+26), "Next Wed, Dec 9, 5:45 PM CT:", font=B(36), fill=MINT)
 d.text((96, y+76), "Hand it off No. 2: a weekly meal", font=B(34), fill="white")
 d.text((96, y+120), "plan + grocery list, set once", font=B(34), fill="white")
-d.text((60, y+190), "Follow + comment AI for all 3 prompts", font=B(30), fill=MINTD)
+d.text((60, y+186), "Follow + comment AI for today's free tools", font=B(30), fill=MINTD)
 S.append(im)
 
 os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
