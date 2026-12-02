@@ -50,7 +50,7 @@ for i in range(N):
 RES=(IMG+"resolve_edit.jpg",(0,360,1440,765))
 BUZ=(IMG+"buzz_banner.jpg",(1262,300,2195,1260))
 OBS=(IMG+"obs_full.png",(318,555,1126,1225))
-SHC=(IMG+"shotcut_full.png",(328,478,1114,690))
+SHC=(IMG+"shotcut_full.png",(328,466,1114,690))
 
 
 # ---------- slide 1 cover: Resolve UI hero + $0 stamp
@@ -91,7 +91,7 @@ d.text((x0+70,1300),"Descript: Hobbyist, billed yearly. Camtasia: Essentials. Fi
 # ---------- slides 3-6 swaps
 swaps=[
  dict(paid="Final Cut Pro",free="DaVinci Resolve",pp="$129/yr",tagname="FINAL CUT (BUNDLE)",l1="Pro video edits?",l2=("Resolve","is free."),
-      img=(IMG+"resolve_color.jpg",(0,530,1440,765)),ft="RESOLVE",pill="SWAP 01",
+      img=(IMG+"resolve_color.jpg",(0,522,760,765)),ft="RESOLVE",pill="SWAP 01",
       body="Edit, color, effects + audio in one free app.",
       catch="Catch: needs a strong computer; some AI tools are in the paid Studio.",src="Image: DaVinci Resolve 21 color page, blackmagicdesign.com"),
  dict(paid="Descript",free="Buzz",pp="$192/yr",l1="Need subtitles?",l2=("Buzz","writes them."),
@@ -116,7 +116,7 @@ for k,s in enumerate(swaps):
     FH=f(IB,84)
     d.text((x0+70,250),s['l1'],font=FH,fill=INK)
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
-    c=img_card(s['img'][0],s['img'][1],880,360,boxh=400); paste_rot(c,angles[k],x0+560,790)
+    c=img_card(s['img'][0],s['img'][1],880,360,minpad=24); paste_rot(c,angles[k],x0+560,790)
     tag=shadow_card(300,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),s.get('tagname',s['paid'].upper()),font=f(IB,24),fill=(255,230,230)); td.text((66,80),s['pp'],font=f(IB,36),fill=CARD); paste_rot(tag,7 if k%2==0 else -7,x0+215 if k%2==0 else x0+865,540)
     tag=shadow_card(300,112,r=24,fill=MINT); td=ImageDraw.Draw(tag); td.text((66,52),s['ft'],font=f(IB,24),fill=INK); td.text((66,80),"FREE $0",font=f(IB,40),fill=INK); paste_rot(tag,-6 if k%2==0 else 6,x0+880 if k%2==0 else x0+215,1045 if k%2==0 else 1010)
     yb=1092; words=s['body'].split(); lines=[]; cur=""
