@@ -21,7 +21,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #ph canvas{width:100%;height:100%;display:block}
 #ph .notch{position:absolute;left:50%;top:10px;width:120px;height:26px;margin-left:-60px;border-radius:14px;background:#06090f;z-index:2}
 #sup{position:absolute;z-index:4;left:72px;top:405px;font:40px InterB;color:var(--mut);letter-spacing:.5px}
-#hk{position:absolute;z-index:4;left:70px;top:415px;font:68px/1.05 InterB;white-space:nowrap;color:var(--ink);letter-spacing:-1.5px;width:950px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hk{position:absolute;z-index:4;left:70px;top:395px;font:70px/1.05 InterB;white-space:nowrap;color:var(--ink);letter-spacing:-1.5px;width:950px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hks{font-size:56px;color:var(--ink)}
 #hk u{text-decoration:none;display:inline-block;white-space:nowrap;position:relative;isolation:isolate;color:#0c1016;padding:0 10px}
 #hk u::before{content:"";position:absolute;inset:6px -2px 0;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
 .stamp{position:absolute;z-index:5;font:84px Anton;border:9px solid;border-radius:20px;padding:0 28px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.9);white-space:nowrap}
@@ -49,18 +50,17 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="kick" id="kick" data-nocount></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<div id="hk">Nobody draws <u id="hku">themselves</u></div>
+<div id="hk"><span id="hks">Secret Santa:</span><br>Nobody draws <u id="hku">themselves</u></div>
 
 <div id="ph"><div class="notch"></div><canvas id="cv" width="960" height="1400"></canvas></div>
 
 <div id="capbg"></div>
 <div class="stamp k" id="s2">COUPLES KEPT APART</div>
 <div class="stamp k" id="s1">ONLY YOU SEE YOURS</div>
-<div class="stamp a" id="s4">IT TELLS YOU</div>
+<div class="stamp a" id="s4" style="font-size:72px">NO FAIR DRAW POSSIBLE</div>
 
 <div class="card" id="pr"><div class="tx">Build a Secret Santa<br>picker…<i id="cur"></i></div><div class="ft">Full prompt in caption</div></div>
 
-<div class="pill2" id="p2">Free · <b>links page</b></div>
 
 <div id="dim"></div>
 <div class="card nxt" id="nx"><div class="lb">FOLLOW FOR No. 2</div><div class="who">White Elephant game</div></div>
@@ -98,7 +98,7 @@ window.seek=function(t){
  const [rt,src]=recT(t);const fi=clamp(Math.round(rt*25),1,src==2?NF2:NF);const im=(src==2?FR2:FR)[fi-1];if(im&&im.complete){const c=$('cv').getContext('2d');c.fillStyle='#0d1117';c.fillRect(0,0,960,1400);const sy=src==2?330:0;c.drawImage(im,40,sy,880,Math.min(1283,1400-sy),0,0,960,Math.min(1283,1400-sy)*960/880)}
  // phone: centre; during the prompt chapter smaller + lower-right
  const k3=ease((t-12.75)/0.5)*(1-ease((t-16.95)/0.5));
- const kz=ease((t-9.8)/0.5)*(1-ease((t-12.7)/0.4));const ps=lerp(1,0.72,k3)*(1+0.06*kz), px=lerp(540,690,k3), py=lerp(972,1130,k3);
+ const kz=ease((t-9.8)/0.5)*(1-ease((t-12.7)/0.4));const k0=1-ease((t-3.2)/0.5);const ps=lerp(1,0.72,k3)*(1-0.14*k0)*(1+0.06*kz), px=lerp(540,690,k3), py=lerp(972,1130,k3)+30*k0;
  const P=$('ph');P.style.left=(px-320)+'px';P.style.top=(py-466+Math.sin(t*1.9)*7)+'px';
  // slow push-in per chapter so the hero never sits still
  const ch0=CH.filter(c=>c<=t).pop();const push=1+0.015*clamp((t-ch0)/3);
@@ -110,10 +110,10 @@ window.seek=function(t){
  $('capbg').style.opacity=clamp((t-2.9)/0.3)*(1-clamp((t-20.9)/0.3));
  stamp('s2',3.6,t,540,445,-4,5.6);
  stamp('s1',7.0,t,540,445,-3,9.65);
- stamp('s4',10.8,t,540,445,-4,12.8);
+ stamp('s4',10.5,t,540,445,-3,12.6);
  show('pr',12.95,t,{x:540,y:580,rot:-1,from:1.15,out:17.0});
  $('cur').style.opacity=(Math.floor(t*3)%2)?1:0.2;
- const p2=$('p2');const o2=clamp((t-18.85)/0.2)*(1-clamp((t-20.9)/0.3));p2.style.opacity=t<18.85?0:o2;p2.style.left='300px';p2.style.top=(1200+Math.sin(t*2.4)*5)+'px';p2.style.transform=`translateX(${(1-ease((t-18.85)/0.35))*-90}px) rotate(-1deg)`;
+ const p2=$('p2')||{style:{}};const o2=clamp((t-18.85)/0.2)*(1-clamp((t-20.9)/0.3));p2.style.opacity=t<18.85?0:o2;p2.style.left='300px';p2.style.top=(1200+Math.sin(t*2.4)*5)+'px';p2.style.transform=`translateX(${(1-ease((t-18.85)/0.35))*-90}px) rotate(-1deg)`;
  $('dim').style.background=`rgba(6,9,15,${0.55*clamp((t-21.0)/0.4)})`;
  show('nx',21.1,t,{y:960+Math.sin(t*1.1)*24,rot:-1.5+Math.sin(t*1.5)*1.5,from:1.4});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=21.1?1.4+0.1*Math.sin(t*4):1})`;
