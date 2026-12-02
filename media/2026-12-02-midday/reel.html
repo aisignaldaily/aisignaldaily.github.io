@@ -21,7 +21,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #ph canvas{width:100%;height:100%;display:block}
 #ph .notch{position:absolute;left:50%;top:10px;width:120px;height:26px;margin-left:-60px;border-radius:14px;background:#06090f;z-index:2}
 #sup{position:absolute;z-index:4;left:72px;top:405px;font:40px InterB;color:var(--mut);letter-spacing:.5px}
-#hk{position:absolute;z-index:4;left:70px;top:405px;font:100px/1.05 InterB;color:var(--ink);letter-spacing:-1.5px;width:950px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hk{position:absolute;z-index:4;left:70px;top:410px;font:78px/1.05 InterB;white-space:nowrap;color:var(--ink);letter-spacing:-1.5px;width:950px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
 #hk u{text-decoration:none;display:inline-block;white-space:nowrap;position:relative;isolation:isolate;color:#0c1016;padding:0 10px}
 #hk u::before{content:"";position:absolute;inset:6px -2px 0;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
 .stamp{position:absolute;z-index:5;font:84px Anton;border:9px solid;border-radius:20px;padding:0 28px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.9);white-space:nowrap}
@@ -41,26 +41,29 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
 #bot{position:absolute;z-index:6;left:900px;top:250px;width:8px;height:8px}
 .wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+#capbg{position:absolute;z-index:3;left:0;right:0;top:1360px;height:130px;background:linear-gradient(180deg,rgba(6,9,15,0),rgba(6,9,15,.82) 25%,rgba(6,9,15,.82) 75%,rgba(6,9,15,0));opacity:0}
 #dim{position:absolute;inset:0;z-index:6;background:rgba(6,9,15,.0)}
 </style></head><body><div id="st">
 <div id="grid"></div><div id="snow"></div>
 <div class="hdr"><span class="ser">BUILT WITH AI · No. 1</span></div>
 <div class="kick" id="kick" data-nocount></div>
-<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<div id="hk">Secret Santa, <u id="hku">fixed</u></div>
+<div id="hk">Nobody draws <u id="hku">themselves</u></div>
 
 <div id="ph"><div class="notch"></div><canvas id="cv" width="960" height="1400"></canvas></div>
 
-<div class="stamp a" id="s2">COUPLES KEPT APART</div>
+<div id="capbg"></div>
+<div class="stamp k" id="s2">COUPLES KEPT APART</div>
 <div class="stamp k" id="s1">ONLY YOU SEE YOURS</div>
+<div class="stamp a" id="s4">IT TELLS YOU</div>
 
-<div class="card" id="pr"><div class="tx">Build a Secret Santa<br>picker…<i id="cur"></i></div><div class="ft credit">Our one prompt to Claude · full prompt in the caption</div></div>
+<div class="card" id="pr"><div class="tx">Build a Secret Santa<br>picker…<i id="cur"></i></div><div class="ft">Full prompt in caption</div></div>
 
-<div class="stamp k" id="s3">NO SIGN-UP</div>
+<div class="pill2" id="p2">Free · <b>links page</b></div>
 
 <div id="dim"></div>
-<div class="card nxt" id="nx"><div class="lb">No. 2 · DEC 9</div><div class="who">White Elephant game</div></div>
+<div class="card nxt" id="nx"><div class="lb">FOLLOW FOR No. 2</div><div class="who">White Elephant game</div></div>
 <div id="lab" class="credit">Built by Claude from one prompt · recorded by us · Made with AI · Voice: AI-generated</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
@@ -70,12 +73,12 @@ const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const CH=[0,2.45,5.8,9.4,12.2,17.5], END=20.6;
-const KICK=["01 / 05 · THE DRAW","02 / 05 · THE RULES","03 / 05 · PASS THE PHONE","04 / 05 · THE PROMPT","05 / 05 · TRY IT","NEXT EPISODE"];
-const NF=365, FR=[];
+const CH=[0,3.3,5.7,9.8,12.9,17.1,21.0], END=24.6;
+const KICK=["01 / 06 · THE DRAW","02 / 06 · THE RULES","03 / 06 · PASS THE PHONE","04 / 06 · THE SURPRISE","05 / 06 · THE PROMPT","06 / 06 · TRY IT","NEXT EPISODE"];
+const NF=365, FR=[], NF2=144, FR2=[];
 // reel time -> recording time (s); real Playwright recording of our run
-const SEG=[[0,2.45,4.45,6.15],[2.45,5.0,3.3,5.0],[5.0,5.8,5.0,5.3],[5.8,9.4,6.2,9.15],[9.4,12.2,0.6,3.3],[12.2,17.5,9.2,13.65],[17.5,20.7,13.65,13.65]];
-function recT(t){for(const [a,b,r0,r1] of SEG){if(t>=a&&t<b)return r0+(r1-r0)*(t-a)/(b-a)}return 13.65}
+const SEG=[[0,3.3,4.45,6.15,1],[3.3,5.7,3.3,5.2,1],[5.7,9.8,6.2,9.15,1],[9.8,12.9,1.9,4.6,2],[12.9,17.1,0.6,3.3,1],[17.1,21.0,9.2,13.65,1],[21.0,24.7,13.65,13.65,1]];
+function recT(t){for(const [a,b,r0,r1,src] of SEG){if(t>=a&&t<b)return [r0+(r1-r0)*(t-a)/(b-a),src]}return [13.65,1]}
 for(let i=0;i<46;i++){const s=document.createElement('i');s.className='snow';s.id='sn'+i;$('snow').appendChild(s)}
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
@@ -92,28 +95,31 @@ window.seek=function(t){
  for(let i=0;i<46;i++){const s=$('sn'+i);const x=(i*233)%1080+Math.sin(t*0.8+i)*30;const y=((i*397)%1920+t*(40+(i%5)*18))%1960-20;s.style.left=x+'px';s.style.top=y+'px';s.style.transform=`scale(${0.6+(i%4)*0.35})`}
  let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
  $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=Math.min(ci,4)?'on':'');
- const fi=clamp(Math.round(recT(t)*25),1,NF);const im=FR[fi-1];if(im&&im.complete){const c=$('cv').getContext('2d');c.drawImage(im,40,0,880,1283,0,0,960,1400)}
+ const [rt,src]=recT(t);const fi=clamp(Math.round(rt*25),1,src==2?NF2:NF);const im=(src==2?FR2:FR)[fi-1];if(im&&im.complete){const c=$('cv').getContext('2d');c.fillStyle='#0d1117';c.fillRect(0,0,960,1400);const sy=src==2?330:0;c.drawImage(im,40,sy,880,Math.min(1283,1400-sy),0,0,960,Math.min(1283,1400-sy)*960/880)}
  // phone: centre; during the prompt chapter smaller + lower-right
- const k3=ease((t-9.25)/0.5)*(1-ease((t-12.05)/0.5));
- const ps=lerp(1,0.72,k3), px=lerp(540,690,k3), py=lerp(972,1130,k3);
+ const k3=ease((t-12.75)/0.5)*(1-ease((t-16.95)/0.5));
+ const kz=ease((t-9.8)/0.5)*(1-ease((t-12.7)/0.4));const ps=lerp(1,0.72,k3)*(1+0.06*kz), px=lerp(540,690,k3), py=lerp(972,1130,k3);
  const P=$('ph');P.style.left=(px-320)+'px';P.style.top=(py-466+Math.sin(t*1.9)*7)+'px';
  // slow push-in per chapter so the hero never sits still
  const ch0=CH.filter(c=>c<=t).pop();const push=1+0.015*clamp((t-ch0)/3);
  P.style.transform=`scale(${ps*push*(0.9+0.1*back(t/0.45))}) rotate(${lerp(-2.5,3,k3)+Math.sin(t*1.3)*0.6}deg)`;
  // hook 0-2.6
- const g0=1-clamp((t-2.45)/0.25);
+ const g0=1-clamp((t-3.15)/0.25);
  $('hk').style.opacity=g0;$('hk').style.transform=`translateY(${Math.sin(t*2)*4}px)`;
  $('hku').style.setProperty('--s',1);$('hku').style.transform=`scale(${1+0.05*Math.sin(t*5)}) rotate(-2deg)`;
- stamp('s2',3.85,t,540,1190,-4,5.95);
- stamp('s1',6.85,t,540,1190,-5,9.4);
- show('pr',9.45,t,{x:540,y:580,rot:-1,from:1.15,out:12.15});
+ $('capbg').style.opacity=clamp((t-2.9)/0.3)*(1-clamp((t-20.9)/0.3));
+ stamp('s2',3.6,t,540,1290,-4,5.6);
+ stamp('s1',7.0,t,540,1290,-5,9.65);
+ stamp('s4',10.8,t,540,445,-4,12.8);
+ show('pr',12.95,t,{x:540,y:580,rot:-1,from:1.15,out:17.0});
  $('cur').style.opacity=(Math.floor(t*3)%2)?1:0.2;
- stamp('s3',12.3,t,540,560,-5,17.3);
- $('dim').style.background=`rgba(6,9,15,${0.55*clamp((t-17.5)/0.4)})`;
- show('nx',17.6,t,{y:960+Math.sin(t*1.1)*24,rot:-1.5+Math.sin(t*1.5)*1.5,from:1.4});
- $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=17.6?1.4+0.1*Math.sin(t*4):1})`;
- const W=$('wipe');let wx=-700;CH.slice(1,5).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+ const p2=$('p2');const o2=clamp((t-18.85)/0.2)*(1-clamp((t-20.9)/0.3));p2.style.opacity=t<18.85?0:o2;p2.style.left='300px';p2.style.top=(1200+Math.sin(t*2.4)*5)+'px';p2.style.transform=`translateX(${(1-ease((t-18.85)/0.35))*-90}px) rotate(-1deg)`;
+ $('dim').style.background=`rgba(6,9,15,${0.55*clamp((t-21.0)/0.4)})`;
+ show('nx',21.1,t,{y:960+Math.sin(t*1.1)*24,rot:-1.5+Math.sin(t*1.5)*1.5,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=21.1?1.4+0.1*Math.sin(t*4):1})`;
+ const W=$('wipe');let wx=-700;CH.slice(1,6).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 for(let i=1;i<=NF;i++){const im=new Image();im.src='rec/f'+String(i).padStart(4,'0')+'.jpg';FR.push(im)}
-Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>Promise.all(FR.map(im=>im.decode().catch(()=>0)))).then(()=>{window.READY=true;seek(0)});
+for(let i=1;i<=NF2;i++){const im=new Image();im.src='rec2/f'+String(i).padStart(4,'0')+'.jpg';FR2.push(im)}
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>Promise.all(FR.concat(FR2).map(im=>im.decode().catch(()=>0)))).then(()=>{window.READY=true;seek(0)});
 </script></body></html>
