@@ -126,4 +126,5 @@ Open Chrome to-do (5): watch @shanepduggan's "Steal my $10,000/month Instagram c
 - Thu Dec 3, 5:45 PM: Latis AI blueprint post (marketing half).
 - Friday explainer run (weekly, from Fri Dec 4): alternates an industry blueprint (law-firm intake first, with its own page) and a system explainer.
 - PARKING LOT (STYLE.md, not scheduled): P1 "Filmed on a phone vs edited with AI" split-screen Reel (Higgsfield Editing Room), blocked on Raheel filming his bathroom door (hand only); reminders Tue Dec 1 10 AM + Wed Dec 2 6 PM. P2 "one phone photo of your product -> 5 ad-ready shots" carousel (Raheel's mug photo), week of Dec 7 or P1 backup.
+- PARKING LOT P4 (Dec 2): PostHog analytics for our site (then Allyzent AI / Latis AI) once company posts restart; internal only, never a post. STYLE.md PARKING LOT.
 - Raheel to-do: ManyChat follow-up should skip people who tapped "Book a demo"; optional Latis AI button in the BLUEPRINT flow.
