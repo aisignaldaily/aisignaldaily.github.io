@@ -1,0 +1,26 @@
+Secret Santa organizers: one prompt to Claude replaced our hat 🎁🤖
+Comment "AI" and we'll DM you the exact prompt + our free AI toolkit (follow first) 👇
+
+Built with AI No. 1: we gave Claude one prompt, and it built a Secret Santa picker as one HTML file. We screen-recorded our real run:
+• Type the names, mark couples, set the budget
+• Nobody draws themselves, and couples never draw each other (if a fair draw is impossible, it tells you)
+• Pass one phone around: each person taps their name and sees only their own match
+No sign-up, no emails, works offline. The names never leave the phone.
+
+Honest limit: everyone needs to be in the same room with one phone. For a remote group, use a drawing site that emails people.
+
+📌 The exact prompt we typed: "Build a Secret Santa picker as one HTML file I can open on my phone. Let me type everyone's names, mark couples who shouldn't draw each other, and set a gift budget. Draw so nobody gets themselves and couples never get each other. Then we pass one phone around: each person taps their name and sees only their own match, then hides it for the next person. Dark theme with mint green, works offline, no sign-up."
+
+Use ours free: it's on our links page (link in bio).
+
+Source: our own build with Claude on Dec 2, 2026 (one prompt, no edits), recorded by us
+
+📤 Send this to whoever runs your office or family Secret Santa.
+📌 Save this for draw day.
+Follow: next Wednesday, Dec 9, at 12:30 PM CT, Built with AI No. 2: we build a White Elephant gift-swap game.
+
+Comment "AI" for the prompt + today's tools 👇
+Office or family Secret Santa this year?
+
+Made with AI (the app was built by Claude) · Voice: AI-generated
+#SecretSanta #AItools #Claude

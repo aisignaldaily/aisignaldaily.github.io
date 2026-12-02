@@ -111,9 +111,9 @@ window.seek=function(t){
  $('hk').style.transform=`translateY(${Math.sin(t*2)*4}px)`;
  $('hku').style.setProperty('--s',1);$('hku').style.transform=`scale(${1+0.04*Math.sin(t*5)})`;
  // ch1 pass the phone
- stamp('s1',6.45,t,540,1270,-5,8.0);
+ stamp('s1',6.45,t,540,1170,-5,8.0);
  // ch2 rules
- stamp('s2',8.35,t,540,1270,-4,11.8);
+ stamp('s2',8.35,t,540,1170,-4,11.8);
  // ch3 prompt
  show('pr',12.05,t,{x:540,y:560,rot:-1,from:1.15,out:15.8});
  const q1=clamp((t-12.3)/1.1),q2=clamp((t-13.4)/0.5);$('ptx').style.maxWidth=(q1*760)+'px';$('ptx2').style.maxWidth=(q2*300)+'px';$('ptx2').style.display=t<13.4?'none':'inline-block';
