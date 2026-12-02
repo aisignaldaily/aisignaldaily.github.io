@@ -108,8 +108,8 @@ window.seek=function(t){
  $('hk').style.opacity=g0;$('hk').style.transform=`translateY(${Math.sin(t*2)*4}px)`;
  $('hku').style.setProperty('--s',1);$('hku').style.transform=`scale(${1+0.05*Math.sin(t*5)}) rotate(-2deg)`;
  $('capbg').style.opacity=clamp((t-2.9)/0.3)*(1-clamp((t-20.9)/0.3));
- stamp('s2',3.6,t,540,1290,-4,5.6);
- stamp('s1',7.0,t,540,1290,-5,9.65);
+ stamp('s2',3.6,t,540,445,-4,5.6);
+ stamp('s1',7.0,t,540,445,-3,9.65);
  stamp('s4',10.8,t,540,445,-4,12.8);
  show('pr',12.95,t,{x:540,y:580,rot:-1,from:1.15,out:17.0});
  $('cur').style.opacity=(Math.floor(t*3)%2)?1:0.2;
