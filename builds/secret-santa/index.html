@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Secret Santa Picker</title>
+<style>
+  :root{--bg:#0d1117;--card:#161d27;--line:#273241;--ink:#f2f5f7;--mut:#8d99a6;--mint:#3df5c8;--mint-d:#0b4e40;--red:#ff6b5e}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:480px;margin:0 auto;padding:22px 18px 40px}
+  h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.5px}
+  h1 span{color:var(--mint)}
+  .sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+  .lbl{font-size:12px;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase;margin-bottom:10px;font-weight:700}
+  .row{display:flex;gap:8px}
+  input,select{flex:1;min-width:0;background:#0b0f15;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font-size:16px;outline:none}
+  input:focus,select:focus{border-color:var(--mint)}
+  button{border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--mint);color:#06231c}
+  button.ghost{background:transparent;color:var(--mint);border:1px solid var(--mint)}
+  button:disabled{opacity:.4}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{background:#0b0f15;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .chip b{color:var(--mut);font-weight:400;cursor:pointer}
+  .pair{color:var(--mint)}
+  .big{width:100%;padding:16px;font-size:18px}
+  .err{color:var(--red);font-size:14px;margin-top:10px;min-height:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .who{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:18px 10px;font-size:17px;border-radius:14px}
+  .who.done{opacity:.35;text-decoration:line-through}
+  .reveal{text-align:center;padding:28px 18px}
+  .reveal .you{color:var(--mut);font-size:15px}
+  .reveal .gift{font-size:15px;color:var(--mut);margin-top:18px}
+  .reveal .match{font-size:44px;font-weight:800;margin:10px 0;color:var(--mint);letter-spacing:-1px}
+  .reveal .budget{display:inline-block;margin-top:6px;background:var(--mint-d);color:var(--mint);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700}
+  .hidden{display:none}
+  .note{color:var(--mut);font-size:13px;text-align:center;margin-top:16px}
+  .box{width:120px;height:120px;margin:10px auto 0;border-radius:22px;background:var(--mint);position:relative;animation:pop .6s ease}
+  .box:before{content:"";position:absolute;left:52px;top:0;bottom:0;width:16px;background:#06231c;opacity:.35}
+  .box:after{content:"";position:absolute;top:52px;left:0;right:0;height:16px;background:#06231c;opacity:.35}
+  @keyframes pop{from{transform:scale(.6) rotate(-8deg)}to{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Secret <span>Santa</span> Picker</h1>
+  <div class="sub">Everything stays on this phone. No sign-up, works offline.</div>
+
+  <!-- STEP 1: setup -->
+  <section id="setup">
+    <div class="card">
+      <div class="lbl">1 · Who's playing?</div>
+      <div class="row">
+        <input id="nameIn" placeholder="Type a name" autocomplete="off">
+        <button id="addName">Add</button>
+      </div>
+      <div class="chips" id="names"></div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">2 · Couples (can't draw each other)</div>
+      <div class="row">
+        <select id="c1"></select>
+        <select id="c2"></select>
+        <button id="addPair">+</button>
+      </div>
+      <div class="chips" id="pairs"></div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">3 · Gift budget</div>
+      <div class="row"><input id="budget" inputmode="decimal" placeholder="e.g. $25"></div>
+    </div>
+
+    <button class="big" id="draw">Draw names</button>
+    <div class="err" id="err"></div>
+  </section>
+
+  <!-- STEP 2: pass the phone -->
+  <section id="pass" class="hidden">
+    <div class="card">
+      <div class="lbl">Pass the phone · tap your name</div>
+      <div class="grid" id="whoGrid"></div>
+    </div>
+    <div class="note" id="left"></div>
+    <div style="margin-top:16px"><button class="ghost big" id="restart">Start over</button></div>
+  </section>
+
+  <!-- STEP 3: private reveal -->
+  <section id="confirm" class="hidden">
+    <div class="card reveal">
+      <div class="you">Only <b id="cName"></b> should look.</div>
+      <div style="margin-top:18px"><button class="big" id="showBtn">I'm <span id="cName2"></span>, show me</button></div>
+      <div style="margin-top:10px"><button class="ghost big" id="backBtn">Not me, go back</button></div>
+    </div>
+  </section>
+
+  <section id="reveal" class="hidden">
+    <div class="card reveal">
+      <div class="you"><span id="rName"></span>, you're buying for</div>
+      <div class="box"></div>
+      <div class="match" id="rMatch"></div>
+      <div class="budget hidden" id="rBudget"></div>
+      <div style="margin-top:24px"><button class="big" id="hideBtn">Got it, hide &amp; pass the phone</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let names = [], pairs = [], result = null, seen = new Set(), current = null;
+
+function show(id){ ["setup","pass","confirm","reveal"].forEach(s => $(s).classList.toggle("hidden", s !== id)); }
+
+function renderSetup(){
+  $("names").innerHTML = names.map((n,i) => `<span class="chip">${esc(n)} <b data-i="${i}">✕</b></span>`).join("");
+  const opts = '<option value="">Pick…</option>' + names.map(n => `<option>${esc(n)}</option>`).join("");
+  $("c1").innerHTML = opts; $("c2").innerHTML = opts;
+  $("pairs").innerHTML = pairs.map((p,i) => `<span class="chip"><span class="pair">${esc(p[0])} ♥ ${esc(p[1])}</span> <b data-p="${i}">✕</b></span>`).join("");
+}
+function esc(s){ return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function addName(){
+  const n = $("nameIn").value.trim();
+  if(!n) return;
+  if(names.some(x => x.toLowerCase() === n.toLowerCase())){ $("err").textContent = n + " is already on the list."; return; }
+  names.push(n); $("nameIn").value = ""; $("err").textContent = ""; renderSetup(); $("nameIn").focus();
+}
+$("addName").onclick = addName;
+$("nameIn").addEventListener("keydown", e => { if(e.key === "Enter") addName(); });
+$("names").onclick = e => {
+  const i = e.target.dataset.i; if(i === undefined) return;
+  const n = names[i]; names.splice(i,1); pairs = pairs.filter(p => !p.includes(n)); renderSetup();
+};
+$("addPair").onclick = () => {
+  const a = $("c1").value, b = $("c2").value;
+  if(!a || !b || a === b){ $("err").textContent = "Pick two different people for a couple."; return; }
+  if(!pairs.some(p => p.includes(a) && p.includes(b))) pairs.push([a,b]);
+  $("err").textContent = ""; renderSetup();
+};
+$("pairs").onclick = e => { const i = e.target.dataset.p; if(i === undefined) return; pairs.splice(i,1); renderSetup(); };
+
+// Can giver g buy for receiver r?
+function allowed(g, r){
+  if(g === r) return false;
+  return !pairs.some(p => p.includes(g) && p.includes(r));
+}
+
+// Fair random draw: shuffle, then backtracking search so it never loops forever.
+function drawNames(list){
+  const givers = shuffle(list.slice());
+  const used = new Set(), out = {};
+  function step(k){
+    if(k === givers.length) return true;
+    const g = givers[k];
+    for(const r of shuffle(list.slice())){
+      if(used.has(r) || !allowed(g, r)) continue;
+      used.add(r); out[g] = r;
+      if(step(k + 1)) return true;
+      used.delete(r); delete out[g];
+    }
+    return false;
+  }
+  return step(0) ? out : null;
+}
+function shuffle(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function rand(){ const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] / 4294967296; }
+
+$("draw").onclick = () => {
+  if(names.length < 3){ $("err").textContent = "Add at least 3 people."; return; }
+  const r = drawNames(names);
+  if(!r){ $("err").textContent = "No fair draw is possible with these couples. Add more people or remove a couple."; return; }
+  result = r; seen = new Set(); $("err").textContent = ""; renderPass(); show("pass");
+};
+
+function renderPass(){
+  $("whoGrid").innerHTML = names.map(n => `<button class="who ${seen.has(n) ? "done" : ""}" data-n="${esc(n)}" ${seen.has(n) ? "disabled" : ""}>${esc(n)}</button>`).join("");
+  const left = names.length - seen.size;
+  $("left").textContent = left ? `${left} of ${names.length} still to look` : "Everyone has their match. Happy gifting!";
+}
+$("whoGrid").onclick = e => {
+  const n = e.target.dataset && e.target.dataset.n; if(!n) return;
+  current = n; $("cName").textContent = n; $("cName2").textContent = n; show("confirm");
+};
+$("backBtn").onclick = () => { current = null; show("pass"); };
+$("showBtn").onclick = () => {
+  $("rName").textContent = current; $("rMatch").textContent = result[current];
+  const b = $("budget").value.trim();
+  $("rBudget").textContent = b ? "Budget: " + b : ""; $("rBudget").classList.toggle("hidden", !b);
+  show("reveal");
+};
+$("hideBtn").onclick = () => { seen.add(current); current = null; $("rMatch").textContent = ""; renderPass(); show("pass"); };
+$("restart").onclick = () => { if(confirm("Start over? The current draw will be lost.")){ result = null; seen = new Set(); show("setup"); } };
+
+renderSetup();
+</script>
+</body>
+</html>
