@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 2, 2026', tag:'How-to', title:'Hand it off No. 1: set it once, and Gemini does 3 chores every week',
+     note:"Tasks in Gemini (Google's background AI agent) is free in 190 countries from Dec 2, 2026, rolling out (US since Nov 17; not in Europe; 18+). In Gemini, switch from Chat to Task, connect Gmail/Calendar if you want, then paste one of these. MON 9 AM (Google's own example): \"Every Monday at 9:00 AM, scan my inbox and review my emails from the past week. Give me a quick recap of the most important updates and provide a suggested, prioritized to-do list for this week.\" FRI 4 PM (our prompt): \"Every Friday at 4 PM, look at my calendar for next week. List every meeting, what I need to prepare for each one, and any clashes.\" SUN 6 PM (our prompt): \"Every Sunday at 6 PM, check my Gmail for bills, renewals and deadlines due in the next 14 days. List them by date, with the amount if the email shows it.\" Watch out: check the results, it reads only what you connect, Google says some features need a paid plan or extra setup, and it asks for your OK before big actions like sending or booking. Next: Hand it off No. 2, a weekly meal plan + grocery list, Wed Dec 9, 5:45 PM CT.",
+     links:[
+       {label:'Try Tasks in Gemini', sub:'gemini.google · free of charge, 18+', url:'https://gemini.google/us/overview/agent/spark/'},
+       {label:'Gemini release notes (Nov 17, 2026)', sub:'gemini.google · official', url:'https://gemini.google/release-notes/'},
+       {label:'Free in 190 countries (Dec 2)', sub:'9to5google.com', url:'https://9to5google.com/2026/12/02/gemini-tasks-free-world/'}
+     ]},
     {date:'Dec 2, 2026', tag:'Built with AI', title:'Built with AI No. 1: a free Secret Santa picker, built by Claude from one prompt',
      note:"Type the names, mark couples, set the budget, tap Draw. Nobody draws themselves, couples never draw each other, and if a fair draw is impossible it tells you. Then pass one phone around: each person taps their name and sees only their own match. No sign-up, nothing is sent anywhere (the names stay on the phone). Limits: one phone in the same room, the draw is not saved (don't refresh mid-draw), and it runs on trust. The exact prompt we typed into Claude: \"Build a Secret Santa picker as one HTML file I can open on my phone. Let me type everyone's names, mark couples who shouldn't draw each other, and set a gift budget. Draw so nobody gets themselves and couples never get each other. Then we pass one phone around: each person taps their name and sees only their own match, then hides it for the next person. Dark theme with mint green, works offline, no sign-up.\" Built by Claude from that one prompt on Dec 2, 2026, recorded by us. Next: Built with AI No. 2, a White Elephant gift-swap game, Wed Dec 9, 12:30 PM CT.",
      links:[
@@ -328,11 +335,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Try Gemini 4 Hydrogen', sub:'Gemini app, pick Hydrogen from the model menu', url:'https://gemini.google.com/'},
        {label:'For developers: Google AI Studio', sub:'Use Hydrogen through the Gemini API', url:'https://aistudio.google.com/'},
        {label:'Source: see what 6 builders made', sub:'Google blog, Nov 23, 2026', url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-hydrogen-builders/'}
-     ]},
-    {date:'Nov 24, 2026', tag:'OpenAI', title:"OpenAI's AI designed this entire gadget in under a week",
-     note:'Two engineers used GPT-6 Astra to design a device for talking to Codex.',
-     links:[
-       {label:'Source: Accelerating engineering for the physical world', sub:'OpenAI, Nov 3, 2026', url:'https://openai.com/index/accelerating-engineering-for-the-physical-world/'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
