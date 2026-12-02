@@ -47,11 +47,11 @@ for i in range(N):
     d.text((x0+135,72),"AI Signal Daily",font=f(IB,28),fill=INK); d.text((x0+135,104),"@aisignaldaily.news",font=f(IM,20),fill=MUTED)
     t=f"{i+1}/8"; d.rounded_rectangle((x0+W-150,72,x0+W-70,118),23,fill=(230,227,219)); d.text((x0+W-136,80),t,font=f(IB,26),fill=INK)
 
-RES=(IMG+"resolve_edit.jpg",(0,360,1440,800))
+RES=(IMG+"resolve_edit.jpg",(0,360,1440,765))
 BUZ=(IMG+"buzz_banner.jpg",(1262,300,2195,1260))
 OBS=(IMG+"obs_full.png",(318,555,1126,1225))
-SHC=(IMG+"shotcut_clean.png",(328,235,1114,690))
-_sc=Image.open(IMG+"shotcut_full.png").convert("RGB"); _r=(660,345,975,460); _sc.paste(_sc.crop(_r).filter(ImageFilter.GaussianBlur(14)),_r[:2]); _sc.save(IMG+"shotcut_clean.png")
+SHC=(IMG+"shotcut_full.png",(328,478,1114,690))
+
 
 # ---------- slide 1 cover: Resolve UI hero + $0 stamp
 d.rounded_rectangle((70,170,450,226),28,fill=MINT); d.text((96,180),"FREE SWAPS · No. 4",font=f(IB,30),fill=INK)
@@ -62,7 +62,7 @@ xx=70; d.text((xx,450),"Free version: ",font=F1,fill=MUTED); xx+=d.textlength("F
 c=img_card(RES[0],RES[1],900,276); cd=ImageDraw.Draw(c)
 paste_rot(c,-3,520,760)
 tag=shadow_card(330,96,r=22,fill=INK); td=ImageDraw.Draw(tag); td.text((64,56),"DaVinci Resolve",font=f(IB,34),fill=MINT); paste_rot(tag,4,300,600)
-paste_rot(stamp("$0","EACH SWAP",250,MINT,INK,INK,110,34,38,162),-12,900,930)
+paste_rot(stamp("$0","EACH SWAP",250,MINT,INK,INK,100,26,40,166),-12,900,930)
 xx=70; d.text((xx,1000),"4 paid video apps: ",font=f(IB,44),fill=INK); xx+=d.textlength("4 paid video apps: ",font=f(IB,44)); d.text((xx,1000),"$550.87/yr",font=f(IB,44),fill=RED)
 d.text((70,1058),"Each has a $0 swap. #2 is AI.",font=f(IB,44),fill=INK)
 d.text((70,1266),"$550.87 = if you paid for all 4. Hollywood line: Blackmagic's own claim.",font=f(IM,24),fill=MUTED)
@@ -90,10 +90,10 @@ d.text((x0+70,1300),"Descript: Hobbyist, billed yearly. Camtasia: Essentials. Fi
 
 # ---------- slides 3-6 swaps
 swaps=[
- dict(paid="Final Cut Pro",free="DaVinci Resolve",pp="$129/yr",l1="Pro video edits?",l2=("Resolve","is free."),
-      img=(RES[0],(620,360,1440,800)),ft="RESOLVE",pill="SWAP 01",
+ dict(paid="Final Cut Pro",free="DaVinci Resolve",pp="$129/yr",tagname="FINAL CUT (BUNDLE)",l1="Pro video edits?",l2=("Resolve","is free."),
+      img=(IMG+"resolve_color.jpg",(0,530,1440,765)),ft="RESOLVE",pill="SWAP 01",
       body="Edit, color, effects + audio in one free app.",
-      catch="Catch: needs a strong computer; some AI tools are in the paid Studio.",src="Image: DaVinci Resolve 21 edit page, blackmagicdesign.com"),
+      catch="Catch: needs a strong computer; some AI tools are in the paid Studio.",src="Image: DaVinci Resolve 21 color page, blackmagicdesign.com"),
  dict(paid="Descript",free="Buzz",pp="$192/yr",l1="Need subtitles?",l2=("Buzz","writes them."),
       img=BUZ,ft="BUZZ",pill="SWAP 02 · AI",
       body="Free, open-source AI subtitles, made on your own computer.",
@@ -117,7 +117,7 @@ for k,s in enumerate(swaps):
     d.text((x0+70,250),s['l1'],font=FH,fill=INK)
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
     c=img_card(s['img'][0],s['img'][1],880,360,boxh=400); paste_rot(c,angles[k],x0+560,790)
-    tag=shadow_card(300,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),s['paid'].upper(),font=f(IB,24),fill=(255,230,230)); td.text((66,80),s['pp'],font=f(IB,36),fill=CARD); paste_rot(tag,7 if k%2==0 else -7,x0+215 if k%2==0 else x0+865,540)
+    tag=shadow_card(300,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),s.get('tagname',s['paid'].upper()),font=f(IB,24),fill=(255,230,230)); td.text((66,80),s['pp'],font=f(IB,36),fill=CARD); paste_rot(tag,7 if k%2==0 else -7,x0+215 if k%2==0 else x0+865,540)
     tag=shadow_card(300,112,r=24,fill=MINT); td=ImageDraw.Draw(tag); td.text((66,52),s['ft'],font=f(IB,24),fill=INK); td.text((66,80),"FREE $0",font=f(IB,40),fill=INK); paste_rot(tag,-6 if k%2==0 else 6,x0+880 if k%2==0 else x0+215,1045 if k%2==0 else 1010)
     yb=1092; words=s['body'].split(); lines=[]; cur=""
     for wd in words:
