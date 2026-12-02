@@ -120,7 +120,7 @@ Open Chrome to-do (5): watch @shanepduggan's "Steal my $10,000/month Instagram c
 
 ## Queued
 - Mon Nov 30, 7:45 PM news Reel CANDIDATE: fact-check "No, AI did not solve the Riemann Hypothesis" (viral claim from a big recap page; only if no stronger fresh story). STYLE.md Planned queue item 14.
-- Free swaps No. 3 (Adobe -> Photopea/Inkscape/darktable/Affinity) POSTED Mon Nov 30, 9:16 AM (virality flex pass 7.25). PROMISED No. 4 for Wed Dec 2, 9:15 AM (paid video + audio apps): STYLE.md Planned queue item 16.
+- Free swaps No. 4 (Final Cut/Descript/Camtasia/Filmora -> DaVinci Resolve/Buzz/OBS/Shotcut) POSTED Wed Dec 2, 9:16 AM (virality medium-high 7.38). PROMISED No. 5 for Fri Dec 4, 9:15 AM (password apps): STYLE.md Planned queue item 22. Buffer's Instagram channel was disconnected Dec 1 8:30 PM to ~8:45 AM Dec 2 (Raheel reconnected); runs should check list_channels isDisconnected first.
 - Builder lessons No. 2 POSTED Sun Nov 29, 9:26 PM (voiced redo, one-time 6.63 exception). Promised No. 3 for Sun Dec 6 7:45 PM: STYLE.md Planned queue item 15.
 - Allyzent AI blueprint post (sales half, "Missed DMs = missed jobs", Part 1 of 2) POSTED Tue Dec 1, 5:46 PM (virality flex pass 7.0; one keyword BLUEPRINT, DEMO dropped from the post). PROMISED Part 2 = the Latis AI marketing half, Thu Dec 3, 5:45 PM: put "Part 2 of 2" on its cover.
 - Thu Dec 3, 5:45 PM: Latis AI blueprint post (marketing half).
