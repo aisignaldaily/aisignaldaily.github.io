@@ -50,7 +50,8 @@ for i in range(N):
 RES=(IMG+"resolve_edit.jpg",(0,360,1440,800))
 BUZ=(IMG+"buzz_banner.jpg",(1262,300,2195,1260))
 OBS=(IMG+"obs_full.png",(318,555,1126,1225))
-SHC=(IMG+"shotcut_full.png",(328,235,1114,690))
+SHC=(IMG+"shotcut_clean.png",(328,235,1114,690))
+_sc=Image.open(IMG+"shotcut_full.png").convert("RGB"); _r=(660,345,975,460); _sc.paste(_sc.crop(_r).filter(ImageFilter.GaussianBlur(14)),_r[:2]); _sc.save(IMG+"shotcut_clean.png")
 
 # ---------- slide 1 cover: Resolve UI hero + $0 stamp
 d.rounded_rectangle((70,170,450,226),28,fill=MINT); d.text((96,180),"FREE SWAPS · No. 4",font=f(IB,30),fill=INK)
@@ -61,10 +62,10 @@ xx=70; d.text((xx,450),"Free version: ",font=F1,fill=MUTED); xx+=d.textlength("F
 c=img_card(RES[0],RES[1],900,276); cd=ImageDraw.Draw(c)
 paste_rot(c,-3,520,760)
 tag=shadow_card(330,96,r=22,fill=INK); td=ImageDraw.Draw(tag); td.text((64,56),"DaVinci Resolve",font=f(IB,34),fill=MINT); paste_rot(tag,4,300,600)
-paste_rot(stamp("$0","FREE",250,MINT,INK,INK,110,40,38,160),-12,900,930)
-d.text((70,1000),"+ 3 more free swaps for video + audio.",font=f(IB,40),fill=INK)
-xx=70; d.text((xx,1056),"Swap ",font=f(IB,40),fill=INK); xx+=d.textlength("Swap ",font=f(IB,40)); w=hl(xx,1056,"#2 is AI.",f(IB,40),pad=5)
-d.text((70,1266),"The paid apps: up to $550.87/yr if you paid for all 4.",font=f(IM,24),fill=MUTED)
+paste_rot(stamp("$0","EACH SWAP",250,MINT,INK,INK,110,34,38,162),-12,900,930)
+xx=70; d.text((xx,1000),"4 paid video apps: ",font=f(IB,44),fill=INK); xx+=d.textlength("4 paid video apps: ",font=f(IB,44)); d.text((xx,1000),"$550.87/yr",font=f(IB,44),fill=RED)
+d.text((70,1058),"Each has a $0 swap. #2 is AI.",font=f(IB,44),fill=INK)
+d.text((70,1266),"$550.87 = if you paid for all 4. Hollywood line: Blackmagic's own claim.",font=f(IM,24),fill=MUTED)
 d.text((70,1300),"US prices per year, official pricing pages, checked Dec 2, 2026.",font=f(IM,24),fill=MUTED)
 
 # ---------- slide 2 menu (free names hidden)
@@ -84,21 +85,22 @@ for k,(a,pr,job) in enumerate(rows):
     pan.alpha_composite(c,(x0+30,y-40)); y+=136
 d.text((x0+70,1020),"Up to $550.87 a year if you paid for all 4.",font=f(IM,30),fill=INK)
 d.text((x0+70,1066),"Each one has a $0 swap. 01 is next →",font=f(IB,32),fill=INK)
-d.text((x0+70,1300),"Final Cut Pro: Apple Creator Studio (Mac/iPad). Descript: Hobbyist, billed yearly.",font=f(IM,20),fill=MUTED)
+d.text((x0+70,1270),"Final Cut Pro: in Apple Creator Studio ($129/yr, Mac/iPad) or $299.99 one-time.",font=f(IM,20),fill=MUTED)
+d.text((x0+70,1300),"Descript: Hobbyist, billed yearly. Camtasia: Essentials. Filmora: Basic.",font=f(IM,20),fill=MUTED)
 
 # ---------- slides 3-6 swaps
 swaps=[
  dict(paid="Final Cut Pro",free="DaVinci Resolve",pp="$129/yr",l1="Pro video edits?",l2=("Resolve","is free."),
-      img=RES,ft="RESOLVE",pill="SWAP 01",
+      img=(RES[0],(620,360,1440,800)),ft="RESOLVE",pill="SWAP 01",
       body="Edit, color, effects + audio in one free app.",
-      catch="Catch: needs a strong computer; some AI tools are in the paid Studio.",src="Image + \"Hollywood's #1 post solution\": blackmagicdesign.com"),
+      catch="Catch: needs a strong computer; some AI tools are in the paid Studio.",src="Image: DaVinci Resolve 21 edit page, blackmagicdesign.com"),
  dict(paid="Descript",free="Buzz",pp="$192/yr",l1="Need subtitles?",l2=("Buzz","writes them."),
       img=BUZ,ft="BUZZ",pill="SWAP 02 · AI",
       body="Free, open-source AI subtitles, made on your own computer.",
       catch="Catch: no edit-by-text like Descript; Windows shows a safety warning.",src="Image: Buzz app, from its official GitHub page"),
  dict(paid="Camtasia",free="OBS Studio",pp="$179.88/yr",l1="Screen recordings?",l2=("OBS","records free."),
       img=OBS,ft="OBS STUDIO",pill="SWAP 03",
-      body="Free, open-source: screen, webcam + mic. 80k+ GitHub stars.",
+      body="Free, open-source: records screen, webcam + mic. No watermark.",
       catch="Catch: it only records; cut the video in a free editor.",src="Image: OBS Studio, from obsproject.com"),
  dict(paid="Filmora",free="Shotcut",pp="$49.99/yr",l1="Quick edits?",l2=("Shotcut","is free."),
       img=SHC,ft="SHOTCUT",pill="SWAP 04",
@@ -137,16 +139,16 @@ for k,(a,b,col) in enumerate(notes):
     c=shadow_card(700,150,r=20,fill=col); cd=ImageDraw.Draw(c)
     cd.text((76,64),a,font=f(IM,32),fill=MUTED); cd.text((76,108),"→ "+b,font=f(IB,44),fill=INK)
     paste_rot(c,[-2.5,2,-1.5,2.5][k],x0+440+(k%2)*50,520+k*170)
-paste_rot(stamp("TRY IT","1 WEEK",240,INK,MINT,MINT,56,56,52,128),10,x0+930,1010)
+paste_rot(stamp("TRY IT","1 WEEK",240,INK,MINT,MINT,46,46,62,128),10,x0+930,1010)
 d.text((x0+70,1266),"Before you cancel: finish one real video in the free app.",font=f(IM,24),fill=MUTED)
 d.text((x0+70,1300),"Descript and Filmora also have limited free plans.",font=f(IM,24),fill=MUTED)
 
 # ---------- slide 8: end
 x0=7*W
 d.rounded_rectangle((x0+70,170,x0+450,226),28,fill=MINT); d.text((x0+96,180),"FREE SWAPS · No. 4",font=f(IB,30),fill=INK)
-d.text((x0+70,250),"Send this to the",font=f(IB,80),fill=INK)
-d.text((x0+70,340),"friend making videos",font=f(IB,80),fill=INK)
-xx=x0+70; d.text((xx,430),"for their ",font=f(IB,80),fill=MUTED); xx+=d.textlength("for their ",font=f(IB,80)); hl(xx,430,"business.",f(IB,80),pad=6)
+d.text((x0+70,250),"Send this to a",font=f(IB,80),fill=INK)
+d.text((x0+70,340),"friend still paying",font=f(IB,80),fill=INK)
+xx=x0+70; d.text((xx,430),"for video ",font=f(IB,80),fill=MUTED); xx+=d.textlength("for video ",font=f(IB,80)); hl(xx,430,"apps.",f(IB,80),pad=6)
 btn=shadow_card(880,170,r=40,fill=INK); bd=ImageDraw.Draw(btn)
 bd.text((80,66),'Comment "AI" for all 4 links',font=f(IB,46),fill=MINT); bd.text((80,130),"We DM every link + our free AI toolkit. Follow first.",font=f(IM,26),fill=(220,224,230))
 paste_rot(btn,-2,x0+540,700)
@@ -161,7 +163,7 @@ d.text((x0+70,1268),"Save it for your next subscription renewal email.",font=f(I
 d.text((x0+70,1306),"Sources: official pricing pages + each free app's official site, Dec 2, 2026. Not sponsored.",font=f(IM,20),fill=MUTED)
 
 # seams: teaser chips
-labs={1:"4 swaps next →",2:"Hollywood's app next →",3:"the AI one next →",4:"screen recorder next →",5:"simple editor next →",6:"pick yours next →",7:"next  →"}
+labs={1:"4 swaps next →",2:"Hollywood's app next →",3:"the AI one next →",4:"screen recorder next →",5:"simple editor next →",6:"pick yours next →",7:"links + what's next →"}
 for i in range(1,N):
     sx=i*W; lab=labs[i]; fz=f(IB,26)
     tw=int(d.textlength(lab,font=fz)); cw=max(250,tw+64); c=shadow_card(cw,70,r=35,fill=INK); cd=ImageDraw.Draw(c); cd.text((40+(cw-tw)//2,59),lab,font=fz,fill=MINT); pan.alpha_composite(c,(sx-cw-50,1120))
