@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- Evening Reel Tue Dec 1, 2026 (v2): Free tool, verified No. 1 (tracker): "No need to pay for AI meeting notes" - 5 free AI notetaker plans, the catch on each.
+Silent (cookin-style test), PAPER theme, FLOW v2, code-made (0 credits), synthesized sound (tools/sound.py).
+Facts read on the official pricing pages Dec 1, 2026 (sandbox Playwright): read.ai/plans-pricing, fireflies.ai/pricing, otter.ai/pricing, tldv.io/pricing (+ tl;dv help: free AI limits are lifetime), fathom.ai/pricing.
+window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#f6f4ef;--ink:#101318;--mut:#6f757e;--card:#ffffff;--line:#e3dfd5;--mint:#3DF5C8;--acc:#007a63;--red:#e0483e;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;background-image:radial-gradient(rgba(16,19,24,.10) 2px,transparent 2.5px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:640px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d5ca;display:block}
+.dots i.on{background:var(--acc)}
+#trk{position:absolute;z-index:5;left:70px;top:400px;display:flex;gap:14px}
+#trk .t{width:150px;height:96px;border-radius:18px;border:3px dashed #c9c4b8;background:rgba(255,255,255,.5);position:relative;overflow:hidden;font:24px InterB;color:var(--ink);display:flex;align-items:center;justify-content:center}
+#trk .t.done{border:3px solid var(--ink);background:var(--card);box-shadow:0 8px 18px rgba(16,19,24,.12)}
+#trk .t .ck{position:absolute;right:6px;top:4px;font:22px InterB;color:var(--acc)}
+#trkc{position:absolute;z-index:5;left:70px;top:510px;font:30px InterB;color:var(--ink);letter-spacing:1px}
+#trkc b{font-family:Anton;font-weight:normal;font-size:40px;color:var(--acc)}
+#hk{position:absolute;z-index:4;left:70px;top:590px;font:92px/1.08 InterB;color:var(--ink);letter-spacing:-2px;width:900px}
+#hk u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 10px}
+#hk u::before{content:"";position:absolute;inset:14px -2px 4px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+.card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:32px;box-shadow:0 28px 56px rgba(16,19,24,.16),0 4px 10px rgba(16,19,24,.06);color:var(--ink);opacity:0}
+#rc{width:500px;padding:34px 40px 30px;border-radius:14px}
+#rc .rp{font:130px/1 Anton;position:relative;display:inline-block}
+#rc .rp i{position:absolute;left:-10px;right:-10px;top:52%;height:12px;background:var(--red);border-radius:6px;transform-origin:left}
+#rc .rn{margin-top:10px}
+.stamp{position:absolute;z-index:5;font:110px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(246,244,239,.92);white-space:nowrap}
+.stamp.k{color:var(--acc);border-color:var(--acc)}
+#tz{position:absolute;z-index:4;background:var(--ink);color:#fff;border-radius:44px;padding:16px 32px;font:50px InterB;opacity:0;white-space:nowrap}
+#tz b{color:var(--mint);font-weight:normal}
+.tc{width:640px;padding:44px 50px 42px}
+.tc .nm{font:116px/1 Anton;letter-spacing:1px}
+.tc .al{font:62px/1.12 InterB;margin-top:16px}
+.tc .al u{text-decoration:none;background:var(--amb);padding:0 10px;border-radius:8px}
+.tc.win .al u{background:var(--mint)}
+.viz{width:420px;height:420px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:28px}
+.cal{display:grid;grid-template-columns:repeat(6,46px);gap:12px}
+.cal i{width:46px;height:46px;border-radius:10px;background:#ebe7dd;display:block}
+.cal i.on{background:var(--amb)}
+.bar{width:320px;height:300px;position:relative}
+.bar .tank{position:absolute;left:20px;top:40px;width:280px;height:220px;border:6px solid var(--ink);border-radius:22px;overflow:hidden}
+.bar .fill{position:absolute;left:0;right:0;bottom:0;background:var(--amb)}
+.clk{width:300px;height:300px;border-radius:50%;position:relative}
+.stack{position:relative;width:300px;height:320px}
+.stack i{position:absolute;left:60px;top:30px;width:190px;height:250px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 6px 14px rgba(16,19,24,.15)}
+.stack i::after{content:"";position:absolute;left:24px;right:24px;top:40px;height:12px;border-radius:6px;background:#e6e2d8;box-shadow:0 36px 0 #e6e2d8,0 72px 0 #e6e2d8,0 108px 0 #e6e2d8}
+#fan{position:absolute;z-index:3;left:0;top:0}
+#fan i{position:absolute;width:190px;height:260px;border-radius:20px;background:#fff;border:3px solid var(--ink);box-shadow:0 16px 30px rgba(16,19,24,.18);display:flex;align-items:center;justify-content:center;font:110px/1 InterB;font-style:normal}
+#fan i.w{background:#fff6dc}#fan i.g{background:var(--mint)}
+.inf{font:330px/1 InterB;color:var(--acc)}
+#foot{position:absolute;z-index:6;left:70px;top:1392px;font:30px InterB;color:var(--ink);opacity:0}
+#foot i{font-style:normal;color:var(--acc)}
+#cs{width:740px;padding:40px 46px 34px;border:4px solid var(--ink)}
+#cs .r{display:flex;justify-content:space-between;align-items:center;font:52px/1 InterB;padding:16px 0;border-bottom:2px solid var(--line)}
+#cs .r:last-child{border-bottom:0}
+#cs .r em{font-style:normal;font:46px InterB;background:var(--amb);padding:6px 16px;border-radius:10px}
+#cs .r.w em{background:var(--mint)}
+.nxt{position:absolute;z-index:4;background:var(--mint);border-radius:44px;padding:16px 32px;font:44px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+#kw{position:absolute;z-index:4;background:var(--card);border:3px solid var(--ink);border-radius:44px;padding:14px 30px;font:46px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+#kw b{background:var(--mint);padding:0 12px;border-radius:8px;font-weight:normal}
+#lab{position:absolute;z-index:6;left:70px;top:1442px;width:880px;white-space:nowrap}
+.credit{font:22px InterM;color:var(--mut);letter-spacing:.3px}
+#bot{position:absolute;z-index:6;left:880px;top:250px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div id="grid"></div>
+<div class="hdr"><span class="ser">FREE TOOL, VERIFIED · No. 1</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+<div id="trk"></div>
+<div id="trkc" data-nocount><b id="tn">0</b>/5 checked</div>
+
+<div id="hk">5 free AI notetakers. 4 have a <u id="hku">catch</u>.</div>
+<div id="fan" data-nocount><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="card viz" id="v5" data-nocount><div class="cal" id="cal"></div></div>
+<div class="card tc" id="c5"><div class="nm">Read AI</div><div class="al"><u>5 meetings/mo</u></div></div>
+<div class="card viz" id="v4" data-nocount><div class="bar"><div class="tank"><div class="fill" id="fill"></div></div></div></div>
+<div class="card tc" id="c4"><div class="nm">Fireflies</div><div class="al"><u>400 min</u> storage</div></div>
+<div class="card viz" id="v3" data-nocount><canvas class="clk" id="clk" width="300" height="300"></canvas></div>
+<div class="card tc" id="c3"><div class="nm">Otter</div><div class="al"><u>30 min/call</u></div></div>
+<div class="card viz" id="v2" data-nocount><div class="stack" id="stk"></div></div>
+<div class="card tc" id="c2"><div class="nm">tl;dv</div><div class="al"><u>10 AI notes</u></div></div>
+<div class="card viz" id="v1" data-nocount><div class="inf">∞</div></div>
+<div class="card tc win" id="c1"><div class="nm">Fathom</div><div class="al"><u>No recording cap</u></div></div>
+<div class="stamp k" id="s1">#1</div>
+
+<div id="foot">Ask <i>before</i> recording.</div>
+<div class="card" id="cs"><div class="r w"><span>Fathom</span><em>∞ recordings</em></div><div class="r"><span>Read AI</span><em>5/mo</em></div><div class="r"><span>Fireflies</span><em>400 min</em></div><div class="r"><span>Otter</span><em>30 min/call</em></div><div class="r"><span>tl;dv</span><em>10 AI notes</em></div></div>
+<div class="nxt" id="nx">Next: Tue Dec 8</div>
+<div id="kw">Comment <b>AI</b></div>
+<div id="lab" class="credit">Source: official pricing pages, Dec 1, 2026 · Visuals: made with code</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// timing: hook 0-4.5; winner Fathom 4.5-7.8; 4 catches every 2.7 s; cheat sheet 18.7-25.5
+const NAMES=['Fathom','Read AI','Fireflies','Otter','tl;dv'];
+const T=[4.5,7.8,10.5,13.2,15.9]; const OUT=[7.6,10.3,13.0,15.7,18.4]; const END=25.5;
+const CH=[0,4.5,7.8,18.6];
+const KICK=["01 / 04 · 5 FREE PLANS","02 / 04 · THE WINNER","03 / 04 · THE 4 CATCHES","04 / 04 · SAVE THIS"];
+// layouts: [card x,y,rot, viz x,y,rot]
+const LAY=[[540,1130,-1.5,540,800,3],[430,760,-2,690,1160,5],[560,1150,2,330,800,-5],[430,760,-1.5,700,1170,4],[560,1150,2,330,800,-4]];
+NAMES.forEach((n,i)=>{const d=document.createElement('div');d.className='t';d.id='t'+i;d.innerHTML=`<span class="nm">${n}</span><span class="ck"></span>`;$('trk').appendChild(d)});
+for(let k=0;k<30;k++){const c=document.createElement('i');$('cal').appendChild(c)}
+for(let k=0;k<10;k++){const c=document.createElement('i');$('stk').appendChild(c)}
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #101318`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null,dir=-1}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ let dx=0;
+ if(out!==null){const k=ease((t-out)/0.35);o*=1-clamp((t-out)/0.3);dx=700*dir*k;s*=1-0.1*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2+dx)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function pill(el,t0,t,x,y,out){const e=$(el);const o=clamp((t-t0)/0.2)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:o;e.style.left=x+'px';e.style.top=(y+Math.sin(t*2.4+t0)*5)+'px';e.style.transform=`translateX(${(1-ease((t-t0)/0.35))*-90}px) rotate(${-1.5+Math.sin(t*1.3+t0)*0.5}deg)`}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${Math.sin(t*0.4)*20}px,${-t*6}px)`;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // tracker
+ let n=0;NAMES.forEach((nm,i)=>{const d=$('t'+i);const on=t>=T[i]+0.7;if(on)n++;d.className='t'+(on?' done':'');
+  const q=(t-(T[i]+0.7));d.querySelector('.nm').style.opacity=on?1:0;d.querySelector('.ck').textContent=on?'✓':'';
+  const pop=on?1+0.25*(1-back(q/0.35)):1;const cur=(t>=T[i]&&t<OUT[i]+0.3);
+  d.style.transform=`translateY(${Math.sin(t*2+i)*3}px) scale(${pop*(cur?1.06:1)})`;d.style.borderColor=cur&&!on?'#007a63':'';});
+ $('tn').textContent=n;$('trkc').style.transform=`translateY(${Math.sin(t*2.3)*3}px)`;
+ // C0 hook 0-4.3
+ const g0=1-clamp((t-4.25)/0.25);
+ $('hk').style.opacity=g0;$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px) rotate(${Math.sin(t*1.3)*0.4}deg)`;
+ $('hku').style.setProperty('--s',ease((t+0.4)/0.4));
+ [...$('fan').children].forEach((c,k)=>{const a=-0.6+k*0.1;const q=back((t-a)/0.4);const flip=t>=0.7+k*0.15;c.className=flip?(k==4?'g':'w'):'';c.textContent=flip?(k==4?'✓':'!'):'';const o=clamp((t-a)/0.15)*(1-clamp((t-4.25)/0.25));c.style.opacity=t<a?0:o;const ang=(k-2)*9+Math.sin(t*1.6+k)*1.2;const x=540+(k-2)*150-95,y=1110+Math.abs(k-2)*24-130+(1-q)*200+Math.sin(t*2+k)*5;c.style.left=x+'px';c.style.top=y+'px';c.style.transform=`rotate(${ang}deg) scale(${(flip?1+0.2*(1-back((t-0.7-k*0.15)/0.3)):1)*(k==4&&flip?1.08:1)})`});
+ // C1 the catch, 5 different layouts
+ const ids=['1','5','4','3','2'];
+ ids.forEach((id,i)=>{const L=LAY[i];const dir=i%2?1:-1;
+   show('c'+id,T[i],t,{x:L[0],y:L[1],rot:L[2],out:OUT[i],dir});
+   show('v'+id,T[i]+0.25,t,{x:L[3],y:L[4],rot:L[5],from:1.2,out:OUT[i],dir:-dir});});
+ // viz animations
+ [...$('cal').children].forEach((c,k)=>{c.className=(k<5&&t>=T[1]+0.5+k*0.12)?'on':'';c.style.transform=(k<5&&t>=T[1]+0.5+k*0.12)?`scale(${1+0.3*(1-back((t-T[1]-0.5-k*0.12)/0.3))})`:'none'});
+ const fl=ease((t-T[2]-0.4)/1.4);$('fill').style.height=(fl*100)+'%';$('fill').style.background=fl>0.97?'#e0483e':'#ffc542';
+ {const c=$('clk').getContext('2d');c.clearRect(0,0,300,300);c.lineWidth=26;c.strokeStyle='#ebe7dd';c.beginPath();c.arc(150,150,120,0,Math.PI*2);c.stroke();const a=ease((t-T[3]-0.4)/1.6);c.strokeStyle=a>0.98?'#e0483e':'#ffc542';c.lineCap='round';c.beginPath();c.arc(150,150,120,-Math.PI/2,-Math.PI/2+Math.PI*2*a*0.999);c.stroke();c.fillStyle='#101318';c.beginPath();c.arc(150,150,14,0,7);c.fill();c.lineWidth=10;c.beginPath();c.moveTo(150,150);const aa=-Math.PI/2+Math.PI*2*a;c.lineTo(150+92*Math.cos(aa),150+92*Math.sin(aa));c.stroke();}
+ [...$('stk').children].forEach((c,k)=>{const q=clamp((t-T[4]-0.4-k*0.1)/0.25);c.style.opacity=q;c.style.transform=`translate(${(k-4.5)*9}px,${(k-4.5)*-4}px) rotate(${(k-4.5)*3.2}deg)`;c.style.borderColor=(t>=T[4]+1.6&&k==9)?'#e0483e':'#101318'});
+ document.querySelector('#v1 .inf').style.transform=`scale(${1+0.06*Math.sin(t*4)}) rotate(${Math.sin(t*2)*4}deg)`;
+ stamp('s1',T[0]+0.6,t,830,1240,-8,OUT[0]);
+ // consent footer
+ $('foot').style.opacity=t<4.6?0:clamp((t-4.6)/0.3);$('foot').style.transform=`translateY(${Math.sin(t*1.9)*3}px)`;
+ // C2 cheat sheet 19.6-24.5
+ show('cs',18.7,t,{y:930,rot:-1.2+Math.sin(t*1.3)*0.6,from:1.2});
+ [...$('cs').children].forEach((r,k)=>{const a=18.8+k*0.1;r.style.opacity=t<a?0:clamp((t-a)/0.15);r.style.transform=`translateX(${(1-ease((t-a)/0.3))*-50}px)`});
+ pill('nx',19.6,t,90,1290,null);pill('kw',19.8,t,500,1290,null);
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=18.7?1.15+0.05*Math.sin(t*4):1})`;
+ $('lab').style.opacity=1;
+ const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>

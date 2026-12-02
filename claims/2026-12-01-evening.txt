@@ -1,1 +1,2 @@
 cloud Evening 2026-12-01 18:19 CT
+SKIPPED: virality below flex pass twice (6.3, 6.5); same-series backup not verifiable in time; Raheel emailed. No rescue.
