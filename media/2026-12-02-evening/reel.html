@@ -15,13 +15,13 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .hdr{position:absolute;z-index:6;left:70px;top:250px}
 .ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
 .kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
-.dots{position:absolute;z-index:6;left:620px;top:346px;display:flex;gap:10px}
+.dots{position:absolute;z-index:6;left:600px;top:346px;display:flex;gap:10px}
 .dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
 .dots i.on{background:var(--mint)}
 .card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.5);color:var(--ink);opacity:0}
 .credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
 #q{width:820px;padding:30px 44px 36px;background:#f3f5f7;color:#0c1016;border-color:#f3f5f7}
-#q .tx{font:118px/1.02 Anton;letter-spacing:1px}
+#q .tx{font:118px/1.24 Anton;letter-spacing:1px}
 .hl{background:var(--mint);padding:0 14px;border-radius:10px}
 .stamp{position:absolute;z-index:5;font:104px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.92);white-space:nowrap;line-height:1.15}
 .stamp.x{color:var(--red);border-color:var(--red)}.stamp.k{color:var(--mint);border-color:var(--mint)}
@@ -34,7 +34,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #lk .sh{position:absolute;left:38px;top:0;width:124px;height:130px;border:22px solid #8fa0b3;border-bottom:none;border-radius:70px 70px 0 0;box-sizing:border-box}
 #lk .bd{position:absolute;left:0;top:96px;width:200px;height:134px;border-radius:26px;background:linear-gradient(160deg,#b9c6d4,#6f7f91)}
 #lk .kh{position:absolute;left:88px;top:140px;width:24px;height:46px;border-radius:12px;background:#0c1016}
-#lock .t{font:100px/1.02 Anton;letter-spacing:1px}
+#lock .t{font:100px/1.26 Anton;letter-spacing:1px}
 #lock .t span{background:var(--mint);padding:0 12px;border-radius:8px}
 #num{width:880px;padding:36px 40px 34px}
 #num .lb{font:30px InterB;letter-spacing:2px;color:var(--mut)}
@@ -56,7 +56,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .pill{position:absolute;z-index:4;display:flex;align-items:center;gap:18px;background:var(--card);border:3px solid var(--mint);border-radius:50px;padding:18px 34px;font:52px InterB;color:var(--ink);white-space:nowrap;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.5)}
 .pill i{width:44px;height:44px;border-radius:50%;background:var(--mint);display:block;position:relative;flex:none}
 .pill i::after{content:"";position:absolute;left:12px;top:9px;width:12px;height:20px;border:solid #0c1016;border-width:0 6px 6px 0;transform:rotate(45deg)}
-#lab{position:absolute;z-index:6;left:70px;top:1478px}
+#lab{position:absolute;z-index:6;left:56px;top:1470px;background:rgba(12,16,22,.72);padding:6px 14px;border-radius:10px}
 #bot{position:absolute;z-index:6;left:900px;top:255px;width:8px;height:8px}
 .wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
 </style></head><body><div id="st">
@@ -74,7 +74,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="card" id="src"><img src="cirg.jpg"><div class="credit">21-member expert group · cirg.org · Nov 30, 2026</div></div>
 
 <div class="card" id="lock"><div id="lk"><b class="sh"></b><b class="bd"></b><b class="kh"></b></div><div class="t">Attack:<br><span style="white-space:nowrap">on paper</span></div></div>
-<div class="credit" id="lcr" style="position:absolute;z-index:3;opacity:0">Anthropic papers + proofs · Nov 30, 2026</div>
+<div class="credit" id="lcr" style="position:absolute;z-index:3;opacity:0">Anthropic's papers + proofs · Nov 30, 2026</div>
 <div class="stamp x" id="st2">FAR SHORT</div>
 
 
@@ -132,7 +132,7 @@ window.seek=function(t){
  const d0=13.0;const n=Math.floor(302*ease((t-d0)/T.DIG));$('dg').textContent=D.slice(0,Math.max(0,n));$('dc').textContent=Math.max(0,n);
  $('dc').style.color=n>=302?'var(--mint)':'#f3f5f7';$('dc').style.transform=`scale(${n>=302?1+0.1*Math.max(0,Math.sin(Math.PI*clamp((t-d0-T.DIG)/0.5))):1})`;
  const at=T.ATOM;$('at').style.opacity=t>=at?1:0;$('at').style.transform=`translateY(${t>=at?20*(1-ease((t-at)/0.4)):20}px)`;
- stamp('st2',17.8,t,{y:760,rot:-7,out:CH[3]-0.3});
+ stamp('st2',17.4,t,{y:760,rot:-7,out:CH[3]-0.1});
  // check: panic checklist, X marks land on the voice, ALL 3: NO
  show('pc',CH[3]+0.1,t,{y:900,rot:-1,from:1.2,out:CH[4]-0.3});
  const tk=T.TK;
