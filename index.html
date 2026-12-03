@@ -111,6 +111,14 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 3, 2026', tag:'The fine print', title:'The fine print No. 1: Amazon\'s "free" AI (Ergo) comes with a bill. 4 catches',
+     note:"Amazon released Ergo on Dec 1, 2026, an open-weights AI model built for coding and AI agents. Headlines call it free. The fine print, checked on Amazon's own pages: 1) Free = the download (free licence, commercial use OK under Amazon's acceptable use policy). Using it on Amazon Bedrock costs $1 per million tokens in, $3 out ($0.03 cached); 1M tokens is roughly 750,000 words. 2) It's not a chat app: it plugs into Amazon Bedrock, SageMaker and coding tools (Claude Code, Codex, OpenCode, Kiro). 3) The smallest download is 626 GB, so running it yourself means your own servers. 4) Cheaper, but it scored lower: 65.4 vs 85.3 for Claude Opus 5.5 on Amazon's own internal coding test. Example job, 1M tokens in + 1M out: Ergo $4, Claude Sonnet 5.5 $12, Claude Opus 5.5 $24 (API list prices, checked Dec 3, 2026). Bonus: companies that sell AI model access and make over $20M a year need a separate deal with Amazon. Just chatting? Nothing changes: keep your free Claude, ChatGPT or Gemini plan. Not sponsored. Next: The fine print No. 2, Thu Dec 10, 9:15 AM CT.",
+     links:[
+       {label:'Read Amazon\'s announcement', sub:'aboutamazon.com · Dec 1, 2026', url:'https://www.aboutamazon.com/amazon-ergo'},
+       {label:'Ergo model card + licence', sub:'huggingface.co · Amazon-FMR', url:'https://huggingface.co/Amazon-FMR/Ergo'},
+       {label:'Claude API prices (Opus 5.5, Sonnet 5.5)', sub:'platform.claude.com · official', url:'https://platform.claude.com/docs/en/about-claude/pricing'},
+       {label:'CNBC report', sub:'cnbc.com · Dec 1, 2026', url:'https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html'}
+     ]},
     {date:'Dec 2, 2026', tag:'Fact-check', title:'Viral claim, checked No. 2: no, AI did not crack the encryption on your bank app',
      note:"A viral post says AI \"cracked\" the encryption that protects the internet. Not true. On Nov 30, 2026, Anthropic published theoretical papers (with machine-checked proofs) describing a new QUANTUM attack on some of the math behind the new post-quantum standards ML-KEM and ML-DSA, found with help from its AI. The same day, the 21-member Cryptography Incident Review Group said the attack \"falls far short of compromising the current NIST standards\": even 2^1000 quantum operations (a 302-digit number) would be far below its cost for the smallest versions, while the atoms in the universe are about an 81-digit number. Anthropic found no improvement in normal (non-quantum) attacks. Honest limit: the experts expect the attack to be improved, so the advice is to keep upgrading. What to do: keep your phone, browser and apps updated. Before you panic at any hacking headline, ask: 1) Does it work in real life today? 2) Are real systems hit? 3) Do outside experts call it a threat? Next: Viral claim, checked No. 3, Mon Dec 7, 7:45 PM CT.",
      links:[
@@ -329,12 +337,8 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Try Google Photos', sub:'Remix, shared album filters, Collections', url:'https://photos.google.com/'},
        {label:'Try Gemini', sub:'Ask it to make a highlight album', url:'https://gemini.google.com/'},
        {label:'Source: five holiday updates in Google Photos', sub:'Google blog, Nov 23, 2026', url:'https://blog.google/products-and-platforms/products/photos/google-photo-tools-holiday-season-2026/'}
-     ]},
-    {date:'Nov 25, 2026', tag:'Google DeepMind', title:'AI agents just made a quantum routine 290x cheaper',
-     note:'Teams of Gemini 4 agents improved famous quantum algorithms, and every result was proof-checked in Lean.',
-     links:[
-       {label:'Source: Discovering formally verified quantum programs with AI', sub:'Google DeepMind + Google Quantum AI, arXiv, Nov 2026', url:'https://arxiv.org/pdf/2611.09822'}
-     ]},
+     ]}
+
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
