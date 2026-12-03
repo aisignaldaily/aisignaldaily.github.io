@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 2, 2026', tag:'Fact-check', title:'Viral claim, checked No. 2: no, AI did not crack the encryption on your bank app',
+     note:"A viral post says AI \"cracked\" the encryption that protects the internet. Not true. On Nov 30, 2026, Anthropic published theoretical papers (with machine-checked proofs) describing a new QUANTUM attack on some of the math behind the new post-quantum standards ML-KEM and ML-DSA, found with help from its AI. The same day, the 21-member Cryptography Incident Review Group said the attack \"falls far short of compromising the current NIST standards\": even 2^1000 quantum operations (a 302-digit number) would be far below its cost for the smallest versions, while the atoms in the universe are about an 81-digit number. Anthropic found no improvement in normal (non-quantum) attacks. Honest limit: the experts expect the attack to be improved, so the advice is to keep upgrading. What to do: keep your phone, browser and apps updated. Before you panic at any hacking headline, ask: 1) Does it work in real life today? 2) Are real systems hit? 3) Do outside experts call it a threat? Next: Viral claim, checked No. 3, Mon Dec 7, 7:45 PM CT.",
+     links:[
+       {label:"Read the experts' assessment (CIRG)", sub:'cirg.org · Nov 30, 2026', url:'https://cirg.org/statements/1/'},
+       {label:"Anthropic's papers + Lean proofs", sub:'github.com/anthropics · Nov 30, 2026', url:'https://github.com/anthropics/formal-math/tree/main/lattices'}
+     ]},
     {date:'Dec 2, 2026', tag:'How-to', title:'Hand it off No. 1: set it once, and Gemini does 3 chores every week',
      note:"Tasks in Gemini (Google's background AI agent) is free in 190 countries from Dec 2, 2026, rolling out (US since Nov 17; not in Europe; 18+). In Gemini, switch from Chat to Task, connect Gmail/Calendar if you want, then paste one of these. MON 9 AM (Google's own example): \"Every Monday at 9:00 AM, scan my inbox and review my emails from the past week. Give me a quick recap of the most important updates and provide a suggested, prioritized to-do list for this week.\" FRI 4 PM (our prompt): \"Every Friday at 4 PM, look at my calendar for next week. List every meeting, what I need to prepare for each one, and any clashes.\" SUN 6 PM (our prompt): \"Every Sunday at 6 PM, check my Gmail for bills, renewals and deadlines due in the next 14 days. List them by date, with the amount if the email shows it.\" Watch out: check the results, it reads only what you connect, Google says some features need a paid plan or extra setup, and it asks for your OK before big actions like sending or booking. Next: Hand it off No. 2, a weekly meal plan + grocery list, Wed Dec 9, 5:45 PM CT.",
      links:[
@@ -329,13 +335,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Source: Discovering formally verified quantum programs with AI', sub:'Google DeepMind + Google Quantum AI, arXiv, Nov 2026', url:'https://arxiv.org/pdf/2611.09822'}
      ]},
-    {date:'Nov 24, 2026', tag:'Google', title:"People are building entire 3D worlds with Google's new AI",
-     note:'Gemini 4 Hydrogen is open to everyone in the Gemini app and Google Search.',
-     links:[
-       {label:'Try Gemini 4 Hydrogen', sub:'Gemini app, pick Hydrogen from the model menu', url:'https://gemini.google.com/'},
-       {label:'For developers: Google AI Studio', sub:'Use Hydrogen through the Gemini API', url:'https://aistudio.google.com/'},
-       {label:'Source: see what 6 builders made', sub:'Google blog, Nov 23, 2026', url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-hydrogen-builders/'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
