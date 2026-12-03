@@ -1,9 +1,9 @@
-AI did NOT crack the internet's encryption. Here's what really happened 🔐🤖
+AI did NOT crack the internet's encryption. Its "crack" needs more steps than there are atoms in the universe 🔐🤖
 Comment "AI" and we'll DM you the experts' statement + the original papers 👇
 
 A viral post says AI "cracked" the encryption that protects the internet. Not true.
 On Nov 30, Anthropic said its AI helped find a new attack, in theory, on the new "quantum-proof" locks (ML-KEM and ML-DSA). It would need a huge future quantum computer.
-21 outside cryptographers checked it. Their verdict: it "falls far short of compromising the current NIST standards."
+21 outside cryptographers (the Cryptography Incident Review Group) checked it. Their verdict: it "falls far short of compromising the current NIST standards."
 The scale: even 2^1000 quantum steps (a 302-digit number) would be far below its cost. Atoms in the universe: about an 81-digit number.
 Honest limit: the experts expect the attack to get better, so the advice is to keep upgrading the locks, not to stop.
 What it means for you: this paper doesn't put your bank login or chats at risk today. Keep your phone, browser and apps updated; that's how the new locks reach you.
@@ -14,6 +14,6 @@ Source: Cryptography Incident Review Group, "Initial Assessment of Anthropic's F
 📤 Send this to the friend who panics at every hacking headline
 Viral claim, checked No. 2. Next Monday, Dec 7, 7:45 PM CT: No. 3, another viral AI claim, checked against its source. Follow so you don't miss it.
 Comment "AI" for the statement + papers 👇
-Did you see the "AI cracked encryption" post? Yes or no
+Would that headline have scared you? Yes or no
 Visuals: Made with AI (robot clip) + code · Voice: AI-generated
 #AInews #cybersecurity #factcheck
