@@ -1,0 +1,20 @@
+Google's AI ran 1 million simulations, picked the drugs, and cancer cells died. In a lab dish 🧫🤖
+Comment "AI" and we'll DM you both sources + today's tools + our free AI toolkit 👇
+
+Wild but true No. 2. Not a cure, but wild:
+Some thyroid cancer cells hide the target that a CAR T immune-cell therapy looks for, so the therapy can't find them.
+Google DeepMind's new open AI model, CellGemma, ran over a million virtual simulations (about 20,000 genes and 15,000 drugs) to rank which drugs might bring that target back.
+Then researchers tested the AI's picks in a real lab. Several drugs brought the target back. Drug first, then the immune cells: the cancer cells were eliminated. Immune cells only: they survived.
+Plot twist: the model is open, and it can run on a single workstation graphics card.
+
+The honest part (real or hype?): a real lab test, yes, but on cancer cells in a dish. No animal or human tests yet, and no outside experts have weighed in yet. Google calls it a "laboratory proof-of-concept." It is not a treatment; talk to a doctor about real options.
+
+Source: Google DeepMind blog, Dec 1, 2026 ("CellGemma: Predicting cell responses to help accelerate cancer research") + Interesting Engineering, Dec 1, 2026
+
+📤 Send this to your friend who thinks AI only writes emails
+Follow for Wild but true No. 3: Tuesday, Dec 8, 12:30 PM CT, the next real AI find, fact-checked
+Comment "AI" and we'll DM you both sources + today's tools + our free AI toolkit 👇
+
+Real or hype? One word.
+
+Visuals: Made with AI (cells = illustration)

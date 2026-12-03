@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- Midday Reel Thu Dec 3, 2026: "Wild but true No. 2": Google DeepMind CellGemma (Dec 1, 2026). Silent (Thu = no-voice), dark, FLOW v2, synthesized sound (tools/sound.py).
+Facts: blog.google CellGemma post (Dec 1, 2026) + Interesting Engineering (Dec 1, 2026). Background: cells.jpg (gpt_image_2_6, illustration, Made with AI). All other visuals code-made.
+window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--red:#ff5a4f;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:#06090f}
+#bgw{position:absolute;left:-60px;top:-110px;width:1200px;height:2140px;background:url(cells.jpg) center/cover;opacity:.55}
+#veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,15,.88) 0%,rgba(6,9,15,.35) 30%,rgba(6,9,15,.35) 62%,rgba(6,9,15,.92) 100%)}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:620px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+.card{position:absolute;z-index:3;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--ink);opacity:0}
+.credit{font:23px InterM;color:#b5c0cb;letter-spacing:.3px}
+#big{position:absolute;z-index:4;left:70px;top:400px;width:940px;font:200px/1 Anton;color:var(--ink);letter-spacing:-1px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#big b{color:var(--mint);font-weight:normal}
+#hk{position:absolute;z-index:4;left:74px;top:620px;font:62px/1.15 InterB;color:var(--ink);letter-spacing:-1px;width:920px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hk u{text-decoration:none;display:inline-block;white-space:nowrap;position:relative;isolation:isolate;color:#0c1016;padding:0 8px;text-shadow:none}
+#hk u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+.stamp{position:absolute;z-index:5;font:96px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.9);white-space:nowrap}
+.stamp.a{color:var(--amb);border-color:var(--amb)}.stamp.k{color:var(--mint);border-color:var(--mint)}
+/* cell grid (cutout grid move) */
+#grid{position:absolute;z-index:2;left:90px;top:860px;width:900px;height:560px}
+#grid i{position:absolute;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#3a4a5a 0 22%,#1d2833 24% 60%,#2a3846 62% 100%);border:3px solid #3b4a5a;box-sizing:border-box}
+#grid i.hit{background:radial-gradient(circle at 50% 50%,#3DF5C8 0 24%,#0f3b33 26% 60%,#165a4d 62%);border-color:#3DF5C8;box-shadow:0 0 26px rgba(61,245,200,.8)}
+#scan{position:absolute;z-index:3;left:70px;width:940px;height:10px;background:var(--mint);box-shadow:0 0 30px 8px rgba(61,245,200,.55);border-radius:5px;opacity:0}
+/* C1 hide card */
+#hide{width:900px;padding:40px 46px 46px}
+#hide .t{font:76px/1.05 Anton;letter-spacing:1px}
+#hide .t u{text-decoration:none;color:var(--amb)}
+#hide .row{display:flex;justify-content:space-around;align-items:center;margin-top:34px;height:250px;position:relative}
+.cc{position:relative;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 45% 45%,#4b5866 0 24%,#27323e 26% 62%,#34424f 64%);border:4px solid #56667a}
+.cc s{position:absolute;width:30px;height:30px;border-radius:50% 50% 8px 8px;background:var(--amb);box-shadow:0 0 14px rgba(255,197,66,.7)}
+#hunter{position:absolute;width:120px;height:120px;border-radius:50%;border:6px solid var(--mint);background:rgba(61,245,200,.12);box-shadow:0 0 30px rgba(61,245,200,.6)}
+#hunter b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:70px Anton;color:var(--mint)}
+/* C2 how card */
+#how{width:880px;padding:36px 44px 40px;border-color:var(--mint)}
+#how .q{font:76px/1.1 InterB}
+#how .q em{font-style:normal;color:var(--mint)}
+#how .n{font:150px/1 Anton;color:var(--mint);margin-top:14px;white-space:nowrap;letter-spacing:1px}
+#how .n small{font:90px Anton;color:var(--ink);margin-right:10px}
+/* C3 split */
+#split{width:940px;height:620px;padding:0;display:flex;overflow:hidden}
+#split .h{flex:1;position:relative;padding:34px 30px}
+#split .h+.h{border-left:3px solid var(--line)}
+#split .lb{font:44px/1.1 InterB}
+#split .dish{position:absolute;left:50%;top:330px;width:330px;height:330px;margin:-165px;border-radius:50%;border:5px solid #3b4a5a;background:radial-gradient(circle,#121a23,#0c1219)}
+#split .dish i{position:absolute;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#56667a 0 25%,#2a3642 27% 62%,#3a4856 64%);border:3px solid #6a7a8c;box-sizing:border-box}
+#split .dish i.f{width:18px;height:18px;border:0;background:#3a4856;opacity:.7}
+#split .res{position:absolute;left:0;right:0;bottom:34px;text-align:center}
+#split .res em{font-style:normal;font:66px Anton;letter-spacing:3px;padding:4px 22px;border-radius:14px;border:6px solid;display:inline-block}
+#split .res em.no{color:var(--amb);border-color:var(--amb)}#split .res em.ok{color:var(--mint);border-color:var(--mint)}
+.tcell{position:absolute;width:44px;height:44px;border-radius:50%;border:4px solid var(--mint);background:rgba(61,245,200,.18)}
+/* C4 hype card */
+#sv{width:820px;padding:38px 44px}#sv .lb2{font:34px InterB;letter-spacing:2px;color:var(--mint)}
+#sv .sr{display:flex;justify-content:space-between;align-items:center;font:62px/1.25 InterB;margin-top:22px}
+#sv em{font-style:normal;font:56px Anton;letter-spacing:2px;padding:4px 22px;border-radius:14px;border:5px solid;white-space:nowrap}
+#sv em.ok{color:var(--mint);border-color:var(--mint)}#sv em.no{color:var(--amb);border-color:var(--amb)}
+.nxt{width:860px;padding:44px 48px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+.nxt .who{font:96px/1.02 Anton;letter-spacing:1px}
+.nxt .sd{font:46px/1.15 InterB;margin-top:22px;color:#0b3d33}
+#lab{position:absolute;z-index:6;left:70px;top:1408px;width:800px;line-height:1.35}
+#bot{position:absolute;z-index:6;left:880px;top:250px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div id="bgw"></div><div id="veil"></div>
+<div class="hdr"><span class="ser">WILD BUT TRUE · No. 2</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div id="grid"></div><div id="scan"></div>
+<div id="big"><b>1 MILLION</b></div>
+<div id="hk">drug simulations on cancer cells by <u id="hku">Google’s AI.</u></div>
+<div class="stamp k" id="s1" style="font-size:80px">LAB-TESTED · IN CELLS</div>
+
+<div class="card" id="hide"><div class="t">Cancer cells <u>hid</u> from immune cells.</div>
+<div class="row" id="hrow"><div class="cc" id="c1"></div><div class="cc" id="c2"></div><div class="cc" id="c3"></div><div id="hunter"><b>?</b></div></div></div>
+
+<div class="card" id="how"><div class="q">AI ranked <em>15,000 drugs.</em></div></div>
+
+<div class="card" id="split"><div class="h"><div class="lb">Immune cells only</div><div class="dish" id="d1"></div><div class="res"><em class="no" id="e1">SURVIVED</em></div></div><div class="h"><div class="lb">AI’s drug first</div><div class="dish" id="d2"></div><div class="res"><em class="ok" id="e2">ELIMINATED</em></div></div></div>
+
+<div class="card" id="sv"><div class="sr" id="r1"><span>Lab test?</span><em class="ok">YES</em></div><div class="sr" id="r2"><span>In people?</span><em class="no">NOT YET</em></div><div class="sr" id="r3"><span>Source?</span><em class="ok">DEC 1 ✓</em></div></div>
+
+<div class="card nxt" id="nx"><div class="who">No. 3 · TUE DEC 8</div><div class="sd">Send to your “AI just writes emails” friend</div></div>
+<div id="lab" class="credit">Lab cells only · Not a treatment · Cells: illustration, Made with AI<br>Source: Google DeepMind (Dec 1) · Interesting Engineering (Dec 1)</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const CH=[0,4.4,7.9,11.8,14.6,20.0], END=25.4;
+const KICK=["01 / 05 · THE FIND","02 / 05 · THE PROBLEM","03 / 05 · THE LAB TEST","04 / 05 · HOW AI PICKED IT","05 / 05 · REAL OR HYPE?","NEXT EPISODE"];
+// grid of 8 x 5 cells
+const G=[];for(let r=0;r<4;r++)for(let c=0;c<8;c++){const i=document.createElement('i');i.style.left=(c*112+(r%2)*40)+'px';i.style.top=(r*112)+'px';$('grid').appendChild(i);G.push(i)}
+const HITS=[11,22,29];
+// targets on hide cells
+[['c1',[[-10,40],[150,20],[70,-12]]],['c2',[[160,90],[-12,110],[80,165]]],['c3',[[20,-8],[150,140],[-14,70]]]].forEach(([id,ps])=>ps.forEach(([x,y])=>{const s=document.createElement('s');s.style.left=x+'px';s.style.top=y+'px';$(id).appendChild(s)}));
+// dishes
+function fill(d,n,frag){for(let k=0;k<n;k++){const i=document.createElement('i');const a=k*2.4,rr=40+((k*53)%100);i.style.left=(135+Math.cos(a)*rr)+'px';i.style.top=(135+Math.sin(a)*rr)+'px';$(d).appendChild(i)}
+ for(let k=0;k<frag;k++){const i=document.createElement('i');i.className='f';const a=k*1.7,rr=30+((k*41)%120);i.style.left=(156+Math.cos(a)*rr)+'px';i.style.top=(156+Math.sin(a)*rr)+'px';$(d).appendChild(i)}}
+fill('d1',7,0);fill('d2',7,12);
+['d1','d2'].forEach(d=>{for(let k=0;k<4;k++){const t=document.createElement('div');t.className='tcell';t.id=d+'t'+k;$(d).appendChild(t)}});
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+window.seek=function(t){
+ const z=1+0.12*(t/END);
+ $('bgw').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*14}px,${Math.cos(t*0.4)*18}px)`;
+ $('bgw').style.opacity=(t>=4.4&&t<14.6)?0.28:0.55;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // C0 hook 0-4.6 (grid visible 0-4.6 and 8.4-12.6)
+ const g0=1-clamp((t-4.1)/0.3);
+ $('big').style.opacity=g0;$('big').style.transform=`translateX(${Math.sin(t*1.7)*6}px) rotate(${-1.5+Math.sin(t*1.3)*0.6}deg) scale(${1+0.03*Math.sin(t*2.5)})`;
+ $('hk').style.opacity=g0;$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px)`;
+ $('hku').style.setProperty('--s',1);
+ stamp('s1',0.9,t,540,1150,-4,4.1);
+ const gv=(t<4.4?g0:0)+(t>=11.8&&t<14.6?clamp((t-11.9)/0.3)*(1-clamp((t-14.3)/0.3)):0);
+ $('grid').style.opacity=gv;$('grid').style.top=(t<4.4?820:880)+'px';
+ G.forEach((c,k)=>{const ph=Math.sin(t*3+k*0.9);c.style.transform=`scale(${0.92+0.08*ph}) translateY(${Math.sin(t*2+k)*4}px)`;
+   const hitOn=(t<4.4&&t>=1.4&&HITS.includes(k))||(t>=13.2&&HITS.includes(k));c.className=hitOn?'hit':''});
+ // scan line over grid in C2
+ const sc=$('scan');const sp=(t-12.0)/1.2;sc.style.opacity=(t>=12.0&&t<13.2)?1:0;sc.style.top=(880+clamp(sp)*420)+'px';
+ // C1 problem 4.2-7.6 | C2 lab 7.6-12.2 | C3 how 12.2-16.2 | C4 hype 16.2-22 | end 22-25.4
+ show('hide',4.45,t,{y:960,rot:-1.3,out:7.7});
+ const hu=$('hunter');const ang=t*2.2;hu.style.left=(380+Math.cos(ang)*300)+'px';hu.style.top=(65+Math.sin(ang)*90)+'px';
+ document.querySelectorAll('.cc s').forEach((s,k)=>{s.style.opacity=1-clamp((t-5.0-k*0.08)/0.4)});
+ ['c1','c2','c3'].forEach((id,k)=>$(id).style.transform=`translateY(${Math.sin(t*2.6+k)*8}px) rotate(${Math.sin(t+k)*6}deg)`);
+ hu.querySelector('b').style.opacity=t>=5.6?1:0;hu.style.transform=`scale(${t>=5.6?1+0.12*Math.sin(t*9):1})`;
+ // C2 how 8.4-12.6
+ show('how',11.85,t,{y:640,rot:-1.2,out:14.35});
+ 
+ 
+ // C3 lab test 12.6-17.2
+ show('split',7.95,t,{y:900,rot:-1,out:11.55});
+ // immune cells move in both dishes
+ ['d1','d2'].forEach((d,di)=>{for(let k=0;k<4;k++){const e=$(d+'t'+k);const a=t*1.8+k*1.57+di;const r=110+20*Math.sin(t*3+k);e.style.left=(143+Math.cos(a)*r)+'px';e.style.top=(143+Math.sin(a)*r)+'px'}});
+ $('d2').querySelectorAll('i:not(.f)').forEach((c,k)=>{const q=clamp((t-8.6-k*0.04)/0.3);c.style.opacity=1-q;c.style.transform=`scale(${1+0.5*q})`});
+ $('d2').querySelectorAll('i.f').forEach((f,k)=>{f.style.opacity=t<8.8?0:0.7;f.style.transform=`scale(${1+0.6*(1-ease((t-8.8)/0.5))})`});
+ [['e1',8.3],['e2',8.8]].forEach(([id,a])=>{const e=$(id);e.style.opacity=t<a?0:1;e.style.transform=`scale(${1+1.2*(1-back((t-a)/0.35))}) rotate(-3deg)`});
+ 
+ // C4 hype 17.2-23.0
+ show('sv',14.65,t,{y:900,rot:-1.2,from:1.3,out:19.75});
+ [['r1',14.9,15.3],['r2',15.4,15.8],['r3',15.9,16.3]].forEach(([id,a,b])=>{const e=$(id);e.style.opacity=t<a?0:clamp((t-a)/0.15);e.style.transform=`translateX(${(1-ease((t-a)/0.3))*-60}px)`;const m=e.querySelector('em');m.style.opacity=t<b?0:1;m.style.transform=`scale(${1+1.2*(1-back((t-b)/0.35))}) rotate(-4deg)`});
+ // end 23.0-26.4
+ show('nx',20.1,t,{y:930+Math.sin(t*1.1)*24,rot:-1.2+Math.sin(t*1.5)*1.6,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=20.1?1.4+0.1*Math.sin(t*4):1})`;
+ const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='cells.jpg'})).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
