@@ -111,6 +111,16 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 3, 2026', tag:'Our team', title:'Your last 20 customer messages = your next 10 post ideas: the MARKETING half of our free blueprint (Part 2 of 2)',
+     note:"5 free AI helpers in one loop. 1) Scout: paste your last 20 customer messages and reviews into ChatGPT or Claude: \"Here are my last 20 customer messages and reviews: [paste]. List the 10 questions and worries they mention most, and turn each into a post idea with a hook under 10 words.\" (We ran it on 3 sample messages we made up and got 6 post ideas.) Google Trends shows what your area searches. 2) Writer: \"Using my brand file, write 5 Instagram posts for next week from these ideas: [paste]. Each: a hook under 10 words, 3 short useful lines, one question, and 'Book: [link]'. No claims that aren't in my brand file.\" 3) Designer: one Canva template (free plan has free templates); real photos of your work beat AI images. 4) Scheduler: Buffer Free = 3 channels, 10 scheduled posts per channel (checked Dec 3, 2026). 5) DM helper: comment a keyword, get a DM with your link (ManyChat has a free plan; check its current limits). DM flow prompt: \"Write a friendly Instagram DM flow: (1) thank them and offer my [price list / booking link] with a button, (2) the message with the link, (3) one follow-up a day later if they didn't book. Under 40 words each.\" You still approve every post and never let AI invent prices, offers or reviews. Or run it in one place with Latis AI (drafts posts and emails, schedules posts with approval, answers calls, outbound calls with your customers' consent, tracks Meta ads). Full disclosure: Latis AI is our team.",
+     links:[
+       {label:'Get the full free blueprint', sub:'aisignaldaily.github.io · every helper + prompt', url:'https://aisignaldaily.github.io/blueprints/sales-marketing/'},
+       {label:'Latis AI', sub:'latisai.com · our team', url:'https://latisai.com/'},
+       {label:'Buffer pricing (free plan)', sub:'buffer.com', url:'https://buffer.com/pricing'},
+       {label:'Google Trends', sub:'trends.google.com · free', url:'https://trends.google.com/'},
+       {label:'Canva', sub:'canva.com · free plan', url:'https://www.canva.com/'},
+       {label:'ManyChat', sub:'manychat.com · check current free limits', url:'https://manychat.com/'}
+     ]},
     {date:'Dec 3, 2026', tag:'Wild but true', title:'Wild but true No. 2: Google\'s AI ran 1 million simulations, picked the drugs, and cancer cells died (in a lab dish)',
      note:"On Dec 1, 2026, Google DeepMind released CellGemma, an open AI model that predicts how cells respond to treatments. The wild part: some thyroid cancer cells hide the target that a CAR T immune-cell therapy looks for. CellGemma ran over a million virtual simulations (a screen of about 20,000 genes and about 15,000 drugs) to rank which drugs might bring that target back. Researchers then tested the AI's picks in a real lab: several drugs brought the target back, and with the drug first, the immune cells eliminated the cancer cells; immune cells alone did not. Real or hype? Real lab test: yes, but on cancer cells in a dish. In people: not yet (no animal or human tests). Outside experts: none have weighed in yet. Google calls it a laboratory proof-of-concept. It is not a treatment; talk to a doctor about real options. Bonus: the model is open and can run on a single workstation graphics card. Next: Wild but true No. 3, Tue Dec 8, 12:30 PM CT.",
      links:[
@@ -332,12 +342,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Try ChatGPT group chats', sub:'Tap the people icon, top right of any chat', url:'https://chatgpt.com/'},
        {label:'Source: Group chats in ChatGPT', sub:'OpenAI, Nov 13, 2025 (updated Nov 20, 2025)', url:'https://openai.com/index/group-chats-in-chatgpt/'}
      ]},
-    {date:'Nov 25, 2026', tag:'Google Shopping', title:"Google's free AI cart watches Black Friday prices for you",
-     note:'One cart across stores in Search, AI Mode and Gemini, with price-drop alerts, promo codes and payment tips (US).',
-     links:[
-       {label:'Try it in Gemini', sub:'Ask for a product, tap Add to cart', url:'https://gemini.google.com/'},
-       {label:'Source: An intelligent new shopping cart', sub:'Google blog, Oct 15, 2026', url:'https://blog.google/products-and-platforms/products/shopping/universal-cart-launch/'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
