@@ -3,12 +3,12 @@ Comment "AI" and we'll DM you the experts' statement + the original papers 👇
 
 A viral post says AI "cracked" the encryption that protects the internet. Not true.
 On Nov 30, Anthropic said its AI helped find a new attack, in theory, on the new "quantum-proof" locks (ML-KEM and ML-DSA). It would need a huge future quantum computer.
-21 outside cryptographers (the Cryptography Incident Review Group) checked it. Their verdict: it "falls far short of compromising the current NIST standards."
+The 21-member Cryptography Incident Review Group (outside cryptographers) reviewed it. Their verdict: it "falls far short of compromising the current NIST standards."
 The scale: even 2^1000 quantum steps (a 302-digit number) would be far below its cost. Atoms in the universe: about an 81-digit number.
 Honest limit: the experts expect the attack to get better, so the advice is to keep upgrading the locks, not to stop.
 What it means for you: this paper doesn't put your bank login or chats at risk today. Keep your phone, browser and apps updated; that's how the new locks reach you.
 
-🛡️ Headline panic check: 1) Can it run in real life today? 2) Did the company say real systems are affected? 3) Did outside experts sign off?
+🛡️ Before you panic at a headline, ask: 1) Does it work in real life today? 2) Are real systems hit (did the company or the experts say so)? 3) Do outside experts call it a threat? Here, all three: no.
 
 Source: Cryptography Incident Review Group, "Initial Assessment of Anthropic's Findings on Lattice Cryptography", Nov 30, 2026 + Anthropic's papers and proofs (GitHub: anthropics/formal-math), Nov 30, 2026
 📤 Send this to the friend who panics at every hacking headline
