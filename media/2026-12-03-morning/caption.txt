@@ -1,0 +1,28 @@
+Amazon's "free" AI comes with a bill. The fine print No. 1: 4 catches 🏷️🤖
+Follow + comment "AI" and we'll DM you Amazon's announcement + the price pages we checked 👇
+
+Amazon released Ergo on Tue Dec 1, an open-weights AI model (free to download). Headlines call it "free". Here's the fine print:
+1️⃣ Free = the download. Using it on Amazon's cloud costs $1 per million tokens in, $3 out (1M tokens ≈ 750,000 words)
+2️⃣ It's not a chat app. It plugs into Amazon's cloud and coding tools like Claude Code, Codex and Kiro
+3️⃣ The smallest download is 626 GB: free to run yourself, but you bring the servers
+4️⃣ Cheaper, but it scored lower: 65.4 vs 85.3 for Claude Opus 5.5 on Amazon's own internal coding test
+
+The math for 1M tokens in + 1M out: Ergo $4, Claude Sonnet 5.5 $12, Claude Opus 5.5 $24.
+
+Bonus fine print: the licence is free, but companies that sell AI model access and make over $20M a year need a separate deal with Amazon.
+
+Just chatting? Nothing changes: keep your free Claude, ChatGPT or Gemini plan. Building your own AI tool? Ergo is worth a test.
+
+⚠️ Watch out: these are API list prices per 1M tokens, checked Dec 3. Scores are Amazon's own test, and Amazon published no Sonnet score.
+
+Source: Amazon, "Introducing Amazon Ergo" (Dec 1, 2026); Amazon's Ergo model card + licence on Hugging Face; Anthropic API pricing page (checked Dec 3, 2026); the "free AI" headline: tech-ish (Dec 3, 2026)
+
+📌 Save this for the next "free AI" headline
+📤 Send this to the friend who pays for AI at work ($4 vs $24 for the same job), or the one who forwarded "Amazon just dropped a free AI"
+
+Tomorrow 9:15 AM CT: Free swaps No. 5 (password apps). Next Thu 9:15 AM: The fine print No. 2, the next "free" AI deal, checked.
+
+Had you seen the "free AI" headline? Yes or no
+Follow + comment "AI" for every link 👇
+
+Visuals: Made with AI
