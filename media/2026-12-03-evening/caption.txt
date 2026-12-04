@@ -1,0 +1,15 @@
+3 of these 6 texts are scams. We tested whether free AI can spot them 📱🤖
+Follow + comment "AI" and we'll DM you the exact prompt we used + our free AI toolkit 👇
+
+We tested it No. 1: we wrote 6 texts from common scam patterns (a fake parcel link, an unpaid $6.99 toll, a "Hi Mom, new number, send $300") plus 3 real-style ones (shop, bank, pharmacy), pasted them into Sonnet 5.5, the model on Claude's free plan, and asked: SCAM or REAL, no maybe.
+Result: 6 of 6 right. All 3 scams caught.
+The twist: it still wouldn't give a plain "REAL". All 3 real ones came back "REAL (most likely)" plus "verify in the app, not via the text". We counted those as right.
+What it can't do: see who really sent a text or open the link. A perfect copy of a real text could still fool it.
+Our verdict: a smart second opinion, not a shield. Before tapping any text: open the app yourself, call the number on the back of your card, never pay through a link in a text. And never paste account numbers or codes into any AI.
+
+Tested by us on Dec 3, 2026, with 6 texts we wrote (6 is a small test, not proof). Source: Claude's official changelog, Nov 24, 2026 (Sonnet 4.6 leaves the free model menu on Dec 8; Sonnet 5.5 stays).
+📤 Send this to the parent who taps every link.
+Follow + comment "AI" and we'll DM you the exact prompt we used + our free AI toolkit 👇
+Which one would have fooled you: toll, parcel or "Hi Mom"?
+We tested it No. 2: floor plan to 3D walkthrough, Thu Dec 10, 7:45 PM CT.
+Visuals: made with code

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- Evening Reel Thu Dec 3, 2026: We tested it No. 1: "That $6.99 toll text? SCAM." We pasted 6 texts (written by us from common scam patterns) into Claude Sonnet 5.5 (Claude free plan model; changelog Nov 24: Sonnet 4.6 leaves the free selector Dec 8) and asked SCAM or REAL. Result: 6/6 right; all 3 real ones came back "REAL (most likely)" + verify; text-only (cannot check the sender or open links).
+Silent (cookin-style test), PAPER theme, FLOW v2, code-made (0 credits), synthesized sound (tools/sound.py). window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#f6f4ef;--ink:#101318;--mut:#6f757e;--card:#ffffff;--line:#e3dfd5;--mint:#3DF5C8;--acc:#007a63;--red:#d63a30;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;background-image:radial-gradient(rgba(16,19,24,.10) 2px,transparent 2.5px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:640px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d5ca;display:block}
+.dots i.on{background:var(--acc)}
+#trk{position:absolute;z-index:5;left:70px;top:396px;display:flex;gap:12px}
+#trk .t{width:112px;height:64px;border-radius:16px;border:3px dashed #c9c4b8;background:rgba(255,255,255,.5);font:26px InterB;display:flex;align-items:center;justify-content:center}
+#trk .t.s{border:3px solid var(--red);background:#fff;color:var(--red)}
+#trk .t.r{border:3px solid var(--acc);background:#fff;color:var(--acc)}
+#trkc{position:absolute;z-index:5;left:850px;top:404px;font:28px InterB;color:var(--ink)}
+#trkc b{font-family:Anton;font-weight:normal;font-size:42px;color:var(--acc)}
+.hk{position:absolute;z-index:4;left:70px;top:490px;font:80px/1.24 InterB;color:var(--ink);letter-spacing:-2px;width:940px;opacity:0}
+.hk u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 10px}
+.hk u::before{content:"";position:absolute;inset:16px -2px 6px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+.hk.r u::before{background:#ffb4ad}
+.card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:32px;box-shadow:0 28px 56px rgba(16,19,24,.16),0 4px 10px rgba(16,19,24,.06);color:var(--ink);opacity:0}
+.msg{width:640px;padding:30px 36px 34px;border-radius:40px 40px 40px 10px}
+.msg .fr{font:26px InterB;color:var(--mut);letter-spacing:1px;margin-bottom:10px}
+.msg .tx{font:52px/1.2 InterB}
+.msg .tx i{font-style:normal;color:#2a62d6;text-decoration:underline}
+.stamp{position:absolute;z-index:5;font:104px Anton;border:10px solid;border-radius:20px;padding:0 28px;opacity:0;letter-spacing:4px;background:rgba(246,244,239,.92);white-space:nowrap}
+.stamp.x{color:var(--red);border-color:var(--red)}
+.stamp.k{color:var(--acc);border-color:var(--acc)}
+.pl{position:absolute;z-index:4;background:var(--ink);color:#fff;border-radius:44px;padding:16px 32px;font:46px InterB;opacity:0;white-space:nowrap}
+.pl b{color:var(--mint);font-weight:normal}
+#gr{position:absolute;z-index:3;left:0;top:0}
+.mini{position:absolute;width:440px;height:220px;box-sizing:border-box;padding:24px 28px;background:#fff;border:3px solid var(--ink);border-radius:30px 30px 30px 8px;box-shadow:0 14px 28px rgba(16,19,24,.15);opacity:0}
+.mini .fr{font:24px InterB;color:var(--mut);letter-spacing:1px}
+.mini .tx{font:40px/1.18 InterB;margin-top:8px}
+.mini .tx i{font-style:normal;color:#2a62d6;text-decoration:underline}
+.mini .vd{position:absolute;right:16px;bottom:14px;font:46px Anton;border:6px solid;border-radius:12px;padding:0 14px;letter-spacing:2px;background:#fff;opacity:0}
+.mini .vd.x{color:var(--red);border-color:var(--red)}
+.mini .vd.k{color:var(--acc);border-color:var(--acc)}
+#big{position:absolute;z-index:6;font:150px/1 Anton;color:var(--ink);background:var(--mint);border:8px solid var(--ink);border-radius:26px;padding:10px 36px;opacity:0;white-space:nowrap}
+#big small{font:48px InterB;margin-left:16px}
+#ans{width:700px;padding:34px 40px}
+#ans .q{font:28px InterB;color:var(--mut);letter-spacing:1px}
+#ans .a{font:66px/1.15 InterB;margin-top:10px}
+#ans .a u{text-decoration:none;background:var(--amb);padding:0 12px;border-radius:10px}
+#ans .a2{font:40px/1.2 InterM;margin-top:12px;color:var(--mut)}
+#cant{width:620px;padding:30px 36px;border:4px solid var(--red)}
+#cant .h{font:30px InterB;color:var(--red);letter-spacing:1px}
+#cant .r{font:50px/1.25 InterB;margin-top:8px}
+#ph{position:absolute;z-index:1;width:300px;height:470px;border:10px solid var(--ink);border-radius:54px;background:#fff;box-shadow:0 28px 56px rgba(16,19,24,.18);opacity:0}
+#ph .av{position:absolute;left:85px;top:60px;width:110px;height:110px;border-radius:50%;background:#ebe7dd;font:76px/110px Anton;text-align:center;color:var(--mut)}
+#ph .bb{position:absolute;left:30px;width:220px;height:26px;border-radius:13px;background:#ebe7dd}
+#cs{width:780px;padding:32px 46px 28px;border:4px solid var(--ink)}
+#cs .ch{font:36px InterB;color:var(--acc);letter-spacing:1px;padding-bottom:8px}
+#cs .r{display:flex;align-items:center;gap:22px;font:56px/1 InterB;padding:16px 0;border-bottom:2px solid var(--line)}
+#cs .r:last-child{border-bottom:0}
+#cs .r em{font-style:normal;width:62px;height:62px;border-radius:14px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:44px InterB}
+#warn{position:absolute;z-index:4;background:#fff;border:3px solid var(--red);color:var(--ink);border-radius:44px;padding:14px 30px;font:40px InterB;opacity:0;white-space:nowrap}
+#warn b{color:var(--red)}
+.nxt{position:absolute;z-index:4;background:var(--mint);border-radius:44px;padding:16px 32px;font:44px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+#kw{position:absolute;z-index:4;background:var(--card);border:3px solid var(--ink);border-radius:44px;padding:14px 30px;font:46px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+#kw b{background:var(--mint);padding:0 12px;border-radius:8px;font-weight:normal}
+#lab{position:absolute;z-index:6;left:70px;top:1452px;width:900px;white-space:nowrap}
+.credit{font:22px InterM;color:var(--mut);letter-spacing:.3px}
+#bot{position:absolute;z-index:6;left:900px;top:250px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div id="grid"></div>
+<div class="hdr"><span class="ser">WE TESTED IT · No. 1</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+<div id="trk" data-nocount></div>
+<div id="trkc" data-nocount><b id="tn">0</b>/6</div>
+
+<!-- C0+C1 hook = grid -->
+<div class="hk r" id="h0">3 of these 6 are <u id="h0u">scams</u></div>
+<div id="gr">
+ <div class="mini" id="g0"><div class="fr" data-nocount>PARCEL</div><div class="tx"><i>redeliver.top</i></div><div class="vd x">SCAM</div></div>
+ <div class="mini" id="g1"><div class="fr" data-nocount>SHOP</div><div class="tx">In-app tracking</div><div class="vd k">REAL</div></div>
+ <div class="mini" id="g2"><div class="fr" data-nocount>BANK</div><div class="tx">Call card number</div><div class="vd k">REAL</div></div>
+ <div class="mini" id="g3"><div class="fr" data-nocount>"HI MOM"</div><div class="tx">Send $300?</div><div class="vd x">SCAM</div></div>
+ <div class="mini" id="g4"><div class="fr" data-nocount>TOLL $6.99</div><div class="tx"><i>tollpay.vip</i></div><div class="vd x">SCAM</div></div>
+ <div class="mini" id="g5"><div class="fr" data-nocount>PHARMACY</div><div class="tx">Pickup ready</div><div class="vd k">REAL</div></div>
+</div>
+<div id="big">6/6 ✓</div>
+
+<!-- C2 twist -->
+<div class="card" id="ans"><div class="a"><u>REAL (most likely)</u></div><div class="a2">on real ones</div></div>
+<div id="ph" data-nocount><div class="av">?</div><div class="bb" style="top:210px"></div><div class="bb" style="top:256px;width:160px"></div><div class="bb" style="top:302px;width:190px"></div></div>
+<div class="card" id="cant"><div class="h">CAN'T CHECK</div><div class="r">senders</div></div>
+
+<!-- C3 save + send -->
+<div class="hk" id="h3">Send to <u id="h3u">Mom</u></div>
+<div class="card" id="cs"><div class="ch">BEFORE TAPPING:</div><div class="r"><em>→</em><span>Open the app</span></div><div class="r"><em>→</em><span>Call your card</span></div><div class="r"><em>→</em><span>Never pay by text</span></div></div>
+<div class="nxt" id="nx">No. 2 Thursday</div>
+<div id="kw">Follow + comment <b>AI</b></div>
+
+<div id="lab" class="credit">Tested by us Dec 3 · Claude free plan (Sonnet 5.5) · texts written by us · Made with code</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// chapters: hook+grid 0-7.4 | twist 7.4-13.2 | save 13.2-22.5
+const CH=[0,2.6,7.4,13.2]; const END=23;
+const KICK=["01 / 04 · CAN YOU SPOT THEM?","02 / 04 · FREE AI'S VERDICT","03 / 04 · THE TWIST","04 / 04 · SAVE + SEND THIS"];
+const GS=[1.4,2.2,3.0,3.8,4.6,5.4]; // verdict stamp times
+const GP=[[90,640,-2],[550,650,2],[90,880,1.5],[550,890,-1.5],[90,1120,-1],[550,1130,2]];
+for(let i=0;i<6;i++){const d=document.createElement('div');d.className='t';d.id='t'+i;$('trk').appendChild(d)}
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #101318`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null,dir=-1}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);let dx=0;
+ if(out!==null){const k=ease((t-out)/0.35);o*=1-clamp((t-out)/0.3);dx=700*dir*k;s*=1-0.1*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2+dx)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function head(el,t0,t,out){const e=$(el);let o=t<t0?0:clamp((t-t0)/0.2);if(out!==undefined)o*=1-clamp((t-out)/0.25);e.style.opacity=o;e.style.transform=`translateX(${(1-ease((t-t0)/0.35))*-120}px) translateY(${Math.sin(t*2)*5}px) rotate(${Math.sin(t*1.3)*0.4}deg)`;const u=$(el+'u');if(u)u.style.setProperty('--s',ease((t-t0-0.25)/0.4))}
+function pill(el,t0,t,x,y,out){const e=$(el);const o=clamp((t-t0)/0.2)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:o;e.style.left=x+'px';e.style.top=(y+Math.sin(t*2.4+t0)*5)+'px';e.style.transform=`translateX(${(1-ease((t-t0)/0.35))*-90}px) rotate(${-1.5+Math.sin(t*1.3+t0)*0.5}deg)`}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${Math.sin(t*0.4)*20}px,${-t*6}px)`;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // tracker: a green check each time the AI was right
+ let n=0;for(let i=0;i<6;i++){const on=t>=GS[i];if(on)n++;const d=$('t'+i);d.className='t'+(on?' r':'');d.textContent=on?'✓':'';const pop=on?1+0.3*(1-back((t-GS[i])/0.35)):1;d.style.transform=`translateY(${Math.sin(t*2+i)*3}px) scale(${pop})`}
+ $('tn').textContent=n;
+ // C0/C1
+ head('h0',-0.4,t,7.1);
+ for(let i=0;i<6;i++){const g=$('g'+i);const a=-0.6+i*0.08;const q=back((t-a)/0.4);let o=t<a?0:clamp((t-a)/0.15);o*=1-clamp((t-7.1)/0.3);g.style.opacity=o;const P=GP[i];g.style.left=P[0]+(i%2?1:-1)*(1-q)*120+'px';g.style.top=(P[1]+Math.sin(t*2+i)*5)+'px';g.style.transform=`rotate(${P[2]+Math.sin(t*1.4+i)*0.6}deg) scale(${t>=GS[i]&&t<GS[i]+0.4?1.05:1})`;const vd=g.querySelector('.vd');vd.style.opacity=t>=GS[i]?1:0;vd.style.transform=`rotate(-8deg) scale(${1+0.9*(1-back((t-GS[i])/0.3))})`}
+ stamp('big',6.1,t,540,890,-4,7.1);
+ // C2
+ show('ans',7.6,t,{x:520,y:720,rot:-2,out:12.9,dir:-1});
+ show('ph',8.6,t,{x:800,y:1120,rot:6,from:1.15,out:12.9,dir:1});
+ show('cant',9.6,t,{x:430,y:1080,rot:2,from:1.2,out:12.9,dir:1});
+ // C3
+ head('h3',13.2,t);
+ show('cs',13.4,t,{x:520,y:880,rot:-1.2,from:1.2});
+ [...$('cs').children].forEach((r,k)=>{const a=13.5+k*0.45;r.style.opacity=t<a?0:clamp((t-a)/0.15);r.style.transform=`translateX(${(1-ease((t-a)/0.3))*-50}px)`});
+ pill('nx',17.0,t,90,1230,null);pill('kw',17.4,t,90,1325,null);
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=13.2?1.15+0.05*Math.sin(t*4):1})`;
+ const W=$('wipe');let wx=-700;CH.slice(2).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
