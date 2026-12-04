@@ -23,7 +23,7 @@ html,body{margin:0;background:#05080f}
 .card{position:absolute;background:#0e1624;border:4px solid #3df5c8;border-radius:48px;box-shadow:0 0 80px rgba(61,245,200,.3),0 40px 90px rgba(0,0,0,.6)}
 .sc{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
 .credit{position:absolute;font:30px InterM;color:#a9b6c2;white-space:nowrap}
-.hl{position:absolute;left:70px;top:430px;width:960px;font:64px/1.12 InterB;color:#f5f7fa;white-space:nowrap}
+.hl{position:absolute;left:70px;top:430px;width:960px;font:56px/1.12 InterB;color:#f5f7fa;white-space:nowrap}
 .mk{isolation:isolate;position:relative;display:inline-block;padding:0 12px}
 .mk i{position:absolute;left:0;top:8%;height:86%;width:100%;background:#3df5c8;border-radius:10px;z-index:-1;transform-origin:0 50%}
 .mk span{position:relative;color:#04110d}
@@ -31,8 +31,8 @@ html,body{margin:0;background:#05080f}
 .stamp{position:absolute;font:110px Anton;letter-spacing:4px;color:#ffb547;border:8px solid #ffb547;border-radius:20px;padding:0 30px;z-index:5}
 .tile{position:absolute;width:180px;height:200px;border-radius:32px;background:#0e1624;border:4px solid #3df5c8;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .row{position:absolute;left:110px;width:860px;height:118px;border-radius:28px;background:#0a111c;border:3px solid #1d2a3c}
-.row .nm{position:absolute;left:120px;top:32px;font:46px InterB;color:#f5f7fa}
-.row .dots{position:absolute;right:34px;top:42px}
+.row .nm{position:absolute;left:120px;top:26px;font:46px InterB;color:#f5f7fa}
+.row .dots{position:absolute;right:34px;top:36px}
 .row .dots b{display:inline-block;width:30px;height:30px;border-radius:50%;margin-left:10px;border:3px solid #3df5c8;box-sizing:border-box}
 </style></head>
 <body><div id="stage">
@@ -106,8 +106,8 @@ html,body{margin:0;background:#05080f}
 
  <!-- S6 the system: 21 automations, 5 big rows -->
  <div class="sc" id="s6">
-  <div class="abs" style="left:110px;top:520px;font:170px Anton;color:#3df5c8" id="cnt" data-nocount>21</div>
-  <div class="abs" style="left:380px;top:600px;font:64px InterB;color:#f5f7fa">automations</div>
+  <div class="abs" style="left:110px;top:480px;font:170px Anton;color:#3df5c8" id="cnt" data-nocount>21</div>
+  <div class="abs" style="left:380px;top:560px;font:64px InterB;color:#f5f7fa">automations</div>
   <div id="rows"></div>
  </div>
 
@@ -119,9 +119,9 @@ html,body{margin:0;background:#05080f}
   </div>
   <div class="credit" style="left:100px;top:910px;width:880px;text-align:center;font-size:32px;color:#c9d4dc">free guide · or Allyzent AI / Latis AI builds it</div>
   <div class="credit" style="left:100px;top:958px;width:880px;text-align:center;font-size:30px">full disclosure: our team</div>
-  <svg id="bot2" class="abs" width="132" height="198" style="left:474px;top:1020px"></svg>
-  <div class="card" id="e2" style="left:200px;top:1240px;width:680px;height:110px;border-color:#ffb547;box-shadow:none">
-   <div class="abs" style="left:0;width:680px;top:26px;text-align:center;font:48px InterB;color:#ffb547">Dec 11: Blueprint 3</div>
+  <svg id="bot2" class="abs" width="132" height="198" style="left:70px;top:1040px"></svg>
+  <div class="card" id="e2" style="left:250px;top:1100px;width:640px;height:110px;border-color:#ffb547;box-shadow:none">
+   <div class="abs" style="left:0;width:640px;top:26px;text-align:center;font:48px InterB;color:#ffb547">Dec 11: Blueprint 3</div>
   </div>
  </div>
 
@@ -159,7 +159,7 @@ $('#sheet').innerHTML=sh;
 let cal='';['M','T','W','T','F'].forEach((d,c)=>{cal+=`<div class="abs" data-nocount style="left:${70+c*136}px;top:50px;width:110px;text-align:center;font:40px InterB;color:#8b98a5">${d}</div>`;for(let r=0;r<4;r++)cal+=`<div class="abs slot${c==1&&r==2?' hit':''}" style="left:${70+c*136}px;top:${120+r*104}px;width:110px;height:84px;border-radius:18px;background:#0a111c;border:3px solid #1d2a3c"></div>`});
 $('#cal').innerHTML=cal;
 const RW=[['chat','Tidio',6,MINT],['form','Jotform',6,MINT],['sheet','Google Sheets',3,AMBER],['cal','Cal.com',4,MINT],['mail','Gmail',2,MINT]];
-$('#rows').innerHTML=RW.map(([k,n,c,col],i)=>`<div class="row" style="top:${780+i*134}px"><div class="abs" style="left:30px;top:24px">${icon(k,66,col)}</div><div class="nm">${n}</div><div class="dots">${'<b></b>'.repeat(c)}</div></div>`).join('');
+$('#rows').innerHTML=RW.map(([k,n,c,col],i)=>`<div class="row" style="top:${720+i*120}px;height:104px"><div class="abs" style="left:30px;top:24px">${icon(k,66,col)}</div><div class="nm">${n}</div><div class="dots">${'<b></b>'.repeat(c)}</div></div>`).join('');
 const ST=()=>{let a=0;return DUR.map(d=>{const s=a;a+=d;return s})};
 function show(id,lt,d,first){const e=$(id);const a=first?1:eo(pr(lt,.05,.3));const out=1-pr(lt,d-.25,.25);e.style.opacity=a*out;e.style.transform=`translateX(${(first?0:(1-eo(pr(lt,.05,.45)))*120)+(-pr(lt,d-.25,.25)*80)}px)`}
 function sweep(sel,lt,at){const m=$(sel+' .mk i');if(m)m.style.transform=`scaleX(${eo(pr(lt,at,.4))})`}
