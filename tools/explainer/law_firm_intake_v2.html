@@ -1,0 +1,211 @@
+<!--
+Law-firm intake explainer, TRY 2 (AI Signal Daily, Fri Dec 4 2026). Industry blueprint No. 2. Example flow, not a real client.
+Why a v2: try 1 (law_firm_intake.html, 57 s) scored 6.0 in the virality check: too long, niche, placeholder bars, unreadable 21-item grid.
+v2: ~40 s, real (our own) chat lines, "any office that books" on screen, $0 / 1-afternoon twist, 5-row tracker.
+Deterministic: window.seek(t), window.setDur([...]). Text lives in HTML so tools/word_budget.py counts it.
+-->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../fonts/Inter-Medium.otf)}
+@font-face{font-family:Mono;src:url(../fonts/DejaVuSansMono.ttf)}
+html,body{margin:0;background:#05080f}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#05080f}
+.abs{position:absolute}
+#g1{position:absolute;inset:0;background:linear-gradient(180deg,#04060b 0%,#071019 55%,#0b2a2b 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(110px)}
+#b1{width:760px;height:760px;background:#0f6b5c;left:-200px;top:900px;opacity:.5}
+#b2{width:620px;height:620px;background:#3b2a7a;right:-220px;top:300px;opacity:.42}
+#b3{width:520px;height:520px;background:#7a5a14;left:300px;top:1500px;opacity:.26}
+#grain{position:absolute;inset:-80px;opacity:.07;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.card{position:absolute;background:#0e1624;border:4px solid #3df5c8;border-radius:48px;box-shadow:0 0 80px rgba(61,245,200,.3),0 40px 90px rgba(0,0,0,.6)}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.credit{position:absolute;font:30px InterM;color:#a9b6c2;white-space:nowrap}
+.hl{position:absolute;left:70px;top:430px;width:960px;font:64px/1.12 InterB;color:#f5f7fa;white-space:nowrap}
+.mk{isolation:isolate;position:relative;display:inline-block;padding:0 12px}
+.mk i{position:absolute;left:0;top:8%;height:86%;width:100%;background:#3df5c8;border-radius:10px;z-index:-1;transform-origin:0 50%}
+.mk span{position:relative;color:#04110d}
+.bub{position:absolute;padding:26px 34px;font:46px/1.2 InterB;color:#f5f7fa}
+.stamp{position:absolute;font:110px Anton;letter-spacing:4px;color:#ffb547;border:8px solid #ffb547;border-radius:20px;padding:0 30px;z-index:5}
+.tile{position:absolute;width:180px;height:200px;border-radius:32px;background:#0e1624;border:4px solid #3df5c8;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.row{position:absolute;left:110px;width:860px;height:118px;border-radius:28px;background:#0a111c;border:3px solid #1d2a3c}
+.row .nm{position:absolute;left:120px;top:32px;font:46px InterB;color:#f5f7fa}
+.row .dots{position:absolute;right:34px;top:42px}
+.row .dots b{display:inline-block;width:30px;height:30px;border-radius:50%;margin-left:10px;border:3px solid #3df5c8;box-sizing:border-box}
+</style></head>
+<body><div id="stage">
+ <div id="g1"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+
+ <!-- S0 hook: law firm phone, 9:47 -> 9:49, booked -->
+ <div class="sc" id="s0">
+  <div class="hl" id="h0">Office closed. Consult <span class="mk"><i></i><span>booked</span></span></div>
+  <div class="card" id="ph" style="left:170px;top:560px;width:740px;height:780px;border-radius:70px;background:#0b1220">
+   <div class="abs" style="left:0;width:740px;top:34px;text-align:center;font:38px InterB;color:#c9d4dc">Law firm</div>
+   <div class="abs" id="clock" data-nocount style="left:0;width:740px;top:86px;text-align:center;font:70px Anton;color:#ffb547">9:47</div>
+   <div class="bub" id="cb" style="left:40px;top:220px;border-radius:40px 40px 40px 10px;background:#1a2638">Consult this week?</div>
+   <div class="bub" id="bb" style="right:40px;top:350px;border-radius:40px 40px 10px 40px;background:#0f4a40;border:3px solid #3df5c8">Not a lawyer.</div>
+   <div class="abs" id="slot" style="left:40px;top:590px;width:660px;height:160px;border-radius:34px;background:#2a1d08;border:4px solid #ffb547">
+    <svg class="abs" style="left:34px;top:36px" width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="#ffb547" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l3 3 5-6" stroke-width="2.6"/></svg>
+    <div class="abs" style="left:150px;top:44px;font:64px Anton;color:#ffb547;letter-spacing:1px">Tue 10:30</div>
+   </div>
+  </div>
+  <div class="stamp" id="stH" style="left:120px;top:1020px">BOOKED</div>
+ </div>
+
+ <!-- S1 the team: 5 tools, any office -->
+ <div class="sc" id="s1">
+  <div class="hl" id="h1">Any office that <span class="mk"><i></i><span>books</span></span></div>
+  <div id="tiles"></div>
+  <svg id="bot1" class="abs" width="176" height="264" style="left:452px;top:1010px"></svg>
+ </div>
+
+ <!-- S2 chat -->
+ <div class="sc" id="s2">
+  <div class="card" id="c2" style="left:140px;top:560px;width:800px;height:740px">
+   <div class="bub" style="left:40px;top:60px;border-radius:40px 40px 40px 10px;background:#1a2638">Consult this week?</div>
+   <div class="bub" id="b2b" style="right:40px;top:230px;border-radius:40px 40px 10px 40px;background:#0f4a40;border:3px solid #3df5c8">Not a lawyer.</div>
+   <div class="abs" id="typing" style="left:60px;top:420px;width:180px;height:90px;border-radius:45px;background:#1a2638"></div>
+   <div class="abs" id="nla" style="left:40px;top:580px;padding:16px 36px;border-radius:40px;background:#3a1218;border:4px solid #ff6b6b;font:46px InterB;color:#ffd3d3">No legal advice</div>
+  </div>
+ </div>
+
+ <!-- S3 form -> sheet -->
+ <div class="sc" id="s3">
+  <div class="card" id="c3a" style="left:90px;top:560px;width:560px;height:420px">
+   <div class="abs" style="left:40px;top:50px;width:480px;height:80px;border-radius:20px;background:#0a111c;border:3px solid #1d2a3c"></div>
+   <div class="abs" id="dl" style="left:40px;top:160px;width:480px;height:110px;border-radius:20px;background:#2a1d08;border:4px solid #ffb547;font:52px InterB;color:#ffb547;line-height:104px;padding-left:30px;box-sizing:border-box">Deadline: Friday</div>
+   <div class="abs" style="left:40px;top:300px;width:480px;height:80px;border-radius:20px;background:#0a111c;border:3px solid #1d2a3c"></div>
+  </div>
+  <div class="card" id="c3b" style="left:390px;top:860px;width:600px;height:440px;border-color:#ff6b6b;box-shadow:0 0 80px rgba(255,107,107,.25),0 40px 90px rgba(0,0,0,.6)">
+   <div id="sheet"></div>
+   <div class="abs" id="urg" style="left:300px;top:170px;padding:6px 26px;border-radius:16px;background:#ff6b6b;font:58px Anton;letter-spacing:2px;color:#2a0508">URGENT</div>
+  </div>
+ </div>
+
+ <!-- S4 booking -->
+ <div class="sc" id="s4">
+  <div class="card" id="c4" style="left:140px;top:560px;width:800px;height:740px">
+   <div id="cal"></div>
+   <svg id="mails" class="abs" style="left:560px;top:560px" width="200" height="150" viewBox="0 0 24 18" fill="#0f4a40" stroke="#3df5c8" stroke-width="1.2"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M1 2l11 8 11-8" fill="none"/></svg>
+  </div>
+ </div>
+
+ <!-- S5 the twist: $0 / 1 afternoon -->
+ <div class="sc" id="s5">
+  <div class="card" id="c5a" style="left:110px;top:580px;width:400px;height:420px;border-color:#3df5c8">
+   <div class="abs" style="left:0;width:400px;top:70px;text-align:center;font:230px Anton;color:#3df5c8" data-nocount>$0</div>
+  </div>
+  <div class="card" id="c5b" style="left:560px;top:640px;width:420px;height:420px;border-color:#ffb547;box-shadow:0 0 80px rgba(255,181,71,.25),0 40px 90px rgba(0,0,0,.6)">
+   <div class="abs" style="left:0;width:420px;top:100px;text-align:center;font:150px/1 Anton;color:#ffb547">1</div>
+   <div class="abs" style="left:0;width:420px;top:270px;text-align:center;font:58px InterB;color:#f5f7fa">afternoon</div>
+  </div>
+  <div class="credit" style="left:110px;top:1130px">free plans to start · setup time is our estimate</div>
+ </div>
+
+ <!-- S6 the system: 21 automations, 5 big rows -->
+ <div class="sc" id="s6">
+  <div class="abs" style="left:110px;top:520px;font:170px Anton;color:#3df5c8" id="cnt" data-nocount>21</div>
+  <div class="abs" style="left:380px;top:600px;font:64px InterB;color:#f5f7fa">automations</div>
+  <div id="rows"></div>
+ </div>
+
+ <!-- S7 CTA -->
+ <div class="sc" id="s7">
+  <div class="card" id="e1" style="left:100px;top:560px;width:880px;height:320px;background:#10231f">
+   <div class="abs" style="left:0;width:880px;top:60px;text-align:center;font:60px InterB;color:#f5f7fa">Comment</div>
+   <div class="abs" style="left:0;width:880px;top:140px;text-align:center"><span class="mk" style="font:110px Anton;letter-spacing:3px"><i></i><span>BLUEPRINT</span></span></div>
+  </div>
+  <div class="credit" style="left:100px;top:910px;width:880px;text-align:center;font-size:32px;color:#c9d4dc">free guide · or Allyzent AI / Latis AI builds it</div>
+  <div class="credit" style="left:100px;top:958px;width:880px;text-align:center;font-size:30px">full disclosure: our team</div>
+  <svg id="bot2" class="abs" width="132" height="198" style="left:474px;top:1020px"></svg>
+  <div class="card" id="e2" style="left:200px;top:1240px;width:680px;height:110px;border-color:#ffb547;box-shadow:none">
+   <div class="abs" style="left:0;width:680px;top:26px;text-align:center;font:48px InterB;color:#ffb547">Dec 11: Blueprint 3</div>
+  </div>
+ </div>
+
+ <!-- persistent header + progress strip -->
+ <div class="credit" style="left:70px;top:262px;font:30px Mono;letter-spacing:2px;color:#8b98a5">AI SIGNAL DAILY</div>
+ <div class="abs" style="left:70px;top:310px;padding:8px 22px;border-radius:30px;border:3px solid #3df5c8;font:32px InterB;color:#3df5c8">Blueprint No. 2</div>
+ <div id="strip" class="abs" style="left:560px;top:300px"></div>
+ <div class="credit" id="ex" style="left:70px;top:1360px;font-size:28px">example flow, not a real client</div>
+ <div class="abs" style="left:0;top:1440px;width:1080px;height:480px;background:linear-gradient(0deg,rgba(6,22,24,.9),rgba(6,22,24,0))"></div>
+ <div id="wipe" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:#3df5c8;transform-origin:0 50%;transform:scaleX(0)"></div>
+ <div id="grain"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,p)=>a+(b-a)*p;
+const eo=x=>1-Math.pow(1-clamp(x),3),eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},back=x=>{x=clamp(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,t0,d)=>clamp((t-t0)/d);
+let DUR=[6.21,4.4,5.65,6.4,4.6,4.15,5.3,7.9];
+window.setDur=d=>{DUR=d.slice()};window.TOTAL=()=>DUR.reduce((a,b)=>a+b,0);
+const MINT='#3df5c8',AMBER='#ffb547';
+const ROBOT=["..XXXX..",".X....X.","X.X..X.X","X......X","X.XXXX.X",".X....X.","..XXXX..","XXXXXXXX","X.XXXX.X","X.XXXX.X","..X..X..","..X..X.."];
+function bot(svg,s,col){let h='';ROBOT.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='X')h+=`<rect x="${i*s}" y="${j*s}" width="${s}" height="${s}" fill="${col}"/>`}));svg.innerHTML=h}
+bot($('#bot1'),22,MINT);bot($('#bot2'),16.5,MINT);
+const IC={chat:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="C" stroke-width="2" stroke-linejoin="round"/>',
+ form:'<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="C" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="C" stroke-width="2"/>',
+ sheet:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="C" stroke-width="2"/><path d="M3 9h18M3 14h18M9 4v16" stroke="C" stroke-width="2"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="C" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="C" stroke-width="2"/>',
+ mail:'<rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="C" stroke-width="2"/><path d="M2 6l10 7 10-7" fill="none" stroke="C" stroke-width="2"/>'};
+const icon=(k,sz,col)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24">${IC[k].replace(/C/g,col)}</svg>`;
+const K=[['chat',MINT],['form',MINT],['sheet',AMBER],['cal',MINT],['mail',MINT]];
+$('#strip').innerHTML=K.map(([k],i)=>`<div class="abs st" style="left:${i*92}px;top:0;width:76px;height:76px;border-radius:20px;border:3px solid #1d2a3c;background:#0a111c"><div class="abs" style="left:14px;top:14px">${icon(k,44,'#56616e')}</div></div>`).join('');
+$('#tiles').innerHTML=K.map(([k,c],i)=>`<div class="tile" style="left:${45+i*202}px;top:700px;border-color:${c}"><div class="abs" style="left:30px;top:40px">${icon(k,116,c)}</div></div>`).join('');
+let sh='';for(let r=0;r<4;r++){sh+=`<div class="abs sr" style="left:40px;top:${40+r*96}px;width:520px;height:80px;border-radius:16px;background:${r==1?'#2a0d12':'#0a111c'};border:3px solid ${r==1?'#ff6b6b':'#1d2a3c'}">`;for(let c=0;c<3;c++)sh+=`<div class="abs" style="left:${24+c*90}px;top:28px;width:${[60,70,50][c]}px;height:22px;border-radius:11px;background:${r==1?'#6b2a30':'#2a3a52'}"></div>`;sh+='</div>'}
+$('#sheet').innerHTML=sh;
+let cal='';['M','T','W','T','F'].forEach((d,c)=>{cal+=`<div class="abs" data-nocount style="left:${70+c*136}px;top:50px;width:110px;text-align:center;font:40px InterB;color:#8b98a5">${d}</div>`;for(let r=0;r<4;r++)cal+=`<div class="abs slot${c==1&&r==2?' hit':''}" style="left:${70+c*136}px;top:${120+r*104}px;width:110px;height:84px;border-radius:18px;background:#0a111c;border:3px solid #1d2a3c"></div>`});
+$('#cal').innerHTML=cal;
+const RW=[['chat','Tidio',6,MINT],['form','Jotform',6,MINT],['sheet','Google Sheets',3,AMBER],['cal','Cal.com',4,MINT],['mail','Gmail',2,MINT]];
+$('#rows').innerHTML=RW.map(([k,n,c,col],i)=>`<div class="row" style="top:${780+i*134}px"><div class="abs" style="left:30px;top:24px">${icon(k,66,col)}</div><div class="nm">${n}</div><div class="dots">${'<b></b>'.repeat(c)}</div></div>`).join('');
+const ST=()=>{let a=0;return DUR.map(d=>{const s=a;a+=d;return s})};
+function show(id,lt,d,first){const e=$(id);const a=first?1:eo(pr(lt,.05,.3));const out=1-pr(lt,d-.25,.25);e.style.opacity=a*out;e.style.transform=`translateX(${(first?0:(1-eo(pr(lt,.05,.45)))*120)+(-pr(lt,d-.25,.25)*80)}px)`}
+function sweep(sel,lt,at){const m=$(sel+' .mk i');if(m)m.style.transform=`scaleX(${eo(pr(lt,at,.4))})`}
+window.seek=function(t){
+ const S=ST(),N=DUR.length;let sc=0;while(sc<N-1&&t>=S[sc+1])sc++;const lt=t-S[sc],d=DUR[sc];
+ for(let i=0;i<N;i++){if(i!==sc){$('#s'+i).style.opacity=0}}
+ show('#s'+sc,lt,sc==N-1?1e9:d,sc==0);
+ // wipe between scenes
+ const wp=sc>0?pr(lt,0,.32):1;$('#wipe').style.transform=sc>0&&wp<1?`translateX(${wp*1080}px) scaleX(${.18*(1-Math.abs(wp*2-1))})`:'scaleX(0)';
+ // strip
+ const cur=[-1,-1,0,1,3,-1,-1,-1][sc];const done=sc>=6?5:[0,0,1,3,5,5][sc]||0;
+ $$('.st').forEach((e,i)=>{const on=i<done||(sc==3&&i==2)||i==cur||(sc==3&&i==1);e.style.borderColor=on?K[i][1]:'#1d2a3c';e.style.transform=`scale(${(i==cur||(sc==3&&(i==1||i==2)))?1.12+.05*Math.sin(t*6):1})`;e.querySelector('path,rect')&&e.querySelectorAll('[stroke]').forEach(p=>p.setAttribute('stroke',on?K[i][1]:'#56616e'))});
+ $('#ex').style.opacity=sc<=4?1:0;
+ // S0
+ if(sc==0){$('#clock').textContent=lt>1.0?'9:49':'9:47';$('#clock').style.color=lt>1.0?MINT:AMBER;
+  const sp=pr(lt,1.0,.35);$('#stH').style.opacity=eo(sp);$('#stH').style.transform=`rotate(-8deg) scale(${lerp(1.9,1,back(sp))*(1+.03*Math.sin(t*5)*pr(lt,1.5,.3))})`;
+  $('#ph').style.transform=`rotate(${-1.5+.5*Math.sin(t*1.3)}deg) translateY(${7*Math.sin(t*1.7)}px)`;
+  $('#cb').style.transform=`translateY(${5*Math.sin(t*2.2)}px)`;$('#bb').style.opacity=.4+.6*eo(pr(lt,.3,.4));$('#slot').style.opacity=.35+.65*eo(pr(lt,.7,.4));
+  $('#h0').style.opacity=1;sweep('#h0',lt,-1)}
+ // S1
+ if(sc==1){$$('#tiles .tile').forEach((m,i)=>{const p=pr(lt,.2+i*.22,.4);m.style.opacity=eo(p);m.style.transform=`translateY(${(1-back(p))*-160+8*Math.sin(t*2+i)}px) rotate(${i%2?3:-3}deg)`});
+  $('#bot1').style.transform=`translateY(${(1-eo(pr(lt,1.4,.5)))*200+10*Math.sin(t*3)}px)`;$('#bot1').style.opacity=eo(pr(lt,1.4,.4));sweep('#h1',lt,.4)}
+ // S2
+ if(sc==2){$('#c2').style.transform=`rotate(${1.5+.5*Math.sin(t*1.3)}deg) translateY(${6*Math.sin(t*1.7)}px)`;
+  $('#b2b').style.opacity=eo(pr(lt,.5,.35));$('#typing').style.opacity=(lt>.2&&lt<.6)?1:0;
+  const np=pr(lt,3.1,.35);$('#nla').style.opacity=eo(np);$('#nla').style.transform=`scale(${lerp(1.6,1,back(np))})`}
+ // S3
+ if(sc==3){$('#c3a').style.transform=`rotate(-3deg) translateY(${6*Math.sin(t*1.8)}px)`;$('#dl').style.transform=`scale(${1+.04*Math.sin(t*5)})`;
+  const bp=pr(lt,1.6,.5);$('#c3b').style.opacity=eo(bp);$('#c3b').style.transform=`translate(${(1-eo(bp))*200}px,${6*Math.sin(t*1.6)}px) rotate(3deg)`;
+  const up=pr(lt,2.3,.35);$('#urg').style.opacity=eo(up);$('#urg').style.transform=`rotate(4deg) scale(${lerp(1.8,1,back(up))})`}
+ // S4
+ if(sc==4){$('#c4').style.transform=`rotate(-1.5deg) translateY(${6*Math.sin(t*1.7)}px)`;const hp=pr(lt,1.0,.3);const h=$('.hit');h.style.background=hp>0?`rgba(255,181,71,${hp})`:'#0a111c';h.style.borderColor=hp>0?AMBER:'#1d2a3c';
+  $$('.slot').forEach((s,i)=>{if(!s.classList.contains('hit'))s.style.opacity=.55+.45*Math.abs(Math.sin(t*2+i))});
+  const mp=pr(lt,2.6,.6);$('#mails').style.opacity=eo(mp);$('#mails').style.transform=`translate(${eo(mp)*-40}px,${(1-eo(mp))*80}px) rotate(${-6+4*Math.sin(t*2)}deg)`}
+ // S5
+ if(sc==5){const a=pr(lt,.15,.4),b=pr(lt,1.6,.4);$('#c5a').style.transform=`rotate(-4deg) scale(${lerp(1.5,1,back(a))*(1+.02*Math.sin(t*4))})`;$('#c5a').style.opacity=eo(a);
+  $('#c5b').style.transform=`rotate(4deg) scale(${lerp(1.5,1,back(b))*(1+.02*Math.sin(t*4+1))})`;$('#c5b').style.opacity=eo(b)}
+ // S6
+ if(sc==6){const lit=Math.min(21,Math.floor(eo(pr(lt,.3,d-1.4))*21+1e-4));$('#cnt').textContent=String(lit);$('#cnt').style.transform=`scale(${1+.05*Math.abs(Math.sin(t*4))})`;
+  let k=0;$$('#rows .row').forEach((r,i)=>{const rp=pr(lt,.1+i*.18,.3);r.style.opacity=eo(rp);r.style.transform=`translateX(${(1-eo(rp))*120}px) translateY(${4*Math.sin(t*2+i)}px)`;
+   const bs=[...r.querySelectorAll('.dots b')];let full=0;bs.forEach(b=>{const on=k<lit;b.style.background=on?RW[i][3]:'transparent';if(on)full++;k++});r.style.borderColor=full==bs.length?RW[i][3]:'#1d2a3c'})}
+ // S7
+ if(sc==7){$('#e1').style.transform=`scale(${lerp(.8,1,back(pr(lt,.1,.45)))}) rotate(-2deg) translateY(${6*Math.sin(t*2)}px)`;sweep('#e1',lt,.5);
+  $('#bot2').style.transform=`translateY(${10*Math.sin(t*3)}px)`;const ep=pr(lt,d-3.2,.4);$('#e2').style.opacity=eo(ep);$('#e2').style.transform=`rotate(1.5deg) translateY(${(1-eo(ep))*60}px)`}
+ $('#b1').style.transform=`translate(${60*Math.sin(t/2.1)}px,${80*Math.cos(t/2.7)}px)`;$('#b2').style.transform=`translate(${-70*Math.sin(t/2.4)}px,${60*Math.sin(t/3.1)}px)`;$('#b3').style.transform=`translate(${90*Math.cos(t/2.9)}px,${-60*Math.sin(t/2.2)}px)`;
+ $('#grain').style.transform=`translate(${(Math.floor(t*12)%7)*9-30}px,${(Math.floor(t*12)%5)*11-30}px)`;
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM','40px Mono'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
