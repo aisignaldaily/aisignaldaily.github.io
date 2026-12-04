@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 4, 2026', tag:'How-to', title:'Talk to anyone No. 1: lay your phone flat, they read Spanish, you read English (free Google Translate live translate)',
+     note:"How (Google Translate Help, read Dec 4, 2026): open the free Google Translate app and update it, tap live translate at the bottom, pick Face to face and your two languages, then lay the phone flat between you: each person reads their own language on their half of the screen. Which mode, when: dinner table = Face to face; shop counter = Conversation (plays out loud, take turns); tour or talk = Listening (headphones); quiet room = Text only. New: Google's Gemini 4 Live Translate (Dec 2, 2026) is rolling out in Google Translate and Google Meet; Google says the first translated words now arrive in under 2 seconds (was 3+), in 70+ languages. Watch out: still rolling out; offline languages only on Pixel 9, 10 and 11; for a doctor, lawyer or contract use a real interpreter (our advice). Say these first: 'Nice to meet you.' 'This is delicious.' 'Thank you for having me.' Next: Talk to anyone No. 2, the travel version (hotel desk, taxi, shop counter), Fri Dec 11, 5:45 PM CT.",
+     links:[
+       {label:'How to use live translate', sub:'support.google.com · Google Translate Help', url:'https://support.google.com/translate/answer/6142474'},
+       {label:'Google: Gemini 4 Live Translate (Dec 2)', sub:'blog.google · faster live translation', url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/'}
+     ]},
     {date:'Dec 4, 2026', tag:'Free swaps', title:'Free swaps No. 5: you already have a free password manager (4 swaps for Dashlane and Keeper)',
      note:"Paid (US, billed yearly, checked Dec 4, 2026): Dashlane Premium $65.04/yr ($5.42/mo), Keeper Personal $42.99/yr. Free swaps: only Apple devices -> Apple's Passwords app (iOS 18 / macOS Sequoia or later); Android or Chrome -> Google Password Manager (built into Chrome and Android); iPhone AND Android at home -> Proton Pass Free (unlimited logins and devices; sharing, file attachments and the full 2FA authenticator are paid); laptop only, offline -> KeePassXC (free, open-source, no official phone app). Switch safely: export from the old app, import, test 5 logins, DELETE the export file (it holds every password unencrypted), then cancel. Not sponsored. Next: Free swaps No. 6, invoice apps, Sun Dec 6, 9:15 AM CT.",
      links:[
@@ -338,12 +344,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'How Muse works in Instagram DMs', sub:'TechCrunch, Nov 24, 2026', url:'https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/'},
        {label:'Walmart Black Friday deals with Muse', sub:'Walmart newsroom', url:'https://corporate.walmart.com/news/2026/11/black-friday-deals-with-meta-muse'},
        {label:'Walmart + Muse: how it works', sub:'TechCrunch, Nov 24, 2026', url:'https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/'}
-     ]},
-    {date:'Nov 26, 2026', tag:'Blueprint', title:'Your AI sales & marketing team: 8 helpers, 35 automations',
-     note:'The free blueprint from our 67-second video: tools, real free-plan limits and copy-paste prompts. Or have it built for you.',
-     links:[
-       {label:'Open the free blueprint', sub:'aisignaldaily.github.io/blueprints/sales-marketing', url:'https://aisignaldaily.github.io/blueprints/sales-marketing/'},
-       {label:'Want it built? Book a free demo', sub:'Allyzent AI or Latis AI (our team)', url:'https://aisignaldaily.github.io/demo/'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
