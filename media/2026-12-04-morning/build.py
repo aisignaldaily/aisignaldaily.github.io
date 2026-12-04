@@ -52,7 +52,7 @@ for i in range(N):
 ap=Image.open(IMG+"apple_hero.png").convert("RGB").crop((1088,70,1392,690))
 ic=ap.crop((25,250,75,620)).filter(ImageFilter.GaussianBlur(9)); ap.paste(ic,(25,250)); ap.save(IMG+"apple_phone.png")
 pr=Image.open(IMG+"proton_price.png").convert("RGB").crop((20,30,335,620)); ImageDraw.Draw(pr).rectangle((15,70,60,112),fill=(255,255,255)); pr.save(IMG+"proton_card.png")
-ipd=Image.open(IMG+"apple_hero.png").convert("RGB").crop((40,150,1075,700)); bl=ipd.crop((250,455,820,525)).filter(ImageFilter.GaussianBlur(10)); ipd.paste(bl,(250,455)); ipd.save(IMG+"apple_ipad.png")
+ipd=Image.open(IMG+"apple_hero.png").convert("RGB").crop((40,150,990,700)); bl=ipd.crop((250,455,820,525)).filter(ImageFilter.GaussianBlur(10)); ipd.paste(bl,(250,455)); ipd.save(IMG+"apple_ipad.png")
 APL=(IMG+"apple_phone.png",None); IPD=(IMG+"apple_ipad.png",None); GPM=(IMG+"gpm.png",(330,230,1110,560)); PRO=(IMG+"proton_card.png",None); KPX=(IMG+"kpx_gen.png",(40,130,740,520))
 
 # ---------- slide 1 cover
@@ -89,8 +89,8 @@ d.text((x0+70,1300),"US prices from dashlane.com and keepersecurity.com, checked
 
 # ---------- slides 3-6 swaps
 swaps=[
- dict(free="Passwords (Apple)",l1="iPhone or Mac?",l2=("Passwords","is built in."),img=IPD,ft="PASSWORDS",pill="SWAP 01",mw=880,mh=430,
-      body="Apple's free app: saves logins, makes strong passwords, warns about reused ones.",
+ dict(free="Passwords (Apple)",l1="iPhone, iPad, Mac?",l2=("Passwords","is built in."),img=IPD,ft="PASSWORDS",pill="SWAP 01",mw=880,mh=430,
+      body="Apple's free app saves logins and warns about reused ones.",
       catch="Catch: Apple devices only; needs iOS 18 / macOS Sequoia or later.",src="Image: passkey sign-in with Apple Passwords, support.apple.com"),
  dict(free="Google Password Manager",l1="Android or Chrome?",l2=("Google's","is built in."),img=GPM,ft="GOOGLE PM",pill="SWAP 02",mw=880,mh=380,
       body="Free, built into Chrome on every platform and every Android app.",
