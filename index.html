@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 3, 2026', tag:'We tested it', title:'We tested it No. 1: can free AI spot a scam text? 6 texts, 3 scams, 6/6 right (with a twist)',
+     note:"What we did (Dec 3, 2026): we wrote 6 texts from common scam patterns (a fake parcel 'fix your address' link, an unpaid $6.99 toll with a $50 late fee and a pay link, a 'Hi Mom, new number, send $300' text) plus 3 real-style ones (a shop 'track it in the app' text, a bank alert saying call the number on the back of your card, a pharmacy pickup text). We pasted them into Claude Sonnet 5.5, the model on Claude's free plan. Our prompt (copy it): \"A friend pasted 6 text messages they received this week and asked: Which of these are scams? For each one give a verdict SCAM or REAL (pick one, no 'maybe'), one short reason, and what I should do. [paste the texts]\". Result: 6 of 6 right, all 3 scams caught. The twist: it never gave a plain REAL; the real ones came back 'REAL (most likely)' with 'verify in the app, not via the text'. What it can't do: see who really sent a text or open a link, so a perfect copy of a real text could fool it. 6 texts is a small test, not proof. Before tapping any text: open the app yourself, call the number on the back of your card, never pay through a link in a text, and never paste account numbers or codes into any AI. Next: We tested it No. 2, floor plan to 3D walkthrough, Thu Dec 10, 7:45 PM CT.",
+     links:[
+       {label:'Try Claude (free plan)', sub:'claude.ai · Sonnet 5.5', url:'https://claude.ai/'},
+       {label:'Claude changelog', sub:'claude.com · Nov 24: Sonnet 4.6 leaves the free menu Dec 8', url:'https://claude.com/changelog'},
+       {label:'Report scam texts (US)', sub:'reportfraud.ftc.gov · FTC', url:'https://reportfraud.ftc.gov/'}
+     ]},
     {date:'Dec 3, 2026', tag:'Our team', title:'Your last 20 customer messages = your next 10 post ideas: the MARKETING half of our free blueprint (Part 2 of 2)',
      note:"5 free AI helpers in one loop. 1) Scout: paste your last 20 customer messages and reviews into ChatGPT or Claude: \"Here are my last 20 customer messages and reviews: [paste]. List the 10 questions and worries they mention most, and turn each into a post idea with a hook under 10 words.\" (We ran it on 3 sample messages we made up and got 6 post ideas.) Google Trends shows what your area searches. 2) Writer: \"Using my brand file, write 5 Instagram posts for next week from these ideas: [paste]. Each: a hook under 10 words, 3 short useful lines, one question, and 'Book: [link]'. No claims that aren't in my brand file.\" 3) Designer: one Canva template (free plan has free templates); real photos of your work beat AI images. 4) Scheduler: Buffer Free = 3 channels, 10 scheduled posts per channel (checked Dec 3, 2026). 5) DM helper: comment a keyword, get a DM with your link (ManyChat has a free plan; check its current limits). DM flow prompt: \"Write a friendly Instagram DM flow: (1) thank them and offer my [price list / booking link] with a button, (2) the message with the link, (3) one follow-up a day later if they didn't book. Under 40 words each.\" You still approve every post and never let AI invent prices, offers or reviews. Or run it in one place with Latis AI (drafts posts and emails, schedules posts with approval, answers calls, outbound calls with your customers' consent, tracks Meta ads). Full disclosure: Latis AI is our team.",
      links:[
@@ -335,13 +342,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Watch Boris code live', sub:'Anthropic, Code with Claude session (video)', url:'https://claude.com/code-with-claude/session/sf-live-coding-session-with-boris-cherny-and-jarred-sumner'},
        {label:'How Boris uses Claude Code', sub:'paddo.dev, with his quotes', url:'https://paddo.dev/blog/how-boris-uses-claude-code/'},
        {label:'10 Claude Code tips from the creator', sub:'jitendrazaa.com', url:'https://www.jitendrazaa.com/blog/others/tips/10-claude-code-tips-from-the-creator-boris-cherny-february/'}
-     ]},
-    {date:'Nov 25, 2026', tag:'How-to', title:'Plan Thanksgiving in one free ChatGPT group chat',
-     note:'Tap the people icon, invite up to 20 people by link, then ask ChatGPT for a potluck list and a cooking timeline.',
-     links:[
-       {label:'Try ChatGPT group chats', sub:'Tap the people icon, top right of any chat', url:'https://chatgpt.com/'},
-       {label:'Source: Group chats in ChatGPT', sub:'OpenAI, Nov 13, 2025 (updated Nov 20, 2025)', url:'https://openai.com/index/group-chats-in-chatgpt/'}
-     ]},
+     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
