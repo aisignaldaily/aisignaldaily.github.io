@@ -1,0 +1,309 @@
+<!--
+Law-firm intake explainer (AI Signal Daily, Fri Dec 4 2026). Industry blueprint No. 2. Example flow, not a real client.
+Camera-world rules (STYLE.md EXPLAINER DESIGN RULES) + FLOW v2 + one reading stream (voice captions burned in by tools/captions.py).
+No GSAP: own deterministic tweens. window.seek(t), window.setDur([...]), window.TOTAL().
+On-screen words are in HTML (counted by tools/word_budget.py); the automation wall is data-nocount (visual mass, voice says "26 automations").
+-->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../fonts/Inter-Medium.otf)}
+@font-face{font-family:Mono;src:url(../fonts/DejaVuSansMono.ttf)}
+html,body{margin:0;background:#05080f}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#05080f}
+.abs{position:absolute}
+#g1{position:absolute;inset:0;background:linear-gradient(180deg,#04060b 0%,#071019 55%,#0b2a2b 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(110px)}
+#b1{width:760px;height:760px;background:#0f6b5c;left:-200px;top:900px;opacity:.5}
+#b2{width:620px;height:620px;background:#3b2a7a;right:-220px;top:300px;opacity:.42}
+#b3{width:520px;height:520px;background:#7a5a14;left:300px;top:1500px;opacity:.26}
+#grain{position:absolute;inset:-80px;opacity:.07;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+#world{position:absolute;left:0;top:0;width:1080px;height:5000px;transform-origin:0 0}
+.card{position:absolute;background:#0e1624;border:3px solid #1d2a3c;border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.tool{position:absolute;padding:12px 26px 12px 52px;border-radius:40px;background:#0a111c;border:3px solid #3df5c8;font:34px InterB;color:#f5f7fa;white-space:nowrap}
+.tool:before{content:"";position:absolute;left:20px;top:22px;width:16px;height:16px;border-radius:50%;background:#3df5c8}
+.bar{position:absolute;height:22px;border-radius:11px;background:#2a3a52}
+.credit{position:absolute;font:28px InterM;color:#8b98a5;white-space:nowrap}
+.hl{isolation:isolate;position:absolute;left:70px;top:430px;width:940px;font:82px/1.12 InterB;color:#f5f7fa;opacity:0}
+.mk{isolation:isolate;position:relative;display:inline-block;color:#04110d;padding:0 12px}
+.mk i{position:absolute;left:0;top:8%;height:86%;width:100%;background:#3df5c8;border-radius:10px;z-index:-1;transform-origin:0 50%}
+.mk span{position:relative}
+.stamp{z-index:5;position:absolute;font:92px Anton;letter-spacing:4px;color:#ffb547;border:7px solid #ffb547;border-radius:18px;padding:0 26px;opacity:0}
+#token{z-index:4;position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#3df5c8;box-shadow:0 0 50px 10px rgba(61,245,200,.55)}
+.ov{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.mini{position:absolute;width:176px;height:200px;border-radius:30px;background:#0e1624;border:3px solid #3df5c8;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.auto{position:absolute;width:300px;height:58px;border-radius:14px;background:#0a111c;border:2px solid #1d2a3c;font:26px InterB;color:#8b98a5;line-height:56px;padding-left:16px;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+.big{font:150px Anton;color:#f5f7fa}
+</style></head>
+<body><div id="stage">
+ <div id="g1"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+
+ <div id="world">
+  <svg width="1080" height="5000" class="abs" style="left:0;top:0">
+   <path id="trackBg" fill="none" stroke="#16263a" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 24"/>
+   <path id="track" fill="none" stroke="#3df5c8" stroke-width="10" stroke-linecap="round"/>
+  </svg>
+
+  <!-- HOOK: the phone with a website chat at 9:47 PM (centre 540,620) -->
+  <div class="card" id="cH" style="left:250px;top:250px;width:580px;height:760px;border-radius:64px;background:#0b1220">
+   <div class="abs" style="left:0;width:580px;top:44px;text-align:center;font:64px Anton;color:#ffb547" id="clock" data-nocount>9:47</div>
+   <div class="abs" id="hb1" style="left:40px;top:170px;width:330px;height:150px;border-radius:34px 34px 34px 8px;background:#1a2638"><div class="bar" style="left:30px;top:38px;width:250px"></div><div class="bar" style="left:30px;top:84px;width:180px"></div></div>
+   <div class="abs" id="hb2" style="left:190px;top:350px;width:350px;height:150px;border-radius:34px 34px 8px 34px;background:#0f4a40;border:3px solid #3df5c8"><div class="bar" style="left:30px;top:38px;width:270px;background:#1f6b5c"></div><div class="bar" style="left:30px;top:84px;width:200px;background:#1f6b5c"></div></div>
+   <div class="abs" id="hcal" style="left:40px;top:530px;width:500px;height:170px;border-radius:30px;background:#2a1d08;border:3px solid #ffb547">
+    <svg class="abs" style="left:30px;top:40px" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#ffb547" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l3 3 5-6" stroke-width="2.6"/></svg>
+    <div class="bar" style="left:150px;top:52px;width:300px;background:#6b4a14"></div><div class="bar" style="left:150px;top:98px;width:200px;background:#6b4a14"></div>
+   </div>
+  </div>
+  <div class="stamp" id="stH" style="left:380px;top:560px">BOOKED</div>
+
+  <!-- ST1 website chat (330,1500) -->
+  <div class="card" id="c1" style="left:30px;top:1240px;width:600px;height:520px">
+   <div class="abs" style="left:40px;top:40px;width:360px;height:110px;border-radius:30px 30px 30px 8px;background:#1a2638"><div class="bar" style="left:26px;top:30px;width:280px"></div><div class="bar" style="left:26px;top:66px;width:190px"></div></div>
+   <div id="rows1"></div>
+   <div class="abs" id="nla" style="left:40px;top:410px;padding:10px 26px;border-radius:30px;background:#3a1218;border:3px solid #ff6b6b;font:34px InterB;color:#ffd3d3">No legal advice</div>
+  </div>
+  <div class="tool" id="t1" style="left:60px;top:1790px">Tidio</div>
+  <div class="credit" id="cr1" style="left:250px;top:1803px">Lyro AI: first 50 chats free</div>
+
+  <!-- ST2 intake form (750,2250) -->
+  <div class="card" id="c2" style="left:450px;top:1990px;width:600px;height:520px">
+   <div id="form2"></div>
+   <svg id="env2" class="abs" style="left:440px;top:380px" width="120" height="90" viewBox="0 0 24 18" fill="#0f4a40" stroke="#3df5c8" stroke-width="1.4"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M1 2l11 8 11-8" fill="none"/></svg>
+  </div>
+  <div class="tool" id="t2" style="left:480px;top:2540px">Jotform</div>
+
+  <!-- ST3 triage sheet (330,3000) -->
+  <div class="card" id="c3" style="left:30px;top:2740px;width:600px;height:520px">
+   <div id="sheet3"></div>
+   <div class="abs" id="flag3" style="left:340px;top:212px;padding:6px 22px;border-radius:14px;background:#ff6b6b;font:38px Anton;letter-spacing:2px;color:#2a0508;opacity:0">URGENT</div>
+  </div>
+  <div class="tool" id="t3" style="left:60px;top:3290px">Google Sheets</div>
+
+  <!-- ST4 booking (750,3750) -->
+  <div class="card" id="c4" style="left:450px;top:3490px;width:600px;height:520px">
+   <div id="cal4"></div>
+  </div>
+  <div class="tool" id="t4" style="left:480px;top:4040px">Cal.com</div>
+
+  <!-- ST5 follow-ups (330,4500) -->
+  <div class="card" id="c5" style="left:30px;top:4240px;width:600px;height:520px">
+   <div id="env5"></div>
+  </div>
+  <div class="tool" id="t5" style="left:60px;top:4790px">Gmail</div>
+
+  <div id="token"></div>
+ </div>
+
+ <div class="abs" style="left:0;top:0;width:1080px;height:600px;background:linear-gradient(180deg,rgba(4,6,11,.98) 0%,rgba(4,6,11,.92) 55%,rgba(4,6,11,0) 100%)"></div>
+ <div class="abs" style="left:0;top:1240px;width:1080px;height:680px;background:linear-gradient(0deg,rgba(6,22,24,.97) 0%,rgba(6,22,24,.9) 60%,rgba(6,22,24,0) 100%)"></div>
+ <!-- OVERLAY: the 5-helper team -->
+ <div class="ov" id="ovTeam"><div id="minis"></div><svg id="bot1" class="abs" width="176" height="264" style="left:452px;top:1060px"></svg></div>
+
+ <!-- OVERLAY: full system -->
+ <div class="ov" id="ovSys">
+  <div class="abs" style="left:70px;top:470px;width:940px;height:150px">
+   <div class="abs" style="left:0;top:0;font:120px Anton;color:#3df5c8" id="cnt">26/26</div>
+   <div class="abs" style="left:330px;top:44px;font:52px InterB;color:#f5f7fa">automations</div>
+   <div class="abs" style="left:700px;top:44px;font:52px InterB;color:#ffb547" id="tools">5 tools</div>
+  </div>
+  <div id="wall" data-nocount></div>
+ </div>
+
+ <!-- OVERLAY: DIY or built -->
+ <div class="ov" id="ovDiy">
+  <div class="card" id="dA" style="left:70px;top:600px;width:440px;height:560px">
+   <div class="abs" style="left:0;width:440px;top:50px;text-align:center;font:64px InterB;color:#3df5c8">DIY · free</div>
+   <div id="diyIcons"></div>
+  </div>
+  <div class="card" id="dB" style="left:570px;top:600px;width:440px;height:560px;background:#10231f;border-color:#3df5c8">
+   <div class="abs" style="left:0;width:440px;top:50px;text-align:center;font:64px InterB;color:#f5f7fa">We build it</div>
+   <div class="abs" id="ring" style="left:150px;top:190px;width:140px;height:140px;border-radius:50%;background:#2a1d08;border:5px solid #ffb547"><svg class="abs" style="left:34px;top:34px" width="72" height="72" viewBox="0 0 24 24" fill="#ffb547"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+   <div class="credit" style="left:0;width:440px;top:400px;text-align:center;color:#c9d4dc;font-size:30px">Allyzent AI · Latis AI</div>
+   <div class="credit" style="left:0;width:440px;top:446px;text-align:center">full disclosure: our team</div>
+  </div>
+ </div>
+
+ <!-- OVERLAY: end -->
+ <div class="ov" id="ovEnd">
+  <div class="card" id="eA" style="left:90px;top:600px;width:900px;height:300px;background:#10231f;border-color:#3df5c8">
+   <div class="abs" style="left:0;width:900px;top:70px;text-align:center;font:58px InterB;color:#f5f7fa">Comment</div>
+   <div class="abs" style="left:0;width:900px;top:140px;text-align:center"><span class="mk" style="font:100px Anton;letter-spacing:3px"><i></i><span>BLUEPRINT</span></span></div>
+  </div>
+  <svg id="bot2" class="abs" width="132" height="198" style="left:474px;top:930px"></svg>
+  <div class="card" id="eB" style="left:140px;top:1150px;width:800px;height:120px;border-color:#ffb547">
+   <div class="abs" style="left:0;width:800px;top:32px;text-align:center;font:46px InterB;color:#ffb547">Next Fri: AI follow-up machine</div>
+  </div>
+ </div>
+
+ <!-- persistent header -->
+ <div class="credit" id="brand" style="left:70px;top:262px;font:30px Mono;letter-spacing:2px">AI SIGNAL DAILY</div>
+ <div class="abs" style="left:70px;top:310px;padding:8px 22px;border-radius:30px;border:3px solid #3df5c8;font:32px InterB;color:#3df5c8">Blueprint No. 2</div>
+ <div id="dots" class="abs" style="left:640px;top:322px"></div>
+
+ <!-- headlines (max 5 words) -->
+ <div class="hl" id="h0">9:47 PM. <span class="mk"><i></i><span>Booked</span></span> 9:49.</div>
+ <div class="hl" id="h1">Free <span class="mk"><i></i><span>5-helper</span></span> team</div>
+ <div class="hl" id="h2">Website <span class="mk"><i></i><span>chat</span></span></div>
+ <div class="hl" id="h3">Intake <span class="mk"><i></i><span>form</span></span></div>
+ <div class="hl" id="h4">Triage <span class="mk"><i></i><span>sheet</span></span></div>
+ <div class="hl" id="h5"><span class="mk"><i></i><span>Booking</span></span></div>
+ <div class="hl" id="h6"><span class="mk"><i></i><span>Follow-ups</span></span></div>
+ <div class="credit" id="ex" style="left:70px;top:1340px">example flow, not a real client</div>
+ <div id="grain"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,p)=>a+(b-a)*p;
+const eo=x=>1-Math.pow(1-clamp(x),3),eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},back=x=>{x=clamp(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,t0,d)=>clamp((t-t0)/d);
+let DUR=[6.21,5.09,5.92,4.54,6.34,3.96,3.3,8.5,7.0,6.3];
+window.setDur=d=>{DUR=d.slice()};
+window.TOTAL=()=>DUR.reduce((a,b)=>a+b,0);
+const ST=()=>{let a=0;return DUR.map(d=>{const s=a;a+=d;return s})};
+const MINT='#3df5c8',AMBER='#ffb547';
+// pixel robot mascot
+const ROBOT=["..XXXX..",".X....X.","X.X..X.X","X......X","X.XXXX.X",".X....X.","..XXXX..","XXXXXXXX","X.XXXX.X","X.XXXX.X","..X..X..","..X..X.."];
+function bot(svg,s,col){let h='';ROBOT.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='X')h+=`<rect x="${i*s}" y="${j*s}" width="${s}" height="${s}" fill="${col}"/>`}));svg.innerHTML=h}
+bot($('#bot1'),22,MINT);bot($('#bot2'),16.5,MINT);
+// icons
+const IC={
+ chat:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="C" stroke-width="2" stroke-linejoin="round"/>',
+ form:'<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="C" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="C" stroke-width="2"/>',
+ sheet:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="C" stroke-width="2"/><path d="M3 9h18M3 14h18M9 4v16" stroke="C" stroke-width="2"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="C" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="C" stroke-width="2"/>',
+ mail:'<rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="C" stroke-width="2"/><path d="M2 6l10 7 10-7" fill="none" stroke="C" stroke-width="2"/>',
+ user:'<circle cx="12" cy="8" r="4" fill="none" stroke="C" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="C" stroke-width="2"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="C" stroke-width="2"/><path d="M11 18h2" stroke="C" stroke-width="2"/>',
+ folder:'<path d="M3 6h6l2 2h10v11H3z" fill="none" stroke="C" stroke-width="2" stroke-linejoin="round"/>',
+ clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="C" stroke-width="2"/><path d="M12 7v5l3 2" stroke="C" stroke-width="2"/>',
+ doc:'<path d="M6 2h9l4 4v16H6z" fill="none" stroke="C" stroke-width="2"/><path d="M9 12h7M9 16h7" stroke="C" stroke-width="2"/>'};
+const icon=(k,sz,col)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24">${IC[k].replace(/C/g,col)}</svg>`;
+const check=`<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3df5c8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`;
+// ST1 rows: user / phone / folder icons with ticks (name, number, case type)
+$('#rows1').innerHTML=['user','phone','folder'].map((k,i)=>`<div class="abs r1" style="left:40px;top:${180+i*74}px;width:520px;height:62px;border-radius:18px;background:#0a111c;border:2px solid #1d2a3c;opacity:0"><div class="abs" style="left:14px;top:8px">${icon(k,44,'#c9d4dc')}</div><div class="bar" style="left:80px;top:20px;width:${[260,220,300][i]}px"></div><div class="abs tk" style="left:466px;top:10px;opacity:0">${check}</div></div>`).join('');
+// ST2 form: 4 fields, 2nd = deadline (clock icon)
+$('#form2').innerHTML=[['user',300],['clock',250],['folder',330],['doc',210]].map(([k,w],i)=>`<div class="abs f2" style="left:40px;top:${40+i*84}px;width:520px;height:68px;border-radius:18px;background:#0a111c;border:3px solid ${i==1?AMBER:'#1d2a3c'};opacity:0"><div class="abs" style="left:14px;top:11px">${icon(k,44,i==1?AMBER:'#c9d4dc')}</div><div class="bar" style="left:80px;top:23px;width:${w}px;background:${i==1?'#6b4a14':'#2a3a52'}"></div></div>`).join('');
+// ST3 sheet: 5 rows, row 2 urgent
+let sh='';for(let r=0;r<5;r++){sh+=`<div class="abs s3" style="left:40px;top:${50+r*86}px;width:520px;height:70px;border-radius:14px;background:#0a111c;border:2px solid #1d2a3c;opacity:0">`;for(let c=0;c<3;c++)sh+=`<div class="bar" style="left:${20+c*110}px;top:24px;width:${[70,90,60][c]}px"></div>`;sh+='</div>'}
+$('#sheet3').innerHTML=sh;
+// ST4 calendar 5x3
+let cal='';['M','T','W','T','F'].forEach((d,c)=>{cal+=`<div class="abs" data-nocount style="left:${48+c*104}px;top:40px;width:92px;text-align:center;font:32px InterM;color:#8b98a5">${d}</div>`;for(let r=0;r<4;r++){cal+=`<div class="abs slot${c==1&&r==2?' hit':''}" style="left:${48+c*104}px;top:${100+r*92}px;width:92px;height:72px;border-radius:16px;background:#0a111c;border:3px solid #1d2a3c"></div>`}});
+$('#cal4').innerHTML=cal;
+// ST5 envelopes
+$('#env5').innerHTML=[0,1,2].map(i=>`<div class="abs e5" style="left:${60+i*150}px;top:${90+i*40}px;width:240px;height:170px;border-radius:20px;background:#0a111c;border:3px solid #3df5c8;opacity:0;transform:rotate(${-6+i*6}deg)"><div class="abs" style="left:50px;top:15px">${icon('mail',140,MINT)}</div></div>`).join('');
+// team minis
+const MK=[['chat',MINT],['form',MINT],['sheet',AMBER],['cal',MINT],['mail',MINT]];
+$('#minis').innerHTML=MK.map(([k,c],i)=>`<div class="mini" style="left:${46+i*202}px;top:700px;border-color:${c}"><div class="abs" style="left:38px;top:40px">${icon(k,100,c)}</div><div class="abs" data-nocount style="left:0;width:176px;top:150px;text-align:center;font:30px Anton;color:${c}">0${i+1}</div></div>`).join('');
+// automation wall (26 real automations, see blueprints/law-firm-intake/)
+const AUT=['After-hours replies','FAQ answers','Practice-area check','Name + number','Intake link sent','Hand-off to staff',
+ 'Questions by case','Deadline question','Document upload','Consent checkbox','"We got it" email','Staff alert email','PDF of answers',
+ 'New-lead row','Urgent flag','Area match','Conflict-check list',
+ 'Booking page','Calendar conflicts','Confirmation email','Reschedule link','Cancel link','Time-zone detect','Video link',
+ 'Label new leads','Star urgent alerts'];
+$('#wall').innerHTML=AUT.map((a,i)=>{const c=i%3,r=Math.floor(i/3);return `<div class="auto" style="left:${50+c*330}px;top:${640+r*64}px">${a}</div>`}).join('');
+// diy icons
+$('#diyIcons').innerHTML=MK.map(([k,c],i)=>`<div class="abs di" style="left:${40+(i%3)*126}px;top:${190+Math.floor(i/3)*140}px;width:104px;height:104px;border-radius:24px;background:#0a111c;border:3px solid #1d2a3c"><div class="abs" style="left:22px;top:22px">${icon(k,60,c)}</div></div>`).join('');
+// dots
+$('#dots').innerHTML=[0,1,2,3,4].map(i=>`<div class="abs dot" style="left:${i*44}px;top:0;width:26px;height:26px;border-radius:50%;border:3px solid #3df5c8"></div>`).join('');
+
+// path through stations
+const P={H:[540,630],1:[330,1500],2:[750,2250],3:[330,3000],4:[750,3750],5:[330,4500]};
+const pts=[P.H,P[1],P[2],P[3],P[4],P[5]];
+let d=`M ${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2;d+=` C ${a[0]} ${my}, ${b[0]} ${my}, ${b[0]} ${b[1]}`}
+$('#trackBg').setAttribute('d',d);$('#track').setAttribute('d',d);
+const track=$('#track'),L=track.getTotalLength();track.style.strokeDasharray=L;
+function lenAt(y){let lo=0,hi=L;for(let i=0;i<40;i++){const m=(lo+hi)/2;track.getPointAtLength(m).y<y?lo=m:hi=m}return lo}
+const SL=[0,lenAt(1500),lenAt(2250),lenAt(3000),lenAt(3750),lenAt(4500)];
+const TY=920;
+const cam=(cx,cy,s)=>({x:540-cx*s,y:TY-cy*s,s});
+const CAM=[cam(540,585,1.05),cam(540,2500,.2),cam(330,1490,1.28),cam(750,2240,1.28),cam(330,2990,1.28),cam(750,3740,1.28),cam(330,4490,1.28),cam(540,2600,.17),cam(540,2600,.17),cam(540,2600,.17)];
+const world=$('#world'),token=$('#token');
+const cards=['#cH','#c1','#c2','#c3','#c4','#c5'].map($);
+const tools=['#t1','#t2','#t3','#t4','#t5'].map($);
+const GLOW='0 0 80px rgba(61,245,200,.35), 0 30px 80px rgba(0,0,0,.6)',BASE='0 30px 80px rgba(0,0,0,.6)';
+
+function hl(id,t,t0,t1,sweepAt){const e=$(id);const a=Math.min(eo(pr(t,t0,.35)),t1==null?1:1-pr(t,t1-.25,.25));e.style.opacity=a;e.style.transform=`translateX(${(1-eo(pr(t,t0,.45)))*-60}px)`;
+ const m=e.querySelector('.mk i');if(m){const q=eo(pr(t,sweepAt==null?t0+.15:sweepAt,.4));m.style.transform=`scaleX(${q})`;m.parentNode.querySelector('span').style.color=q>.95?'#04110d':'#3df5c8'}}
+
+window.seek=function(t){
+ const S=ST(),N=DUR.length,tot=TOTAL();let sc=0;while(sc<N-1&&t>=S[sc+1])sc++;
+ const lt=t-S[sc];
+ // ---- camera: move from previous target over 0.9 s at scene start
+ let c=CAM[sc];if(sc>0){const p=eio(pr(lt,0,sc==1?.8:.9));const a=CAM[sc-1];c={x:lerp(a.x,c.x,p),y:lerp(a.y,c.y,p),s:lerp(a.s,c.s,p)}}
+ // slow push during each scene (shot-size change is the transition; this keeps it alive)
+ const push=1+.03*pr(lt,0,DUR[sc]);
+ world.style.transform=`translate(${c.x+(1-push)*540}px,${c.y+(1-push)*TY}px) scale(${c.s*push})`;
+ // ---- token along path
+ let tl=0;if(sc>=2&&sc<=6){const i=sc-1;tl=lerp(SL[i-1],SL[i],eio(pr(lt,0,1.0)))}else if(sc>6)tl=SL[5];
+ if(sc==1)tl=lerp(0,SL[5],eio(pr(lt,1.0,3.4)));
+ const pp=track.getPointAtLength(tl);token.style.left=pp.x+'px';token.style.top=pp.y+'px';track.style.strokeDashoffset=L-tl;
+ token.style.boxShadow=`0 0 ${46+12*Math.sin(t*5)}px ${8+3*Math.sin(t*5)}px rgba(61,245,200,.55)`;
+ // ---- idle life on cards
+ cards.forEach((el,i)=>{const act=(i==0&&sc==0)||(i>0&&sc==i+1);el.style.transform=`translateY(${7*Math.sin(t*1.7+i)}px) rotate(${(i%2?1.4:-1.4)+.6*Math.sin(t*1.3+i)}deg)`;el.style.borderColor=act?MINT:'#1d2a3c';el.style.boxShadow=act?GLOW:BASE});
+ tools.forEach((el,i)=>{const on=sc>=i+2;const p=eo(pr(lt,1.4,.4));el.style.opacity=sc==i+2?p:on?1:0;el.style.transform=`translateY(${(sc==i+2?(1-p)*30:0)+5*Math.sin(t*2+i)}px)`});
+ $('#cr1').style.opacity=sc==2?eo(pr(lt,2.2,.4)):(sc>2&&sc<7?1:0);
+ // ---- HOOK scene (frame 0 already complete except stamp)
+ $('#clock').textContent=(sc==0&&lt>1.0)?'9:49':'9:47';
+ $('#clock').style.color=(sc==0&&lt>1.0)?MINT:AMBER;
+ $('#hb2').style.opacity=sc==0?.35+.65*eo(pr(lt,.3,.4)):1;
+ $('#hcal').style.opacity=sc==0?.3+.7*eo(pr(lt,.8,.4)):1;
+ const sp=sc==0?pr(lt,1.05,.35):(sc<7?1:1);$('#stH').style.opacity=sc==0?eo(sp):1;
+ $('#stH').style.transform=`rotate(-8deg) scale(${sc==0?lerp(1.9,1,back(sp)):1})`;
+ // ---- ST1
+ $$('.r1').forEach((r,i)=>{const a=sc>2?1:sc==2?eo(pr(lt,1.0+i*.55,.3)):0;r.style.opacity=a;r.querySelector('.tk').style.opacity=sc>2?1:sc==2?eo(pr(lt,1.3+i*.55,.2)):0});
+ $('#nla').style.opacity=sc>2?1:sc==2?eo(pr(lt,3.0,.3)):0;
+ $('#nla').style.transform=`scale(${sc==2?lerp(1.5,1,back(pr(lt,3.0,.35))):1})`;
+ // ---- ST2
+ $$('.f2').forEach((r,i)=>{r.style.opacity=sc>3?1:sc==3?eo(pr(lt,.9+i*.4,.3)):0;r.style.transform=`translateX(${sc==3?(1-eo(pr(lt,.9+i*.4,.35)))*60:0}px)`});
+ const ep=sc==3?pr(lt,2.9,.8):(sc>3?1:0);$('#env2').style.opacity=sc==3?(ep>0?1-pr(lt,3.5,.3):0):0;$('#env2').style.transform=`translate(${ep*160}px,${-ep*120}px) rotate(${ep*20}deg)`;
+ // ---- ST3
+ $$('.s3').forEach((r,i)=>{r.style.opacity=sc>4?1:sc==4?eo(pr(lt,.9+i*.22,.3)):0;const urg=i==2&&(sc>4||(sc==4&&lt>2.2));r.style.borderColor=urg?'#ff6b6b':'#1d2a3c';r.style.background=urg?'#2a0d12':'#0a111c'});
+ const fp=sc==4?pr(lt,2.2,.35):(sc>4?1:0);$('#flag3').style.opacity=eo(fp);$('#flag3').style.transform=`rotate(4deg) scale(${lerp(1.8,1,back(fp))})`;
+ // ---- ST4
+ const hit=$('.hit');const hp=sc==5?pr(lt,1.8,.3):(sc>5?1:0);hit.style.background=hp>0?`rgba(255,181,71,${hp})`:'#0a111c';hit.style.borderColor=hp>0?AMBER:'#1d2a3c';
+ $$('.slot').forEach((s,i)=>{if(!s.classList.contains('hit'))s.style.opacity=sc==5?.55+.45*Math.abs(Math.sin(t*2+i)):1});
+ // ---- ST5
+ $$('.e5').forEach((e,i)=>{const p=sc==6?pr(lt,.8+i*.45,.35):(sc>6?1:0);e.style.opacity=eo(p);e.style.transform=`translateY(${(1-eo(p))*80+5*Math.sin(t*2.2+i)}px) rotate(${-6+i*6}deg)`});
+ // ---- overlays
+ const dim=sc==1?eo(pr(lt,.3,.5))*(1-pr(lt,DUR[1]-.5,.4)):sc>=7?.85:0;
+ world.style.opacity=1-dim*.8;
+ // team overlay
+ const to=$('#ovTeam');to.style.opacity=sc==1?eo(pr(lt,.4,.4))*(1-pr(lt,DUR[1]-.45,.35)):0;
+ $$('#minis .mini').forEach((m,i)=>{const p=pr(lt,.5+i*.25,.4);m.style.transform=`translateY(${(1-back(p))*-160+8*Math.sin(t*2+i)}px) rotate(${(i%2?3:-3)}deg)`;m.style.opacity=eo(p)});
+ $('#bot1').style.transform=`translateY(${(1-eo(pr(lt,1.9,.5)))*200+10*Math.sin(t*3)}px)`;$('#bot1').style.opacity=eo(pr(lt,1.9,.4));
+ // system overlay
+ const so=$('#ovSys');so.style.opacity=sc==7?eo(pr(lt,.2,.4))*(1-pr(lt,DUR[7]-.3,.3)):0;
+ const lit=sc==7?Math.min(26,Math.floor(eo(pr(lt,.6,DUR[7]-2.6))*26+1e-4)):(sc>7?26:0);
+ $('#cnt').textContent=lit+'/26';$('#tools').textContent=(lit==0?0:Math.min(5,1+Math.floor((lit-1)/5.3)))+' tools';
+ $$('.auto').forEach((a,i)=>{const on=i<lit,just=on&&i>=lit-2;a.style.background=on?(just?MINT:'#0f1d1a'):'#0a111c';a.style.borderColor=on?MINT:'#1d2a3c';a.style.color=on?(just?'#04110d':'#f5f7fa'):'#56616e';a.style.transform=`translateY(${just?-4:0}px)`});
+ $('#wall').style.transform=`translateY(${10*Math.sin(t*1.9)}px) rotate(${.5*Math.sin(t*1.3)}deg)`;
+ $('#cnt').style.transform=`scale(${1+.06*Math.abs(Math.sin(t*4))})`;$('#cnt').style.transformOrigin='0 50%';
+ // diy overlay
+ const dO=$('#ovDiy');dO.style.opacity=sc==8?eo(pr(lt,.15,.4))*(1-pr(lt,DUR[8]-.3,.3)):0;
+ const da=pr(lt,.2,.45),db=pr(lt,2.0,.45);$('#dA').style.transform=`translateY(${(1-eo(da))*120+6*Math.sin(t*1.8)}px) rotate(-3deg)`;$('#dB').style.transform=`translateY(${(1-eo(db))*120+6*Math.sin(t*1.8+1)}px) rotate(3deg)`;$('#dB').style.opacity=eo(db);
+ $$('.di').forEach((e,i)=>{e.style.borderColor=pr(lt,.7+i*.2,.1)>0?MINT:'#1d2a3c'});
+ $('#ring').style.transform=`rotate(${sc==8&&lt>2.4?8*Math.sin(t*26):0}deg)`;
+ // end overlay
+ const eO=$('#ovEnd');eO.style.opacity=sc==9?eo(pr(lt,.15,.4)):0;
+ $('#eA').style.transform=`scale(${sc==9?lerp(.8,1,back(pr(lt,.15,.45))):1}) rotate(-2deg) translateY(${6*Math.sin(t*2)}px)`;
+ $('#eA .mk i').style.transform=`scaleX(${eo(pr(lt,.6,.45))})`;
+ $('#bot2').style.transform=`translateY(${10*Math.sin(t*3)}px)`;
+ $('#eB').style.opacity=sc==9?eo(pr(lt,DUR[9]-3.1,.4)):0;$('#eB').style.transform=`rotate(1.5deg) translateY(${(1-eo(pr(lt,DUR[9]-3.1,.45)))*60}px)`;
+ // ---- headlines
+ const HS=['#h0','#h1','#h2','#h3','#h4','#h5','#h6'];
+ HS.forEach((id,i)=>{if(i!=sc){$(id).style.opacity=0;return}hl(id,t,S[i]+(i==0?-1:0.05),S[i]+DUR[i],i==0?-1:null)});
+ if(sc==0){$('#h0').style.opacity=1;$('#h0').style.transform='none'}
+ $('#ex').style.opacity=sc==0||sc==1?1:0;
+ // ---- dots (current helper)
+ $$('.dot').forEach((e,i)=>{const done=sc>=i+2;e.style.background=done?MINT:'transparent';e.style.transform=`scale(${sc==i+2?1.25+.08*Math.sin(t*6):1})`});
+ // ---- background
+ $('#b1').style.transform=`translate(${60*Math.sin(t/2.1)}px,${80*Math.cos(t/2.7)}px)`;
+ $('#b2').style.transform=`translate(${-70*Math.sin(t/2.4)}px,${60*Math.sin(t/3.1)}px)`;
+ $('#b3').style.transform=`translate(${90*Math.cos(t/2.9)}px,${-60*Math.sin(t/2.2)}px)`;
+ $('#grain').style.transform=`translate(${(Math.floor(t*12)%7)*9-30}px,${(Math.floor(t*12)%5)*11-30}px)`;
+};
+window.render=window.seek;
+Promise.allSettled(['40px Anton','40px InterB','40px InterM','40px Mono'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
