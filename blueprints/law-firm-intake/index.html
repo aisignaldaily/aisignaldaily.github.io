@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Law Firm Intake Blueprint</title>
+<meta name="description" content="A free blueprint from AI Signal Daily: a 5-helper AI intake team for small law firms. Answers your website at night, collects the right facts, flags urgent deadlines and books the consult, with free tools. Never legal advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06090f;--panel:#0e1624;--panel2:#0a111c;--line:#1d2a3c;--ink:#f5f7fa;--muted:#8b98a5;--soft:#c9d4dc;--acc:#3df5c8;--acc-ink:#06090f;--warm:#ffb547;--deep:#10231f;--edge:#1f4a40}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+header{text-align:center;padding:44px 0 10px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+h1{font:400 clamp(34px,9vw,54px)/1.03 Anton,Impact,sans-serif;letter-spacing:.5px;margin:0;text-wrap:balance}
+h1 b,h2 b{color:var(--acc);font-weight:400}
+.sub{color:var(--soft);margin:12px auto 0;max-width:46ch}
+.updated{font-size:13px;color:var(--muted);margin-top:10px}
+h2{font:400 30px/1.1 Anton,Impact,sans-serif;letter-spacing:.4px;margin:44px 0 10px}
+h2 small{display:block;font:500 14px/1.5 Inter,sans-serif;color:var(--muted);letter-spacing:0;margin-top:6px}
+p{color:var(--soft)}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px;margin-top:22px}
+.side{font:800 14px/1.3 Inter,sans-serif;letter-spacing:.4px;text-transform:uppercase;margin:28px 0 8px}
+.side.mk{color:var(--acc)}.side.sl{color:var(--warm)}.side.co{color:#c9b8ff}
+.job{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c,var(--acc));border-radius:16px;padding:16px;margin-bottom:12px}
+.job .top{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:400 18px/1 Anton,Impact,sans-serif;background:color-mix(in srgb,var(--c,var(--acc)) 18%,transparent);color:var(--c,var(--acc))}
+.job h3{margin:2px 0 2px;font-size:18px;line-height:1.3}
+.job .what{margin:0;color:var(--soft);font-size:15px}
+.tools{margin:12px 0 0;display:grid;gap:6px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none}
+.tool:hover{border-color:var(--c,var(--acc))}
+.tool b{display:block;font-size:15px}
+.tool span{display:block;font-size:13.5px;color:var(--muted)}
+.price{font-size:12.5px;font-weight:800;color:var(--acc-ink);background:var(--c,var(--acc));border-radius:999px;padding:3px 9px;white-space:nowrap}
+.price.paid{background:transparent;color:var(--c,var(--acc));border:1px solid var(--c,var(--acc))}
+.prompt{margin:10px 0 0;background:#0a111c;border:1px dashed var(--edge);border-radius:12px;padding:10px 12px;font-size:14.5px;color:var(--soft);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.prompt q{quotes:none}
+.copy{font:700 13px Inter,sans-serif;color:var(--acc);background:transparent;border:1px solid var(--acc);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.copy.done{background:var(--acc);color:var(--acc-ink)}
+.copy:focus-visible,.tool:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.time{font-size:13px;color:var(--muted);margin:8px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.card.feature{background:linear-gradient(160deg,var(--deep),var(--panel) 60%);border-color:var(--edge)}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0 0 12px;font-size:15px}
+ol.start{counter-reset:s;list-style:none;margin:0;padding:0}
+ol.start li{position:relative;padding:12px 14px 12px 52px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;color:var(--soft)}
+ol.start li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;display:grid;place-items:center;font-size:14px}
+ol.start b{color:var(--ink)}
+ul.plain{margin:0;padding-left:20px;color:var(--soft)}
+ul.plain li{margin-bottom:8px}
+pre.file{white-space:pre-wrap;background:#0a111c;border:1px solid var(--line);border-radius:14px;padding:14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);margin:0}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 20px;min-height:48px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid var(--acc);margin-top:8px;text-align:center}
+.btn.primary{background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{color:var(--acc)}
+.btn.warm{border-color:var(--warm);color:var(--warm)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:8px;align-items:center}
+.col{display:grid;gap:6px;padding:12px;border-radius:16px}
+.col b{font-size:13px;letter-spacing:.4px;text-transform:uppercase}
+.col span{display:block;padding:9px 12px;border-radius:10px;font-weight:700;font-size:15px}
+.col em{font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.col.mk{background:var(--deep);border:1px solid var(--edge)}.col.mk b{color:var(--acc)}.col.mk span{background:#0a111c;border:1px solid var(--edge)}
+.col.sl{background:#1d160a;border:1px solid #5a4316}.col.sl b{color:var(--warm)}.col.sl span{background:#0a111c;border:1px solid #5a4316}
+.arrow{text-align:center;font-size:26px;color:var(--muted)}
+.you{margin:12px 0 0;text-align:center;padding:10px;border:1px dashed var(--acc);border-radius:12px;color:var(--acc);font-weight:700;font-size:14.5px}
+.back{margin:8px 0 0;padding:12px;border-radius:12px;background:#1a1430;border:1px solid #3a2f6a;color:var(--soft);font-size:14.5px}
+.back b{color:#c9b8ff}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);line-height:1}.prompt{grid-template-columns:minmax(0,1fr)}.prompt .copy{justify-self:start}}
+.fine{color:var(--muted);font-size:13.5px}
+footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
+footer a{color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">Free blueprint No. 2 · AI Signal Daily</span>
+    <h1>YOUR AI LAW FIRM <b>INTAKE</b> TEAM</h1>
+    <p class="sub">5 AI helpers that answer your website at night, ask the right intake questions, flag urgent deadlines, book the consult and follow up, using free tools. A lawyer still decides every case.</p>
+    <p class="updated">Plan limits checked on official pricing pages, Dec 4, 2026. They change often, so check before you rely on them.</p>
+  </header>
+
+  <!--VIDEO-->
+
+  <div class="map" aria-label="How the intake flow works">
+    <div class="flow">
+      <div class="col mk"><b>After hours</b><span>1 Website chat</span><span>2 Intake form</span><span>3 Triage sheet</span></div>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <div class="col sl"><b>Minutes later + next days</b><span>4 Booking</span><span>5 Follow-ups</span><em>A 9:47 PM message becomes a booked consult</em></div>
+    </div>
+    <div class="you">Your team decides: conflicts, which cases you take, everything you promise</div>
+    <div class="back"><b>The ground rules:</b> the chat says up front that it is an AI assistant, not a lawyer. It never gives legal advice, never says "you have a case", and only collects contact details, case type and dates. Case details are discussed with a person.</div>
+  </div>
+
+  <h2>FIRST, WRITE ONE <b>INTAKE FILE</b><small>Every helper reads the same file, so the chat, the form and the emails all say the same thing. Fill it in once; paste it into the chat tool's knowledge base and at the start of any AI chat you use to write templates.</small></h2>
+  <div class="prompt"><pre class="file" id="brandFile">FIRM: [name], [city / state], [phone], [office hours]
+PRACTICE AREAS WE TAKE: [e.g. landlord-tenant, family, small business]
+WE DO NOT TAKE: [areas you refer out] -> refer to: [bar referral service link]
+CONSULTS: [free / $ amount], [length], [in person / video], booking link: [link]
+WHAT TO COLLECT: name, phone, email, case type, any deadline or court date
+ALWAYS SAY FIRST: "I'm an AI assistant, not a lawyer. I can take your details and book a consult."
+NEVER: give legal advice, predict outcomes, quote fees beyond this file, ask for case details in chat
+URGENT = a court date, filing deadline or eviction date in the next [14] days</pre><button class="copy" data-copy="brandFile">Copy</button></div>
+
+  <p class="side mk">After hours: catch the client</p>
+
+  <article class="job" style="--c:#3df5c8">
+    <div class="top"><span class="num">1</span><div><h3>Website chat: answers at 9:47 PM</h3><p class="what">Answers the basic questions (hours, practice areas, consult cost), collects name, number and case type, sends the intake form and your booking link, and hands anything else to a person.</p></div></div>
+    <div class="tools">
+      <a class="tool" href="https://www.tidio.com/pricing/"><div><b>Tidio + Lyro AI</b><span>Free plan $0. Lyro AI: your first 50 conversations are free (lifetime); after that, paid plans start at $33/mo billed yearly</span></div><span class="price">Free: 50 AI chats</span></a>
+    </div>
+    <div class="prompt"><q id="p1">Using my intake file, write the answers my website chat should give to these 10 questions: [paste questions people ask]. Rules: no legal advice, no predictions, no fees except what's in the file. Start every chat with: "I'm an AI assistant, not a lawyer." If someone describes their case, thank them, collect name, phone, email and case type, and send this form: [link]. If it sounds urgent, say a person will call first thing in the morning.</q><button class="copy" data-copy="p1">Copy</button></div>
+  </article>
+
+  <article class="job" style="--c:#3df5c8">
+    <div class="top"><span class="num">2</span><div><h3>Intake form: the right questions for each case type</h3><p class="what">Shows different questions per case type, always asks for deadlines and court dates, lets people upload a document, records consent to be contacted, and emails both of you a copy.</p></div></div>
+    <div class="tools">
+      <a class="tool" href="https://www.jotform.com/pricing/"><div><b>Jotform</b><span>Free Starter: 5 forms, 100 submissions a month. HIPAA features are not on the free plan</span></div><span class="price">Free plan</span></a>
+      <a class="tool" href="https://www.google.com/forms/about/"><div><b>Google Forms</b><span>Simpler alternative with a Google account</span></div><span class="price">Free</span></a>
+    </div>
+    <div class="prompt"><q id="p2">I run a [practice area] firm. Write intake form questions for each case type I take: [list]. Max 8 questions per type, plain words, always include "Is there a court date or deadline? When?" and a consent checkbox to be contacted. No questions that ask for the full story; that's for the consult.</q><button class="copy" data-copy="p2">Copy</button></div>
+  </article>
+
+  <article class="job" style="--c:#ffb547">
+    <div class="top"><span class="num">3</span><div><h3>Triage sheet: urgent deadlines first</h3><p class="what">Every form lands as a row. A rule colours it red when a deadline is close and marks cases you don't take. Your staff still runs the conflict check before anyone books.</p></div></div>
+    <div class="tools">
+      <a class="tool" href="https://www.google.com/sheets/about/"><div><b>Google Sheets</b><span>Jotform sends each submission to a sheet; conditional formatting flags the urgent rows</span></div><span class="price">Free</span></a>
+    </div>
+    <p class="time">Rule to paste into conditional formatting (custom formula, deadline in column F): <code>=AND($F2&lt;&gt;"",$F2-TODAY()&lt;=14)</code></p>
+  </article>
+
+  <p class="side sl">Minutes later: book. Next days: follow up</p>
+
+  <article class="job" style="--c:#3df5c8">
+    <div class="top"><span class="num">4</span><div><h3>Booking: they pick the consult time</h3><p class="what">One booking link in the chat, the form's thank-you page and your emails. It checks your calendar, sends the confirmation and lets people reschedule without calling.</p></div></div>
+    <div class="tools">
+      <a class="tool" href="https://cal.com/pricing"><div><b>Cal.com</b><span>Free forever for 1 user: unlimited links and calendars, email and SMS notifications</span></div><span class="price">Free plan</span></a>
+      <a class="tool" href="https://calendly.com/pricing"><div><b>Calendly</b><span>Free: one event type, one calendar connection; automated reminders are on paid plans ($10/seat/mo)</span></div><span class="price">Free plan</span></a>
+    </div>
+  </article>
+
+  <article class="job" style="--c:#3df5c8">
+    <div class="top"><span class="num">5</span><div><h3>Follow-ups: for anyone who didn't book</h3><p class="what">Four saved email templates: day-2 check-in, missing documents, no-show rebook, and a thank-you after the matter. Gmail filters label new intake emails and star the urgent alerts.</p></div></div>
+    <div class="tools">
+      <a class="tool" href="https://support.google.com/mail/answer/10504"><div><b>Gmail templates + filters</b><span>Templates are sent by a person with one click; filters run automatically</span></div><span class="price">Free</span></a>
+    </div>
+    <div class="prompt"><q id="p3">Using my intake file, write 4 short emails: (1) day 2 to someone who filled the form but didn't book, (2) a reminder for missing documents, (3) a rebook note after a missed consult, (4) a thank-you at the end of a matter. Under 80 words each, warm, plain, no legal advice, no promises about results, include [booking link] where it fits.</q><button class="copy" data-copy="p3">Copy</button></div>
+  </article>
+
+  <h2>THE FULL SYSTEM: <b>21 AUTOMATIONS</b><small>Steps that run on their own once the 5 free tools are set up and connected. We left out built-in features like consent checkboxes, cancel links and video links.</small></h2>
+  <div class="card"><ul class="plain">
+    <li><b>Website chat (6):</b> after-hours replies, FAQ answers, practice-area check, case type (with name and number), intake link sent, hand-off to staff</li>
+    <li><b>Intake form (6):</b> questions by case type, deadline question, document upload, "we got it" email, staff alert email, PDF copy of answers</li>
+    <li><b>Triage sheet (3):</b> new-lead row, urgent flag, area-we-don't-take flag (the conflict check stays with your staff)</li>
+    <li><b>Booking (4):</b> booking page, calendar conflict check, confirmation email, reschedule link</li>
+    <li><b>Gmail (2):</b> label new intake emails, star urgent alerts</li>
+  </ul><p class="fine" style="margin:10px 0 0">The follow-up emails are templates a person sends, so they are not counted as automations. The 50 free Lyro AI chats are a lifetime allowance, not monthly; after that the chat needs a paid plan for AI answers.</p></div>
+
+  <h2>DON'T WANT 5 TOOLS? <b>START WITH 3</b></h2>
+  <ol class="start">
+    <li><b>Booking link.</b> Put it on your site, voicemail greeting and email signature, so nobody waits for a callback to book.</li>
+    <li><b>Intake form.</b> One form with the deadline question, linked from the booking confirmation.</li>
+    <li><b>Website chat.</b> Answers the basics at night and sends both links.</li>
+  </ol>
+  <p class="time">Rough setup time for these three: an afternoon (our estimate).</p>
+
+  <h2>WHAT STILL <b>NEEDS YOU</b><small>AI moves the information. Lawyers make the decisions.</small></h2>
+  <ul class="plain">
+    <li><b>Say it's AI.</b> The chat opens with "I'm an AI assistant, not a lawyer." Some state bars expect this (for example Florida Bar Ethics Opinion 24-1).</li>
+    <li><b>No legal advice from the bot.</b> It collects contact details, case type and dates. Anything about the case goes to a person.</li>
+    <li><b>Confidentiality.</b> Don't ask for case details in chat, and never paste client information into free AI chat apps. Read each tool's data terms before you switch it on.</li>
+    <li><b>Conflict checks.</b> Your staff runs them before the consult is confirmed.</li>
+    <li><b>Your state's rules.</b> Check your bar's rules on advertising, client communication and technology before you go live.</li>
+    <li><b>Urgent cases.</b> A red row means a person calls first thing, not an automated email.</li>
+  </ul>
+
+  <h2>WANT IT <b>BUILT FOR YOU?</b><small>This blueprint is free to use on your own. If you want it set up and connected, or want AI that answers the phone itself, our team builds it. Full disclosure: Allyzent AI and Latis AI are our team.</small></h2>
+  <div class="two">
+    <article class="card feature">
+      <h3>Allyzent AI · done for you</h3>
+      <p>An AI that answers calls, texts and chats 24/7, collects intake details, books consults and follows up, connected to the software you already use.</p>
+      <a class="btn primary" href="https://calendly.com/allyzent/discovery">Book a free call</a>
+      <a class="btn ghost" href="tel:+17135978651">Call their AI agent: +1 (713) 597-8651</a>
+    </article>
+    <article class="card feature">
+      <h3>Latis AI · one AI workspace</h3>
+      <p>An AI receptionist, follow-up helper, copywriter and social manager (nothing publishes until you approve it) in one place.</p>
+      <a class="btn warm" href="https://latisai.com/">Visit Latis AI</a>
+    </article>
+  </div>
+
+  <h2>MORE <b>FREE STUFF</b></h2>
+  <a class="btn ghost" href="../sales-marketing/">Blueprint No. 1: your AI sales &amp; marketing team</a>
+  <a class="btn ghost" href="https://www.instagram.com/aisignaldaily.news/">Follow @aisignaldaily.news + comment AI on any post for the free toolkit</a>
+
+  <p class="fine" style="margin-top:28px">Sources for prices and plan limits (checked Dec 4, 2026): <a href="https://www.tidio.com/pricing/">Tidio pricing</a> · <a href="https://www.jotform.com/pricing/">Jotform pricing</a> · <a href="https://cal.com/pricing">Cal.com pricing</a> · <a href="https://calendly.com/pricing">Calendly pricing</a>. This page is general information, not legal or compliance advice. Tools are listed because they're useful; nobody paid to be here. Setup times are our estimates. The 9:47 PM flow in the video is an example, not a real client.</p>
+
+  <footer>Made by <a href="../../">AI Signal Daily</a></footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.dataset.copy);var t=el?el.innerText:'';var done=function(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1600)};try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}})});
+</script>
+</body>
+</html>
