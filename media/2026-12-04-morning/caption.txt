@@ -1,0 +1,25 @@
+You already have a free password manager. Dashlane Premium is $65.04 a year, Keeper Personal $42.99. These 4 cost $0 🔐
+Follow + comment "AI" and we'll DM you all 4 links + our free AI toolkit 👇
+
+Free swaps No. 5: password apps (US prices, billed yearly, official pricing pages, checked Dec 4):
+• Only Apple devices → Passwords: Apple's free app on iPhone, iPad and Mac (iOS 18 / macOS Sequoia or later). Saves logins, suggests strong passwords, warns about reused ones
+• Android or Chrome → Google Password Manager: free, built into Chrome on every platform and every Android app
+• iPhone AND Android in one home → Proton Pass Free: unlimited logins and devices, phone + computer + browser
+• Laptop only, fully offline → KeePassXC: free, open-source vault file on your computer (30k+ GitHub stars, last release Oct 21, 2026)
+
+Switch safely: 1) export from your old app, 2) import into the free one, 3) test 5 logins, 4) DELETE the export file (it holds every password unencrypted), then cancel.
+
+⚠️ Watch out: free isn't identical. Apple's app is for Apple devices; Google's works best inside Chrome, so turn on 2-step login for your Google account. Proton's free plan leaves out sharing, file attachments and the full built-in 2FA authenticator (those are in Pass Plus). KeePassXC has no official phone app, and you back up the file yourself. Dashlane and Keeper add extras like dark web alerts; check what you actually use before you cancel.
+
+Source: Dashlane and Keeper pricing pages, Proton Pass pricing page, Apple Support "Use the Passwords app", passwords.google, keepassxc.org + GitHub, checked Dec 4, 2026. Not sponsored.
+
+📌 Save this for your next password-app renewal email
+📤 Send this to the person who uses the same password everywhere
+🔔 Follow: Free swaps No. 6 is Sun Dec 6 at 9:15 AM CT (invoice apps)
+
+Comment "AI" and we'll DM you all the links 👇
+Which one is already on your phone?
+
+Visuals: made with code + official app images
+
+#PasswordManager #CyberSecurity #FreeSoftware

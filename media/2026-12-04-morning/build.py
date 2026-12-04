@@ -50,7 +50,7 @@ for i in range(N):
 # google = passwords.google page (headline only, logo cropped out); proton = proton.me/pass/pricing Proton Free card (icon covered);
 # kpx = keepassxc.org screenshot "password generator"
 ap=Image.open(IMG+"apple_hero.png").convert("RGB").crop((1088,70,1392,690))
-ic=ap.crop((25,250,75,620)).filter(ImageFilter.GaussianBlur(9)); ap.paste(ic,(25,250)); ap.save(IMG+"apple_phone.png")
+ic=ap.crop((25,250,75,620)).filter(ImageFilter.GaussianBlur(9)); ap.paste(ic,(25,250)); em=ap.crop((75,240,300,600)).filter(ImageFilter.GaussianBlur(3.2)); ap.paste(em,(75,240)); ap.save(IMG+"apple_phone.png")
 pr=Image.open(IMG+"proton_price.png").convert("RGB").crop((20,30,335,620)); ImageDraw.Draw(pr).rectangle((15,70,60,112),fill=(255,255,255)); pr.save(IMG+"proton_card.png")
 ipd=Image.open(IMG+"apple_hero.png").convert("RGB").crop((40,150,990,700)); bl=ipd.crop((250,455,820,525)).filter(ImageFilter.GaussianBlur(10)); ipd.paste(bl,(250,455)); ipd.save(IMG+"apple_ipad.png")
 APL=(IMG+"apple_phone.png",None); IPD=(IMG+"apple_ipad.png",None); GPM=(IMG+"gpm.png",(330,230,1110,560)); PRO=(IMG+"proton_card.png",None); KPX=(IMG+"kpx_gen.png",(40,130,740,520))
@@ -61,11 +61,11 @@ F1=f(IB,92)
 d.text((70,250),"You already have",font=F1,fill=INK)
 xx=70; w=hl(xx,350,"a free",F1); d.text((xx+w+26,350),"password",font=F1,fill=INK)
 d.text((70,450),"manager.",font=F1,fill=INK)
-c=img_card(APL[0],APL[1],270,470,minpad=22); paste_rot(c,-4,320,860)
-tag=shadow_card(330,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),"DASHLANE PREMIUM",font=f(IB,24),fill=(255,230,230)); td.text((66,80),"$65.04/yr",font=f(IB,40),fill=CARD); paste_rot(tag,6,760,640)
-tag=shadow_card(330,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),"KEEPER PERSONAL",font=f(IB,24),fill=(255,230,230)); td.text((66,80),"$42.99/yr",font=f(IB,40),fill=CARD); paste_rot(tag,-5,800,790)
-paste_rot(stamp("$0","4 SWAPS",250,MINT,INK,INK,100,26,40,166),-12,820,975)
-d.text((70,1265),"Passwords app (Apple) shown. Prices: official pricing pages, billed yearly,",font=f(IM,24),fill=MUTED)
+big=shadow_card(560,250,r=30,fill=MINT); bd=ImageDraw.Draw(big); bd.text((76,74),"ALREADY ON YOUR PHONE",font=f(IB,28),fill=INK); bd.text((76,116),"or free to get:",font=f(IM,30),fill=INK); bd.text((76,160),"4 swaps, $0",font=f(IB,70),fill=INK); paste_rot(big,-4,340,940)
+tag=shadow_card(330,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),"DASHLANE PREMIUM",font=f(IB,24),fill=(255,230,230)); td.text((66,80),"$65.04/yr",font=f(IB,40),fill=CARD); paste_rot(tag,6,330,650)
+tag=shadow_card(330,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),"KEEPER PERSONAL",font=f(IB,24),fill=(255,230,230)); td.text((66,80),"$42.99/yr",font=f(IB,40),fill=CARD); paste_rot(tag,-5,380,790)
+paste_rot(stamp("$0","4 SWAPS",280,INK,MINT,MINT,112,28,44,186),-12,840,760)
+d.text((70,1265),"Prices: Dashlane Premium + Keeper Personal, official pricing pages, billed yearly,",font=f(IM,24),fill=MUTED)
 d.text((70,1299),"checked Dec 4, 2026. Not sponsored.",font=f(IM,24),fill=MUTED)
 
 # ---------- slide 2 menu
@@ -83,22 +83,22 @@ for k,(a,n) in enumerate(rows):
     cd.text((70,64),n,font=f(IB,26),fill=MUTED); cd.text((124,58),a,font=f(IB,34),fill=INK)
     cd.text((720,56),"→",font=f(IB,40),fill=INK); cd.rounded_rectangle((790,54,920,110),20,fill=MINT); cd.text((838,52),"?",font=f(IB,46),fill=INK)
     pan.alpha_composite(c,(x0+30,y-40)); y+=118
-d.text((x0+70,1080),"2 of the 4 are already on your phone. 01 is next →",font=f(IB,32),fill=INK)
+d.text((x0+70,1080),"1 of these is likely already on your phone. 01 is next →",font=f(IB,32),fill=INK)
 d.text((x0+70,1270),"Dashlane: Premium, $5.42/mo billed yearly. Keeper: Personal, billed yearly.",font=f(IM,20),fill=MUTED)
 d.text((x0+70,1300),"US prices from dashlane.com and keepersecurity.com, checked Dec 4, 2026.",font=f(IM,20),fill=MUTED)
 
 # ---------- slides 3-6 swaps
 swaps=[
- dict(free="Passwords (Apple)",l1="iPhone, iPad, Mac?",l2=("Passwords","is built in."),img=IPD,ft="PASSWORDS",pill="SWAP 01",mw=880,mh=430,
+ dict(free="Passwords (Apple)",l1="iPhone, iPad, Mac?",l2=("Passwords","is built in."),img=APL,ft="PASSWORDS",pill="SWAP 01",mw=300,mh=520,vs=("DASHLANE","$65.04/yr"),
       body="Apple's free app saves logins and warns about reused ones.",
-      catch="Catch: Apple devices only; needs iOS 18 / macOS Sequoia or later.",src="Image: passkey sign-in with Apple Passwords, support.apple.com"),
- dict(free="Google Password Manager",l1="Android or Chrome?",l2=("Google's","is built in."),img=GPM,ft="GOOGLE PM",pill="SWAP 02",mw=880,mh=380,
+      catch="Catch: Apple devices only; needs iOS 18 / macOS Sequoia or later.",src="Image: Passwords app on iPhone, support.apple.com (list blurred)"),
+ dict(free="Google Password Manager",l1="Android or Chrome?",l2=("Google's","is built in."),img=GPM,ft="GOOGLE PM",pill="SWAP 02",mw=880,mh=380,vs=("DASHLANE","$65.04/yr"),
       body="Free, built into Chrome on every platform and every Android app.",
       catch="Catch: one Google account holds it all. Turn on 2-step login.",src="Image: passwords.google (Google Password Manager page)"),
- dict(free="Proton Pass Free",l1="iPhone AND Android?",l2=("Proton Pass","is $0."),img=PRO,ft="PROTON PASS",pill="SWAP 03",mw=330,mh=560,
+ dict(free="Proton Pass Free",l1="iPhone AND Android?",l2=("Proton Pass","is $0."),img=PRO,ft="PROTON PASS",pill="SWAP 03",mw=330,mh=560,vs=("KEEPER","$42.99/yr"),
       body="Free plan: unlimited logins and devices, phone + computer + browser.",
-      catch="Catch: 2FA codes, sharing + file attachments are in the paid Plus plan.",src="Image: Proton Free plan card, proton.me/pass/pricing"),
- dict(free="KeePassXC",l1="Laptop only, offline?",l2=("KeePassXC","is free."),img=KPX,ft="KEEPASSXC",pill="SWAP 04",mw=880,mh=430,
+      catch="Catch: sharing, file attachments + full 2FA authenticator are paid (Plus).",src="Image: Proton Free plan card, proton.me/pass/pricing"),
+ dict(free="KeePassXC",l1="Laptop only, offline?",l2=("KeePassXC","is free."),img=KPX,ft="KEEPASSXC",pill="SWAP 04",mw=880,mh=430,vs=("KEEPER","$42.99/yr"),
       body="Free, open-source vault file on your computer. 30k+ GitHub stars.",
       catch="Catch: no official phone app; you back up the file yourself.",src="Image: KeePassXC password generator, keepassxc.org"),
 ]
@@ -115,11 +115,11 @@ for k,s in enumerate(swaps):
     tall=s['mh']>500
     paste_rot(c,angles[k],x0+(400 if tall else 560),(770 if tall else 760))
     if tall:
-        tag=shadow_card(300,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),"DASHLANE",font=f(IB,24),fill=(255,230,230)); td.text((66,80),"$65.04/yr",font=f(IB,36),fill=CARD); paste_rot(tag,6,x0+820,610)
+        tag=shadow_card(300,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),s["vs"][0],font=f(IB,24),fill=(255,230,230)); td.text((66,80),s["vs"][1],font=f(IB,36),fill=CARD); paste_rot(tag,6,x0+820,610)
         tag=shadow_card(300,112,r=24,fill=MINT); td=ImageDraw.Draw(tag); td.text((66,52),s['ft'],font=f(IB,24),fill=INK); td.text((66,80),"FREE $0",font=f(IB,40),fill=INK); paste_rot(tag,-6,x0+830,800)
         bx,bw=x0+640,380
     else:
-        tag=shadow_card(300,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),"KEEPER",font=f(IB,24),fill=(255,230,230)); td.text((66,80),"$42.99/yr",font=f(IB,36),fill=CARD); paste_rot(tag,7 if k%2==0 else -7,x0+215 if k%2==0 else x0+865,540)
+        tag=shadow_card(300,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),s["vs"][0],font=f(IB,24),fill=(255,230,230)); td.text((66,80),s["vs"][1],font=f(IB,36),fill=CARD); paste_rot(tag,7 if k%2==0 else -7,x0+215 if k%2==0 else x0+865,540)
         tag=shadow_card(300,112,r=24,fill=MINT); td=ImageDraw.Draw(tag); td.text((66,52),s['ft'],font=f(IB,24),fill=INK); td.text((66,80),"FREE $0",font=f(IB,40),fill=INK); paste_rot(tag,-6 if k%2==0 else 6,x0+880 if k%2==0 else x0+215,1010)
         bx,bw=x0+70,620
     yb=1080 if not tall else 930; words=s['body'].split(); lines=[]; cur=""
