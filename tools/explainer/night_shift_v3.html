@@ -32,9 +32,9 @@ html,body{margin:0;background:#05080f}
 .dots3{position:absolute;padding:30px 34px;border-radius:40px 40px 40px 10px;background:#1a2638}
 .dots3 b{display:inline-block;width:18px;height:18px;border-radius:50%;background:#8b98a5;margin:0 6px}
 .stamp{position:absolute;font:96px Anton;letter-spacing:4px;color:#ffb547;border:8px solid #ffb547;border-radius:20px;padding:0 26px;z-index:5}
-.row{position:absolute;left:90px;width:900px;height:62px;border-radius:20px;background:#0a111c;border:3px solid #1d2a3c}
-.row .nm{position:absolute;left:96px;top:9px;font:38px InterB;color:#8b98a5}
-.row .ck{position:absolute;right:22px;top:8px;width:42px;height:42px;border-radius:50%;border:3px solid #2a3a52;box-sizing:border-box}
+.row{position:absolute;left:90px;width:900px;height:56px;border-radius:20px;background:#0a111c;border:3px solid #1d2a3c}
+.row .nm{position:absolute;left:96px;top:7px;font:36px InterB;color:#8b98a5}
+.row .ck{position:absolute;right:22px;top:7px;width:38px;height:38px;border-radius:50%;border:3px solid #2a3a52;box-sizing:border-box}
 </style></head>
 <body><div id="stage">
  <div id="g1"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
@@ -42,13 +42,13 @@ html,body{margin:0;background:#05080f}
  <!-- S0: two offices, 9:47 PM -->
  <div class="sc" id="s0">
   <div class="hl">Closed at 5. Still <span class="mk"><i></i><span>booking</span></span></div>
-  <div class="card" id="oA" style="left:60px;top:560px;width:450px;height:440px">
+  <div class="card" id="oA" style="left:60px;top:550px;width:450px;height:430px">
    <div class="abs" style="left:0;width:450px;top:30px;text-align:center;font:40px InterB;color:#3df5c8">Your office</div>
    <div class="abs" data-nocount style="left:0;width:450px;top:84px;text-align:center;font:56px Anton;color:#ffb547">9:47</div>
    <div class="dots3" style="left:36px;top:180px"><b></b><b></b><b></b></div>
    <div class="abs" id="okA" style="left:200px;top:290px;width:200px;height:90px;border-radius:40px 40px 10px 40px;background:#0f4a40;border:3px solid #3df5c8"></div>
   </div>
-  <div class="card grey" id="oB" style="left:570px;top:600px;width:450px;height:440px">
+  <div class="card grey" id="oB" style="left:570px;top:580px;width:450px;height:420px">
    <div class="abs" style="left:0;width:450px;top:30px;text-align:center;font:40px InterB;color:#8b98a5">Next door</div>
    <div class="abs" data-nocount style="left:0;width:450px;top:84px;text-align:center;font:56px Anton;color:#56616e">9:47</div>
    <div class="dots3" style="left:36px;top:180px"><b></b><b></b><b></b></div>
@@ -107,7 +107,7 @@ html,body{margin:0;background:#05080f}
    <div class="abs" style="left:0;width:860px;top:30px;text-align:center;font:52px InterB;color:#f5f7fa">Comment</div>
    <div class="abs" style="left:0;width:860px;top:96px;text-align:center"><span class="mk" style="font:104px Anton;letter-spacing:3px"><i></i><span>BLUEPRINT</span></span></div>
   </div>
-  <div class="credit" style="left:110px;top:950px;width:860px;text-align:center;font-size:30px;color:#c9d4dc">or Allyzent AI / Latis AI builds it (our team)</div>
+  <div class="credit" style="left:110px;top:936px;width:860px;text-align:center;font-size:30px;color:#c9d4dc">or Allyzent AI / Latis AI builds it (our team)</div>
  </div>
 
  <!-- persistent: tracker (lower half) -->
@@ -118,7 +118,7 @@ html,body{margin:0;background:#05080f}
  <div class="abs" style="left:70px;top:310px;padding:8px 22px;border-radius:30px;border:3px solid #3df5c8;font:32px InterB;color:#3df5c8">Blueprint No. 2</div>
  <svg id="bot" class="abs" width="88" height="132" style="left:880px;top:270px"></svg>
  <div class="credit" style="left:420px;top:322px;font-size:26px">example flow, not a real client</div>
- <div class="abs" id="next" style="left:330px;top:990px;padding:10px 26px;border-radius:26px;border:3px solid #ffb547;font:40px InterB;color:#ffb547;opacity:0">Dec 11: Blueprint 3</div>
+ <div class="abs" id="next" style="left:330px;top:972px;padding:10px 26px;border-radius:26px;border:3px solid #ffb547;font:40px InterB;color:#ffb547;opacity:0">Dec 11: Blueprint 3</div>
  <div class="abs" style="left:0;top:1450px;width:1080px;height:470px;background:linear-gradient(0deg,rgba(6,22,24,.9),rgba(6,22,24,0))"></div>
  <div id="wipe" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:#3df5c8;transform:scaleX(0)"></div>
  <div id="grain"></div>
@@ -143,7 +143,7 @@ const IC={chat:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="C" stroke-width
  scales:'<path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7h6zM17 7l-3 7h6z" fill="none" stroke="C" stroke-width="1.8" stroke-linejoin="round"/>'};
 const icon=(k,sz,col)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24">${IC[k].replace(/C/g,col)}</svg>`;
 const TR=[['chat','Tidio chat',MINT],['sheet','Jotform + Sheets',RED],['cal','Cal.com',MINT],['mail','Gmail',MINT]];
-$('#trk').innerHTML=TR.map(([k,n,c],i)=>`<div class="row" id="r${i}" style="top:${1110+i*76}px"><div class="abs ic" style="left:28px;top:9px">${icon(k,40,'#56616e')}</div><div class="nm">${n}</div><div class="ck"></div></div>`).join('');
+$('#trk').innerHTML=TR.map(([k,n,c],i)=>`<div class="row" id="r${i}" style="top:${1050+i*66}px"><div class="abs ic" style="left:28px;top:6px">${icon(k,40,'#56616e')}</div><div class="nm">${n}</div><div class="ck"></div></div>`).join('');
 let sh='';for(let r=0;r<4;r++){sh+=`<div class="abs" style="left:36px;top:${40+r*86}px;width:408px;height:70px;border-radius:14px;background:${r==1?'#2a0d12':'#0a111c'};border:3px solid ${r==1?RED:'#1d2a3c'}">`;for(let c=0;c<3;c++)sh+=`<div class="abs" style="left:${22+c*84}px;top:24px;width:${[56,66,46][c]}px;height:20px;border-radius:10px;background:${r==1?'#6b2a30':'#2a3a52'}"></div>`;sh+='</div>'}
 $('#sheet').innerHTML=sh;
 let cal='';['M','T','W','T','F'].forEach((d,c)=>{cal+=`<div class="abs" data-nocount style="left:${40+c*90}px;top:36px;width:76px;text-align:center;font:34px InterB;color:#8b98a5">${d}</div>`;for(let r=0;r<4;r++)cal+=`<div class="abs slot${c==2&&r==0?' hit':''}" style="left:${40+c*90}px;top:${96+r*82}px;width:76px;height:66px;border-radius:14px;background:#0a111c;border:3px solid #1d2a3c"></div>`});
