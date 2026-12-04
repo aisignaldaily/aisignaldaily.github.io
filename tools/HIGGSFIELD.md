@@ -47,3 +47,14 @@ Same as B but cheaper: ONE Higgsfield clip (hook) + "dark" animated beats + soun
 
 ## Sandbox gotcha: Playwright for tools/explainer/render_frames.py (found Nov 27, 2026)
 The sandbox has PYTHONPATH=/pkg/:/root/ and /root is unreadable, so `pip install` fails with PermissionError. Fix: `unset PYTHONPATH && pip install -q --target /home/user/pylib playwright`, then run with `PYTHONPATH=/home/user/pylib CHROME=/ms-playwright/chromium-1243/chrome-linux64/chrome python3 render_frames.py <html> <secs> <out.mp4> 30` (background it and poll; 15 s took ~9 min). GSAP is not in git: `npm pack gsap` into tools/explainer/vendor and copy gsap.min.js. Mix audio in the same sandbox, then upload with media_upload (PUT in the same command) and media_confirm.
+
+## VIDEO CLIP PRICE TABLE (quoted Dec 4, 2026, 5 s, 9:16, free quotes via estimate_video_cost; quality NOT yet compared)
+| Model | Credits (5 s) | Note |
+|---|---|---|
+| grok_video_v15_lite (Grok Imagine Video 1.5 Lite) | 5 | cheapest; text or first frame; 1080p upscaled |
+| veo3_1_lite (Google Veo 3.1 Lite) | 6 | "fast, affordable, budget batch clips" |
+| kling_4_0_flash / kling3_0_turbo / wan3_0 | 7.5 | |
+| magi_2 (current default) | 12.5 (25 for 10 s) | native audio (we don't use it), 1080p only, slower renders |
+| minimax_h3_max / happy_horse_video | 12.5 | |
+| seedance_2_5 | 15 (480p draft) / 35 (720p) | video_edit mode needed for floor-plan test; keep for that only |
+So magi_2 is NOT the cheapest. Before switching the Mon/Wed/Fri evening clip from magi_2, run ONE same-prompt test of veo3_1_lite and grok_video_v15_lite (about 11 credits) against an existing magi_2 clip (e.g. the Nov 30 robot-at-chalkboard hook) and judge with the look check. Needs Raheel's OK to spend.
