@@ -8,7 +8,7 @@ The 5 helpers (free plans):
 📅 Booking (Cal.com): they pick the consult time, it lands in your calendar.
 ✉️ Follow-ups (Gmail): ready templates for anyone who didn't book.
 
-That's 21 automations across 5 tools (we left out built-in features like cancel links; full list on the page). Honest limits: Lyro AI's free allowance is 50 conversations in total (lifetime), then paid plans start at $33/mo billed yearly. Jotform free = 100 submissions a month.
+That's 21 automations across 5 tools (we left out built-in features like cancel links; full list on the page). $0 to start on free plans; setup takes about an afternoon (our estimate). Honest limits: Lyro AI's free allowance is 50 conversations in total (lifetime), then paid plans start at $33/mo billed yearly. Jotform free = 100 submissions a month.
 Ground rule: collect contact details, case type and dates only. Never paste client info into a free AI chat, and check your state bar's rules.
 
 Pick one:
