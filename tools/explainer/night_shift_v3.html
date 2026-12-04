@@ -103,11 +103,11 @@ html,body{margin:0;background:#05080f}
  <!-- S5: any office + CTA -->
  <div class="sc" id="s5">
   <div id="biz"></div>
-  <div class="card" id="e1" style="left:110px;top:680px;width:860px;height:250px;background:#10231f">
+  <div class="card" id="e1" style="left:110px;top:665px;width:860px;height:240px;background:#10231f">
    <div class="abs" style="left:0;width:860px;top:30px;text-align:center;font:52px InterB;color:#f5f7fa">Comment</div>
    <div class="abs" style="left:0;width:860px;top:96px;text-align:center"><span class="mk" style="font:104px Anton;letter-spacing:3px"><i></i><span>BLUEPRINT</span></span></div>
   </div>
-  <div class="credit" style="left:110px;top:936px;width:860px;text-align:center;font-size:30px;color:#c9d4dc">or Allyzent AI / Latis AI builds it (our team)</div>
+  <div class="credit" style="left:110px;top:928px;width:860px;text-align:center;font-size:34px;color:#c8d0d8">or Allyzent AI / Latis AI builds it (our team)</div>
  </div>
 
  <!-- persistent: tracker (lower half) -->
@@ -118,7 +118,7 @@ html,body{margin:0;background:#05080f}
  <div class="abs" style="left:70px;top:310px;padding:8px 22px;border-radius:30px;border:3px solid #3df5c8;font:32px InterB;color:#3df5c8">Blueprint No. 2</div>
  <svg id="bot" class="abs" width="88" height="132" style="left:880px;top:270px"></svg>
  <div class="credit" style="left:420px;top:322px;font-size:26px">example flow, not a real client</div>
- <div class="abs" id="next" style="left:330px;top:972px;padding:10px 26px;border-radius:26px;border:3px solid #ffb547;font:40px InterB;color:#ffb547;opacity:0">Dec 11: Blueprint 3</div>
+ <div class="abs" id="next" style="left:330px;top:990px;padding:10px 26px;border-radius:26px;border:3px solid #ffb547;font:40px InterB;color:#ffb547;opacity:0">Dec 11: Blueprint 3</div>
  <div class="abs" style="left:0;top:1450px;width:1080px;height:470px;background:linear-gradient(0deg,rgba(6,22,24,.9),rgba(6,22,24,0))"></div>
  <div id="wipe" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:#3df5c8;transform:scaleX(0)"></div>
  <div id="grain"></div>
@@ -143,7 +143,7 @@ const IC={chat:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="C" stroke-width
  scales:'<path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7h6zM17 7l-3 7h6z" fill="none" stroke="C" stroke-width="1.8" stroke-linejoin="round"/>'};
 const icon=(k,sz,col)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24">${IC[k].replace(/C/g,col)}</svg>`;
 const TR=[['chat','Tidio chat',MINT],['sheet','Jotform + Sheets',RED],['cal','Cal.com',MINT],['mail','Gmail',MINT]];
-$('#trk').innerHTML=TR.map(([k,n,c],i)=>`<div class="row" id="r${i}" style="top:${1050+i*66}px"><div class="abs ic" style="left:28px;top:6px">${icon(k,40,'#56616e')}</div><div class="nm">${n}</div><div class="ck"></div></div>`).join('');
+$('#trk').innerHTML=TR.map(([k,n,c],i)=>`<div class="row" id="r${i}" style="top:${1070+i*64}px"><div class="abs ic" style="left:28px;top:6px">${icon(k,40,'#56616e')}</div><div class="nm">${n}</div><div class="ck"></div></div>`).join('');
 let sh='';for(let r=0;r<4;r++){sh+=`<div class="abs" style="left:36px;top:${40+r*86}px;width:408px;height:70px;border-radius:14px;background:${r==1?'#2a0d12':'#0a111c'};border:3px solid ${r==1?RED:'#1d2a3c'}">`;for(let c=0;c<3;c++)sh+=`<div class="abs" style="left:${22+c*84}px;top:24px;width:${[56,66,46][c]}px;height:20px;border-radius:10px;background:${r==1?'#6b2a30':'#2a3a52'}"></div>`;sh+='</div>'}
 $('#sheet').innerHTML=sh;
 let cal='';['M','T','W','T','F'].forEach((d,c)=>{cal+=`<div class="abs" data-nocount style="left:${40+c*90}px;top:36px;width:76px;text-align:center;font:34px InterB;color:#8b98a5">${d}</div>`;for(let r=0;r<4;r++)cal+=`<div class="abs slot${c==2&&r==0?' hit':''}" style="left:${40+c*90}px;top:${96+r*82}px;width:76px;height:66px;border-radius:14px;background:#0a111c;border:3px solid #1d2a3c"></div>`});
@@ -160,8 +160,8 @@ window.seek=function(t){
  const wp=sc>0?pr(lt,0,.3):1;$('#wipe').style.transform=sc>0&&wp<1?`translateX(${wp*1080}px) scaleX(${.15*(1-Math.abs(wp*2-1))})`:'scaleX(0)';
  // tracker
  TR.forEach(([k,n,c],i)=>{const r=$('#r'+i);const s0=LIT[i];const on=sc>s0||(sc==s0&&lt>(i==3?2.0:.6));const now=sc==s0&&lt>(i==3?2.0:.6)&&lt<(i==3?2.8:1.4);
-  r.style.borderColor=on?c:'#1d2a3c';r.style.background=on?(now?'#123a33':'#0c1a1c'):'#0a111c';r.querySelector('.nm').style.color=on?'#f5f7fa':'#8b98a5';
-  r.querySelectorAll('.ic [stroke]').forEach(p=>p.setAttribute('stroke',on?c:'#56616e'));const ck=r.querySelector('.ck');ck.style.background=on?c:'transparent';ck.style.borderColor=on?c:'#2a3a52';
+  const cc=(i==1&&sc>2)?MINT:c;r.style.borderColor=on?cc:'#1d2a3c';r.style.background=on?(now?'#123a33':'#0c1a1c'):'#0a111c';r.querySelector('.nm').style.color=on?'#f5f7fa':'#8b98a5';
+  r.querySelectorAll('.ic [stroke]').forEach(p=>p.setAttribute('stroke',on?cc:'#56616e'));const ck=r.querySelector('.ck');ck.style.background=on?cc:'transparent';ck.style.borderColor=on?cc:'#2a3a52';
   r.style.transform=`translateY(${3*Math.sin(t*2+i)}px) scale(${now?1.03:1})`});
  $('#bot').style.transform=`translateY(${6*Math.sin(t*3)}px)`;
  $('#next').style.opacity=sc==N-1?eo(pr(lt,.2,.4)):0;$('#next').style.transform=`rotate(-2deg) translateY(${(1-eo(pr(lt,.2,.4)))*40+4*Math.sin(t*2)}px)`;
