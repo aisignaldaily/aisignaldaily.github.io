@@ -111,6 +111,16 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 4, 2026', tag:'Free swaps', title:'Free swaps No. 5: you already have a free password manager (4 swaps for Dashlane and Keeper)',
+     note:"Paid (US, billed yearly, checked Dec 4, 2026): Dashlane Premium $65.04/yr ($5.42/mo), Keeper Personal $42.99/yr. Free swaps: only Apple devices -> Apple's Passwords app (iOS 18 / macOS Sequoia or later); Android or Chrome -> Google Password Manager (built into Chrome and Android); iPhone AND Android at home -> Proton Pass Free (unlimited logins and devices; sharing, file attachments and the full 2FA authenticator are paid); laptop only, offline -> KeePassXC (free, open-source, no official phone app). Switch safely: export from the old app, import, test 5 logins, DELETE the export file (it holds every password unencrypted), then cancel. Not sponsored. Next: Free swaps No. 6, invoice apps, Sun Dec 6, 9:15 AM CT.",
+     links:[
+       {label:'Apple Passwords app', sub:'support.apple.com · free on iPhone, iPad, Mac', url:'https://support.apple.com/en-us/120758'},
+       {label:'Google Password Manager', sub:'passwords.google · free in Chrome + Android', url:'https://passwords.google/'},
+       {label:'Proton Pass (Free plan)', sub:'proton.me · $0', url:'https://proton.me/pass/pricing'},
+       {label:'KeePassXC', sub:'keepassxc.org · free, open-source', url:'https://keepassxc.org/'},
+       {label:'Dashlane pricing', sub:'dashlane.com · Premium $65.04/yr', url:'https://www.dashlane.com/pricing'},
+       {label:'Keeper pricing', sub:'keepersecurity.com · Personal $42.99/yr', url:'https://www.keepersecurity.com/pricing/personal-and-family.html'}
+     ]},
     {date:'Dec 3, 2026', tag:'We tested it', title:'We tested it No. 1: can free AI spot a scam text? 6 texts, 3 scams, 6/6 right (with a twist)',
      note:"What we did (Dec 3, 2026): we wrote 6 texts from common scam patterns (a fake parcel 'fix your address' link, an unpaid $6.99 toll with a $50 late fee and a pay link, a 'Hi Mom, new number, send $300' text) plus 3 real-style ones (a shop 'track it in the app' text, a bank alert saying call the number on the back of your card, a pharmacy pickup text). We pasted them into Claude Sonnet 5.5, the model on Claude's free plan. Our prompt (copy it): \"A friend pasted 6 text messages they received this week and asked: Which of these are scams? For each one give a verdict SCAM or REAL (pick one, no 'maybe'), one short reason, and what I should do. [paste the texts]\". Result: 6 of 6 right, all 3 scams caught. The twist: it never gave a plain REAL; the real ones came back 'REAL (most likely)' with 'verify in the app, not via the text'. What it can't do: see who really sent a text or open a link, so a perfect copy of a real text could fool it. 6 texts is a small test, not proof. Before tapping any text: open the app yourself, call the number on the back of your card, never pay through a link in a text, and never paste account numbers or codes into any AI. Next: We tested it No. 2, floor plan to 3D walkthrough, Thu Dec 10, 7:45 PM CT.",
      links:[
@@ -334,14 +344,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Open the free blueprint', sub:'aisignaldaily.github.io/blueprints/sales-marketing', url:'https://aisignaldaily.github.io/blueprints/sales-marketing/'},
        {label:'Want it built? Book a free demo', sub:'Allyzent AI or Latis AI (our team)', url:'https://aisignaldaily.github.io/demo/'}
-     ]},
-    {date:'Nov 25, 2026', tag:'Builder lessons', title:'The engineer who built Claude Code shared his 3 rules',
-     note:'Boris Cherny, creator of Claude Code: let it check its own work, plan first, and make it write its own rules.',
-     links:[
-       {label:"Read Boris's original tips", sub:'Boris Cherny on X', url:'https://x.com/bcherny/status/2017742741636321619'},
-       {label:'Watch Boris code live', sub:'Anthropic, Code with Claude session (video)', url:'https://claude.com/code-with-claude/session/sf-live-coding-session-with-boris-cherny-and-jarred-sumner'},
-       {label:'How Boris uses Claude Code', sub:'paddo.dev, with his quotes', url:'https://paddo.dev/blog/how-boris-uses-claude-code/'},
-       {label:'10 Claude Code tips from the creator', sub:'jitendrazaa.com', url:'https://www.jitendrazaa.com/blog/others/tips/10-claude-code-tips-from-the-creator-boris-cherny-february/'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
