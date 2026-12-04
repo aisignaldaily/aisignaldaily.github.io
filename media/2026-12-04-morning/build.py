@@ -50,7 +50,7 @@ for i in range(N):
 # google = passwords.google page (headline only, logo cropped out); proton = proton.me/pass/pricing Proton Free card (icon covered);
 # kpx = keepassxc.org screenshot "password generator"
 ap=Image.open(IMG+"apple_hero.png").convert("RGB").crop((1088,70,1392,690))
-ic=ap.crop((25,250,75,620)).filter(ImageFilter.GaussianBlur(9)); ap.paste(ic,(25,250)); em=ap.crop((75,240,300,600)).filter(ImageFilter.GaussianBlur(3.2)); ap.paste(em,(75,240)); ap.save(IMG+"apple_phone.png")
+ic=ap.crop((25,250,75,620)).filter(ImageFilter.GaussianBlur(9)); ap.paste(ic,(25,250)); em=ap.crop((75,175,300,600)).filter(ImageFilter.GaussianBlur(3.2)); ap.paste(em,(75,175)); ap.save(IMG+"apple_phone.png")
 pr=Image.open(IMG+"proton_price.png").convert("RGB").crop((20,30,335,620)); ImageDraw.Draw(pr).rectangle((15,70,60,112),fill=(255,255,255)); pr.save(IMG+"proton_card.png")
 ipd=Image.open(IMG+"apple_hero.png").convert("RGB").crop((40,150,990,700)); bl=ipd.crop((250,455,820,525)).filter(ImageFilter.GaussianBlur(10)); ipd.paste(bl,(250,455)); ipd.save(IMG+"apple_ipad.png")
 APL=(IMG+"apple_phone.png",None); IPD=(IMG+"apple_ipad.png",None); GPM=(IMG+"gpm.png",(330,230,1110,560)); PRO=(IMG+"proton_card.png",None); KPX=(IMG+"kpx_gen.png",(40,130,740,520))
