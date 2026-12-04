@@ -197,9 +197,9 @@ $('#env5').innerHTML=[0,1,2].map(i=>`<div class="abs e5" style="left:${60+i*150}
 const MK=[['chat',MINT],['form',MINT],['sheet',AMBER],['cal',MINT],['mail',MINT]];
 $('#minis').innerHTML=MK.map(([k,c],i)=>`<div class="mini" style="left:${46+i*202}px;top:700px;border-color:${c}"><div class="abs" style="left:38px;top:40px">${icon(k,100,c)}</div><div class="abs" data-nocount style="left:0;width:176px;top:150px;text-align:center;font:30px Anton;color:${c}">0${i+1}</div></div>`).join('');
 // automation wall (26 real automations, see blueprints/law-firm-intake/)
-const AUT=['After-hours replies','FAQ answers','Practice-area check','Name + number','Intake link sent','Hand-off to staff',
+const AUT=['After-hours replies','FAQ answers','Practice-area check','Name + number','Case type','Intake link sent','Hand-off to staff',
  'Questions by case','Deadline question','Document upload','Consent checkbox','"We got it" email','Staff alert email','PDF of answers',
- 'New-lead row','Urgent flag','Area match','Conflict-check list',
+ 'New-lead row','Urgent flag','Area match',
  'Booking page','Calendar conflicts','Confirmation email','Reschedule link','Cancel link','Time-zone detect','Video link',
  'Label new leads','Star urgent alerts'];
 $('#wall').innerHTML=AUT.map((a,i)=>{const c=i%3,r=Math.floor(i/3);return `<div class="auto" style="left:${50+c*330}px;top:${640+r*64}px">${a}</div>`}).join('');
