@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- Evening Reel Sat Dec 5, 2026: "We tested it" BONUS: same prompt, 3 AI video models on Higgsfield (Grok Imagine 1.5 Lite 5 credits, Veo 3.1 Lite 6, MAGI-2 12.5), our mascot robot pouring tea, 9:16 text-to-video, run Dec 4 2026. Clips = our own Higgsfield generations (Made with AI). Silent, PAPER theme, FLOW v2, synthesized sound (tools/sound.py). window.seek(t) deterministic; frames extracted to frames_*/ (gitignored). 24 s. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#f6f4ef;--ink:#101318;--mut:#6f757e;--card:#ffffff;--line:#e3dfd5;--mint:#3DF5C8;--acc:#007a63;--red:#d63a30}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;background-image:radial-gradient(rgba(16,19,24,.10) 2px,transparent 2.5px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;top:264px;z-index:6}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:348px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:700px;top:356px;display:flex;gap:10px}
+.dots i{width:26px;height:8px;border-radius:4px;background:#d9d5ca;display:block}
+.dots i.on{background:var(--acc)}
+.hk{position:absolute;z-index:4;left:70px;top:420px;font:84px/1.2 InterB;color:var(--ink);letter-spacing:-2px;width:900px;opacity:0}
+.hk u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 10px}
+.hk u::before{content:"";position:absolute;inset:16px -2px 6px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+.vc{position:absolute;z-index:2;overflow:hidden;background:#222;border:6px solid #fff;box-shadow:0 28px 56px rgba(16,19,24,.22),0 4px 10px rgba(16,19,24,.08);opacity:0}
+.vc img{width:100%;height:100%;object-fit:cover;display:block}
+.sm{width:280px;height:498px;border-radius:26px}
+.big{width:500px;height:889px;border-radius:40px;border-width:8px}
+.num{position:absolute;z-index:5;font:190px/1 Anton;color:var(--ink);opacity:0;white-space:nowrap}
+.num small{display:block;font:40px InterB;color:var(--mut);margin-top:2px;letter-spacing:1px}
+.num u{text-decoration:none;position:relative;isolation:isolate;padding:0 8px}
+.num u::before{content:"";position:absolute;inset:60% 0 4px;background:var(--mint);z-index:-1;border-radius:6px}
+.pl{position:absolute;z-index:5;background:var(--ink);color:#fff;border-radius:34px;padding:14px 26px;font:42px/1.15 InterB;opacity:0;width:300px}
+.pl b{color:var(--mint);font-weight:normal}
+.vd{position:absolute;z-index:5;background:#fff;border:3px solid var(--ink);color:var(--ink);border-radius:30px;padding:14px 22px;font:40px/1.2 InterB;opacity:0;width:300px}
+.tag{position:absolute;z-index:5;background:#fff;border:3px solid var(--acc);color:var(--acc);border-radius:26px;padding:8px 18px;font:30px InterB;opacity:0;white-space:nowrap}
+.ln{position:absolute;z-index:4;height:4px;background:var(--acc);opacity:0;transform-origin:left}
+.stamp{position:absolute;z-index:6;font:68px Anton;border:8px solid;border-radius:16px;padding:0 22px;opacity:0;letter-spacing:3px;background:rgba(246,244,239,.94);white-space:nowrap;color:var(--acc);border-color:var(--acc)}
+.pr{position:absolute;z-index:5;font:112px/1 Anton;color:#fff;background:var(--ink);border-radius:22px;padding:8px 26px;opacity:0;white-space:nowrap}
+.pr small{font:34px InterB;margin-left:8px;color:var(--mint)}
+.nm{position:absolute;z-index:5;font:30px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+.card{position:absolute;z-index:2;background:var(--card);border:4px solid var(--ink);border-radius:32px;box-shadow:0 28px 56px rgba(16,19,24,.16);color:var(--ink);opacity:0;width:760px;padding:30px 44px 26px;box-sizing:border-box}
+.card .ch{font:34px InterB;color:var(--acc);letter-spacing:1px;padding-bottom:8px}
+.card .r{display:flex;align-items:center;gap:22px;font:50px/1 InterB;padding:15px 0;border-bottom:2px solid var(--line)}
+.card .r:last-child{border-bottom:0}
+.card .r em{font-style:normal;width:58px;height:58px;border-radius:14px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:40px InterB;flex:none}
+.nxt{position:absolute;z-index:4;background:#fff;border:3px solid var(--acc);color:var(--acc);border-radius:44px;padding:14px 30px;font:42px InterB;opacity:0;white-space:nowrap}
+#kw{position:absolute;z-index:4;background:var(--card);border:3px solid var(--ink);border-radius:44px;padding:14px 30px;font:44px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+#kw b{background:var(--ink);color:#fff;padding:0 12px;border-radius:8px;font-weight:normal}
+#lab{position:absolute;z-index:6;left:70px;top:1450px;width:820px;line-height:1.35;font:22px InterM;color:var(--mut);letter-spacing:.3px}
+#bot{position:absolute;z-index:6;left:880px;top:266px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div id="grid"></div>
+<div class="hdr"><span class="ser">WE TESTED IT · BONUS</span></div>
+<div class="kick" id="kick"></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- C0 hook: same prompt, 3 outputs -->
+<div class="hk" id="h0">Same prompt.<br><u id="h0u">3 AI video</u> models</div>
+<div class="vc sm" id="s0"><img id="si0"></div><div class="vc sm" id="s1"><img id="si1"></div><div class="vc sm" id="s2"><img id="si2"></div>
+<div class="pr" id="p0">5<small>credits</small></div><div class="pr" id="p1">6<small>credits</small></div><div class="pr" id="p2">12.5<small>credits</small></div>
+<div class="nm" id="n0">Grok Lite</div><div class="nm" id="n1">Veo 3.1 Lite</div><div class="nm" id="n2">MAGI-2</div>
+
+<!-- C1-C3 chapters: one big card + right column -->
+<div class="vc big" id="bg"><img id="bi"></div>
+<div class="pl" id="cn"></div>
+<div class="num" id="cu"></div>
+<div class="vd" id="cv"></div>
+<div class="tag" id="ct"></div><div class="ln" id="cl"></div>
+<div class="stamp" id="cs"></div>
+
+<!-- C4 verdict -->
+<div class="hk" id="h4">Send this to the friend who <u id="h4u">pays</u> for AI video</div>
+<div class="card" id="vc4"><div class="ch">OUR PICKS:</div><div class="r"><em>→</em><span>Hero shot: MAGI-2</span></div><div class="r"><em>→</em><span>Cutaway: Veo Lite</span></div><div class="r"><em>→</em><span>Soft b-roll: Grok Lite</span></div></div>
+<div class="nxt" id="nx">No. 2: Thu Dec 10</div>
+<div id="kw">Follow + comment <b>AI</b></div>
+
+<div id="lab">Tested by us Dec 4 · 1 prompt, 1 run · credits quoted in Higgsfield · we use it, independent affiliate · Made with AI</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// frame sets (30 fps, 1-based names). N = frames available
+const FS={g:{d:'frames_grok',n:150},v:{d:'frames_veo',n:120},m:{d:'frames_magi',n:156}};
+const CH=[0,4.2,8.6,13.0,17.4]; const END=24.0;
+const KICK=["01 / 05 · SAME PROMPT, 3 MODELS","02 / 05 · MODEL 1","03 / 05 · MODEL 2","04 / 05 · MODEL 3","05 / 05 · SAVE + SEND THIS"];
+const M=[{k:'g',nm:'Grok Lite',num:'5',v:'Soft, cartoon look',tag:'720p · audio',st:'LOWEST OF 3'},
+         {k:'v',nm:'Veo 3.1 Lite',num:'6',v:'Sharpest, but only 4 s',tag:'720p · no audio',st:'MOST REAL'},
+         {k:'m',nm:'MAGI-2',num:'12.5',v:'Warmest, true 1080p',tag:'1080p · audio',st:'OUR PICK'}];
+const pend=new Set();
+function setImg(id,k,tt){const f=FS[k];const i=Math.max(1,Math.min(f.n,Math.floor(Math.max(0,tt)*30)+1));const el=$(id);const src=f.d+'/'+String(i).padStart(4,'0')+'.jpg';if(el.getAttribute('src')!==src){el.src=src;pend.add(el)}}
+window.waitImgs=async()=>{const a=[...pend];pend.clear();await Promise.all(a.map(e=>e.decode?e.decode().catch(()=>{}):0))};
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #101318`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+// generic item: centre (x,y), in at t0, out at t1, slide dir
+function item(el,t0,t1,t,{x,y,rot=0,from=1.2,dir=1,dur=.45,left=false}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18);let dx=0,s=from+(1-from)*back((t-t0)/dur);
+ if(t1!==null){const k=ease((t-(t1-0.3))/0.3);o*=1-clamp((t-(t1-0.3))/0.28);dx=500*dir*k;s*=1-0.1*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*6, wob=Math.sin(t*1.6+t0*3)*0.6;
+ e.style.opacity=o;e.style.left=(left?x:(x-w/2))+dx+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function head(el,t0,t,out){const e=$(el);let o=t<t0?0:clamp((t-t0)/0.2);if(out!==undefined)o*=1-clamp((t-out)/0.25);e.style.opacity=o;e.style.transform=`translateX(${(1-ease((t-t0)/0.35))*-120}px) translateY(${Math.sin(t*2)*5}px)`;const u=$(el+'u');if(u)u.style.setProperty('--s',ease((t-t0-0.25)/0.4))}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${Math.sin(t*0.4)*20}px,${-t*6}px)`;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // C0 hook
+ head('h0',-0.4,t,3.9);
+ const hx=[210,530,850],hr=[-3,1.5,-1.5],hk=['g','v','m'],px=[210,530,850];
+ for(let i=0;i<3;i++){
+   item('s'+i,-0.5+i*0.1,4.1,t,{x:hx[i]+ (i==2?-10:0)-(i==0?0:0),y:1010,rot:hr[i],from:1.15,dir:i-1});
+   setImg('si'+i,hk[i],Math.min(t,3.6)); 
+   const a=[0.8,1.2,1.6][i];item('p'+i,a,4.1,t,{x:hx[i]-(i==2?10:0),y:1330,rot:-2+i,from:1.5,dir:i-1});
+   item('n'+i,a+0.3,4.1,t,{x:hx[i]-(i==2?10:0),y:1410,from:1,dir:i-1});
+ }
+ // C1-C3
+ let mi=-1;for(let i=0;i<3;i++){if(t>=CH[i+1]&&t<CH[i+2])mi=i}
+ if(mi>=0){const m=M[mi],a=CH[mi+1],b=CH[mi+2];
+   $('cn').innerHTML=m.nm;$('cu').innerHTML='<u>'+m.num+'</u><small>credits</small>';$('cv').textContent=m.v;$('ct').textContent=m.tag;$('cs').textContent=m.st;
+   item('bg',a,b,t,{x:320,y:960,rot:-2,from:1.12,dir:-1});
+   setImg('bi',m.k,t-a-0.25);
+   item('cn',a+0.1,b,t,{x:610,y:600,rot:1,from:1.2,dir:1,left:true});
+   item('cu',a+0.6,b,t,{x:610,y:800,rot:-2,from:1.3,dir:1,left:true});
+   item('cv',a+1.3,b,t,{x:610,y:1010,rot:1.5,from:1.2,dir:1,left:true});
+   item('ct',a+1.9,b,t,{x:610,y:1140,rot:0,from:1.1,dir:1,left:true});
+   const ln=$('cl');const lo=t<a+1.9?0:clamp((t-a-1.9)/0.2)*(1-clamp((t-(b-0.3))/0.28));ln.style.opacity=lo;ln.style.left='540px';ln.style.top='1152px';ln.style.width=(70*ease((t-a-1.95)/0.3))+'px';
+   item('cs',a+2.4,b,t,{x:610,y:1260,rot:-5,from:1.6,dir:1,left:true});
+ } else {['bg','cn','cu','cv','ct','cl','cs'].forEach(i=>$(i).style.opacity=0)}
+ // C4
+ head('h4',17.4,t);
+ item('vc4',17.7,null,t,{x:520,y:900,rot:-1.2,from:1.2});
+ [...$('vc4').children].forEach((r,k)=>{const a=17.8+k*0.5;r.style.opacity=t<a?0:clamp((t-a)/0.15);r.style.transform=`translateX(${(1-ease((t-a)/0.3))*-50}px)`});
+ item('nx',19.8,null,t,{x:70,y:1245,from:1.1,left:true,dir:0});
+ item('kw',20.4,null,t,{x:70,y:1340,from:1.1,left:true,dir:0});
+ const hop=[3.3,8.0,12.4,17.0,20.6].reduce((m,a)=>t>=a&&t<a+0.45?-30*Math.sin((t-a)/0.45*Math.PI):m,0);$('bot').style.transform=`translateY(${Math.sin(t*3)*6+hop}px)`;
+ const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
