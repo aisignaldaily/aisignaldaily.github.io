@@ -97,7 +97,7 @@ html,body{margin:0;background:#05080f}
  </div>
 
  <div class="abs" style="left:0;top:0;width:1080px;height:600px;background:linear-gradient(180deg,rgba(4,6,11,.98) 0%,rgba(4,6,11,.92) 55%,rgba(4,6,11,0) 100%)"></div>
- <div class="abs" style="left:0;top:1240px;width:1080px;height:680px;background:linear-gradient(0deg,rgba(6,22,24,.97) 0%,rgba(6,22,24,.9) 60%,rgba(6,22,24,0) 100%)"></div>
+ <div class="abs" style="left:0;top:1330px;width:1080px;height:590px;background:linear-gradient(0deg,rgba(6,22,24,.97) 0%,rgba(6,22,24,.9) 60%,rgba(6,22,24,0) 100%)"></div>
  <!-- OVERLAY: the 5-helper team -->
  <div class="ov" id="ovTeam"><div id="minis"></div><svg id="bot1" class="abs" width="176" height="264" style="left:452px;top:1060px"></svg></div>
 
@@ -216,9 +216,9 @@ $('#trackBg').setAttribute('d',d);$('#track').setAttribute('d',d);
 const track=$('#track'),L=track.getTotalLength();track.style.strokeDasharray=L;
 function lenAt(y){let lo=0,hi=L;for(let i=0;i<40;i++){const m=(lo+hi)/2;track.getPointAtLength(m).y<y?lo=m:hi=m}return lo}
 const SL=[0,lenAt(1500),lenAt(2250),lenAt(3000),lenAt(3750),lenAt(4500)];
-const TY=920;
+const TY=880;
 const cam=(cx,cy,s)=>({x:540-cx*s,y:TY-cy*s,s});
-const CAM=[cam(540,585,1.05),cam(540,2500,.2),cam(330,1490,1.28),cam(750,2240,1.28),cam(330,2990,1.28),cam(750,3740,1.28),cam(330,4490,1.28),cam(540,2600,.17),cam(540,2600,.17),cam(540,2600,.17)];
+const CAM=[cam(540,585,1.05),cam(540,2500,.2),cam(330,1510,1.18),cam(750,2260,1.18),cam(330,3010,1.18),cam(750,3760,1.18),cam(330,4510,1.18),cam(540,2600,.17),cam(540,2600,.17),cam(540,2600,.17)];
 const world=$('#world'),token=$('#token');
 const cards=['#cH','#c1','#c2','#c3','#c4','#c5'].map($);
 const tools=['#t1','#t2','#t3','#t4','#t5'].map($);
@@ -242,8 +242,8 @@ window.seek=function(t){
  token.style.boxShadow=`0 0 ${46+12*Math.sin(t*5)}px ${8+3*Math.sin(t*5)}px rgba(61,245,200,.55)`;
  // ---- idle life on cards
  cards.forEach((el,i)=>{const act=(i==0&&sc==0)||(i>0&&sc==i+1);el.style.transform=`translateY(${7*Math.sin(t*1.7+i)}px) rotate(${(i%2?1.4:-1.4)+.6*Math.sin(t*1.3+i)}deg)`;el.style.borderColor=act?MINT:'#1d2a3c';el.style.boxShadow=act?GLOW:BASE});
- tools.forEach((el,i)=>{const on=sc>=i+2;const p=eo(pr(lt,1.4,.4));el.style.opacity=sc==i+2?p:on?1:0;el.style.transform=`translateY(${(sc==i+2?(1-p)*30:0)+5*Math.sin(t*2+i)}px)`});
- $('#cr1').style.opacity=sc==2?eo(pr(lt,2.2,.4)):(sc>2&&sc<7?1:0);
+ tools.forEach((el,i)=>{const on=sc>=i+2;const p=eo(pr(lt,1.4,.4));el.style.opacity=sc==i+2?p*(1-pr(lt,DUR[sc]-.35,.3)):0;el.style.transform=`translateY(${(sc==i+2?(1-p)*30:0)+5*Math.sin(t*2+i)}px)`});
+ $('#cr1').style.opacity=sc==2?eo(pr(lt,2.2,.4))*(1-pr(lt,DUR[2]-.35,.3)):0;
  // ---- HOOK scene (frame 0 already complete except stamp)
  $('#clock').textContent=(sc==0&&lt>1.0)?'9:49':'9:47';
  $('#clock').style.color=(sc==0&&lt>1.0)?MINT:AMBER;
