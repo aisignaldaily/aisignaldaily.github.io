@@ -49,7 +49,7 @@ for i in range(N):
 # --- image prep (official images, Dec 4): apple_hero = support.apple.com Passwords hero (iPhone part, app icons blurred);
 # google = passwords.google page (headline only, logo cropped out); proton = proton.me/pass/pricing Proton Free card (icon covered);
 # kpx = keepassxc.org screenshot "password generator"
-ap=Image.open(IMG+"apple_hero.png").convert("RGB").crop((1100,78,1380,684))
+ap=Image.open(IMG+"apple_hero.png").convert("RGB").crop((1088,70,1392,690))
 ic=ap.crop((25,175,75,620)).filter(ImageFilter.GaussianBlur(9)); ap.paste(ic,(25,175)); em=ap.crop((75,175,300,600)).filter(ImageFilter.GaussianBlur(3.2)); ap.paste(em,(75,175)); ap.save(IMG+"apple_phone.png")
 pr=Image.open(IMG+"proton_price.png").convert("RGB").crop((20,30,335,620)); ImageDraw.Draw(pr).rectangle((15,70,60,112),fill=(255,255,255)); pr.save(IMG+"proton_card.png")
 ipd=Image.open(IMG+"apple_hero.png").convert("RGB").crop((40,150,990,700)); bl=ipd.crop((250,455,820,525)).filter(ImageFilter.GaussianBlur(10)); ipd.paste(bl,(250,455)); ipd.save(IMG+"apple_ipad.png")
@@ -83,7 +83,7 @@ for k,(a,n) in enumerate(rows):
     cd.text((70,64),n,font=f(IB,26),fill=MUTED); cd.text((124,58),a,font=f(IB,34),fill=INK)
     cd.text((720,56),"→",font=f(IB,40),fill=INK); cd.rounded_rectangle((790,54,920,110),20,fill=MINT); cd.text((838,52),"?",font=f(IB,46),fill=INK)
     pan.alpha_composite(c,(x0+30,y-40)); y+=118
-d.text((x0+70,1080),"03 works on iPhone AND Android. 01 is next →",font=f(IB,32),fill=INK)
+d.text((x0+70,1080),"1 of these is likely already on your phone. 01 is next →",font=f(IB,32),fill=INK)
 d.text((x0+70,1270),"Dashlane: Premium, $5.42/mo billed yearly. Keeper: Personal, billed yearly.",font=f(IM,20),fill=MUTED)
 d.text((x0+70,1300),"US prices from dashlane.com and keepersecurity.com, checked Dec 4, 2026.",font=f(IM,20),fill=MUTED)
 
@@ -148,19 +148,18 @@ cd.text((70,58),"SWITCH SAFELY IN 4 STEPS",font=f(IB,24),fill=DMINT)
 for j,tx in enumerate(["1. Export from your old app","2. Import into the free one","3. Test 5 logins"]):
     cd.text((70,100+j*56),tx,font=f(IB,32),fill=INK)
 cd.text((70,268),"4. DELETE the export file, then cancel",font=f(IB,32),fill=RED)
-paste_rot(ck,1,x0+540,980)
+paste_rot(ck,1,x0+540,1000)
 d.text((x0+70,1300),"Export files hold every password unencrypted. Never email or upload them.",font=f(IM,22),fill=MUTED)
 
 # ---------- slide 8: end
 x0=7*W
 d.rounded_rectangle((x0+70,170,x0+450,226),28,fill=MINT); d.text((x0+96,180),"FREE SWAPS · No. 5",font=f(IB,30),fill=INK)
-d.text((x0+70,250),"Send this to whoever",font=f(IB,80),fill=INK)
-d.text((x0+70,340),"still pays for a",font=f(IB,80),fill=INK)
-xx=x0+70; hl(xx,430,"password app.",f(IB,80),pad=6)
-d.text((x0+70,530),"(or uses one password everywhere)",font=f(IM,34),fill=MUTED)
+d.text((x0+70,250),"Send this to the",font=f(IB,80),fill=INK)
+d.text((x0+70,340),"person who uses",font=f(IB,80),fill=INK)
+xx=x0+70; d.text((xx,430),"one ",font=f(IB,80),fill=MUTED); xx+=d.textlength("one ",font=f(IB,80)); hl(xx,430,"password.",f(IB,80),pad=6)
 btn=shadow_card(880,170,r=40,fill=INK); bd=ImageDraw.Draw(btn)
 bd.text((80,66),'Comment "AI" for all 4 links',font=f(IB,46),fill=MINT); bd.text((80,130),"We DM every link + our free AI toolkit. Follow first.",font=f(IM,26),fill=(220,224,230))
-paste_rot(btn,-2,x0+540,730)
+paste_rot(btn,-2,x0+540,700)
 nx=shadow_card(840,150,r=30,fill=CARD); nd=ImageDraw.Draw(nx)
 nd.text((76,66),"NEXT · FREE SWAPS No. 6",font=f(IB,26),fill=DMINT); nd.text((76,104),"Sun Dec 6, 9:15 AM CT: invoice apps",font=f(IB,32),fill=INK)
 paste_rot(nx,2.5,x0+520,930)
