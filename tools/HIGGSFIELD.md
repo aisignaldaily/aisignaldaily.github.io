@@ -58,3 +58,11 @@ The sandbox has PYTHONPATH=/pkg/:/root/ and /root is unreadable, so `pip install
 | minimax_h3_max / happy_horse_video | 12.5 | |
 | seedance_2_5 | 15 (480p draft) / 35 (720p) | video_edit mode needed for floor-plan test; keep for that only |
 So magi_2 is NOT the cheapest. Before switching the Mon/Wed/Fri evening clip from magi_2, run ONE same-prompt test of veo3_1_lite and grok_video_v15_lite (about 11 credits) against an existing magi_2 clip (e.g. the Nov 30 robot-at-chalkboard hook) and judge with the look check. Needs Raheel's OK to spend.
+
+### SAME-PROMPT TEST RESULT (Dec 4, 2026, 12:00 PM; 23.5 credits; one prompt: robot mascot pouring tea, text-to-video, 9:16; judged by eye by Claude, not by the independent reviewers)
+| Model | Credits | Output | Look |
+|---|---|---|---|
+| grok_video_v15_lite | 5 | 5.0 s, 720x1280, has audio | soft, cartoon-leaning, cute, weakest detail |
+| veo3_1_lite | 6 | 4 s (5 s not allowed: 4/6/8 only), 720x1280, no audio | sharpest and most realistic, best textures and steam; robot looked more mechanical/uncanny |
+| magi_2 | 12.5 | 5.2 s, 1080x1920, has audio | warmest, most charming mascot, best light and colour, only true 1080p |
+Verdict: magi_2 stays the default for any HERO clip (true 1080p, best mascot charm; Instagram shows low-res Reels less). Veo 3.1 Lite (about half the price) is the budget choice for realistic secondary/cutaway beats; Grok Lite only for soft cartoon b-roll. Savings are about 6 credits per clip, so do not switch the Mon/Wed/Fri hero clip. One prompt is thin evidence.
