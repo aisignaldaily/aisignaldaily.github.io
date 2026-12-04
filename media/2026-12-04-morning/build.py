@@ -52,7 +52,8 @@ for i in range(N):
 ap=Image.open(IMG+"apple_hero.png").convert("RGB").crop((1088,70,1392,690))
 ic=ap.crop((25,250,75,620)).filter(ImageFilter.GaussianBlur(9)); ap.paste(ic,(25,250)); ap.save(IMG+"apple_phone.png")
 pr=Image.open(IMG+"proton_price.png").convert("RGB").crop((20,30,335,620)); ImageDraw.Draw(pr).rectangle((15,70,60,112),fill=(255,255,255)); pr.save(IMG+"proton_card.png")
-APL=(IMG+"apple_phone.png",None); GPM=(IMG+"gpm.png",(330,230,1110,640)); PRO=(IMG+"proton_card.png",None); KPX=(IMG+"kpx_gen.png",(40,130,740,520))
+ipd=Image.open(IMG+"apple_hero.png").convert("RGB").crop((40,150,1075,700)); bl=ipd.crop((250,455,820,525)).filter(ImageFilter.GaussianBlur(10)); ipd.paste(bl,(250,455)); ipd.save(IMG+"apple_ipad.png")
+APL=(IMG+"apple_phone.png",None); IPD=(IMG+"apple_ipad.png",None); GPM=(IMG+"gpm.png",(330,230,1110,560)); PRO=(IMG+"proton_card.png",None); KPX=(IMG+"kpx_gen.png",(40,130,740,520))
 
 # ---------- slide 1 cover
 d.rounded_rectangle((70,170,450,226),28,fill=MINT); d.text((96,180),"FREE SWAPS · No. 5",font=f(IB,30),fill=INK)
@@ -60,7 +61,7 @@ F1=f(IB,92)
 d.text((70,250),"You already have",font=F1,fill=INK)
 xx=70; w=hl(xx,350,"a free",F1); d.text((xx+w+26,350),"password",font=F1,fill=INK)
 d.text((70,450),"manager.",font=F1,fill=INK)
-c=img_card(APL[0],APL[1],300,520,minpad=26); paste_rot(c,-4,330,830)
+c=img_card(APL[0],APL[1],270,470,minpad=22); paste_rot(c,-4,320,860)
 tag=shadow_card(330,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),"DASHLANE PREMIUM",font=f(IB,24),fill=(255,230,230)); td.text((66,80),"$65.04/yr",font=f(IB,40),fill=CARD); paste_rot(tag,6,760,640)
 tag=shadow_card(330,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),"KEEPER PERSONAL",font=f(IB,24),fill=(255,230,230)); td.text((66,80),"$42.99/yr",font=f(IB,40),fill=CARD); paste_rot(tag,-5,800,790)
 paste_rot(stamp("$0","4 SWAPS",250,MINT,INK,INK,100,26,40,166),-12,820,975)
@@ -88,9 +89,9 @@ d.text((x0+70,1300),"US prices from dashlane.com and keepersecurity.com, checked
 
 # ---------- slides 3-6 swaps
 swaps=[
- dict(free="Passwords (Apple)",l1="iPhone or Mac?",l2=("Passwords","is built in."),img=APL,ft="PASSWORDS",pill="SWAP 01",mw=300,mh=520,
+ dict(free="Passwords (Apple)",l1="iPhone or Mac?",l2=("Passwords","is built in."),img=IPD,ft="PASSWORDS",pill="SWAP 01",mw=880,mh=430,
       body="Apple's free app: saves logins, makes strong passwords, warns about reused ones.",
-      catch="Catch: Apple devices only; needs iOS 18 / macOS Sequoia or later.",src="Image: Passwords app, support.apple.com"),
+      catch="Catch: Apple devices only; needs iOS 18 / macOS Sequoia or later.",src="Image: passkey sign-in with Apple Passwords, support.apple.com"),
  dict(free="Google Password Manager",l1="Android or Chrome?",l2=("Google's","is built in."),img=GPM,ft="GOOGLE PM",pill="SWAP 02",mw=880,mh=380,
       body="Free, built into Chrome on every platform and every Android app.",
       catch="Catch: one Google account holds it all. Turn on 2-step login.",src="Image: passwords.google (Google Password Manager page)"),
@@ -136,18 +137,18 @@ for k,s in enumerate(swaps):
 x0=6*W
 d.text((x0+70,170),"SAVE THIS · PICK + SWITCH SAFELY",font=f(IB,26),fill=DMINT)
 d.text((x0+70,215),"Which free one",font=f(IB,80),fill=INK)
-xx=x0+70; d.text((xx,305),"fits ",font=f(IB,80),fill=MUTED); xx+=d.textlength("fits ",font=f(IB,80)); hl(xx,305,"your phone?",f(IB,80),pad=6)
+xx=x0+70; d.text((xx,305),"fits ",font=f(IB,80),fill=MUTED); xx+=d.textlength("fits ",font=f(IB,80)); hl(xx,305,"your devices?",f(IB,80),pad=6)
 notes=[("Only Apple devices","Passwords",(228,232,255)),("Android + Chrome","Google PM",(214,250,238)),("Apple AND Android","Proton Pass",(255,245,200)),("Laptop, offline","KeePassXC",(255,225,225))]
 for k,(a,b,col) in enumerate(notes):
     c=shadow_card(440,130,r=20,fill=col); cd=ImageDraw.Draw(c)
     cd.text((66,58),a,font=f(IM,28),fill=MUTED); cd.text((66,96),"→ "+b,font=f(IB,38),fill=INK)
     paste_rot(c,[-2.5,2,1.5,-2][k],x0+290+(k%2)*500,520+(k//2)*165)
-ck=shadow_card(940,300,r=26,fill=CARD); cd=ImageDraw.Draw(ck)
-cd.text((70,58),"SWITCH IN 4 STEPS",font=f(IB,24),fill=DMINT)
-for j,t in enumerate(["1. Export from your old app","2. Import into the free one","3. Test 5 logins","4. DELETE the export file, then cancel"]):
-    cd.text((70+(j%2)*460,100+(j//2)*60),t if j<3 else "",font=f(IB,30),fill=INK)
-cd.text((70,220),"4. DELETE the export file (it's plain text), then cancel",font=f(IB,30),fill=RED)
-paste_rot(ck,1,x0+540,1010)
+ck=shadow_card(940,330,r=26,fill=CARD); cd=ImageDraw.Draw(ck)
+cd.text((70,58),"SWITCH SAFELY IN 4 STEPS",font=f(IB,24),fill=DMINT)
+for j,tx in enumerate(["1. Export from your old app","2. Import into the free one","3. Test 5 logins"]):
+    cd.text((70,100+j*56),tx,font=f(IB,32),fill=INK)
+cd.text((70,268),"4. DELETE the export file, then cancel",font=f(IB,32),fill=RED)
+paste_rot(ck,1,x0+540,1000)
 d.text((x0+70,1300),"Export files hold every password unencrypted. Never email or upload them.",font=f(IM,22),fill=MUTED)
 
 # ---------- slide 8: end
