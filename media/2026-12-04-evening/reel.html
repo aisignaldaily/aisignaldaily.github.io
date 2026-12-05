@@ -116,7 +116,7 @@ window.seek=function(t){
  const b2=$('b2'),c2=$('c2');[b2,c2].forEach(e=>{e.style.opacity=t>=T.B2?1:0.25});b2.style.transform=`translateX(${t>=T.B2?0:-18}px)`;
  [['b1',T.A1],['b2',T.A2]].forEach(([b,a])=>{const em=$(b).querySelector('em');em.style.opacity=t>=a?1:0;em.style.transform=`rotate(-6deg) scale(${t>=a?1+1.2*(1-back((t-a)/0.35)):1})`;});
  // amazon: real headline
- show('src',CH[2]-0.6,t,{x:540,y:900,rot:-2,from:1.3,out:CH[3]-0.3});
+ show('src',CH[2]+0.05,t,{x:540,y:900,rot:-2,from:1.3,out:CH[3]-0.3});
  // worst part
  show('worst',CH[3]+0.05,t,{y:960,rot:-1.5,from:1.25,out:CH[4]-0.3});
  stamp('st2',T.ST2,t,{y:640,rot:-7,out:CH[4]-0.3});
