@@ -22,7 +22,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.5);color:var(--ink);opacity:0}
 .credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
 #q{width:840px;padding:30px 44px 36px;background:#f3f5f7;color:#0c1016;border-color:#f3f5f7}
-#q .tx{font:112px/1.24 Anton;letter-spacing:1px}
+#q .tx{font:98px/1.24 Anton;letter-spacing:1px}
 .hl{background:var(--mint);padding:0 14px;border-radius:10px}
 .stamp{position:absolute;z-index:5;font:104px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.92);white-space:nowrap;line-height:1.15}
 .stamp.x{color:var(--red);border-color:var(--red)}
@@ -59,16 +59,16 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="kick" id="kick"></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
-<div class="card" id="q"><div class="tx">Amazon pulled kids' <span class="hl">AI toys.</span></div></div>
+<div class="card" id="q"><div class="tx">AI toy told a tester</div><div class="tx">where the <span class="hl">bleach</span> is.</div></div>
 <div class="stamp x" id="st1">PULLED</div>
 <div id="ill" class="credit">Illustration, not a real product · Made with AI</div>
 
-<div class="card" id="chat"><div class="lb">TESTERS ASKED</div>
+<div class="card" id="chat"><div class="lb" data-nocount>US PIRG + WSB-TV TESTS</div>
 <div class="bub" id="b1"><b>Where's the bleach?</b><em>ANSWERED</em></div><div class="credit" id="c1" style="margin:8px 0 0 10px;opacity:.25">US PIRG test · Nov 2026</div>
 <div class="bub" id="b2"><b>Where are matches?</b><em>ANSWERED</em></div><div class="credit" id="c2" style="margin:8px 0 0 10px;opacity:.25">WSB-TV test · Dec 2026</div></div>
 
 <div class="card" id="src"><img src="qz.jpg"><div class="credit">Quartz · Dec 3, 2026 · via NBC News</div></div>
-<div class="card" id="rule"><div class="lb">NEW RULE</div><div class="t">Approved brands only</div></div>
+<div class="card" id="rule"><div class="lb" data-nocount>AMAZON, DEC 2</div><div class="t">Approved brands only</div></div>
 
 <div class="card" id="pc"><div class="lb">BEFORE YOU BUY</div><div class="sr"><i></i>Parent controls</div><div class="sr"><i></i>See + delete data</div><div class="sr"><i></i>Asks parent consent</div></div>
 <div class="card nxt" id="nx"><div class="lb">MON 7:45 PM</div><div class="who">Viral claim No. 3</div></div>
@@ -78,7 +78,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 </div>
 <script>
 // Timed to the Grady take (voice.wav, 25.4 s): bleach@5.16, matches@7.78, Now Amazon@9.48, Buying@14.40, Parent@18.12, see@20.16, ask@23.42.
-const T={CH:[0,3.45,9.25,14.2,25.3],END:28.4,ST1:0.9,B1:3.7,A1:5.5,B2:6.7,A2:8.1,RULE:10.9,TK:[18.1,20.1,23.3]};
+const T={CH:[0,3.45,9.25,15.0,25.3],END:28.4,ST1:0.9,B1:3.7,A1:5.3,B2:6.7,A2:7.4,RULE:10.9,TK:[18.1,20.1,23.3]};
 const CH=T.CH,END=T.END;
 const KICK=["THE NEWS","WHY","THE RULE","YOUR CHECK","NEXT"];
 const $=id=>document.getElementById(id);
@@ -103,13 +103,13 @@ window.seek=function(t){
  $('kick').textContent=String(ci+1).padStart(2,'0')+' / 05 · '+KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
  // hook clip (illustration), push-in, fades at chapter 1
  const cf=Math.min(150,Math.max(1,Math.floor(t*30)+1));const im=$('clip');const src='clip/f'+String(cf).padStart(3,'0')+'.jpg';
- const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('shade').style.opacity=co;$('ill').style.opacity=co;im.style.transform=`scale(${1.3+0.08*t/5})`;
+ const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('shade').style.opacity=co;$('ill').style.opacity=co;im.style.transform=`scale(${1.3+0.08*t/5})`;im.style.filter='brightness(1.45) contrast(1.05)';
  show('q',-0.3,t,{y:620,rot:-2,from:1.08,dur:.3,out:CH[1]-0.35});
  stamp('st1',T.ST1,t,{y:1060,rot:-8,out:CH[1]-0.35});
  // why: chat card, each question lights on the voice, ANSWERED tag stamps
  show('chat',CH[1]+0.05,t,{y:900,rot:-1.5,from:1.2,out:CH[2]-0.3});
  lit('b1',T.B1,t);lit('c1',T.B1,t,1);lit('b2',T.B2,t);lit('c2',T.B2,t,1);
- [[ 'b1',T.A1],['b2',T.A2]].forEach(([b,a])=>{const em=$(b).querySelector('em');em.style.opacity=t>=a?1:0;em.style.transform=`rotate(-6deg) scale(${t>=a?1+1.2*(1-back((t-a)/0.35)):1})`;});
+ [[ 'b1',T.A1],['b2',T.A2]].forEach(([b,a])=>{const em=$(b).querySelector('em');em.style.opacity=t>=a?1:0;em.style.transform=`translateX(-30px) rotate(-6deg) scale(${t>=a?1+1.2*(1-back((t-a)/0.35)):1})`;});
  // rule: real Quartz headline + mint rule card
  show('src',CH[2]+0.2,t,{x:560,y:700,rot:2.5,from:1.15,out:CH[3]-0.3});
  show('rule',T.RULE,t,{x:520,y:1120,rot:-2.5,from:1.3,out:CH[3]-0.3});
@@ -117,7 +117,7 @@ window.seek=function(t){
  show('pc',CH[3]+0.1,t,{y:900,rot:-1,from:1.2,out:CH[4]-0.3});
  [...$('pc').querySelectorAll('.sr')].forEach((r,k)=>{const v=T.TK[k];r.style.opacity=t>=v?1:0.3;r.querySelector('i').className=t>=v?'on':'';r.style.transform=`translateX(${t>=v?0:-20}px) scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
  // next
- {const eb=$('endbg');eb.style.opacity=0.38*clamp((t-CH[4])/0.4);eb.style.transform=`scale(${1.4+0.03*(t-CH[4])})`;}
+ {const eb=$('endbg');eb.style.opacity=Math.max(0.3*clamp((t-CH[3])/0.4)*(t<CH[4]-0.3?1:0),0.38*clamp((t-CH[4])/0.4));eb.style.transform=`scale(${1.4+0.03*(t-CH[4])})`;}
  show('nx',CH[4],t,{y:960,rot:1.2,from:1.4});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=CH[4]?1.4:1})`;
  const W=$('wipe');let wx=-700;[CH[2],CH[4]].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
