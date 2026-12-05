@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 5, 2026', tag:'How-to', title:'AI for parents No. 1: lock your kid\'s phone for dinner by typing one sentence (Ask Family Link)',
+     note:"New from Google (Dec 1, 2026): Ask Family Link, a Gemini-powered chat assistant inside the free Family Link parental-controls app. Type what you want and it changes the setting. Google's own examples: 'Lock Alex\'s phone for dinner', 'Adjust downtime to 8 p.m.', 'Grant 30 minutes of bonus screen time' (Google says changes apply right away). Or ask it why: it uses your kid's screen-time data plus the web to explain, e.g. how to set up School Time or Parent-Managed Contacts. Who gets it now: parents in the U.S., in English, with kids supervised in Family Link (controls depend on your kid's device); Google plans more markets and languages soon. Don't see it yet? Update the app and check back. Watch out: check the setting after a change; Google says kids' screen-time data isn't used to train AI and you can see and delete your chats; tell your kid before you lock the phone (our advice). Next: AI for parents No. 2, 5 checks before your kid chats with an AI app, Sat Dec 12, 5:45 PM CT.",
+     links:[
+       {label:'Google: Ask Family Link (Dec 1)', sub:'blog.google · official announcement', url:'https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/'},
+       {label:'Get Google Family Link', sub:'families.google · free parental controls', url:'https://families.google/familylink/'}
+     ]},
     {date:'Dec 5, 2026', tag:'Wild but true', title:'You can read this font. ChatGPT couldn\'t: Sans AI, the font AI scrapers get as gibberish',
      note:"Sans AI (RMIT University with TBWA and the Australian Writers' Guild, Dec 2026) swaps each letter for a random hidden code that only your copy of the font turns back into the right shape: people read it normally, copied or scraped text comes out as nonsense. Tests: PC Gamer pasted a Sans AI PDF into ChatGPT and it couldn't read it (Dec 2); The Register turned one sentence into 32,000 characters of gibberish (Dec 4). How: add the Sans AI Chrome extension, highlight text, right-click to obscure it, publish with the Sans AI web font; runs on your own computer, no account. The catch (RMIT's own page): AI that reads screenshots can still read it, and scrambled text can break copying, search and translation, so use it for blog posts, manuscripts and scripts, not shop product pages. Next: Wild but true No. 3, the AI that caught lung X-ray spots doctors missed, Tue Dec 8, 12:30 PM CT.",
      links:[
@@ -338,15 +344,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Open ChatGPT', sub:'chatgpt.com', url:'https://chatgpt.com/'},
        {label:'How image uploads work in ChatGPT', sub:'OpenAI Help Center', url:'https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq'},
        {label:'USDA: Leftovers and food safety', sub:'fsis.usda.gov', url:'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety'}
-     ]},
-    {date:'Nov 26, 2026', tag:'AI news', title:'The US approved up to 1 million AI satellites',
-     note:"On Nov 25 the FCC authorized SpaceX's Starmind: solar-powered satellites that run AI in orbit. First one due by Nov 2033, all 1 million by 2040. Astronomers warn about telescope interference, and the FCC did not approve the graveyard-orbit plan.",
-     links:[
-       {label:'FCC: authorization of 1 million data-center satellites', sub:'fcc.gov, Nov 25, 2026', url:'https://www.fcc.gov/document/fcc-authorizes-1-million-satellites-data-centers-space'},
-       {label:'Gizmodo: what was approved', sub:'Gizmodo, Nov 25, 2026', url:'https://gizmodo.com/feds-approve-spacexs-ai-data-center-satellites-all-1-million-of-them-2000845526'},
-       {label:'SpaceX Starmind page', sub:'spacex.com', url:'https://www.spacex.com/spacexai/starmind'}
      ]}
-
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
