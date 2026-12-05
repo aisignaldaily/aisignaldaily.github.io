@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""AI for parents No. 1 (Dec 5, 2026 practical carousel). Paper theme, 7 slides, 1080x1350 JPEG.
+Ask Family Link (Google blog, Dec 1, 2026). Needs h.jpg (blog header crop) + c.jpg (blog commands crop). Run: python3 build.py"""
+import os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+HERE = os.path.dirname(os.path.abspath(__file__)); FD = os.path.join(HERE, "../../tools/fonts")
+W, H = 1080, 1350
+PAPER = (246, 242, 233); INK = (18, 22, 28); GREY = (128, 134, 142); MINT = (61, 245, 200); MINTD = (16, 140, 110); RED = (226, 76, 60)
+def F(n, s): return ImageFont.truetype(f"{FD}/{n}", s)
+B = lambda s: F("Inter-Bold.otf", s); M = lambda s: F("Inter-Medium.otf", s)
+N = 7
+
+def base(k):
+    im = Image.new("RGB", (W, H), PAPER); d = ImageDraw.Draw(im)
+    for x in range(0, W, 44):
+        for y in range(0, H, 44): d.ellipse((x-2, y-2, x+2, y+2), fill=(233, 228, 217))
+    t = "AI FOR PARENTS · No. 1"; w = d.textlength(t, font=B(28))
+    d.rounded_rectangle((60, 60, 60+w+44, 112), 26, fill=INK); d.text((82, 70), t, font=B(28), fill=MINT)
+    d.text((60, H-92), "@aisignaldaily.news", font=M(28), fill=GREY)
+    d.text((W-60, H-92), f"{k}/{N}", font=B(28), fill=INK, anchor="ra")
+    return im, d
+
+def hl(d, x, y, parts, font):
+    for txt, on in parts:
+        w = d.textlength(txt, font=font)
+        if on:
+            asc, desc = font.getmetrics(); d.rounded_rectangle((x-8, y+asc*0.30, x+w+8, y+asc+desc*0.55), 10, fill=MINT)
+        d.text((x, y), txt, font=font, fill=INK); x += w
+    return x
+
+def drop(im, layer, x, y, alpha=85, blur=20, off=(0, 14)):
+    P = 3*blur
+    sh = Image.new("RGBA", (layer.width+2*P, layer.height+2*P), (0, 0, 0, 0))
+    sh.paste(Image.new("RGBA", layer.size, (0, 0, 0, alpha)), (P+off[0], P+off[1]), layer.split()[3]); sh = sh.filter(ImageFilter.GaussianBlur(blur))
+    im.paste(sh, (x-P, y-P), sh); im.paste(layer, (x, y), layer)
+
+def card(im, src, width, angle, center, border=14):
+    c = Image.open(src).convert("RGB"); r = width / c.width; c = c.resize((int(c.width*r), int(c.height*r)), Image.LANCZOS)
+    fr = Image.new("RGB", (c.width+2*border, c.height+2*border), "white"); fr.paste(c, (border, border))
+    fr = fr.convert("RGBA").rotate(angle, expand=True, resample=Image.BICUBIC)
+    x, y = int(center[0]-fr.width/2), int(center[1]-fr.height/2); drop(im, fr, x, y, 95, 22)
+    return (x, y, x+fr.width, y+fr.height)
+
+def panel(w, h, fill, r=30, outline=None):
+    c = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(c).rounded_rectangle((0, 0, w-1, h-1), r, fill=fill, outline=outline, width=3 if outline else 0); return c
+
+def stamp(im, text, center, angle=-8, size=46, color=RED):
+    f = B(size); tw = int(ImageDraw.Draw(im).textlength(text, font=f))
+    s = Image.new("RGBA", (tw+60, size+50), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    d.rounded_rectangle((3, 3, s.width-3, s.height-3), 14, outline=color+(255,), width=6); d.text((30, 18), text, font=f, fill=color+(255,))
+    s = s.rotate(angle, expand=True, resample=Image.BICUBIC); im.paste(s, (int(center[0]-s.width/2), int(center[1]-s.height/2)), s)
+
+def swipe(d, text):
+    w = d.textlength(text, font=B(30)); x = W-60-w-40; y = H-170
+    d.rounded_rectangle((x, y, W-60, y+56), 28, fill="white", outline=INK, width=3); d.text((x+20, y+11), text, font=B(30), fill=INK)
+
+def strip(d, cur, y=H-250):
+    labs = ["01 Update", "02 Open", "03 Ask"]; x = 60; w = (W-120-24)//3
+    for i, l in enumerate(labs):
+        on = (i+1 == cur); d.rounded_rectangle((x, y, x+w, y+64), 18, fill=MINT if on else "white", outline=INK, width=3)
+        d.text((x+w/2, y+32), l, font=B(28), fill=INK, anchor="mm"); x += w+12
+
+def wrap(d, text, font, maxw):
+    out, cur = [], ""
+    for wd in text.split():
+        t = (cur+" "+wd).strip()
+        if d.textlength(t, font=font) <= maxw: cur = t
+        else: out.append(cur); cur = wd
+    out.append(cur); return out
+
+def tag(d, x, y, text, fill="white"):
+    w = d.textlength(text, font=B(26)); d.rounded_rectangle((x, y, x+w+36, y+48), 24, fill=fill, outline=INK, width=2); d.text((x+18, y+10), text, font=B(26), fill=INK)
+
+
+def chatphone(msgs, w=470, h=860, title="Ask Family Link"):
+    """Drawn phone, ILLUSTRATION only: parent bubbles use Google's own example words; no app replies are shown."""
+    c = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
+    d.rounded_rectangle((0, 0, w-1, h-1), 64, fill=(28, 32, 40))
+    d.rounded_rectangle((20, 20, w-20, h-20), 48, fill="white")
+    d.rounded_rectangle((w//2-60, 34, w//2+60, 54), 10, fill=(28, 32, 40))
+    d.text((48, 86), title, font=B(30), fill=INK); d.line((48, 136, w-48, 136), fill=(230, 230, 230), width=3)
+    y = 170
+    for m in msgs:
+        lines = wrap(d, m, B(32), w-170); bh = 30 + 42*len(lines)
+        x1 = w-44; x0 = x1 - max(d.textlength(l, font=B(32)) for l in lines) - 48
+        d.rounded_rectangle((x0, y, x1, y+bh), 28, fill=MINT)
+        for i, l in enumerate(lines): d.text((x0+24, y+14+i*42), l, font=B(32), fill=INK)
+        y += bh + 26
+    d.rounded_rectangle((40, h-120, w-40, h-60), 30, outline=(210, 210, 210), width=3); d.text((70, h-90), "Type a request...", font=M(26), fill=GREY, anchor="lm")
+    return c
+
+S = []
+# 1 COVER
+im, d = base(1)
+y = 150; d.text((60, y), "Lock your kid's", font=B(76), fill=INK); y += 90
+d.text((60, y), "phone for dinner.", font=B(76), fill=INK); y += 112
+hl(d, 60, y, [("Just type it.", True)], B(76)); y += 130
+d.text((60, y), "New from Google (Dec 1):", font=B(34), fill=INK); y += 46
+d.text((60, y), "Ask Family Link", font=B(34), fill=INK); y += 46
+d.text((60, y), "in the free Family Link app", font=M(32), fill=GREY)
+p = chatphone(["Lock Alex's phone for dinner"]).resize((380, 695), Image.LANCZOS).rotate(-8, expand=True, resample=Image.BICUBIC)
+drop(im, p, 600, 470, 110, 26)
+stamp(im, "NEW · DEC 1", (230, 920), -7, 54, MINTD)
+for i, (a, fill, ang, yy) in enumerate([("Before: dig through menus", (228, 228, 226), 3, 1000), ("Now: one sentence", (190, 250, 230), -3, 1080)]):
+    c = panel(440, 74, fill+(255,), 20); cd = ImageDraw.Draw(c); cd.text((24, 37), a, font=B(32), fill=INK if i else GREY, anchor="lm")
+    c = c.rotate(ang, expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 60, 14)
+d.text((60, 1180), "Drawn phone · Google's example words", font=M(24), fill=GREY)
+swipe(d, "What else it does  →"); S.append(im)
+
+# 2 SECOND COVER
+im, d = base(2)
+y = 150; d.text((60, y), "Google, Dec 1, 2026", font=B(32), fill=MINTD); y += 52
+d.text((60, y), "Google's parental app", font=B(64), fill=INK); y += 78
+d.text((60, y), "now takes orders in", font=B(64), fill=INK); y += 78
+hl(d, 60, y, [("plain English.", True)], B(64)); y += 110
+card(im, os.path.join(HERE, "h.jpg"), 880, -2, (540, 690))
+chips = [("See", "your kid's screen time"), ("Change", "settings in the chat"), ("Ask why", "get reasons + tips")]
+x = 60
+for i, (a, b) in enumerate(chips):
+    c = panel(300, 190, ((190, 250, 230) if i == 1 else (255, 255, 255))+(255,), 22); cd = ImageDraw.Draw(c)
+    cd.text((26, 22), a, font=B(44), fill=INK)
+    for j, l in enumerate(wrap(cd, b, M(28), 250)): cd.text((26, 86+j*36), l, font=M(28), fill=INK)
+    c = c.rotate([2, -2, 2][i], expand=True, resample=Image.BICUBIC); drop(im, c, x, 930, 70, 16); x += 322
+swipe(d, "Type it, it happens  →"); S.append(im)
+
+# 3 TYPE IT, IT HAPPENS
+im, d = base(3)
+y = 150; d.text((60, y), "Change controls in the chat", font=B(32), fill=MINTD); y += 52
+hl(d, 60, y, [("Type it. ", False), ("It happens.", True)], B(68)); y += 96
+d.text((60, y), "Google's own examples, word for word:", font=M(34), fill=GREY); y += 70
+cmds = ["\"Lock Alex's phone for dinner\"", "\"Adjust downtime to 8 p.m.\"", "\"Grant 30 minutes of bonus screen time\""]
+yy = y
+for i, t in enumerate(cmds):
+    lines = wrap(d, t, B(40), 860); hgt = 44 + 52*len(lines)
+    c = panel(940, hgt, (190, 250, 230, 255), 34); cd = ImageDraw.Draw(c)
+    for j, l in enumerate(lines): cd.text((34, 22+j*52), l, font=B(40), fill=INK)
+    c = c.rotate([-1.5, 1.2, -1][i], expand=True, resample=Image.BICUBIC); drop(im, c, [60, 80, 70][i], yy, 70, 16); yy += hgt + 30
+card(im, os.path.join(HERE, "c.jpg"), 860, 1.2, (540, yy+150))
+d.rounded_rectangle((60, yy+318, 520, yy+368), 24, fill=RED); d.text((84, yy+327), "Google: changes apply right away", font=B(26), fill="white")
+swipe(d, "Or ask it why  →"); S.append(im)
+
+# 4 ASK IT WHY
+im, d = base(4)
+y = 150; d.text((60, y), "Tailored guidance", font=B(32), fill=MINTD); y += 52
+hl(d, 60, y, [("Or just ", False), ("ask it why.", True)], B(68)); y += 96
+d.text((60, y), "It reads your kid's screen-time data", font=M(34), fill=GREY); y += 46
+d.text((60, y), "+ the web, then explains (Google).", font=M(34), fill=GREY); y += 80
+qs = [("Why is Sam's screen time up this week?", "screen-time patterns"),
+      ("How do I set up School Time?", "a Family Link tool Google names"),
+      ("What do Parent-Managed Contacts do?", "a Family Link tool Google names")]
+yy = y
+for i, (q, n) in enumerate(qs):
+    lines = wrap(d, q, B(40), 800); hgt = 40 + 52*len(lines) + 50
+    c = panel(940, hgt, (255, 255, 255, 255), 22); cd = ImageDraw.Draw(c)
+    for j, l in enumerate(lines): cd.text((34, 24+j*52), l, font=B(40), fill=INK)
+    cd.text((34, 30+52*len(lines)), "Try asking · " + n, font=M(28), fill=MINTD)
+    c = c.rotate([1, -1, 0.8][i], expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 70, 16); yy += hgt + 26
+d.text((60, yy+10), "Questions = our wording, not Google's.", font=M(28), fill=GREY)
+swipe(d, "Where to find it  →"); S.append(im)
+
+# 5 FIND IT
+im, d = base(5)
+y = 150; d.text((60, y), "Before you look for it", font=B(32), fill=MINTD); y += 52
+hl(d, 60, y, [("Who gets it ", False), ("now", True)], B(68)); y += 120
+rows = [("✓", "Parents in the U.S., in English", "Google: more countries + languages \"soon\"."),
+        ("✓", "Kids already set up in Family Link", "It works on the controls you already manage."),
+        ("✓", "Free Family Link app, updated", "It's built into the app, on the parent's phone."),
+        ("?", "Don't see it yet?", "Update the app and check back. New features roll out over time.")]
+yy = y
+for i, (ic, t, b) in enumerate(rows):
+    lines = wrap(d, b, M(31), 740); hgt = 74 + 42*len(lines) + 16
+    c = panel(950, hgt, (255, 255, 255, 255), 18); cd = ImageDraw.Draw(c)
+    cd.ellipse((26, 22, 106, 102), fill=MINT if ic == "✓" else (255, 236, 150)); cd.text((66, 62), ic, font=B(44), fill=INK, anchor="mm")
+    cd.text((132, 20), t, font=B(36), fill=INK); ly = 70
+    for l in lines: cd.text((132, ly), l, font=M(31), fill=INK); ly += 42
+    c = c.rotate([1, -1, 0.8, -0.8][i], expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 70, 16); yy += hgt + 20
+strip(d, 3)
+swipe(d, "What it shouldn't decide  →"); S.append(im)
+
+# 6 WATCH OUT
+im, d = base(6)
+y = 150; d.text((60, y), "Watch out", font=B(32), fill=RED); y += 52
+hl(d, 60, y, [("Let it ", False), ("help", True), (", not decide", False)], B(64)); y += 116
+rules = [("1", "Check it worked", "Open the setting after a change. AI can misread a request. (Our tip.)"),
+         ("2", "Your data, your call", "Google: kids' screen-time data isn't used to train AI. You can see + delete chats."),
+         ("3", "Talk first", "Tell your kid before you lock the phone. Rules work better agreed. (Our advice.)"),
+         ("4", "Limits are a start", "No app replaces knowing what they watch and who they talk to.")]
+yy = y
+for i, (ic, t, b) in enumerate(rules):
+    lines = wrap(d, b, M(31), 760); hgt = 76 + 42*len(lines) + 18
+    c = panel(950, hgt, (255, 255, 255, 255), 18); cd = ImageDraw.Draw(c)
+    cd.ellipse((26, 24, 110, 108), fill=MINT if i != 0 else (255, 200, 190)); cd.text((68, 66), ic, font=B(40), fill=INK, anchor="mm")
+    cd.text((136, 22), t, font=B(36), fill=RED if i == 0 else INK); ly = 74
+    for l in lines: cd.text((136, ly), l, font=M(31), fill=INK); ly += 42
+    c = c.rotate([1, -1, 0.8, -1][i], expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 70, 16); yy += hgt + 22
+swipe(d, "6 lines to copy  →"); S.append(im)
+
+# 7 CHEAT SHEET + SEND + NEXT
+im, d = base(7)
+y = 150; d.text((60, y), "Cheat sheet · screenshot this", font=B(32), fill=MINTD); y += 52
+hl(d, 60, y, [("6 lines to ", False), ("type tonight", True)], B(62)); y += 96
+c = panel(940, 600, (255, 255, 255, 255), 24); cd = ImageDraw.Draw(c)
+lines6 = [("Lock [name]'s phone for dinner", "Google"), ("Adjust downtime to 8 p.m.", "Google"), ("Grant 30 minutes of bonus screen time", "Google"),
+          ("What did [name] use most this week?", "try"), ("How do I set up School Time?", "try"), ("Why would you change this setting?", "try")]
+ry = 30
+for t, src in lines6:
+    cd.rounded_rectangle((30, ry, 910, ry+82), 18, fill=(246, 244, 239))
+    cd.text((56, ry+41), t, font=B(31), fill=INK, anchor="lm")
+    lab = "from Google" if src == "Google" else "try asking"
+    lw = cd.textlength(lab, font=B(22)); cd.rounded_rectangle((880-lw-28, ry+22, 892, ry+60), 18, fill=MINT if src == "Google" else (255, 236, 150))
+    cd.text((880-lw-14, ry+41), lab, font=B(22), fill=INK, anchor="lm")
+    ry += 94
+c = c.rotate(-1.2, expand=True, resample=Image.BICUBIC); drop(im, c, 62, y, 90, 22)
+y = 1000
+d.text((60, y-56), "Send to the parent who fights the phone battle nightly", font=B(28), fill=INK)
+d.rounded_rectangle((60, y, W-60, y+150), 28, fill=INK)
+d.text((96, y+22), "Next Sat, Dec 12, 5:45 PM CT:", font=B(34), fill=MINT)
+d.text((96, y+68), "AI for parents No. 2: 5 checks before", font=B(30), fill="white")
+d.text((96, y+106), "your kid chats with an AI app", font=B(30), fill="white")
+d.text((60, y+168), "Follow + comment AI for today's tools", font=B(28), fill=MINTD)
+S.append(im)
+
+os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+for i, s in enumerate(S, 1):
+    s.convert("RGB").save(os.path.join(HERE, f"out/{i:02d}.jpg"), "JPEG", quality=90, optimize=True)
+print("ok", len(S))
