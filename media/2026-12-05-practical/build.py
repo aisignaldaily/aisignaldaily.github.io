@@ -137,7 +137,7 @@ for i, t in enumerate(cmds):
     for j, l in enumerate(lines): cd.text((34, 22+j*52), l, font=B(40), fill=INK)
     c = c.rotate([-1.5, 1.2, -1][i], expand=True, resample=Image.BICUBIC); drop(im, c, [60, 80, 70][i], yy, 70, 16); yy += hgt + 30
 card(im, os.path.join(HERE, "c.jpg"), 860, 1.2, (540, yy+150))
-d.rounded_rectangle((60, yy+318, 520, yy+368), 24, fill=RED); d.text((84, yy+327), "Google: changes apply right away", font=B(26), fill="white")
+d.rounded_rectangle((60, yy+345, 520, yy+395), 24, fill=RED); d.text((84, yy+354), "Google: changes apply right away", font=B(26), fill="white")
 swipe(d, "Or ask it why  →"); S.append(im)
 
 # 4 ASK IT WHY
@@ -166,17 +166,17 @@ swipe(d, "Where to find it  →"); S.append(im)
 # 5 FIND IT
 im, d = base(5)
 y = 150; d.text((60, y), "Before you look for it", font=B(32), fill=MINTD); y += 52
-hl(d, 60, y, [("3 steps. ", False), ("Who gets it now.", True)], B(62)); y += 110
+hl(d, 60, y, [("Who gets it ", False), ("now", True)], B(66)); y += 110
 # big drawn phone hero with the 3 steps
 ph = Image.new("RGBA", (500, 860), (0, 0, 0, 0)); pd = ImageDraw.Draw(ph)
 pd.rounded_rectangle((0, 0, 499, 859), 66, fill=(28, 32, 40)); pd.rounded_rectangle((20, 20, 479, 839), 50, fill="white")
 pd.rounded_rectangle((190, 34, 310, 54), 10, fill=(28, 32, 40))
 sy = 110
-for n, t1, t2 in [("01", "Update", "the Family Link app"), ("02", "Open it", "on your phone"), ("03", "Ask", "Ask Family Link")]:
+for n, t1, t2 in [("01", "Update", "the Family Link app"), ("02", "Open it", "and look for it"), ("03", "Ask", "Ask Family Link")]:
     pd.rounded_rectangle((44, sy, 456, sy+200), 30, fill=MINT if n == "03" else (246, 244, 239))
     pd.text((74, sy+30), n, font=B(40), fill=MINTD if n != "03" else INK); pd.text((74, sy+84), t1, font=B(48), fill=INK); pd.text((74, sy+144), t2, font=M(28), fill=INK)
     sy += 230
-ph = ph.rotate(-6, expand=True, resample=Image.BICUBIC); drop(im, ph, 520, 300, 110, 26)
+ph = ph.resize((475, 817), Image.LANCZOS).rotate(-6, expand=True, resample=Image.BICUBIC); drop(im, ph, 530, 270, 110, 26)
 checks = [("✓", "U.S. + English", "for now (Google)"), ("✓", "Kids supervised", "with Family Link"), ("✓", "Free app,", "updated"), ("?", "Not there yet?", "update + check back")]
 yy = 330
 for ic, t, b in checks:
@@ -192,18 +192,23 @@ swipe(d, "What it shouldn't decide  →"); S.append(im)
 im, d = base(6)
 y = 150; d.text((60, y), "Watch out", font=B(32), fill=RED); y += 52
 hl(d, 60, y, [("Let it ", False), ("help", True), (", not decide", False)], B(64)); y += 116
-rules = [("1", "Check it worked", "Open the setting after a change. AI can misread a request. (Our tip.)"),
-         ("2", "Your data, your call", "Google: kids' screen-time data isn't used to train AI. You can see + delete chats."),
-         ("3", "Talk first", "Tell your kid before you lock the phone. Rules work better agreed. (Our advice.)"),
-         ("4", "Limits are a start", "No app replaces knowing what they watch and who they talk to.")]
+rules = [("1", "Check it worked", "Open the setting after a change. (Our tip.)"),
+         ("2", "Your data, your call", "Google: kids' data isn't used to train AI."),
+         ("3", "Talk first", "Tell your kid before you lock. (Our advice.)")]
 yy = y
 for i, (ic, t, b) in enumerate(rules):
-    lines = wrap(d, b, M(31), 760); hgt = 76 + 42*len(lines) + 18
-    c = panel(950, hgt, (255, 255, 255, 255), 18); cd = ImageDraw.Draw(c)
-    cd.ellipse((26, 24, 110, 108), fill=MINT if i != 0 else (255, 200, 190)); cd.text((68, 66), ic, font=B(40), fill=INK, anchor="mm")
-    cd.text((136, 22), t, font=B(36), fill=RED if i == 0 else INK); ly = 74
-    for l in lines: cd.text((136, ly), l, font=M(31), fill=INK); ly += 42
-    c = c.rotate([1, -1, 0.8, -1][i], expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 70, 16); yy += hgt + 22
+    c = panel(950, 140, (255, 255, 255, 255), 18); cd = ImageDraw.Draw(c)
+    cd.ellipse((26, 28, 110, 112), fill=MINT if i != 0 else (255, 200, 190)); cd.text((68, 70), ic, font=B(40), fill=INK, anchor="mm")
+    cd.text((136, 22), t, font=B(36), fill=RED if i == 0 else INK); cd.text((136, 76), b, font=M(31), fill=INK)
+    c = c.rotate([1, -1, 0.8][i], expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 70, 16); yy += 162
+yy += 20
+c = panel(420, 200, (228, 228, 226, 255), 24); cd = ImageDraw.Draw(c)
+cd.text((28, 24), "AI CHANGED IT", font=B(28), fill=GREY); cd.text((28, 74), "Downtime", font=B(44), fill=INK); cd.text((28, 132), "8 p.m.?", font=B(44), fill=INK)
+c = c.rotate(3, expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 70, 16)
+c = panel(420, 200, (190, 250, 230, 255), 24); cd = ImageDraw.Draw(c)
+cd.text((28, 24), "YOU CHECK IT", font=B(28), fill=MINTD); cd.text((28, 74), "Settings say", font=B(44), fill=INK); cd.text((28, 132), "8 p.m. ✓", font=B(44), fill=INK)
+c = c.rotate(-3, expand=True, resample=Image.BICUBIC); drop(im, c, 580, yy, 70, 16)
+d.text((540, yy+105), "→", font=B(70), fill=INK, anchor="mm")
 swipe(d, "6 lines to copy  →"); S.append(im)
 
 # 7 CHEAT SHEET + SEND + NEXT
@@ -212,7 +217,7 @@ y = 150; d.text((60, y), "Cheat sheet · screenshot this", font=B(32), fill=MINT
 hl(d, 60, y, [("6 lines to ", False), ("type tonight", True)], B(62)); y += 96
 c = panel(940, 600, (255, 255, 255, 255), 24); cd = ImageDraw.Draw(c)
 lines6 = [("Lock [name]'s phone for dinner", "Google"), ("Adjust downtime to 8 p.m.", "Google"), ("Grant 30 minutes of bonus screen time", "Google"),
-          ("What did [name] use most this week?", "try"), ("How do I set up School Time?", "try"), ("Why would you change this setting?", "try")]
+          ("What did [name] use most this week?", "try"), ("How do I set up School Time?", "try"), ("Should downtime be earlier on school nights?", "try")]
 ry = 30
 for t, src in lines6:
     cd.rounded_rectangle((30, ry, 910, ry+82), 18, fill=(246, 244, 239))

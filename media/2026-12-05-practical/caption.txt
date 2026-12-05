@@ -11,7 +11,7 @@ Google says changes apply right away.
 
 Or ask it why: it uses your kid's screen-time data plus the web to explain, e.g. how to set up School Time or Parent-Managed Contacts.
 
-Who gets it now: parents in the U.S., in English, with kids already set up in Family Link. Don't see it yet? Update the app and check back.
+Who gets it now: parents in the U.S., in English, with kids supervised in Family Link (which controls you get depends on your kid's device). Don't see it yet? Update the app and check back.
 
 ⚠️ Watch out: check the setting after a change (AI can misread a request). Google says kids' screen-time data isn't used to train AI, and you can see and delete your chats. Tell your kid before you lock the phone (our advice).
 
