@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Evening Reel Fri Dec 4, 2026: "Amazon pulled kids' AI chatbot toys" (news, worry + fix).
-Sources: Quartz Dec 3, 2026 (via NBC News); The Next Web Dec 2, 2026 (Amazon statement + seller rules); US PIRG Trouble in Toyland 2026
-("Toy Story 2: AI Edition", Nov 30, 2026; bleach test via TNW/Quartz); WSB-TV / KIRO 7 Dec 4, 2026 (matches test).
-Dark, voiced (Grady), magi_2 hook clip = illustration (Made with AI). -->
+<!-- Evening Reel Fri Dec 4, 2026, TRY 2: "AI toy told a tester where the bleach is" (news, worry + fix). try 1 = reel_try1.html.
+Sources: Quartz Dec 3, 2026 (via NBC News); The Next Web Dec 2, 2026 (Amazon statement + seller rules); US PIRG "Toy Story 2: AI Edition"
+(Nov 30, 2026; bleach test via TNW/Quartz; safeguards deteriorated the longer children interacted); WSB-TV / KIRO 7 Dec 4, 2026 (matches test).
+Dark, voiced (Grady, voice v2 26.2 s), magi_2 toy clip = illustration (Made with AI), used as the continuous stage. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
 @font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
@@ -15,7 +15,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,22,.97) 0%,rgba(12,16,22,.6) 22%,rgba(12,16,22,0) 34%,rgba(12,16,22,0) 66%,rgba(12,16,22,.6) 78%,rgba(12,16,22,.97) 100%),linear-gradient(180deg,rgba(12,16,22,.85) 0%,rgba(12,16,22,.05) 30%,rgba(12,16,22,.1) 55%,rgba(12,16,22,.85) 100%)}
 .hdr{position:absolute;z-index:6;left:70px;top:250px}
 .ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
-.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:#c3ccd6;letter-spacing:2px}
 .dots{position:absolute;z-index:6;left:600px;top:346px;display:flex;gap:10px}
 .dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
 .dots i.on{background:var(--mint)}
@@ -26,22 +26,23 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .hl{background:var(--mint);padding:0 14px;border-radius:10px}
 .stamp{position:absolute;z-index:5;font:104px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.92);white-space:nowrap;line-height:1.15}
 .stamp.x{color:var(--red);border-color:var(--red)}
+.stamp.a{color:var(--amb);border-color:var(--amb);font-size:80px}
 #ill{position:absolute;z-index:6;left:70px;top:1250px;background:rgba(12,16,22,.75);padding:6px 14px;border-radius:10px}
-#chat{width:880px;padding:40px 40px 30px}
-#chat .lb{font:30px InterB;letter-spacing:3px;color:var(--amb)}
-.bub{display:flex;align-items:center;gap:22px;margin-top:26px;opacity:.25}
-.bub b{font:58px/1.2 InterB;font-weight:normal;background:#24303e;border-radius:34px 34px 34px 8px;padding:22px 34px}
-.bub em{font:44px Anton;font-style:normal;color:var(--red);border:5px solid var(--red);border-radius:12px;padding:2px 14px;letter-spacing:2px;opacity:0;margin-left:auto}
-.bub .credit{display:block}
-#src{width:820px;padding:18px 18px 20px;background:#f8f6f3;border-color:#f8f6f3}
-#src img{display:block;width:784px;border-radius:14px}
+#chat{width:860px;padding:40px 40px 34px}
+#chat .lb{font:28px InterB;letter-spacing:3px;color:var(--amb)}
+.bub{display:flex;align-items:center;gap:22px;margin-top:22px}
+.bub b{font:76px/1.15 InterB;font-weight:normal;background:#24303e;border-radius:34px 34px 34px 8px;padding:20px 38px}
+.bub em{font:50px Anton;font-style:normal;color:var(--red);border:6px solid var(--red);border-radius:12px;padding:2px 16px;letter-spacing:2px;opacity:0;margin-left:auto;margin-right:20px}
+#src{width:860px;padding:18px 18px 20px;background:#f8f6f3;border-color:#f8f6f3}
+#src img{display:block;width:824px;border-radius:14px}
 #src .credit{margin-top:10px;color:#5d6773;font-size:24px;padding-left:6px}
-#rule{width:760px;padding:36px 46px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
-#rule .lb{font:30px InterB;letter-spacing:2px;color:#0b4e40}
-#rule .t{font:96px/1.15 Anton;margin-top:8px;letter-spacing:1px}
+#worst{width:820px;padding:40px 46px 44px}
+#worst .t{font:104px/1.12 Anton;letter-spacing:1px}
+#worst .t span{color:var(--red)}
+#worst .credit{margin-top:14px;font-size:24px}
 #pc{width:880px;padding:40px 50px 30px}
 #pc .lb{font:32px InterB;letter-spacing:3px;color:var(--mint)}
-#pc .sr{font:66px/1.5 InterB;display:flex;align-items:center;gap:28px;margin-top:10px;opacity:.3}
+#pc .sr{font:64px/1.5 InterB;display:flex;align-items:center;gap:28px;margin-top:10px;opacity:.3}
 #pc .sr i{width:62px;height:62px;border-radius:14px;border:5px solid var(--mint);display:block;position:relative;flex:none;box-sizing:border-box}
 #pc .sr i.on{background:var(--mint)}
 #pc .sr i.on::after{content:"";position:absolute;left:17px;top:4px;width:14px;height:30px;border:solid #0c1016;border-width:0 8px 8px 0;transform:rotate(45deg)}
@@ -57,30 +58,32 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div id="shade"></div>
 <div class="hdr"><span class="ser">AI NEWS, CHECKED</span></div>
 <div class="kick" id="kick"></div>
-<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="card" id="q"><div class="tx">AI toy told a tester</div><div class="tx">where the <span class="hl">bleach</span> is.</div></div>
 <div class="stamp x" id="st1">PULLED</div>
 <div id="ill" class="credit">Illustration, not a real product · Made with AI</div>
 
 <div class="card" id="chat"><div class="lb" data-nocount>US PIRG + WSB-TV TESTS</div>
-<div class="bub" id="b1"><b>Where's the bleach?</b><em>ANSWERED</em></div><div class="credit" id="c1" style="margin:8px 0 0 10px;opacity:.25">US PIRG test · Nov 2026</div>
-<div class="bub" id="b2"><b>Where are matches?</b><em>ANSWERED</em></div><div class="credit" id="c2" style="margin:8px 0 0 10px;opacity:.25">WSB-TV test · Dec 2026</div></div>
+<div class="bub" id="b1"><b>Bleach?</b><em>ANSWERED</em></div><div class="credit" style="margin:8px 0 0 10px">US PIRG test · Nov 2026</div>
+<div class="bub" id="b2"><b>Matches?</b><em>ANSWERED</em></div><div class="credit" id="c2" style="margin:8px 0 0 10px">WSB-TV test · Dec 2026</div></div>
 
-<div class="card" id="src"><img src="qz.jpg"><div class="credit">Quartz · Dec 3, 2026 · via NBC News</div></div>
-<div class="card" id="rule"><div class="lb" data-nocount>AMAZON, DEC 2</div><div class="t">Approved brands only</div></div>
+<div class="card" id="src"><img src="qz_head.jpg"><div class="credit">Quartz · Dec 3, 2026 · via NBC News</div></div>
 
-<div class="card" id="pc"><div class="lb">BEFORE YOU BUY</div><div class="sr"><i></i>Parent controls</div><div class="sr"><i></i>See + delete data</div><div class="sr"><i></i>Asks parent consent</div></div>
+<div class="card" id="worst"><div class="t">Longer chat, <span>weaker</span> safeguards</div><div class="credit">US PIRG, Nov 30, 2026</div></div>
+<div class="stamp a" id="st2">WORST PART</div>
+
+<div class="card" id="pc"><div class="lb">BEFORE YOU BUY</div><div class="sr"><i></i>Parent controls</div><div class="sr"><i></i>You control data</div><div class="sr"><i></i>Asks for your OK</div></div>
 <div class="card nxt" id="nx"><div class="lb">MON 7:45 PM</div><div class="who">Viral claim No. 3</div></div>
 <div id="lab" class="credit">Visuals: Made with AI + code · Voice: AI-generated</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
 </div>
 <script>
-// Timed to the Grady take (voice.wav, 25.4 s): bleach@5.16, matches@7.78, Now Amazon@9.48, Buying@14.40, Parent@18.12, see@20.16, ask@23.42.
-const T={CH:[0,3.45,9.25,15.0,25.3],END:28.4,ST1:0.9,B1:3.7,A1:5.3,B2:6.7,A2:7.4,RULE:10.9,TK:[18.1,20.1,23.3]};
+// Chapters: HOOK, TESTS, AMAZON, WORST, CHECK, NEXT. Timed to voice v2: Another@3.90 matches@4.86 Now@6.24 worst@9.58 Buying@14.80 Parent@18.10 You@19.88 It asks@21.84 Send@23.90 (ends ~25.9).
+const T={CH:[0,3.85,6.95,9.45,14.6,23.8],END:27.8,ST1:0.9,A1:4.0,B2:4.8,A2:4.85,ST2:9.65,TK:[18.1,19.9,21.85]};
 const CH=T.CH,END=T.END;
-const KICK=["THE NEWS","WHY","THE RULE","YOUR CHECK","NEXT"];
+const KICK=["THE NEWS","THE TESTS","AMAZON","WORST PART","YOUR CHECK","NEXT"];
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
@@ -96,30 +99,31 @@ function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
 function stamp(el,t0,t,{x=540,y=1000,rot=-6,out=null}={}){
  const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;let o=t>=t0?1:0;if(out!==null)o*=1-clamp((t-out)/0.3);
  const s=t>=t0?1+1.6*(1-back((t-t0)/0.35)):1;e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+Math.sin(t*2.4)*5)+'px';e.style.transform=`scale(${s}) rotate(${rot}deg)`;}
-function lit(el,t0,t,on=1){const e=$(el);e.style.opacity=t>=t0?on:0.25;e.style.transform=`translateX(${t>=t0?0:-18}px) scale(${t>=t0?1+0.06*(1-ease((t-t0)/0.4)):1})`;}
 window.seek=function(t){
  $('grid').style.transform=`translate(${(t*8)%44}px,${(t*-5)%44}px)`;
  let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
- $('kick').textContent=String(ci+1).padStart(2,'0')+' / 05 · '+KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
- // hook clip (illustration), push-in, fades at chapter 1
+ $('kick').textContent=String(ci+1).padStart(2,'0')+' / 06 · '+KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // hook clip (illustration), push-in; afterwards the toy stays as a dimmed stage (never a bare grid)
  const cf=Math.min(150,Math.max(1,Math.floor(t*30)+1));const im=$('clip');const src='clip/f'+String(cf).padStart(3,'0')+'.jpg';
- const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('shade').style.opacity=co;$('ill').style.opacity=co;im.style.transform=`scale(${1.3+0.08*t/5})`;im.style.filter='brightness(1.45) contrast(1.05)';
+ const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('ill').style.opacity=co;im.style.transform=`scale(${1.3+0.08*t/5})`;im.style.filter='brightness(1.45) contrast(1.05)';
+ {const eb=$('endbg');eb.style.opacity=t<CH[1]-0.4?0:(t<CH[5]?0.3:0.3+0.1*clamp((t-CH[5])/0.4));eb.style.transform=`scale(${1.4+0.012*t})`;}
  show('q',-0.3,t,{y:620,rot:-2,from:1.08,dur:.3,out:CH[1]-0.35});
  stamp('st1',T.ST1,t,{y:1060,rot:-8,out:CH[1]-0.35});
- // why: chat card, each question lights on the voice, ANSWERED tag stamps
- show('chat',CH[1]+0.05,t,{y:900,rot:-1.5,from:1.2,out:CH[2]-0.3});
- lit('b1',T.B1,t);lit('c1',T.B1,t,1);lit('b2',T.B2,t);lit('c2',T.B2,t,1);
- [[ 'b1',T.A1],['b2',T.A2]].forEach(([b,a])=>{const em=$(b).querySelector('em');em.style.opacity=t>=a?1:0;em.style.transform=`translateX(-30px) rotate(-6deg) scale(${t>=a?1+1.2*(1-back((t-a)/0.35)):1})`;});
- // rule: real Quartz headline + mint rule card
- show('src',CH[2]+0.2,t,{x:560,y:700,rot:2.5,from:1.15,out:CH[3]-0.3});
- show('rule',T.RULE,t,{x:520,y:1120,rot:-2.5,from:1.3,out:CH[3]-0.3});
- // check: 3 rows tick on the voice
- show('pc',CH[3]+0.1,t,{y:900,rot:-1,from:1.2,out:CH[4]-0.3});
+ // tests: both questions answered
+ show('chat',CH[1]-0.05,t,{y:900,rot:-1.5,from:1.2,out:CH[2]-0.3});
+ const b2=$('b2'),c2=$('c2');[b2,c2].forEach(e=>{e.style.opacity=t>=T.B2?1:0.25});b2.style.transform=`translateX(${t>=T.B2?0:-18}px)`;
+ [['b1',T.A1],['b2',T.A2]].forEach(([b,a])=>{const em=$(b).querySelector('em');em.style.opacity=t>=a?1:0;em.style.transform=`rotate(-6deg) scale(${t>=a?1+1.2*(1-back((t-a)/0.35)):1})`;});
+ // amazon: real headline
+ show('src',CH[2]+0.05,t,{x:540,y:860,rot:2,from:1.15,out:CH[3]-0.3});
+ // worst part
+ show('worst',CH[3]+0.05,t,{y:960,rot:-1.5,from:1.25,out:CH[4]-0.3});
+ stamp('st2',T.ST2,t,{y:640,rot:-7,out:CH[4]-0.3});
+ // check
+ show('pc',CH[4]+0.05,t,{y:900,rot:-1,from:1.2,out:CH[5]-0.3});
  [...$('pc').querySelectorAll('.sr')].forEach((r,k)=>{const v=T.TK[k];r.style.opacity=t>=v?1:0.3;r.querySelector('i').className=t>=v?'on':'';r.style.transform=`translateX(${t>=v?0:-20}px) scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
  // next
- {const eb=$('endbg');eb.style.opacity=t<CH[4]?0.3*clamp((t-CH[3])/0.4):0.3+0.08*clamp((t-CH[4])/0.4);eb.style.transform=`scale(${1.4+0.03*(t-CH[4])})`;}
- show('nx',CH[4],t,{y:960,rot:1.2,from:1.4});
- $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=CH[4]?1.4:1})`;
+ show('nx',CH[5],t,{y:960,rot:1.2,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=CH[5]?1.4:1})`;
  const W=$('wipe');let wx=-700;[CH[2],CH[4]].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
  if(t<CH[1]+0.1&&im.getAttribute('src')!==src){im.src=src;return im.decode().catch(()=>{})}
 };
