@@ -217,7 +217,7 @@ y = 150; d.text((60, y), "Cheat sheet · screenshot this", font=B(32), fill=MINT
 hl(d, 60, y, [("6 lines to ", False), ("type tonight", True)], B(62)); y += 96
 c = panel(940, 600, (255, 255, 255, 255), 24); cd = ImageDraw.Draw(c)
 lines6 = [("Lock [name]'s phone for dinner", "Google"), ("Adjust downtime to 8 p.m.", "Google"), ("Grant 30 minutes of bonus screen time", "Google"),
-          ("What did [name] use most this week?", "try"), ("How do I set up School Time?", "try"), ("Should downtime be earlier on school nights?", "try")]
+          ("What did [name] use most this week?", "try"), ("How do I set up School Time?", "try"), ("Earlier downtime on school nights?", "try")]
 ry = 30
 for t, src in lines6:
     cd.rounded_rectangle((30, ry, 910, ry+82), 18, fill=(246, 244, 239))
