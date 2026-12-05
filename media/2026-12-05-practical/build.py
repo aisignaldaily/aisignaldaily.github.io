@@ -136,8 +136,8 @@ d.text((660, y+300), "Google says", font=B(34), fill=INK); d.text((660, y+344), 
 d.text((660, y+450), "Drawn phone,", font=M(26), fill=GREY); d.text((660, y+484), "Google's words", font=M(26), fill=GREY)
 src = Image.open(os.path.join(HERE, "c.jpg")).convert("RGBA"); ov = Image.new("RGBA", src.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
 od.rectangle((60, 178, 1080, 233), fill=MINT+(110,)); src = Image.alpha_composite(src, ov).convert("RGB").crop((0, 145, 1100, 240)); src.save(os.path.join(HERE, "c_hl.jpg"))
-card(im, os.path.join(HERE, "c_hl.jpg"), 960, 1, (540, 1090))
-d.text((60, 1158), "Google blog, Dec 1, 2026 (highlight ours)", font=M(24), fill=GREY)
+card(im, os.path.join(HERE, "c_hl.jpg"), 960, 1, (540, 1115))
+d.text((60, 1180), "Google blog, Dec 1, 2026 (highlight ours)", font=M(24), fill=GREY)
 swipe(d, "Or ask it why  →"); S.append(im)
 
 # 4 ASK IT WHY
