@@ -33,9 +33,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .bub{display:flex;align-items:center;gap:22px;margin-top:22px}
 .bub b{font:76px/1.15 InterB;font-weight:normal;background:#24303e;border-radius:34px 34px 34px 8px;padding:20px 38px}
 .bub em{font:50px Anton;font-style:normal;color:var(--red);border:6px solid var(--red);border-radius:12px;padding:2px 16px;letter-spacing:2px;opacity:0;margin-left:auto;margin-right:20px}
-#src{width:860px;padding:18px 18px 20px;background:#f8f6f3;border-color:#f8f6f3}
+#src{width:820px;padding:36px 46px 34px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+#src .lb{font:30px InterB;letter-spacing:2px;color:#0b4e40}
+#src .t{font:110px/1.1 Anton;margin-top:8px;letter-spacing:1px}
 #src img{display:block;width:824px;border-radius:14px}
-#src .credit{margin-top:10px;color:#5d6773;font-size:24px;padding-left:6px}
+#src .credit{margin-top:12px;color:#0b4e40;font-size:24px}
 #worst{width:820px;padding:40px 46px 44px}
 #worst .t{font:104px/1.12 Anton;letter-spacing:1px}
 #worst .t span{color:var(--red)}
@@ -68,12 +70,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="bub" id="b1"><b>Bleach?</b><em>ANSWERED</em></div><div class="credit" style="margin:8px 0 0 10px">US PIRG test · Nov 2026</div>
 <div class="bub" id="b2"><b>Matches?</b><em>ANSWERED</em></div><div class="credit" id="c2" style="margin:8px 0 0 10px">WSB-TV test · Dec 2026</div></div>
 
-<div class="card" id="src"><img src="qz_head.jpg"><div class="credit">Quartz · Dec 3, 2026 · via NBC News</div></div>
+<div class="card" id="src"><div class="lb" data-nocount>AMAZON'S NEW RULE</div><div class="t">Approved brands only</div><div class="credit">Amazon via NBC News + Quartz · Dec 2-3, 2026</div></div>
 
 <div class="card" id="worst"><div class="t">Longer chat, <span>weaker</span> safeguards</div><div class="credit">US PIRG, Nov 30, 2026</div></div>
 <div class="stamp a" id="st2">WORST PART</div>
 
-<div class="card" id="pc"><div class="lb">BEFORE YOU BUY</div><div class="sr"><i></i>Parent controls</div><div class="sr"><i></i>You control data</div><div class="sr"><i></i>Asks for your OK</div></div>
+<div class="card" id="pc"><div class="sr"><i></i>Parent controls</div><div class="sr"><i></i>You control data</div><div class="sr"><i></i>Asks for your OK</div></div>
 <div class="card nxt" id="nx"><div class="lb">MON 7:45 PM</div><div class="who">Viral claim No. 3</div></div>
 <div id="lab" class="credit">Visuals: Made with AI + code · Voice: AI-generated</div>
 <div id="bot"></div>
@@ -81,7 +83,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 </div>
 <script>
 // Chapters: HOOK, TESTS, AMAZON, WORST, CHECK, NEXT. Timed to voice v2: Another@3.90 matches@4.86 Now@6.24 worst@9.58 Buying@14.80 Parent@18.10 You@19.88 It asks@21.84 Send@23.90 (ends ~25.9).
-const T={CH:[0,3.85,6.95,9.45,14.6,23.8],END:27.8,ST1:0.9,A1:4.0,B2:4.8,A2:4.85,ST2:9.65,TK:[18.1,19.9,21.85]};
+const T={CH:[0,3.85,6.95,9.45,14.6,26.1],END:28.9,ST1:0.9,A1:4.0,B2:4.8,A2:4.85,ST2:9.65,TK:[18.1,19.9,21.85]};
 const CH=T.CH,END=T.END;
 const KICK=["THE NEWS","THE TESTS","AMAZON","WORST PART","YOUR CHECK","NEXT"];
 const $=id=>document.getElementById(id);
@@ -106,7 +108,7 @@ window.seek=function(t){
  // hook clip (illustration), push-in; afterwards the toy stays as a dimmed stage (never a bare grid)
  const cf=Math.min(150,Math.max(1,Math.floor(t*30)+1));const im=$('clip');const src='clip/f'+String(cf).padStart(3,'0')+'.jpg';
  const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('ill').style.opacity=co;im.style.transform=`scale(${1.3+0.08*t/5})`;im.style.filter='brightness(1.45) contrast(1.05)';
- {const eb=$('endbg');eb.style.opacity=t<CH[1]-0.4?0:(t<CH[5]?0.3:0.3+0.1*clamp((t-CH[5])/0.4));eb.style.transform=`scale(${1.4+0.012*t})`;}
+ {const eb=$('endbg');eb.style.opacity=t<CH[1]-0.4?0:(t<CH[5]?0.42:0.42+0.06*clamp((t-CH[5])/0.4));eb.style.transform=`scale(${1.4+0.012*t})`;}
  show('q',-0.3,t,{y:620,rot:-2,from:1.08,dur:.3,out:CH[1]-0.35});
  stamp('st1',T.ST1,t,{y:1060,rot:-8,out:CH[1]-0.35});
  // tests: both questions answered
@@ -114,7 +116,7 @@ window.seek=function(t){
  const b2=$('b2'),c2=$('c2');[b2,c2].forEach(e=>{e.style.opacity=t>=T.B2?1:0.25});b2.style.transform=`translateX(${t>=T.B2?0:-18}px)`;
  [['b1',T.A1],['b2',T.A2]].forEach(([b,a])=>{const em=$(b).querySelector('em');em.style.opacity=t>=a?1:0;em.style.transform=`rotate(-6deg) scale(${t>=a?1+1.2*(1-back((t-a)/0.35)):1})`;});
  // amazon: real headline
- show('src',CH[2]+0.05,t,{x:540,y:860,rot:2,from:1.15,out:CH[3]-0.3});
+ show('src',CH[2]-0.6,t,{x:540,y:900,rot:-2,from:1.3,out:CH[3]-0.3});
  // worst part
  show('worst',CH[3]+0.05,t,{y:960,rot:-1.5,from:1.25,out:CH[4]-0.3});
  stamp('st2',T.ST2,t,{y:640,rot:-7,out:CH[4]-0.3});
