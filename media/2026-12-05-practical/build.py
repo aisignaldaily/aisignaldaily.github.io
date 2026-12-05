@@ -102,7 +102,7 @@ d.text((60, y), "in the free Family Link app", font=M(32), fill=GREY)
 p = chatphone(["Lock Alex's phone for dinner"]).resize((420, 770), Image.LANCZOS).rotate(-8, expand=True, resample=Image.BICUBIC)
 drop(im, p, 610, 380, 110, 26)
 stamp(im, "NEW · DEC 1", (230, 900), -7, 54, MINTD)
-d.text((60, 1020), "Saves the 7 p.m. fight.", font=B(36), fill=INK)
+d.text((60, 1020), "Saves the dinner fight.", font=B(36), fill=INK)
 d.text((60, 1180), "Drawn phone · Google's example words", font=M(24), fill=GREY)
 swipe(d, "What else it does  →"); S.append(im)
 
@@ -131,13 +131,13 @@ y = 150; d.text((60, y), "Google's own examples, word for word", font=B(32), fil
 hl(d, 60, y, [("Type it. ", False), ("It happens.", True)], B(68)); y += 100
 p = chatphone(["Lock Alex's phone for dinner", "Adjust downtime to 8 p.m.", "Grant 30 minutes of bonus screen time"], w=540, h=730).rotate(-4, expand=True, resample=Image.BICUBIC)
 drop(im, p, 60, y, 110, 24)
-stamp(im, "APPLIES RIGHT AWAY", (830, y+200), 8, 30, MINTD)
+stamp(im, "APPLIES RIGHT AWAY", (850, y+200), 8, 30, MINTD)
 d.text((660, y+300), "Google says", font=B(34), fill=INK); d.text((660, y+344), "the change", font=B(34), fill=INK); d.text((660, y+388), "happens at once.", font=B(34), fill=INK)
 d.text((660, y+450), "Drawn phone,", font=M(26), fill=GREY); d.text((660, y+484), "Google's words", font=M(26), fill=GREY)
 src = Image.open(os.path.join(HERE, "c.jpg")).convert("RGBA"); ov = Image.new("RGBA", src.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
 od.rectangle((60, 178, 1080, 233), fill=MINT+(110,)); src = Image.alpha_composite(src, ov).convert("RGB").crop((0, 145, 1100, 240)); src.save(os.path.join(HERE, "c_hl.jpg"))
 card(im, os.path.join(HERE, "c_hl.jpg"), 960, 1, (540, 1115))
-d.text((60, 1180), "Google blog, Dec 1, 2026 (highlight ours)", font=M(24), fill=GREY)
+d.text((60, 1198), "Google blog, Dec 1, 2026 (highlight ours)", font=M(24), fill=GREY)
 swipe(d, "Or ask it why  →"); S.append(im)
 
 # 4 ASK IT WHY
