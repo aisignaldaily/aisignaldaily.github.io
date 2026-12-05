@@ -21,8 +21,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .dots i.on{background:var(--mint)}
 .card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.5);color:var(--ink);opacity:0}
 .credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
-#q{width:840px;padding:30px 44px 36px;background:#f3f5f7;color:#0c1016;border-color:#f3f5f7}
-#q .tx{font:98px/1.24 Anton;letter-spacing:1px}
+#q{width:900px;padding:30px 40px 36px;background:#f3f5f7;color:#0c1016;border-color:#f3f5f7}
+#q .tx{font:94px/1.24 Anton;letter-spacing:0;white-space:nowrap}
 .hl{background:var(--mint);padding:0 14px;border-radius:10px}
 .stamp{position:absolute;z-index:5;font:104px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.92);white-space:nowrap;line-height:1.15}
 .stamp.x{color:var(--red);border-color:var(--red)}
@@ -117,7 +117,7 @@ window.seek=function(t){
  show('pc',CH[3]+0.1,t,{y:900,rot:-1,from:1.2,out:CH[4]-0.3});
  [...$('pc').querySelectorAll('.sr')].forEach((r,k)=>{const v=T.TK[k];r.style.opacity=t>=v?1:0.3;r.querySelector('i').className=t>=v?'on':'';r.style.transform=`translateX(${t>=v?0:-20}px) scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
  // next
- {const eb=$('endbg');eb.style.opacity=Math.max(0.3*clamp((t-CH[3])/0.4)*(t<CH[4]-0.3?1:0),0.38*clamp((t-CH[4])/0.4));eb.style.transform=`scale(${1.4+0.03*(t-CH[4])})`;}
+ {const eb=$('endbg');eb.style.opacity=t<CH[4]?0.3*clamp((t-CH[3])/0.4):0.3+0.08*clamp((t-CH[4])/0.4);eb.style.transform=`scale(${1.4+0.03*(t-CH[4])})`;}
  show('nx',CH[4],t,{y:960,rot:1.2,from:1.4});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=CH[4]?1.4:1})`;
  const W=$('wipe');let wx=-700;[CH[2],CH[4]].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
