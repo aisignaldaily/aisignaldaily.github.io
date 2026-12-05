@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 5, 2026', tag:'Wild but true', title:'You can read this font. ChatGPT couldn\'t: Sans AI, the font AI scrapers get as gibberish',
+     note:"Sans AI (RMIT University with TBWA and the Australian Writers' Guild, Dec 2026) swaps each letter for a random hidden code that only your copy of the font turns back into the right shape: people read it normally, copied or scraped text comes out as nonsense. Tests: PC Gamer pasted a Sans AI PDF into ChatGPT and it couldn't read it (Dec 2); The Register turned one sentence into 32,000 characters of gibberish (Dec 4). How: add the Sans AI Chrome extension, highlight text, right-click to obscure it, publish with the Sans AI web font; runs on your own computer, no account. The catch (RMIT's own page): AI that reads screenshots can still read it, and scrambled text can break copying, search and translation, so use it for blog posts, manuscripts and scripts, not shop product pages. Next: Wild but true No. 3, the AI that caught lung X-ray spots doctors missed, Tue Dec 8, 12:30 PM CT.",
+     links:[
+       {label:'RMIT: Sans AI, the machine resistant font', sub:'rmit.edu.au · official page + Chrome extension', url:'https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai'},
+       {label:'PC Gamer: the ChatGPT test', sub:'pcgamer.com · Dec 2, 2026', url:'https://www.pcgamer.com/hardware/if-you-can-read-this-text-you-arent-an-ai/'},
+       {label:'The Register: 1 sentence, 32,000 characters', sub:'theregister.com · Dec 4, 2026', url:'https://www.theregister.com/ai-and-ml/2026/12/04/australian-university-and-ad-agency-create-a-font-ai-cant-read/5314475'}
+     ]},
     {date:'Dec 5, 2026', tag:'The List', title:'The List No. 2: 4 scribbled lines to a ready shop post, plus 9 story posts a small business can make this week with free AI',
      note:"Works in the free plans of ChatGPT, Claude or Gemini. You bring the facts, AI shapes the post. ROW 1, show the work: 01 Behind the scenes: 'Turn my notes on today\'s prep into a 5-line post.' 02 Teach one thing: 'Turn this tip into 3 easy steps for customers.' 03 One photo, one story: attach a photo + 'Write a 3-line caption about what\'s happening here.' ROW 2, let customers talk: 04 Review to post: 'Turn this real review into a thank-you post. Quote it exactly.' 05 Customer of the week (ask first): 'Write a warm post about this regular. They agreed.' 06 The question you always get: 'Answer this customer question in a short, friendly post.' ROW 3, your story: 07 Why you started: 'Turn my 3 reasons for opening into a short story post.' 08 A mistake you fixed: 'Write an honest post about this mistake and how we fixed it.' 09 What\'s coming next: 'Turn this week\'s plan into a coming-up post with one ask.' ONE PROMPT FOR ALL 9: 'I run [business] in [town]. Turn my notes into an Instagram post about [story type 01-09]. Use ONLY my facts. Under 80 words, warm, one clear ask at the end. My notes: [paste]'. Never let AI invent reviews, quotes, prices, hours or 'best in town' claims; read every post first; only feature customers who said yes. Our test (Dec 5, 2026, Claude, a sample note for a test bakery, not a real shop): 4 scribbled lines became a warm 5-line post with nothing invented. Next: The List No. 3, 10 free AI helpers for holiday orders, Sat Dec 12, 9:15 AM CT.",
      links:[
@@ -338,13 +345,8 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'FCC: authorization of 1 million data-center satellites', sub:'fcc.gov, Nov 25, 2026', url:'https://www.fcc.gov/document/fcc-authorizes-1-million-satellites-data-centers-space'},
        {label:'Gizmodo: what was approved', sub:'Gizmodo, Nov 25, 2026', url:'https://gizmodo.com/feds-approve-spacexs-ai-data-center-satellites-all-1-million-of-them-2000845526'},
        {label:'SpaceX Starmind page', sub:'spacex.com', url:'https://www.spacex.com/spacexai/starmind'}
-     ]},
-    {date:'Nov 26, 2026', tag:'AI news', title:'New York just banned AI chatbot toys for 5 years',
-     note:"Talking toys that chat with kids over the internet are paused in New York for 5 years. The law starts 90 days after Nov 24, so they can still be in stores this holiday season. Before you buy: does it have an AI companion, what does it collect, can it hold open-ended chats?",
-     links:[
-       {label:"Read the Governor's announcement", sub:'governor.ny.gov, Nov 24, 2026', url:'https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot'},
-       {label:'NBC News: what the ban covers', sub:'NBC News', url:'https://www.nbcnews.com/tech/tech-news/new-york-governor-kathy-hochul-sign-ai-toy-ban-law-rcna610962'}
-     ]},
+     ]}
+
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
