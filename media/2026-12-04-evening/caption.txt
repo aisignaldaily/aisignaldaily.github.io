@@ -5,8 +5,8 @@ What changed: Amazon now sells AI toys only from brands it pre-approves, and is 
 Why: tests found chatbot toys telling testers where the bleach is (US PIRG, Nov 30) and where matches are kept (WSB-TV, Dec 4). PIRG says the toys' safeguards got weaker in long chats.
 Based on Amazon's new rules, check 3 things on ANY AI toy, from any store:
 1. Parent controls
-2. You can see and delete what it records
-3. It asks a parent's consent
+2. You control what it records
+3. It asks for a parent's OK first
 Honest limit: a toy that passes can still say odd things. Talk to it yourself for a while before you wrap it.
 Also: New York signed a 5-year ban on AI chatbot toys on Nov 24.
 
