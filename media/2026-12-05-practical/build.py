@@ -92,7 +92,8 @@ def chatphone(msgs, w=470, h=860, title="Ask Family Link"):
 S = []
 # 1 COVER
 im, d = base(1)
-y = 150; d.text((60, y), "Lock your kid's", font=B(76), fill=INK); y += 90
+y = 150; d.text((60, y), "End the dinner phone fight:", font=B(38), fill=GREY); y += 66
+d.text((60, y), "Lock your kid's", font=B(76), fill=INK); y += 90
 d.text((60, y), "phone for dinner.", font=B(76), fill=INK); y += 112
 hl(d, 60, y, [("Just type it.", True)], B(76)); y += 130
 d.text((60, y), "New from Google (Dec 1):", font=B(34), fill=INK); y += 46
@@ -165,20 +166,26 @@ swipe(d, "Where to find it  →"); S.append(im)
 # 5 FIND IT
 im, d = base(5)
 y = 150; d.text((60, y), "Before you look for it", font=B(32), fill=MINTD); y += 52
-hl(d, 60, y, [("Who gets it ", False), ("now", True)], B(68)); y += 120
-rows = [("✓", "Parents in the U.S., in English", "Google: more countries + languages \"soon\"."),
-        ("✓", "Kids already set up in Family Link", "It works on the controls you already manage."),
-        ("✓", "Free Family Link app, updated", "It's built into the app, on the parent's phone."),
-        ("?", "Don't see it yet?", "Update the app and check back. New features roll out over time.")]
-yy = y
-for i, (ic, t, b) in enumerate(rows):
-    lines = wrap(d, b, M(31), 740); hgt = 74 + 42*len(lines) + 16
-    c = panel(950, hgt, (255, 255, 255, 255), 18); cd = ImageDraw.Draw(c)
-    cd.ellipse((26, 22, 106, 102), fill=MINT if ic == "✓" else (255, 236, 150)); cd.text((66, 62), ic, font=B(44), fill=INK, anchor="mm")
-    cd.text((132, 20), t, font=B(36), fill=INK); ly = 70
-    for l in lines: cd.text((132, ly), l, font=M(31), fill=INK); ly += 42
-    c = c.rotate([1, -1, 0.8, -0.8][i], expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 70, 16); yy += hgt + 20
-strip(d, 3)
+hl(d, 60, y, [("3 steps. ", False), ("Who gets it now.", True)], B(62)); y += 110
+# big drawn phone hero with the 3 steps
+ph = Image.new("RGBA", (500, 860), (0, 0, 0, 0)); pd = ImageDraw.Draw(ph)
+pd.rounded_rectangle((0, 0, 499, 859), 66, fill=(28, 32, 40)); pd.rounded_rectangle((20, 20, 479, 839), 50, fill="white")
+pd.rounded_rectangle((190, 34, 310, 54), 10, fill=(28, 32, 40))
+sy = 110
+for n, t1, t2 in [("01", "Update", "the Family Link app"), ("02", "Open it", "on your phone"), ("03", "Ask", "Ask Family Link")]:
+    pd.rounded_rectangle((44, sy, 456, sy+200), 30, fill=MINT if n == "03" else (246, 244, 239))
+    pd.text((74, sy+30), n, font=B(40), fill=MINTD if n != "03" else INK); pd.text((74, sy+84), t1, font=B(48), fill=INK); pd.text((74, sy+144), t2, font=M(28), fill=INK)
+    sy += 230
+ph = ph.rotate(-6, expand=True, resample=Image.BICUBIC); drop(im, ph, 520, 300, 110, 26)
+checks = [("✓", "U.S. + English", "for now (Google)"), ("✓", "Kids supervised", "with Family Link"), ("✓", "Free app,", "updated"), ("?", "Not there yet?", "update + check back")]
+yy = 330
+for ic, t, b in checks:
+    c = panel(440, 150, (255, 255, 255, 255), 18); cd = ImageDraw.Draw(c)
+    cd.ellipse((20, 36, 92, 108), fill=MINT if ic == "✓" else (255, 236, 150)); cd.text((56, 72), ic, font=B(40), fill=INK, anchor="mm")
+    cd.text((110, 34), t, font=B(34), fill=INK); cd.text((110, 82), b, font=M(28), fill=INK)
+    c = c.rotate(1, expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 60, 14); yy += 172
+d.text((60, yy+10), "Google: more markets + languages soon", font=M(26), fill=GREY)
+d.text((60, yy+48), "Drawn phone · steps, not the real screen", font=M(26), fill=GREY)
 swipe(d, "What it shouldn't decide  →"); S.append(im)
 
 # 6 WATCH OUT
