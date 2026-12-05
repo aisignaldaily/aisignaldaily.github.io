@@ -12,7 +12,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 900px at 50% 45%,#16202c 0%,var(--bg) 70%)}
 .grid{position:absolute;inset:-60px;background-image:radial-gradient(#1f2a37 2.2px,transparent 2.4px);background-size:44px 44px}
 #clip,#endbg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 40%}
-#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,16,22,.65) 0%,rgba(12,16,22,.05) 30%,rgba(12,16,22,.1) 55%,rgba(12,16,22,.85) 100%)}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,22,.97) 0%,rgba(12,16,22,.6) 22%,rgba(12,16,22,0) 34%,rgba(12,16,22,0) 66%,rgba(12,16,22,.6) 78%,rgba(12,16,22,.97) 100%),linear-gradient(180deg,rgba(12,16,22,.85) 0%,rgba(12,16,22,.05) 30%,rgba(12,16,22,.1) 55%,rgba(12,16,22,.85) 100%)}
 .hdr{position:absolute;z-index:6;left:70px;top:250px}
 .ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
 .kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
@@ -103,7 +103,7 @@ window.seek=function(t){
  $('kick').textContent=String(ci+1).padStart(2,'0')+' / 05 · '+KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
  // hook clip (illustration), push-in, fades at chapter 1
  const cf=Math.min(150,Math.max(1,Math.floor(t*30)+1));const im=$('clip');const src='clip/f'+String(cf).padStart(3,'0')+'.jpg';
- const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('shade').style.opacity=co;$('ill').style.opacity=co;im.style.transform=`scale(${1.02+0.06*t/5})`;
+ const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('shade').style.opacity=co;$('ill').style.opacity=co;im.style.transform=`scale(${1.3+0.08*t/5})`;
  show('q',-0.3,t,{y:620,rot:-2,from:1.08,dur:.3,out:CH[1]-0.35});
  stamp('st1',T.ST1,t,{y:1060,rot:-8,out:CH[1]-0.35});
  // why: chat card, each question lights on the voice, ANSWERED tag stamps
@@ -117,7 +117,7 @@ window.seek=function(t){
  show('pc',CH[3]+0.1,t,{y:900,rot:-1,from:1.2,out:CH[4]-0.3});
  [...$('pc').querySelectorAll('.sr')].forEach((r,k)=>{const v=T.TK[k];r.style.opacity=t>=v?1:0.3;r.querySelector('i').className=t>=v?'on':'';r.style.transform=`translateX(${t>=v?0:-20}px) scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
  // next
- {const eb=$('endbg');eb.style.opacity=0.38*clamp((t-CH[4])/0.4);eb.style.transform=`scale(${1.08+0.03*(t-CH[4])})`;}
+ {const eb=$('endbg');eb.style.opacity=0.38*clamp((t-CH[4])/0.4);eb.style.transform=`scale(${1.4+0.03*(t-CH[4])})`;}
  show('nx',CH[4],t,{y:960,rot:1.2,from:1.4});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=CH[4]?1.4:1})`;
  const W=$('wipe');let wx=-700;[CH[2],CH[4]].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
