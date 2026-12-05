@@ -63,7 +63,7 @@ def progress(d, n, y=H-160):
     d.text((60, y+8), f"{n} / 9 collected", font=B(28), fill=INK)
     x = 60; y2 = y+52
     for i in range(9):
-        d.rounded_rectangle((x, y2, x+30, y2+14), 7, fill=MINTD if i < n else (220, 214, 202)); x += 38
+        d.rounded_rectangle((x, y2, x+26, y2+14), 7, fill=MINTD if i < n else (220, 214, 202)); x += 33
 
 # ---------- reusable objects ----------
 NOTE_LINES = ["new sourdough sat", "took 3 tries", "starter is 4 yrs old", "8am. only 20 loaves"]
@@ -104,28 +104,27 @@ d = ImageDraw.Draw(im)
 pill = "THE LIST · No. 2"; w = d.textlength(pill, font=B(28))
 d.rounded_rectangle((60, 60, 60+w+44, 112), 26, fill=INK); d.text((82, 70), pill, font=B(28), fill=MINT)
 d.rounded_rectangle((W-60-270, 60, W-60, 112), 26, fill=(255, 255, 255)); d.text((W-60-135, 86), "1/7 · 9 POSTS", font=B(24), fill=INK, anchor="mm")
-nc = note_card(330, 300, YEL, NOTE_LINES, 27, "messy note")
+nc = note_card(330, 300, YEL, NOTE_LINES, 27, "sample note")
 place(im, nc, 6, (215, 660), 110, 20)
 d = ImageDraw.Draw(im)
 # arrow
-d.line((395, 680, 470, 680), fill=INK, width=8); d.polygon([(470, 664), (498, 680), (470, 696)], fill=INK)
-pc = post_card(430, 20, POST_LINES)
-place(im, pc, -4, (720, 640), 120, 22)
-stamp(im, "NOTHING INVENTED", (700, 905), -5, 30, MINTD)
+d.line((390, 680, 450, 680), fill=INK, width=8); d.polygon([(450, 664), (478, 680), (450, 696)], fill=INK)
+pc = post_card(500, 23, POST_LINES)
+place(im, pc, -4, (745, 600), 120, 22)
+stamp(im, "NOTHING INVENTED", (330, 880), -6, 30, MINTD)
 d = ImageDraw.Draw(im)
 d.rounded_rectangle((60, 128, 310, 168), 20, fill=(18, 22, 28)); d.text((185, 148), "Photo: Made with AI", font=B(22), fill="white", anchor="mm")
 y = 960
 d.text((60, y), "4 scribbled lines", font=B(76), fill=INK); y += 92
 hl(d, 60, y, [("→ a ready shop post.", True)], B(76)); y += 118
-d.text((60, y-6), "+ 9 story posts to make this week", font=B(42), fill=INK); y += 52
-d.text((60, y), "Free plans of ChatGPT / Claude / Gemini · sample note", font=B(26), fill=MINTD)
+d.text((60, y-6), "9 posts your shop can make this week. Free AI.", font=B(40), fill=INK)
 d.rectangle((W-200, H-100, W-40, H-55), fill=PAPER); d.text((W-60, H-92), "SWIPE →", font=B(28), fill=INK, anchor="ra")
 d.rectangle((60, H-92, 420, H-60), fill=PAPER); d.text((60, H-92), "@aisignaldaily.news", font=M(28), fill=GREY)
 S.append(im)
 
 # 3 MENU
 im, d = base(2)
-y = 150; d.text((60, y), "That note was story 09.", font=B(30), fill=MINTD); y += 50
+y = 150; d.text((60, y), "That bakery note = story 09 below.", font=B(30), fill=MINTD); y += 50
 d.text((60, y), "Your shop already has", font=B(60), fill=INK); y += 74
 hl(d, 60, y, [("9 stories", True), (" to post.", False)], B(60)); y += 96
 d.text((60, y-10), "Pick ONE row this week. Try one post.", font=M(32), fill=GREY); y += 36
@@ -160,26 +159,27 @@ im, d = base(3)
 y = 150; d.text((60, y), "ROW 1 · SHOW THE WORK", font=B(30), fill=MINTD); y += 48
 d.text((60, y), "What you do every day", font=B(58), fill=INK); y += 70
 hl(d, 60, y, [("is the story.", True)], B(58))
-items = [("01", "Behind the scenes", "Today's prep, the 6 AM start.", "Turn my notes on today's prep into a 5-line post.", YEL, -2),
+items = [("01", "Behind the scenes", "→ “6 AM, ovens on. 40 croissants by hand.”", "Turn my notes on today's prep into a 5-line post.", YEL, -2),
          ("02", "Teach one thing", "The tip customers keep asking for.", "Turn this tip into 3 easy steps for customers.", BLU, 1.5),
          ("03", "One photo, one story", "Attach a photo you took today.", "Write a 3-line caption about what's happening here.", PINK, -1.5)]
 yc = 505
 for num, name, line, prompt, col, ang in items:
     c = Image.new("RGBA", (900, 236), col+(255,)); cd = ImageDraw.Draw(c)
     cd.text((30, 24), num, font=B(56), fill=MINTD); cd.text((130, 30), name, font=B(42), fill=INK)
-    cd.text((130, 86), line, font=M(28), fill=(70, 74, 82))
+    cd.text((130, 86), line, font=B(28) if line.startswith("→") else M(28), fill=MINTD if line.startswith("→") else (70, 74, 82))
+    if line.startswith("→"): cd.text((870, 30), "SAMPLE RESULT", font=B(20), fill=GREY, anchor="ra")
     trybox(cd, 30, 134, 840, prompt, 25)
     place(im, c, ang, (540, yc), 80, 16); yc += 248
 d = ImageDraw.Draw(im)
 progress(d, 3, H-200)
-swipe(d, "Row 2: customers write it →", H-180); S.append(im)
+swipe(d, "Row 2: what customers already wrote →", H-180); S.append(im)
 
 # 5 ROW 2 — speech bubbles / review cards
 im, d = base(4)
 y = 150; d.text((60, y), "ROW 2 · LET CUSTOMERS TALK", font=B(30), fill=MINTD); y += 48
 d.text((60, y), "Your customers already", font=B(58), fill=INK); y += 70
 hl(d, 60, y, [("wrote your ", False), ("next post.", True)], B(58))
-items = [("04", "Review → post", "★★★★★  “Best croissant on our street.” (sample)", "Turn this real review into a thank-you post. Quote it exactly."),
+items = [("04", "Review → post", "→ “Best croissant on our street.” Thank you, Dana!", "Turn this real review into a thank-you post. Quote it exactly."),
          ("05", "Customer of the week", "Ask first. Only post with a yes.", "Write a warm post about this regular. They agreed."),
          ("06", "The question you always get", "“Do you have gluten-free?”", "Answer this customer question in a short, friendly post.")]
 yc = 378
@@ -190,12 +190,13 @@ for i, (num, name, line, prompt) in enumerate(items):
     cd.polygon([(tx, 222), (tx+50, 222), (tx+10 if i % 2 == 0 else tx+40, 249)], fill="white", outline=None)
     cd.line((tx, 223, tx+10 if i % 2 == 0 else tx+40, 249), fill=INK, width=3); cd.line((tx+50, 223, tx+10 if i % 2 == 0 else tx+40, 249), fill=INK, width=3)
     cd.text((30, 22), num, font=B(50), fill=MINTD); cd.text((120, 26), name, font=B(38), fill=INK)
-    cd.text((120, 78), line, font=M(27), fill=(70, 74, 82))
+    cd.text((120, 78), line, font=B(27) if line.startswith("→") else M(27), fill=MINTD if line.startswith("→") else (70, 74, 82))
+    if line.startswith("→"): cd.text((bw-30, 30), "SAMPLE RESULT", font=B(20), fill=GREY, anchor="ra")
     trybox(cd, 30, 124, bw-60, prompt, 24)
     place(im, c, 0, (540 + (-10 if i % 2 == 0 else 10), yc+125), 60, 14); yc += 256
 d = ImageDraw.Draw(im)
 progress(d, 6, H-200)
-swipe(d, "Row 3: the one only you can tell →", H-180); S.append(im)
+swipe(d, "Row 3: the one no competitor can copy →", H-180); S.append(im)
 
 # 6 ROW 3 — connected timeline past / present / future
 im, d = base(5)
@@ -213,6 +214,9 @@ for num, name, when, prompt in items:
     cd.rounded_rectangle((0, 0, 799, 235), 26, fill="white", outline=INK, width=3)
     cd.rounded_rectangle((26, 22, 26+cd.textlength(when, font=B(22))+28, 56), 16, fill=INK); cd.text((40, 26), when, font=B(22), fill=MINT)
     cd.text((26, 66), name, font=B(40), fill=INK)
+    if num == "08":
+        cd.text((150, 27), "→ “Sold out by 9. Now we bake twice.”", font=B(24), fill=MINTD)
+        cd.text((774, 30), "SAMPLE", font=B(18), fill=GREY, anchor="ra")
     trybox(cd, 26, 118, 748, prompt, 24)
     place(im, c, 0, (lx+60+400, yc+108), 70, 14); yc += 252
 d = ImageDraw.Draw(im)
