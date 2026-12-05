@@ -1,14 +1,14 @@
 4 scribbled lines → a ready shop post. Your small business already has 9 stories to post, and free AI can shape them 🍞📝
 Follow + comment "AI" and we'll DM you all 9 full prompts + our free AI toolkit.
 
-The List No. 2: 9 story posts a small business can make this week with the free plans of ChatGPT, Claude or Gemini. You bring the facts, AI shapes the post.
+The List No. 2. Free ChatGPT, Claude or Gemini works. You bring the facts, AI shapes the post.
 
-Our test (Dec 5, run in Claude, sample note for a test bakery): "new sourdough sat, took 3 tries, starter is 4 yrs old, 8am, only 20 loaves" became a warm 5-line post. Every fact came from the note. Nothing invented.
+Our test (Dec 5, Claude, sample note for a test bakery): 4 scribbled lines became a warm 5-line post. Nothing invented.
 
 Row 1, show the work:
 01 Behind the scenes: "Turn my notes on today's prep into a 5-line post."
 02 Teach one thing: "Turn this tip into 3 easy steps for customers."
-03 One photo, one story: attach a photo + "Write a 3-line caption about what's happening here."
+03 One photo: attach it + "Write a 3-line caption about what's happening here."
 
 Row 2, let customers talk:
 04 Review → post: "Turn this real review into a thank-you post. Quote it exactly."
@@ -22,9 +22,9 @@ Row 3, your story:
 
 One prompt for all 9: "I run [business] in [town]. Turn my notes into an Instagram post about [story type]. Use ONLY my facts. Under 80 words, warm, one clear ask at the end. My notes: [paste]"
 
-⚠️ Watch out: never let AI invent reviews, quotes, prices, hours or "best in town" claims. Read every post before it goes out, and only feature a customer who said yes.
+⚠️ Watch out: never let AI invent reviews, quotes, prices, hours or "best in town" claims. Read every post first, and only feature customers who said yes.
 
-Source: our own prompts, tested in Claude on Dec 5, 2026. Free plans: ChatGPT, Claude and Gemini official plan pages.
+Source: our own prompts, tested in Claude Dec 5, 2026; free plans per ChatGPT, Claude and Gemini plan pages.
 
 📌 Save this for your next "what do I post?" day
 📤 Send this to the friend whose shop hasn't posted since the summer

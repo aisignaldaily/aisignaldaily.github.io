@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 5, 2026', tag:'The List', title:'The List No. 2: 4 scribbled lines to a ready shop post, plus 9 story posts a small business can make this week with free AI',
+     note:"Works in the free plans of ChatGPT, Claude or Gemini. You bring the facts, AI shapes the post. ROW 1, show the work: 01 Behind the scenes: 'Turn my notes on today\'s prep into a 5-line post.' 02 Teach one thing: 'Turn this tip into 3 easy steps for customers.' 03 One photo, one story: attach a photo + 'Write a 3-line caption about what\'s happening here.' ROW 2, let customers talk: 04 Review to post: 'Turn this real review into a thank-you post. Quote it exactly.' 05 Customer of the week (ask first): 'Write a warm post about this regular. They agreed.' 06 The question you always get: 'Answer this customer question in a short, friendly post.' ROW 3, your story: 07 Why you started: 'Turn my 3 reasons for opening into a short story post.' 08 A mistake you fixed: 'Write an honest post about this mistake and how we fixed it.' 09 What\'s coming next: 'Turn this week\'s plan into a coming-up post with one ask.' ONE PROMPT FOR ALL 9: 'I run [business] in [town]. Turn my notes into an Instagram post about [story type 01-09]. Use ONLY my facts. Under 80 words, warm, one clear ask at the end. My notes: [paste]'. Never let AI invent reviews, quotes, prices, hours or 'best in town' claims; read every post first; only feature customers who said yes. Our test (Dec 5, 2026, Claude, a sample note for a test bakery, not a real shop): 4 scribbled lines became a warm 5-line post with nothing invented. Next: The List No. 3, 10 free AI helpers for holiday orders, Sat Dec 12, 9:15 AM CT.",
+     links:[
+       {label:'Try ChatGPT (free plan)', sub:'chatgpt.com · OpenAI', url:'https://chatgpt.com/'},
+       {label:'Try Claude (free plan)', sub:'claude.ai · Anthropic', url:'https://claude.ai/'},
+       {label:'Try Gemini (free)', sub:'gemini.google.com · Google', url:'https://gemini.google.com/'}
+     ]},
     {date:'Dec 4, 2026', tag:'How-to', title:'Talk to anyone No. 1: lay your phone flat, they read Spanish, you read English (free Google Translate live translate)',
      note:"How (Google Translate Help, read Dec 4, 2026): open the free Google Translate app and update it, tap live translate at the bottom, pick Face to face and your two languages, then lay the phone flat between you: each person reads their own language on their half of the screen. Which mode, when: dinner table = Face to face; shop counter = Conversation (plays out loud, take turns); tour or talk = Listening (headphones); quiet room = Text only. New: Google's Gemini 4 Live Translate (Dec 2, 2026) is rolling out in Google Translate and Google Meet; Google says the first translated words now arrive in under 2 seconds (was 3+), in 70+ languages. Watch out: still rolling out; offline languages only on Pixel 9, 10 and 11; for a doctor, lawyer or contract use a real interpreter (our advice). Say these first: 'Nice to meet you.' 'This is delicious.' 'Thank you for having me.' Next: Talk to anyone No. 2, the travel version (hotel desk, taxi, shop counter), Fri Dec 11, 5:45 PM CT.",
      links:[
@@ -338,13 +345,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:"Read the Governor's announcement", sub:'governor.ny.gov, Nov 24, 2026', url:'https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot'},
        {label:'NBC News: what the ban covers', sub:'NBC News', url:'https://www.nbcnews.com/tech/tech-news/new-york-governor-kathy-hochul-sign-ai-toy-ban-law-rcna610962'}
      ]},
-    {date:'Nov 26, 2026', tag:'AI you can use', title:"Black Friday tip: ask Instagram's AI for the deal",
-     note:"Meta's Muse AI is rolling out in Instagram DMs (US, Canada, Mexico, Japan, Singapore), and Walmart's Black Friday deals work in the Muse app with spending limits.",
-     links:[
-       {label:'How Muse works in Instagram DMs', sub:'TechCrunch, Nov 24, 2026', url:'https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/'},
-       {label:'Walmart Black Friday deals with Muse', sub:'Walmart newsroom', url:'https://corporate.walmart.com/news/2026/11/black-friday-deals-with-meta-muse'},
-       {label:'Walmart + Muse: how it works', sub:'TechCrunch, Nov 24, 2026', url:'https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
