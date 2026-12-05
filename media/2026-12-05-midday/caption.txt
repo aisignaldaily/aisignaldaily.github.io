@@ -1,0 +1,18 @@
+You can read this font. ChatGPT couldn't 🔤🤖
+Comment "AI" and we'll DM you the Sans AI page + both press tests + our free AI toolkit 👇
+
+New this week: RMIT University in Australia (with TBWA and the Australian Writers' Guild) just released Sans AI, a "machine resistant" font.
+How it works: each letter is secretly swapped for a random code that only your copy of the font turns back into the right shape. People read it normally. Copied or scraped, it comes out as nonsense.
+The tests: PC Gamer pasted a Sans AI PDF into ChatGPT and it couldn't read it. The Register turned one sentence into 32,000 characters of gibberish.
+How to use it: add the Sans AI Chrome extension, highlight your text, right-click to obscure it, then publish it with the Sans AI web font. It runs on your own computer, no account.
+
+The honest catch: AI that reads screenshots can still read it (it is built to stop mass scraping bots), and RMIT warns the scrambled text can break copying, search and translation. So: yes for blog posts, manuscripts and scripts. Skip it on pages people need to search, copy or translate, like your shop's product pages.
+
+Source: RMIT University, Sans AI page (Dec 2026) + PC Gamer (Dec 2, 2026) + The Register (Dec 4, 2026)
+
+📤 Send this to the friend writing a book (or a blog)
+📌 Save this for the next thing you publish
+Follow for Wild but true No. 3: Tuesday, Dec 8, 12:30 PM CT: the AI that caught lung X-ray spots doctors missed, fact-checked
+Comment "AI" for the links + our free AI toolkit 👇
+
+Would you use it on your writing? Yes or no.
