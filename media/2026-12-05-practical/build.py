@@ -184,8 +184,8 @@ for ic, t, b in checks:
     cd.ellipse((20, 36, 92, 108), fill=MINT if ic == "✓" else (255, 236, 150)); cd.text((56, 72), ic, font=B(40), fill=INK, anchor="mm")
     cd.text((110, 34), t, font=B(34), fill=INK); cd.text((110, 82), b, font=M(28), fill=INK)
     c = c.rotate(1, expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 60, 14); yy += 172
-d.text((60, yy+10), "Google: more markets + languages soon", font=M(26), fill=GREY)
-d.text((60, yy+48), "Drawn phone · steps, not the real screen", font=M(26), fill=GREY)
+d.text((60, yy+10), "Google: more languages soon", font=M(26), fill=GREY)
+d.text((60, yy+48), "Drawn phone, not the app", font=M(26), fill=GREY)
 swipe(d, "What it shouldn't decide  →"); S.append(im)
 
 # 6 WATCH OUT
