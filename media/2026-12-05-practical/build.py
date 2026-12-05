@@ -156,6 +156,10 @@ for i, (q, n) in enumerate(qs):
     cd.text((34, 30+52*len(lines)), "Try asking · " + n, font=M(28), fill=MINTD)
     c = c.rotate([1, -1, 0.8][i], expand=True, resample=Image.BICUBIC); drop(im, c, 60, yy, 70, 16); yy += hgt + 26
 d.text((60, yy+10), "Questions = our wording, not Google's.", font=M(28), fill=GREY)
+c = panel(520, 200, (255, 236, 150, 255), 6); cd = ImageDraw.Draw(c)
+cd.text((30, 28), "Our tip:", font=B(32), fill=INK); cd.text((30, 78), "ask \"why?\" before", font=M(34), fill=INK); cd.text((30, 124), "you change a rule", font=M(34), fill=INK)
+c = c.rotate(-4, expand=True, resample=Image.BICUBIC); drop(im, c, 70, yy+70, 80, 18)
+stamp(im, "YOU STAY THE BOSS", (800, yy+170), 6, 34, MINTD)
 swipe(d, "Where to find it  →"); S.append(im)
 
 # 5 FIND IT
