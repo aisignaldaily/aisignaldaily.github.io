@@ -1,0 +1,30 @@
+You ask for a plumber. It finds 3 and writes the text. That's an AI agent 🔑🤖
+Follow + comment "AI" and we'll DM you today's tools + our free AI toolkit.
+
+What is X No. 1: what is an AI agent? Google Cloud's definition: "AI agents are software systems that use AI to pursue goals and complete tasks on behalf of users."
+
+Think of a house-sitter:
+🧠 Brain = the AI model (thinks, plans)
+🔑 Keys = access to your apps (browser, email, calendar)
+📝 To-do list = your goal, split into steps
+🙋 Check-in = it stops and asks you before big moves
+
+You may already have one: ChatGPT Work, OpenAI's agent (Jul 9, 2026). OpenAI says it's on every plan, including Free, in the ChatGPT desktop app; on web and phone, paid plans get it first. You decide what it can access, when it checks in and when it needs your OK.
+
+⚠️ Watch out: a web page can hide instructions meant for your agent. OpenAI calls this "prompt injection" and warns about it in its help pages. So: give it only the keys it needs, keep "ask me first" on, never give it your card. Agents also make mistakes: check what it found.
+
+Try this first (slide 6): "Find 3 [plumbers] near [your zip] that list [Saturday] hours. Compare the ratings you can see. Put name, phone, rating and hours in a table. Draft a short text I could send. Don't contact anyone or buy anything."
+Read from official docs, not tested by us yet. Slides are drawn illustrations, not screenshots.
+
+Sources: Google Cloud "What is an AI agent?"; OpenAI "ChatGPT for your most ambitious work" (Jul 9, 2026); OpenAI Help "ChatGPT agent"
+
+📌 Save the prompt (slide 6) for your first errand
+📤 Send this to the friend who still spends Saturday calling 5 plumbers
+
+Next Sunday, Dec 13, 5:45 PM CT: What is X No. 2, the secret code you should never paste in public (it's called an API key).
+
+Comment "AI" for today's tools + our free AI toolkit 👇
+
+What errand would you hand an AI agent first?
+
+#aiagents #chatgpt #aitips
