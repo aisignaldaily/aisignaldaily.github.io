@@ -61,7 +61,7 @@ WAV=(IMG+"wave_c.png",None); ZOH=(IMG+"zoho_c.png",None); SQR=(IMG+"square_c.png
 
 def invoice_card(w,h):
     c=shadow_card(w,h,r=20,fill=CARD); cd=ImageDraw.Draw(c); X=40+50; Y=40+50
-    cd.text((X,Y),"INVOICE",font=f(AN,64),fill=INK); cd.text((X+w-330,Y+14),"No. 0042",font=f(IB,30),fill=MUTED)
+    cd.text((X,Y),"INVOICE",font=f(AN,64),fill=INK)
     cd.text((X,Y+100),"Bill to: Your client",font=f(IM,28),fill=MUTED)
     for j,(a,b) in enumerate([("Kitchen repair","$420"),("Parts","$85"),("Call-out","$60")]):
         yy=Y+170+j*62; cd.line((X,yy-12,X+w-100,yy-12),fill=(232,230,224),width=2)
