@@ -28,7 +28,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .pill{position:absolute;z-index:5;left:70px;background:#fff;border:3px solid var(--acc);color:var(--acc);border-radius:44px;padding:14px 30px;font:42px InterB;opacity:0;white-space:nowrap}
 #kw{border-color:var(--ink);color:var(--ink)}
 #kw b{background:var(--ink);color:#fff;padding:0 12px;border-radius:8px;font-weight:normal}
-#lab{position:absolute;z-index:6;left:70px;top:1452px;font:24px InterM;color:var(--mut);letter-spacing:.3px}
+#lab{position:absolute;z-index:6;left:70px;top:1468px;font:24px InterM;color:var(--mut);letter-spacing:.3px}
 #bot{position:absolute;z-index:6;left:960px;top:266px;width:8px;height:8px}
 .flash{position:absolute;inset:0;z-index:3;background:var(--mint);opacity:0;pointer-events:none}
 </style></head><body><div id="st">
@@ -99,8 +99,8 @@ window.seek=function(t){
   const qe=$('q'+i);const qa=0.9+i*.25;let qo=t<qa?0:clamp((t-qa)/.12);qo*=1-clamp((t-T.rev)/.2);const qs=back((t-qa)/.4);
   qe.style.opacity=qo;qe.style.left=(BX[i]-43)+'px';qe.style.top=(1290-43+Math.sin(t*3+i)*6)+'px';qe.style.transform=`scale(${qs*(1+.08*Math.sin(t*6+i))}) rotate(${Math.sin(t*2+i)*8}deg)`;
   // chips: under each card, ride with focus
-  const ke=$('k'+i);const ka=T.rev+i*.18;let ko=t<ka?0:clamp((t-ka)/.15);ko*=1-0.6*shr;
-  const kw=ke.offsetWidth,kh=ke.offsetHeight;const ky=(1290+(1400-1290)*f-150*endK*0)+(-200*endK);
+  const ke=$('k'+i);const ka=T.rev+i*.18;let ko=t<ka?0:clamp((t-ka)/.15);ko*=1-0.92*shr;
+  const kw=ke.offsetWidth,kh=ke.offsetHeight;const ky=(1290+(1385-1290)*f-150*endK*0)+(-200*endK);
   const kx=BX[i]+(540-BX[i])*f;
   ke.style.opacity=ko;ke.style.left=(kx-kw/2)+'px';ke.style.top=(ky-kh/2+Math.sin(t*2.3+i)*4)+'px';ke.style.transform=`scale(${back((t-ka)/.4)*(1+.18*f)*(1-.15*endK)}) rotate(${(i-1)*2*(1-f)}deg)`;
  }
