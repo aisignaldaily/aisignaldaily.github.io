@@ -75,8 +75,8 @@ F1=f(IB,92)
 d.text((70,250),"Sending invoices",font=F1,fill=INK)
 xx=70; d.text((xx,350),"costs",font=F1,fill=INK); xx+=d.textlength("costs ",font=F1); w=hl(xx,350,"$0",F1); d.text((xx+w+26,350),"with",font=F1,fill=INK)
 d.text((70,450),"these 4 apps.",font=F1,fill=INK)
-paste_rot(invoice_card(600,520),-5,380,880)
-paste_rot(stamp("PAID","$0 APP",270,INK,MINT,MINT,96,28,52,178),-14,640,1010)
+paste_rot(invoice_card(600,520),-5,380,860)
+paste_rot(stamp("PAID","$0 APP",230,INK,MINT,MINT,84,24,42,150),-14,250,1110)
 for k,(a,p_,yy,ang) in enumerate([("FRESHBOOKS LITE","$23/mo",640,6),("QUICKBOOKS START","$38/mo",800,-5),("HONEYBOOK STARTER","$36/mo",960,5)]):
     tag=shadow_card(330,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),a,font=f(IB,22),fill=(255,230,230)); td.text((66,80),p_,font=f(IB,40),fill=CARD); paste_rot(tag,ang,880,yy)
 d.text((70,1265),"Lowest plans, billed monthly, regular price, official pricing pages,",font=f(IM,24),fill=MUTED)
@@ -184,7 +184,7 @@ for k,cname in enumerate(chips):
 d.text((x0+70,1268),"Save it for your next invoice-app renewal email.",font=f(IB,28),fill=INK)
 d.text((x0+70,1306),"Sources: FreshBooks, QuickBooks, HoneyBook, Wave, Zoho, Square, Invoice Ninja, Dec 6, 2026.",font=f(IM,20),fill=MUTED)
 
-labs={1:"4 swaps next →",2:"auto reminders next →",3:"card readers next →",4:"tiny client list next →",5:"pick yours next →",6:"links + what's next →"}
+labs={1:"4 swaps next →",2:"the unlimited one next →",3:"auto reminders next →",4:"card readers next →",5:"tiny client list next →",6:"pick yours next →",7:"links + what's next →"}
 for i in range(1,N-1+1):
     if i not in labs: continue
     sx=i*W; lab=labs[i]; fz=f(IB,26)
