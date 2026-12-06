@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 6, 2026', tag:'How-to', title:'What is X No. 1: what is an AI agent? (a chatbot tells you how, an agent does it)',
+     note:"Google Cloud's definition: 'AI agents are software systems that use AI to pursue goals and complete tasks on behalf of users.' Think of a house-sitter: Brain = the AI model, Keys = access to your apps (browser, email, calendar), To-do list = your goal split into steps, Check-in = it asks you before big moves. Where to get one: ChatGPT Work, OpenAI's agent (Jul 9, 2026), on every plan including Free in the ChatGPT desktop app; web and phone go to paid plans first (OpenAI). Risk to know: a web page can hide instructions for your agent ('prompt injection', OpenAI help). Give it only the keys it needs, keep 'ask me first' on, never give it your card. Safe first errand to copy: 'Find 3 [plumbers] near [your zip] that list [Saturday] hours. Compare the ratings you can see. Put name, phone, rating and hours in a table. Draft a short text I could send. Don't contact anyone or buy anything.' Read from official docs, not tested by us yet. Next: Sun Dec 13, What is X No. 2 (API keys).",
+     links:[
+       {label:'Google Cloud: What is an AI agent?', sub:'cloud.google.com/discover/what-are-ai-agents', url:'https://cloud.google.com/discover/what-are-ai-agents'},
+       {label:'OpenAI: ChatGPT Work (Jul 9, 2026)', sub:'openai.com', url:'https://openai.com/index/chatgpt-for-your-most-ambitious-work/'},
+       {label:'OpenAI Help: ChatGPT agent (prompt injection)', sub:'help.openai.com', url:'https://help.openai.com/en/articles/11752874'}
+     ]},
     {date:'Dec 6, 2026', tag:'Free swaps', title:'Free swaps No. 6: sending invoices costs $0 with these 4 apps (FreshBooks / QuickBooks / HoneyBook swaps)',
      note:"Paid (US, lowest plans, billed monthly, regular price, checked Dec 6, 2026): FreshBooks Lite $23/mo (shows 80% off for 3 months right now), QuickBooks Simple Start $38/mo, HoneyBook Starter $36/mo. Free swaps: lots of invoices -> Wave Starter ($0, unlimited invoices, estimates, bookkeeping; cards 2.9% + $0.60; auto reminders need Pro, $190/yr). Want automatic payment reminders -> Zoho Invoice (forever-free, recurring invoices + automatic reminders; yearly invoice cap, data deleted after 180 days inactive). Take cards at a counter -> Square Free plan ($0/mo invoices, recurring invoices, estimates, contracts; 3.3% + 30c when a client pays online). 5 clients or fewer -> Invoice Ninja Free (unlimited invoicing for 5 clients; reminders are Pro, $14/mo). Switch safely: export clients + unpaid invoices, import clients, send yourself one test invoice, keep old PDFs for taxes, then cancel. Fair note: the paid apps do much more (books, proposals, payroll); this is for people who mainly send invoices. Not sponsored. Next: Free swaps No. 7, PDF apps, Wed Dec 9, 9:15 AM CT.",
      links:[
@@ -343,11 +350,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Cal.com Free: booking links', sub:'replaces Calendly', url:'https://cal.com/'},
        {label:'Buzz: offline transcription (free download)', sub:'replaces Otter Pro', url:'https://github.com/chidiwilliams/buzz'},
        {label:'Bitwarden Free: password manager', sub:'replaces 1Password', url:'https://bitwarden.com/'}
-     ]},
-    {date:'Nov 26, 2026', tag:'AI news', title:'An AI ad sold a Christmas market. Visitors found 5 stalls and buckets',
-     note:"A festive market in Pool, Cornwall (UK) was promoted with AI-made images of rows of stalls and fairy lights. Visitors found a mostly empty hall with about 5 stalls and buckets under a leaking roof. All bookings are now cancelled and refunded. Before you pay for an event, a rental or a stall: ask for real photos and read recent reviews.",
-     links:[
-       {label:'Read the BBC report', sub:'BBC News, Nov 25, 2026', url:'https://www.bbc.co.uk/news/articles/cm0qjglj3ejlo'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
