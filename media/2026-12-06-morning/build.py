@@ -56,7 +56,7 @@ def prep(name,box,blurs,out):
 prep("wave_p.png",(1175,196,2039,1053),[(209,496,600,640)],"wave_c.png")
 prep("zoho_p.png",(905,1613,1276,2329),[(20,115,300,180)],"zoho_c.png")
 prep("square_p.png",(506,918,1647,1782),[(330,390,640,800)],"square_c.png")
-prep("ninja_p.png",(186,884,614,1991),[],"ninja_c.png")
+prep("ninja_p.png",(186,884,614,1430),[],"ninja_c.png")
 WAV=(IMG+"wave_c.png",None); ZOH=(IMG+"zoho_c.png",None); SQR=(IMG+"square_c.png",None); NIN=(IMG+"ninja_c.png",None)
 
 def invoice_card(w,h):
@@ -112,7 +112,7 @@ swaps=[
  dict(free="Square Invoices",l1="Take cards already?",l2=("Square","is $0/mo."),img=SQR,ft="SQUARE FREE",pill="SWAP 03",mw=880,mh=430,vs=("HONEYBOOK","$36/mo"),
       body="Square Free plan: invoices, recurring invoices, estimates, contracts.",
       catch="Catch: paying online costs you 3.3% + 30¢ per invoice paid by card.",src="Image: Square Invoices list, squareup.com (names blurred)"),
- dict(free="Invoice Ninja Free",l1="Just a few clients?",l2=("Invoice Ninja","is $0."),img=NIN,ft="INVOICE NINJA",pill="SWAP 04",mw=330,mh=560,vs=("FRESHBOOKS","$23/mo"),
+ dict(free="Invoice Ninja Free",l1="Just a few clients?",l2=("Invoice Ninja","is $0."),img=NIN,ft="INVOICE NINJA",pill="SWAP 04",mw=420,mh=560,vs=("FRESHBOOKS","$23/mo"),
       body="Free plan: 5 clients, unlimited invoicing, your logo, recurring invoices.",
       catch="Catch: max 5 clients; auto reminders need Pro ($14/mo).",src="Image: Invoice Ninja Free plan card, invoiceninja.com"),
 ]
@@ -159,7 +159,7 @@ for k,(a,b,col) in enumerate(notes):
     paste_rot(c,[-2.5,2,1.5,-2][k],x0+290+(k%2)*500,520+(k//2)*165)
 ck=shadow_card(940,330,r=26,fill=CARD); cd=ImageDraw.Draw(ck)
 cd.text((70,58),"SWITCH SAFELY IN 4 STEPS",font=f(IB,24),fill=DMINT)
-for j,tx in enumerate(["1. Export clients + unpaid invoices","2. Import clients into the free app","3. Send yourself a $1 test invoice"]):
+for j,tx in enumerate(["1. Export clients + unpaid invoices","2. Import clients into the free app","3. Send yourself one test invoice"]):
     cd.text((70,100+j*56),tx,font=f(IB,32),fill=INK)
 cd.text((70,268),"4. Keep old PDFs for taxes, then cancel",font=f(IB,32),fill=RED)
 paste_rot(ck,1,x0+540,1000)
