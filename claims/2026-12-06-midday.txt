@@ -1,1 +1,1 @@
-cloud Midday 2026-12-06 11:03 CT
+cloud Midday 2026-12-06 11:04 CT | SKIPPED 11:30 CT: draft failed full review (R1 medium, R2 medium-low) + look check; fallback sources not readable this run; Raheel emailed. No rescue.
