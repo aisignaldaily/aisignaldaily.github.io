@@ -53,7 +53,7 @@ def prep(name,box,blurs,out):
     im=Image.open(IMG+name).convert("RGB").crop(box)
     for b in blurs: im.paste(im.crop(b).filter(ImageFilter.GaussianBlur(12)),b[:2])
     im.save(IMG+out)
-prep("wave_p.png",(1175,196,2039,1053),[(209,496,600,640)],"wave_c.png")
+prep("wave_p.png",(1175,196,2039,1053),[(209,496,600,640),(125,110,280,190)],"wave_c.png")
 prep("zoho_p.png",(905,1613,1276,2329),[(20,115,300,180)],"zoho_c.png")
 prep("square_p.png",(506,918,1647,1782),[(330,390,640,800)],"square_c.png")
 prep("ninja_p.png",(186,884,614,1430),[],"ninja_c.png")
@@ -76,11 +76,11 @@ d.text((70,250),"Sending invoices",font=F1,fill=INK)
 xx=70; d.text((xx,350),"costs",font=F1,fill=INK); xx+=d.textlength("costs ",font=F1); w=hl(xx,350,"$0",F1); d.text((xx+w+26,350),"with",font=F1,fill=INK)
 d.text((70,450),"these 4 apps.",font=F1,fill=INK)
 paste_rot(invoice_card(600,520),-5,380,860)
-paste_rot(stamp("PAID","$0 APP",230,INK,MINT,MINT,84,24,42,150),-14,250,1110)
-for k,(a,p_,yy,ang) in enumerate([("FRESHBOOKS LITE","$23/mo",640,6),("QUICKBOOKS START","$38/mo",800,-5),("HONEYBOOK STARTER","$36/mo",960,5)]):
-    tag=shadow_card(330,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((66,52),a,font=f(IB,22),fill=(255,230,230)); td.text((66,80),p_,font=f(IB,40),fill=CARD); paste_rot(tag,ang,880,yy)
-d.text((70,1265),"Lowest plans, billed monthly, regular price, official pricing pages,",font=f(IM,24),fill=MUTED)
-d.text((70,1299),"checked Dec 6, 2026. Not sponsored.",font=f(IM,24),fill=MUTED)
+paste_rot(stamp("PAID","$0 APP",210,INK,MINT,MINT,76,22,40,138),-14,150,1190)
+for k,(a,p_,yy,ang) in enumerate([("FRESHBOOKS LITE","$23/mo",640,6),("QUICKBOOKS SIMPLE START","$38/mo",800,-5),("HONEYBOOK STARTER","$36/mo",960,5)]):
+    tag=shadow_card(340,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((60,52),a,font=f(IB,22 if len(a)<20 else 18),fill=(255,230,230)); td.text((66,80),p_,font=f(IB,40),fill=CARD); paste_rot(tag,ang,880,yy)
+d.text((70,1265),"Lowest plans, billed monthly, regular price (FreshBooks shows 80% off for 3 months",font=f(IM,22),fill=MUTED)
+d.text((70,1297),"right now). Official pricing pages, checked Dec 6, 2026. Not sponsored.",font=f(IM,22),fill=MUTED)
 
 # ---------- slide 2 menu
 x0=W
@@ -109,7 +109,7 @@ swaps=[
  dict(free="Zoho Invoice",l1="Auto reminders?",l2=("Zoho Invoice","is $0."),img=ZOH,ft="ZOHO INVOICE",pill="SWAP 02",mw=330,mh=560,vs=("QUICKBOOKS","$38/mo"),
       body="Forever-free: recurring invoices, automatic payment reminders, quotes.",
       catch="Catch: yearly invoice cap; data deleted after 180 days inactive.",src="Image: Zoho Invoice phone app, zoho.com/us/invoice (name blurred)"),
- dict(free="Square Invoices",l1="Take cards already?",l2=("Square","is $0/mo."),img=SQR,ft="SQUARE FREE",pill="SWAP 03",mw=880,mh=430,vs=("HONEYBOOK","$36/mo"),
+ dict(free="Square Invoices",l1="Take cards already?",l2=("Square","is $0/mo."),img=SQR,ft="SQUARE",pill="SWAP 03",mw=880,mh=430,vs=("HONEYBOOK","$36/mo"),
       body="Square Free plan: invoices, recurring invoices, estimates, contracts.",
       catch="Catch: paying online costs you 3.3% + 30¢ per invoice paid by card.",src="Image: Square Invoices list, squareup.com (names blurred)"),
  dict(free="Invoice Ninja Free",l1="Just a few clients?",l2=("Invoice Ninja","is $0."),img=NIN,ft="INVOICE NINJA",pill="SWAP 04",mw=420,mh=560,vs=("FRESHBOOKS","$23/mo"),
