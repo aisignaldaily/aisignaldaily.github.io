@@ -76,7 +76,7 @@ d.text((70,250),"Sending invoices",font=F1,fill=INK)
 xx=70; d.text((xx,350),"costs",font=F1,fill=INK); xx+=d.textlength("costs ",font=F1); w=hl(xx,350,"$0",F1); d.text((xx+w+26,350),"with",font=F1,fill=INK)
 d.text((70,450),"these 4 apps.",font=F1,fill=INK)
 paste_rot(invoice_card(600,520),-5,380,860)
-paste_rot(stamp("PAID","$0 APP",210,INK,MINT,MINT,76,22,40,138),-14,150,1190)
+paste_rot(stamp("PAID","$0 APP",200,INK,MINT,MINT,72,22,38,132),-14,600,660)
 for k,(a,p_,yy,ang) in enumerate([("FRESHBOOKS LITE","$23/mo",640,6),("QUICKBOOKS SIMPLE START","$38/mo",800,-5),("HONEYBOOK STARTER","$36/mo",960,5)]):
     tag=shadow_card(340,112,r=24,fill=RED); td=ImageDraw.Draw(tag); td.text((60,52),a,font=f(IB,22 if len(a)<20 else 18),fill=(255,230,230)); td.text((66,80),p_,font=f(IB,40),fill=CARD); paste_rot(tag,ang,880,yy)
 d.text((70,1265),"Lowest plans, billed monthly, regular price (FreshBooks shows 80% off for 3 months",font=f(IM,22),fill=MUTED)
