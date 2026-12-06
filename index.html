@@ -111,6 +111,17 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 6, 2026', tag:'Free swaps', title:'Free swaps No. 6: sending invoices costs $0 with these 4 apps (FreshBooks / QuickBooks / HoneyBook swaps)',
+     note:"Paid (US, lowest plans, billed monthly, regular price, checked Dec 6, 2026): FreshBooks Lite $23/mo (shows 80% off for 3 months right now), QuickBooks Simple Start $38/mo, HoneyBook Starter $36/mo. Free swaps: lots of invoices -> Wave Starter ($0, unlimited invoices, estimates, bookkeeping; cards 2.9% + $0.60; auto reminders need Pro, $190/yr). Want automatic payment reminders -> Zoho Invoice (forever-free, recurring invoices + automatic reminders; yearly invoice cap, data deleted after 180 days inactive). Take cards at a counter -> Square Free plan ($0/mo invoices, recurring invoices, estimates, contracts; 3.3% + 30c when a client pays online). 5 clients or fewer -> Invoice Ninja Free (unlimited invoicing for 5 clients; reminders are Pro, $14/mo). Switch safely: export clients + unpaid invoices, import clients, send yourself one test invoice, keep old PDFs for taxes, then cancel. Fair note: the paid apps do much more (books, proposals, payroll); this is for people who mainly send invoices. Not sponsored. Next: Free swaps No. 7, PDF apps, Wed Dec 9, 9:15 AM CT.",
+     links:[
+       {label:'Wave (free Starter plan)', sub:'waveapps.com/pricing', url:'https://www.waveapps.com/pricing'},
+       {label:'Zoho Invoice (free)', sub:'zoho.com/us/invoice', url:'https://www.zoho.com/us/invoice/'},
+       {label:'Square Invoices (Free plan)', sub:'squareup.com/us/en/invoices/pricing', url:'https://squareup.com/us/en/invoices/pricing'},
+       {label:'Invoice Ninja (Free plan)', sub:'invoiceninja.com/pricing-plans', url:'https://invoiceninja.com/pricing-plans/'},
+       {label:'FreshBooks pricing (paid)', sub:'freshbooks.com/pricing', url:'https://www.freshbooks.com/pricing'},
+       {label:'QuickBooks Online pricing (paid)', sub:'quickbooks.intuit.com/pricing', url:'https://quickbooks.intuit.com/pricing/'},
+       {label:'HoneyBook pricing (paid)', sub:'honeybook.com/pricing', url:'https://www.honeybook.com/pricing'}
+     ]},
     {date:'Dec 5, 2026', tag:'How-to', title:'AI for parents No. 1: lock your kid\'s phone for dinner by typing one sentence (Ask Family Link)',
      note:"New from Google (Dec 1, 2026): Ask Family Link, a Gemini-powered chat assistant inside the free Family Link parental-controls app. Type what you want and it changes the setting. Google's own examples: 'Lock Alex\'s phone for dinner', 'Adjust downtime to 8 p.m.', 'Grant 30 minutes of bonus screen time' (Google says changes apply right away). Or ask it why: it uses your kid's screen-time data plus the web to explain, e.g. how to set up School Time or Parent-Managed Contacts. Who gets it now: parents in the U.S., in English, with kids supervised in Family Link (controls depend on your kid's device); Google plans more markets and languages soon. Don't see it yet? Update the app and check back. Watch out: check the setting after a change; Google says kids' screen-time data isn't used to train AI and you can see and delete your chats; tell your kid before you lock the phone (our advice). Next: AI for parents No. 2, 5 checks before your kid chats with an AI app, Sat Dec 12, 5:45 PM CT.",
      links:[
@@ -337,13 +348,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      note:"A festive market in Pool, Cornwall (UK) was promoted with AI-made images of rows of stalls and fairy lights. Visitors found a mostly empty hall with about 5 stalls and buckets under a leaking roof. All bookings are now cancelled and refunded. Before you pay for an event, a rental or a stall: ask for real photos and read recent reviews.",
      links:[
        {label:'Read the BBC report', sub:'BBC News, Nov 25, 2026', url:'https://www.bbc.co.uk/news/articles/cm0qjglj3ejlo'}
-     ]},
-    {date:'Nov 26, 2026', tag:'AI you can use', title:'Snap your fridge, and AI plans 3 leftover meals',
-     note:"Take one photo of your Thanksgiving leftovers, upload it to ChatGPT (+ then Add photos & files; works on the Free plan with limits) and ask for 3 easy dinners. Works in Gemini or Claude too. Food safety: refrigerate within 2 hours, eat within 3 to 4 days, reheat to 165°F (USDA).",
-     links:[
-       {label:'Open ChatGPT', sub:'chatgpt.com', url:'https://chatgpt.com/'},
-       {label:'How image uploads work in ChatGPT', sub:'OpenAI Help Center', url:'https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq'},
-       {label:'USDA: Leftovers and food safety', sub:'fsis.usda.gov', url:'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
