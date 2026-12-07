@@ -1,0 +1,23 @@
+7 AI posts for a shop: 0 fake prices, 4 fake facts 🥐🤖
+
+Builder lessons No. 3: we asked Claude for a week of Google Business Profile posts for a test bakery (1 prompt, Dec 6), then checked every post.
+✅ 0 invented prices or hours. It left 9 blanks for the owner to fill.
+❌ 4 of 7 said things the owner never told it: "we sell out most days", "every one is shaped by hand right here", "our holiday slots fill up fast", "cinnamon rolls and croissants usually go first".
+✅ 3 of 7 were fine as-is.
+Same risk for any café, salon, gym or plumber that posts with AI.
+
+The fix, one line in your prompt: "Only use facts I give you. Mark anything else [CHECK]."
+Our 4-question check before you post: 1) Did I tell it this? 2) Any price, hour or offer I never gave? 3) One clear ask? 4) Does it name my street or town?
+
+Even OpenAI's CEO, Sam Altman, said it (The OpenAI Podcast, Ep. 1, June 2025): "...because AI hallucinates. It should be the tech that you don't trust that much."
+
+Follow for Builder lessons No. 4, Sun Dec 13, 7:45 PM CT: we give AI the real facts first. Does it still make stuff up?
+
+Source: our own test in Claude, Dec 6, 2026 (test bakery, not a real client). Quote: Sam Altman, The OpenAI Podcast Ep. 1 (June 2025), reported by Windows Central / Business Insider.
+🔗 Direct link to the podcast in our story tonight.
+📤 Send this to anyone who posts for a small business.
+Comment "AI" and we'll DM you today's tools + our free AI toolkit 👇
+Would you have caught all 4? Yes or no.
+
+Visuals: made with code. Voice: AI-generated.
+#smallbusinesstips #aitools
