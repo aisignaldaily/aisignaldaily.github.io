@@ -164,7 +164,7 @@ function seek(t){
  $('mb').style.width=(100-88*ease((t-15.9)/1.1))+'%';$('mb').style.background=t>16.4?'#e0493d':'#3DF5C8';
  $('quote').querySelector('.qm').style.transform=`scale(${1+0.08*Math.sin(t*3)})`;
  // try card
- const ta=back((t-12.35)/0.5),to=ease((t-19.6)/0.3);$('try').style.opacity=t>12.35&&t<20.0?Math.min(1,ease((t-12.35)/0.3))*(1-to):0;[['y1',14.75],['y2',15.85],['y3',17.2]].forEach(([id,t0])=>{const a=ease((t-t0)/0.3);$(id).style.opacity=a;$(id).style.transform=`translateX(${(1-a)*50}px)`});
+ const ta=back((t-12.35)/0.5),to=ease((t-19.6)/0.3);$('try').style.opacity=t>12.35&&t<20.0?Math.min(1,ease((t-12.35)/0.3))*(1-to):0;[['y1',13.55],['y2',15.85],['y3',17.2]].forEach(([id,t0])=>{const a=ease((t-t0)/0.3);$(id).style.opacity=a;$(id).style.transform=`translateX(${(1-a)*50}px)`});
  $('try').style.transform=`translateY(${(1-ta)*240-50*to+Math.sin(t*1.7)*5}px) rotate(${1.5+Math.sin(t*1.1)*.5}deg)`;
  const ck=$('try').querySelector('.ck');ck.style.boxShadow=`0 0 0 ${6*Math.max(0,Math.sin((t-18.95)*5))*(t>18.95&&t<20.0?1:0)}px rgba(61,245,200,.45)`;
  const po=1;[['pa',99],['arr',99],['pb',99]].forEach(([id,t0])=>{const e=$(id);const a=ease((t-t0)/0.35);e.style.opacity=a*(1-po);e.style.transform=`translateY(${(1-a)*120+Math.sin(t*2+t0)*4}px) rotate(${id=='pb'?-2:id=='pa'?2:0}deg)`});
@@ -177,7 +177,7 @@ function seek(t){
  [...$('sheet').querySelectorAll('.r')].forEach((r,k)=>{const p=ease((t-25.7-k*0.35)/0.3);r.style.opacity=p;r.style.transform=`translateX(${(1-p)*40}px)`});
  // robot: corner, hops on beats
  let bx=880,by=1210;if(t>12.35&&t<19.8){bx=870;by=1050}if(t>19.8&&t<24.2){bx=880;by=1180}if(t>24.2){bx=820;by=1120}
- const hop=Math.abs(Math.sin(t*3.1))*(t>5&&t<6.3||t>11&&t<11.9||t>18.9&&t<19.6||t>21.2&&t<22||t>27&&t<28?26:6);
+ const hop=Math.abs(Math.sin(t*3.1))*(t>5&&t<6.3||t>11&&t<11.9||t>14.2&&t<15.0||t>18.9&&t<19.6||t>21.2&&t<22||t>27&&t<28?26:6);
  $('bot').style.left=bx+'px';$('bot').style.top=(by-hop)+'px';$('bot').style.opacity=t<0.4?ease(t/0.4):1;
  // captions
  const g=G.find(g=>t>=g.s-0.02&&t<g.e);const c=$('cap');const cb=$('capbg');
