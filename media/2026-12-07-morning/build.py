@@ -1,7 +1,7 @@
 # Free swaps No. 7 (Microsoft 365 -> free Word/Excel/PowerPoint), Mon Dec 7 2026 morning. Based on media/2026-12-06-morning/build.py, 8 slides, paper theme, connected line.
 # Images: official pages fetched with Playwright in the Higgsfield sandbox Dec 7 (scale 1.5 at 1440 wide), cropped (no logos/people):
 #  c_msweb = microsoft.com free-office-online-for-the-web hero text; c_gdocs = workspace.google.com/products/docs hero headline (cropped below the product name/icon);
-#  c_lo = libreoffice.org/discover/libreoffice Writer window; c_mscmp = microsoft.com compare page, Personal price block.
+#  c_lo = libreoffice.org/discover/libreoffice Writer window; c_mscmp = microsoft.com compare page, Personal price block (crop 90,1060,690,1270).
 # Run in the Higgsfield sandbox: fonts /home/user/cmp7/tools/fonts, images /home/user/fs7, output /home/user/fs7p/s1..s8.jpg
 import math, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -131,10 +131,10 @@ for k,s in enumerate(swaps):
     d.text((x0+70,250),s['l1'],font=FH,fill=INK)
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
     c=img_card(IMG+s['img'],s['mw'],s['mh'],minpad=24)
-    paste_rot(c,angles[k],x0+540,(745 if k!=1 else 700))
-    vx,vy=[(x0+860,470),(x0+860,915),(x0+205,545)][k]
+    paste_rot(c,angles[k],x0+540,[745,700,770][k])
+    vx,vy=[(x0+860,470),(x0+860,915),(x0+870,440)][k]
     paste_rot(price_tag(s["vs"][0],s["vs"][1]),[-6,-7,7][k],vx,vy)
-    paste_rot(price_tag(s['ft'],"FREE $0",fill=MINT,namecol=INK,pcol=INK),-6 if k%2==0 else 6,x0+870 if k%2==0 else x0+215,(985 if k!=1 else 945))
+    paste_rot(price_tag(s['ft'],"FREE $0",fill=MINT,namecol=INK,pcol=INK),-6 if k%2==0 else 6,x0+870 if k%2==0 else x0+215,[985,945,1050][k])
     bw=560; words=s['body'].split(); lines=[]; cur=""
     for wd in words:
         t=(cur+" "+wd).strip()
