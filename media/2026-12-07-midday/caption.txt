@@ -1,0 +1,22 @@
+"Check the hands" won't catch most AI photos anymore. People guess right only 62% of the time 🔍🤖
+Comment "AI" and we'll DM you the exact prompt + our free AI toolkit (follow first) 👇
+
+We asked AI No. 2: we asked Claude "How can a normal person tell if a photo online was made by AI?" Then we fact-checked its tips:
+🟡 Check hands, teeth and garbled text: a CLUE ONLY. Newer image tools often get them right. In a Microsoft study (12,500+ people, about 287,000 guesses), people were right only 62% of the time, and did worst on landscapes.
+🟡 The "too perfect", plastic look: a clue only. Real photos get filters too. (The lake in this Reel is Made with AI.)
+✅ Reverse search it and look for labels: TRUE. You can now ask Google Lens or Circle to Search "Is this AI generated?" (Google, May 19, 2026). Limit: it mainly catches hidden watermarks like Google's SynthID, so "no watermark found" does not mean the photo is real.
+✅ Claude's bottom line, "no single sign proves anything": TRUE.
+
+📌 Our 3-step check: 1) look for an "AI info" or "Made with AI" tag on the post, 2) open the photo in Google Lens and ask "Is this AI generated?", 3) reverse search it: who posted it first, and has any real news outlet?
+
+Source: Microsoft AI for Good Lab, "How good are humans at detecting AI-generated images?" (July 2025); Google blog + Engadget, May 19, 2026
+
+📤 Send this to the relative who forwards every viral photo.
+📌 Save the 3-step check for the next "is this real?" moment.
+Follow: next Monday, Dec 14, at 12:30 PM CT, We asked AI No. 3: how to spot an AI voice scam call. We ask AI, then fact-check every tip.
+
+Comment "AI" for the prompt + today's tools 👇
+Have you ever shared a photo that turned out to be AI? Yes or no
+
+Visuals: Made with AI (lake photo) + code · Voice: AI-generated
+#AIphotos #FactCheck
