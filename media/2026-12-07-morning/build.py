@@ -132,7 +132,7 @@ for k,s in enumerate(swaps):
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
     c=img_card(IMG+s['img'],s['mw'],s['mh'],minpad=24)
     paste_rot(c,angles[k],x0+540,[745,700,770][k])
-    vx,vy=[(x0+860,470),(x0+860,915),(x0+870,440)][k]
+    vx,vy=[(x0+860,470),(x0+860,915),(x0+885,470)][k]
     paste_rot(price_tag(s["vs"][0],s["vs"][1]),[-6,-7,7][k],vx,vy)
     paste_rot(price_tag(s['ft'],"FREE $0",fill=MINT,namecol=INK,pcol=INK),-6 if k%2==0 else 6,x0+870 if k%2==0 else x0+215,[985,945,1050][k])
     bw=560; words=s['body'].split(); lines=[]; cur=""
