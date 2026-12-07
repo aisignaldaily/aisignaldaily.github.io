@@ -111,6 +111,14 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 7, 2026', tag:'We asked AI', title:'We asked AI No. 2: how to spot an AI photo (fact-checked)',
+     note:"Real or AI? In a Microsoft study (12,500+ people, ~287,000 guesses, July 2025) people were right only 62% of the time, worst on landscapes. Our prompt to Claude: 'How can a normal person tell if a photo online was made by AI?' Claude's 5 tips + our verdicts: hands, teeth, garbled text = CLUE ONLY (newer image tools often get them right); background/shadows = not checked; too-perfect plastic look = CLUE ONLY (real photos get filters too); reverse image search + AI labels = TRUE (ask Google Lens or Circle to Search 'Is this AI generated?', Google, May 19, 2026; limit: it mainly catches hidden watermarks like SynthID, so 'nothing found' does not mean real); photos built to make you feel something fast = good advice, not checked. Bottom line 'no single sign proves anything' = TRUE. Our 3-step check: 1) look for an 'AI info' / 'Made with AI' tag, 2) ask Lens 'Is this AI generated?', 3) reverse search: who posted it first? The lake in the Reel is Made with AI. Next: Mon Dec 14, We asked AI No. 3, AI voice scam calls.",
+     links:[
+       {label:'Microsoft study: How good are humans at detecting AI images?', sub:'arxiv.org/abs/2507.18640 · July 2025', url:'https://arxiv.org/abs/2507.18640'},
+       {label:'Google: check if an image was made with AI (May 19, 2026)', sub:'blog.google', url:'https://blog.google/innovation-and-ai/products/making-it-easier-to-understand-how-content-was-created-and-edited/'},
+       {label:'Gemini Help: verify AI-generated images', sub:'support.google.com/gemini', url:'https://support.google.com/gemini/answer/16722517?hl=en'},
+       {label:'Engadget: the limits (May 19, 2026)', sub:'engadget.com', url:'https://engadget.com/2176090/google-expand-synthid-to-chrome-pixel-search'}
+     ]},
     {date:'Dec 7, 2026', tag:'Free swaps', title:'Free swaps No. 7: Microsoft gives you Word for $0 (Microsoft 365 swaps)',
      note:"Paid (US regular prices, billed yearly, microsoft.com, checked Dec 7, 2026): Microsoft 365 Personal $99.99/yr, Family $129.99/yr, Premium $199.99/yr (first-year promo right now: Personal $69.99, Premium $139.99). Free swaps: just need Word + Excel -> Microsoft 365 for the web (Word, Excel, PowerPoint free in your browser with a Microsoft account, 5 GB cloud storage; online only, fewer features, files save to OneDrive). Family shares docs -> Google Docs, Sheets and Slides (free with a Google account, opens and edits Word + Excel files; 15 GB shared with Gmail + Photos). No internet, no account -> LibreOffice 26.8.3 (Nov 12, 2026; free, open-source desktop apps for Windows, Mac, Linux; no cloud storage or AI; complex Word layouts can shift). Fair is fair: the paid plan adds desktop apps, 1 TB storage, Copilot and 5 devices at once. Need desktop apps without a subscription: Office Home 2024 is $179.99 once. Switch safely: check your OneDrive (free is 5 GB), move extra files out first, open one key file in the free app, turn off auto-renew before renewal day. Not sponsored. Next: Free swaps No. 8, PDF apps, Wed Dec 9, 9:15 AM CT.",
      links:[
@@ -344,13 +352,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Read Google\'s announcement + how to try it', sub:'Google blog, Nov 17, 2026', url:'https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/'},
        {label:'Open Gemini', sub:'gemini.google.com', url:'https://gemini.google.com/'}
-     ]},
-    {date:'Nov 27, 2026', tag:'AI you can use', title:'Your phone is a free live interpreter in 70+ languages',
-     note:"Google Translate's Live translate: open the app (Android or iPhone), tap Live translate at the bottom, pick your two languages and Conversation mode, then take turns talking. It says the translation out loud and shows a transcript in both languages. Launched in the US, India and Mexico (Aug 2025); update the app first. Offline live translate is Pixel 9/10/11 only. Fine for family dinners and trips, not for legal or medical conversations.",
-     links:[
-       {label:'How to use Live translate', sub:'Google Translate Help', url:'https://support.google.com/translate/answer/6142474'},
-       {label:'Read Google\'s announcement', sub:'Google blog, Aug 26, 2025', url:'https://blog.google/products/translate/language-learning-live-translate/'}
-     ]},
+     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `

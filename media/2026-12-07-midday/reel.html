@@ -67,12 +67,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
 <div id="big">62%</div>
-<div id="bigc" class="credit">guess right<br>Microsoft study · 12,500 people</div>
+<div id="bigc" class="credit">Microsoft study<br>12,500 people</div>
 <div id="hk">Real or <u id="hku">AI</u>?</div>
 <div class="card" id="lake0"><img src="lake.jpg"><div class="q">?</div></div>
 <div class="stamp k" id="s0">AI-MADE</div>
 
-<div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="bub">Spot an AI photo?</div></div><div class="ans" id="ans"><div id="bars"><div class="bar" id="bar0"><b data-n="1"></b><i>Hands</i></div><div class="bar" id="bar1"><b data-n="2"></b><i>Shadows</i></div><div class="bar" id="bar2"><b data-n="3"></b><i>Perfect</i></div><div class="bar" id="bar3"><b data-n="4"></b><i>Search</i></div><div class="bar" id="bar4"><b data-n="5"></b><i>Feelings</i></div></div></div><div class="credit" style="margin-top:18px;font-size:30px">We asked Claude · Dec 7, 2026</div></div>
+<div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="bub">Spot an AI photo?</div></div><div class="ans" id="ans"><div id="bars"><div class="bar" id="bar0"><b data-n="1"></b><i>Hands</i></div><div class="bar" id="bar2"><b data-n="2"></b><i>Too perfect</i></div><div class="bar" id="bar3"><b data-n="3"></b><i>Reverse search</i></div></div></div><div class="credit" style="margin-top:18px;font-size:30px">We asked Claude · Dec 7, 2026</div></div>
 
 <div class="card" id="hand"><div id="palm"></div><div id="fgs"></div></div>
 <div id="mag"></div>
@@ -98,7 +98,7 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const CH=[0,7.45,11.2,16.75,19.3,25.15,28.55], END=30.3;
-const KICK=["REAL OR AI? GUESS","WE ASKED CLAUDE · 5 TIPS","TIP 1 · HANDS + TEXT","TIP 2 · TOO PERFECT","TIP 3 · ASK LENS","SAVE THIS CHECK","NEXT EPISODE"];
+const KICK=["REAL OR AI? GUESS","WE ASKED CLAUDE","TIP 1 · HANDS + TEXT","TIP 2 · TOO PERFECT","TIP 3 · ASK LENS","SAVE THIS CHECK","NEXT EPISODE"];
 // fingers (5, the AI-era "clean" hand)
 [[240,190,-6],[300,225,-2],[360,210,2],[420,170,7],[200,140,-35]].forEach(([x,h,r],i)=>{const d=document.createElement('div');d.className='fg';d.id='f'+i;d.style.left=x+'px';d.style.top=(i==4?300:340-h)+'px';d.style.height=h+'px';d.style.transform=`rotate(${r}deg)`;$('fgs').appendChild(d);
  const c=document.createElement('div');c.className='cnt';c.id='n'+i;c.textContent=i+1;$('hand').appendChild(c)});
@@ -113,6 +113,7 @@ function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
  e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
 function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
 window.seek=function(t){
+ $('lab').style.opacity=clamp((t-6.0)/0.3);
  $('grid').style.transform=`translate(${(t*8)%44}px,${(t*-5)%44}px)`;
  let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
  $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=Math.min(ci,4)?'on':'');
@@ -128,7 +129,7 @@ window.seek=function(t){
  // C1 we asked Claude
  show('chat',7.35,t,{y:920,rot:-1.5,out:10.95});
  $('ico').style.transform=`rotate(${Math.sin(t*3)*6}deg)`;
- for(let i=0;i<5;i++){const v=7.9+i*0.35;const e=$('bar'+i);e.style.opacity=t<v?0:clamp((t-v)/0.15);e.style.transform=`translateX(${(1-ease((t-v)/0.3))*60}px)`;const on=t>=8.0+i*0.35+0.6;e.querySelector('i').style.background=on?(i==0||i==2?'#ffc542':(i==3?'#3DF5C8':'#2a3441')):'#e8edf2';e.querySelector('i').style.color=on&&(i==1||i==4)?'#6b7785':'#0c1016'}
+ for(const i of [0,2,3]){const v=7.7;const e=$('bar'+i);e.style.opacity=t<v?0:clamp((t-v)/0.15);e.style.transform=`translateX(${(1-ease((t-v)/0.3))*60}px)`;const on=t>=8.6+[0,0,0.3,0.6][i];e.querySelector('i').style.background=on?(i==0||i==2?'#ffc542':(i==3?'#3DF5C8':'#2a3441')):'#e8edf2';e.querySelector('i').style.color=on&&(i==1||i==4)?'#6b7785':'#0c1016'}
  // C2 tip 1: hands + text -> CLUE ONLY
  show('hand',11.1,t,{y:930,rot:1.5,out:16.5});
  for(let i=0;i<5;i++){const v=11.7+i*0.2;const c=$('n'+i);const f=$('f'+i);const L=[240,300,360,420,110][i],T=[150,115,130,170,360][i];
