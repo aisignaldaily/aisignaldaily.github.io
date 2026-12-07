@@ -111,6 +111,15 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 7, 2026', tag:'Free swaps', title:'Free swaps No. 7: Microsoft gives you Word for $0 (Microsoft 365 swaps)',
+     note:"Paid (US regular prices, billed yearly, microsoft.com, checked Dec 7, 2026): Microsoft 365 Personal $99.99/yr, Family $129.99/yr, Premium $199.99/yr (first-year promo right now: Personal $69.99, Premium $139.99). Free swaps: just need Word + Excel -> Microsoft 365 for the web (Word, Excel, PowerPoint free in your browser with a Microsoft account, 5 GB cloud storage; online only, fewer features, files save to OneDrive). Family shares docs -> Google Docs, Sheets and Slides (free with a Google account, opens and edits Word + Excel files; 15 GB shared with Gmail + Photos). No internet, no account -> LibreOffice 26.8.3 (Nov 12, 2026; free, open-source desktop apps for Windows, Mac, Linux; no cloud storage or AI; complex Word layouts can shift). Fair is fair: the paid plan adds desktop apps, 1 TB storage, Copilot and 5 devices at once. Need desktop apps without a subscription: Office Home 2024 is $179.99 once. Switch safely: check your OneDrive (free is 5 GB), move extra files out first, open one key file in the free app, turn off auto-renew before renewal day. Not sponsored. Next: Free swaps No. 8, PDF apps, Wed Dec 9, 9:15 AM CT.",
+     links:[
+       {label:'Microsoft 365 for the web (free)', sub:'microsoft.com · Word, Excel, PowerPoint in your browser', url:'https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web'},
+       {label:'Google Docs (free)', sub:'docs.google.com', url:'https://docs.google.com/'},
+       {label:'LibreOffice (free download)', sub:'libreoffice.org/download', url:'https://www.libreoffice.org/download/download-libreoffice/'},
+       {label:'Microsoft 365 plans (paid)', sub:'microsoft.com · compare plans', url:'https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products'},
+       {label:'Google account storage (15 GB)', sub:'support.google.com/googleone', url:'https://support.google.com/googleone/answer/9312312?hl=en'}
+     ]},
     {date:'Dec 6, 2026', tag:'How-to', title:'What is X No. 1: what is an AI agent? (a chatbot tells you how, an agent does it)',
      note:"Google Cloud's definition: 'AI agents are software systems that use AI to pursue goals and complete tasks on behalf of users.' Think of a house-sitter: Brain = the AI model, Keys = access to your apps (browser, email, calendar), To-do list = your goal split into steps, Check-in = it asks you before big moves. Where to get one: ChatGPT Work, OpenAI's agent (Jul 9, 2026), on every plan including Free in the ChatGPT desktop app; web and phone go to paid plans first (OpenAI). Risk to know: a web page can hide instructions for your agent ('prompt injection', OpenAI help). Give it only the keys it needs, keep 'ask me first' on, never give it your card. Safe first errand to copy: 'Find 3 [plumbers] near [your zip] that list [Saturday] hours. Compare the ratings you can see. Put name, phone, rating and hours in a table. Draft a short text I could send. Don't contact anyone or buy anything.' Read from official docs, not tested by us yet. Next: Sun Dec 13, What is X No. 2 (API keys).",
      links:[
@@ -342,15 +351,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'How to use Live translate', sub:'Google Translate Help', url:'https://support.google.com/translate/answer/6142474'},
        {label:'Read Google\'s announcement', sub:'Google blog, Aug 26, 2025', url:'https://blog.google/products/translate/language-learning-live-translate/'}
      ]},
-    {date:'Nov 27, 2026', tag:'Free swaps #1', title:'Your 5 apps cost $558 a year. Here are the free versions',
-     note:"Zoom Pro ($14.16/mo) to Jitsi Meet, Notion Plus ($10/mo) to AppFlowy, Calendly Standard ($10/mo) to Cal.com Free, Otter Pro ($8.33/mo) to Buzz, 1Password Individual ($3.99/mo) to Bitwarden Free. Paid prices are regular prices billed yearly, from the official pricing pages on Nov 27, 2026. Free plans have limits, and self-hosting needs your own server.",
-     links:[
-       {label:'Jitsi Meet: free video calls in your browser', sub:'replaces Zoom Pro', url:'https://meet.jit.si/'},
-       {label:'AppFlowy: open-source notes + wikis', sub:'replaces Notion Plus', url:'https://appflowy.com/'},
-       {label:'Cal.com Free: booking links', sub:'replaces Calendly', url:'https://cal.com/'},
-       {label:'Buzz: offline transcription (free download)', sub:'replaces Otter Pro', url:'https://github.com/chidiwilliams/buzz'},
-       {label:'Bitwarden Free: password manager', sub:'replaces 1Password', url:'https://bitwarden.com/'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `

@@ -8,7 +8,7 @@ Free swaps No. 7: Microsoft 365 (US regular prices, billed yearly: Personal $99.
 
 Switch safely: 1) check your OneDrive, free is 5 GB, 2) move extra files out first, 3) open one important file in the free app, 4) turn off auto-renew before your renewal day (Microsoft 365 renews at the regular price unless you cancel).
 
-⚠️ Watch out: free has limits. The web version is online only with fewer features, Google's 15 GB is shared with Gmail and Photos, and complex Word layouts can shift in Google Docs or LibreOffice. Fair is fair: the paid plan adds desktop apps, 1 TB storage, Copilot and 5 devices at once. Need desktop apps without a subscription? Office Home 2024 is $179.99 once.
+⚠️ Watch out: free has limits. The web version is online only with fewer features, Google's 15 GB is shared with Gmail and Photos, LibreOffice has no cloud storage or AI, and complex Word layouts can shift in Google Docs or LibreOffice. Fair is fair: the paid plan adds desktop apps, 1 TB storage, Copilot and 5 devices at once. Need desktop apps without a subscription? Office Home 2024 is $179.99 once.
 
 Source: Microsoft 365 plans + free Microsoft 365 for the web pages (microsoft.com), Google One storage help, libreoffice.org release notes, checked Dec 7, 2026. Not sponsored.
 
