@@ -6,13 +6,13 @@ This was Anthropic's own example when it launched "Install as app" on Nov 24: "a
 
 1️⃣ Describe it. Copy this and swap in your shop:
 "Build a 'Ship today' tracker for my candle shop. Here are today's orders: [paste: order #, customer name, item, ship-by time]. Add a checkbox for shipped, turn late ones red, and show how many are left."
-Sell on more than one site? Paste every site's orders into one list. Bakery? Swap "ship-by" for "pickup time".
+More than one site? Paste all orders into one list. Bakery? Use "pickup time".
 2️⃣ Test it in the chat. Fix it in plain words ("Put the late ones on top").
-3️⃣ Install it. Update the Claude desktop app, open the app Claude made (Claude calls it an artifact), then Share menu → "Install as app". It gets its own icon and window, and it updates itself when you edit it in Claude. Installed apps can send notifications, but only if you allow it.
+3️⃣ Install it. Update the Claude desktop app, open the app Claude made (an "artifact"), then Share → "Install as app". Own icon + window; it updates when you edit it. Notifications only if you allow them.
 
-⚠️ Watch out: it does NOT connect to your shop. Each morning you paste or type the day's orders. It's a beta, rolling out on all plans, so the button may not show for you yet. You need to be online and signed in to Claude to open the app. Your permission covers one version, so Claude asks again after every edit; give full computer access only to apps you trust (Anthropic doesn't review apps). When the app asks Claude something, it counts toward your plan's usage.
+⚠️ Watch out: it does NOT connect to your shop; you paste or type each day's orders. Beta, rolling out on all plans, so the button may not show yet. You must be online + signed in to Claude. Claude asks for permission again after every edit; give full computer access only to apps you trust (Anthropic doesn't review apps). App requests count toward your plan's usage.
 
-The orders in our example are made up. The steps come from Anthropic's official guide. We built the example tracker with Claude, and we haven't installed it, because this account runs in the cloud.
+Example orders are made up. We built the example tracker with Claude but haven't installed it (this account runs in the cloud).
 
 Source: Anthropic, "Turn artifacts into Mac and Windows apps" (Nov 24, 2026)
 
