@@ -54,7 +54,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .stamp{position:absolute;z-index:5;font:104px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.88);white-space:nowrap}
 .stamp.x{color:var(--red);border-color:var(--red)}.stamp.a{color:var(--amb);border-color:var(--amb)}.stamp.k{color:var(--mint);border-color:var(--mint)}
 #lim{position:absolute;z-index:5;font:50px InterB;color:#0c1016;background:var(--amb);padding:16px 32px;border-radius:40px;opacity:0;white-space:nowrap}
-#sv{width:840px;padding:40px 48px}#sv .sr{font:68px/1.3 InterB;display:flex;align-items:center}#sv .sr b{font:72px Anton;color:var(--mint);margin-right:30px;font-weight:normal;width:90px}
+#sv{width:920px;padding:50px 56px}#sv .sr{font:84px/1.35 InterB;display:flex;align-items:center}#sv .sr b{font:88px Anton;color:var(--mint);margin-right:30px;font-weight:normal;width:90px}
 .nxt{width:820px;padding:40px 46px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
 .nxt .lb{font:34px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:76px/1.1 Anton;margin-top:12px;letter-spacing:1px}
 #lab{position:absolute;z-index:1;left:0;right:0;text-align:center;top:1488px;font-size:30px;color:#9aa6b2}
@@ -147,7 +147,7 @@ window.seek=function(t){
  $('cur').style.opacity=(Math.floor(t*3)%2)?1:0.2;
  [...$('phone').querySelectorAll('.br')].forEach((b,k)=>{const p=8*Math.sin(t*4);b.style.transform=`translate(${(k%2?1:-1)*p}px,${(k<2?-1:1)*p}px)`});
  stamp('s4',22.7,t,540,520,-6,24.95);
- const lm=$('lim');const lo=t<23.44?0:clamp((t-23.44)/0.15)*(1-clamp((t-24.95)/0.3));lm.style.opacity=lo;lm.style.left=(540-lm.offsetWidth/2)+'px';lm.style.top=(1170+Math.sin(t*2)*4)+'px';lm.style.transform=`rotate(-2deg) scale(${1+0.6*(1-back((t-23.44)/0.3))})`;
+ const lm=$('lim');const lo=t<23.44?0:clamp((t-23.44)/0.15)*(1-clamp((t-24.95)/0.3));lm.style.opacity=lo;lm.style.left=(540-lm.offsetWidth/2)+'px';lm.style.top=(870+Math.sin(t*2)*4)+'px';lm.style.transform=`rotate(-2deg) scale(${1+0.6*(1-back((t-23.44)/0.3))})`;
  // C5 save card
  show('sv',25.05,t,{y:900,rot:-1.2,from:1.3,out:28.35});[...$('sv').querySelectorAll('.sr')].forEach((r,k)=>{const v=[25.35,25.95,26.55][k];r.style.color=t>=v?'#3DF5C8':'#f3f5f7';r.style.opacity=t<v-0.3?0.35:1;r.style.transform=`scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
  // C6 next
