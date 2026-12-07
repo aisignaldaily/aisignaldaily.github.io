@@ -114,8 +114,8 @@ for k,s in enumerate(swaps):
     d.text((x0+70,250),s['l1'],font=FH,fill=INK)
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
     c=img_card(IMG+s['img'],s['mw'],s['mh'],minpad=24)
-    paste_rot(c,angles[k],x0+540,(760 if k!=1 else 700))
-    vx,vy=[(x0+860,470),(x0+865,505),(x0+215,480)][k]
+    paste_rot(c,angles[k],x0+540,(745 if k!=1 else 700))
+    vx,vy=[(x0+860,470),(x0+865,505),(x0+205,545)][k]
     paste_rot(price_tag(s["vs"][0],s["vs"][1]),[-6,-7,7][k],vx,vy)
     paste_rot(price_tag(s['ft'],"FREE $0",fill=MINT,namecol=INK,pcol=INK),-6 if k%2==0 else 6,x0+870 if k%2==0 else x0+215,(985 if k!=1 else 945))
     bw=560; words=s['body'].split(); lines=[]; cur=""
@@ -124,8 +124,7 @@ for k,s in enumerate(swaps):
         if d.textlength(t,font=f(IM,30))>bw: lines.append(cur); cur=wd
         else: cur=t
     lines.append(cur)
-    bx=x0+70 if k%2==0 else x0+450; yb=1010 if k!=1 else 1010
-    if k!=1 and len(lines)>3: yb-=20
+    bx=x0+70 if k%2==0 else x0+450; yb=1040 if k!=1 else 1010
     if k==1: yb=940+70
     for ln in lines: d.text((bx,yb),ln,font=f(IM,30),fill=INK); yb+=40
     d.text((x0+70,1268),s['catch'],font=f(IB,27),fill=RED)
