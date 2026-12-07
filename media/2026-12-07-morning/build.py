@@ -163,7 +163,7 @@ ck=shadow_card(940,330,r=26,fill=CARD); cd=ImageDraw.Draw(ck)
 cd.text((70,58),"SWITCH SAFELY IN 4 STEPS",font=f(IB,24),fill=DMINT)
 for j,tx in enumerate(["1. Check your OneDrive: free is 5 GB","2. Move extra files out first","3. Open 1 key file in the free app"]):
     cd.text((70,100+j*56),tx,font=f(IB,32),fill=INK)
-cd.text((70,268),"4. Turn off auto-renew, then relax",font=f(IB,32),fill=RED)
+cd.text((70,268),"4. Turn off auto-renew before renewal day",font=f(IB,32),fill=RED)
 paste_rot(ck,1,x0+540,1000)
 d.text((x0+70,1268),"Office Home 2024 = $179.99 once, desktop apps, no subscription.",font=f(IM,22),fill=MUTED)
 d.text((x0+70,1300),"Microsoft 365 renews at the regular price unless you cancel (microsoft.com).",font=f(IM,22),fill=MUTED)
