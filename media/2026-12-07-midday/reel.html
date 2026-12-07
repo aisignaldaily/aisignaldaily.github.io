@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- Midday Reel Mon Dec 7, 2026: We asked AI No. 2 "How can a normal person tell if a photo online was made by AI?"
+Real answer from Claude (run Dec 7, 11:10 AM CT), fact-checked. Dark theme, code-animated + ONE AI image (lake.jpg, Higgsfield gpt_image_2_6 job 2d88ac25, labelled Made with AI).
+VOICED (Grady, atempo 1.12), word-highlight captions burned by tools/captions.py. window.seek(t) deterministic. Chapter times from faster-whisper word times. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--red:#ff5a4f;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 900px at 50% 45%,#16202c 0%,var(--bg) 70%)}
+.grid{position:absolute;inset:-60px;background-image:radial-gradient(#1f2a37 2.2px,transparent 2.4px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;top:250px}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;left:620px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+.card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.45);color:var(--ink);opacity:0}
+.credit{font:26px InterM;color:var(--mut);letter-spacing:.3px}
+#big{position:absolute;z-index:3;left:70px;top:390px;font:300px/1 Anton;color:var(--mint);letter-spacing:-4px;text-shadow:0 20px 60px rgba(61,245,200,.25)}
+#bigc{position:absolute;z-index:3;left:78px;top:700px;color:#b9c3cd}
+#hk{position:absolute;z-index:3;left:76px;top:755px;font:70px/1.1 InterB;color:var(--ink);letter-spacing:-1px}
+#hk u{text-decoration:none;position:relative;isolation:isolate;color:#0c1016;padding:0 8px}
+#hk u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+.ph{width:260px;height:325px;padding:0;overflow:hidden;border:8px solid #f3f5f7;border-radius:14px;background:#000}
+.ph img{position:absolute;width:420px;height:525px}
+.ph .q{position:absolute;right:12px;top:12px;width:66px;height:66px;border-radius:50%;background:#0c1016;color:var(--mint);font:46px/66px Anton;text-align:center}
+#chat{width:820px;padding:34px 40px}
+#chat .row{display:flex;align-items:center;gap:26px}
+#chat .bub{background:#0c1016;border:2px solid var(--line);border-radius:28px 28px 28px 8px;padding:28px 34px;font:66px/1.1 InterB}
+#chat .ico{width:96px;height:96px;border-radius:24px;background:var(--mint);position:relative;flex:none}
+#hand{width:700px;height:620px;padding:0}
+#palm{position:absolute;left:230px;top:300px;width:250px;height:250px;border-radius:60px 60px 110px 110px;background:#e9c9a8}
+.fg{position:absolute;width:56px;border-radius:28px;background:#e9c9a8;transform-origin:50% 100%}
+.cnt{position:absolute;font:46px Anton;color:var(--mint);opacity:0}
+#mag{position:absolute;z-index:3;width:150px;height:150px;border-radius:50%;border:14px solid var(--ink);opacity:0}
+#mag::after{content:"";position:absolute;width:24px;height:90px;background:var(--ink);border-radius:12px;left:118px;top:112px;transform:rotate(-45deg)}
+#lake{width:640px;height:800px;padding:0;overflow:hidden;border:12px solid #f3f5f7;border-radius:18px}
+#lake img{width:100%;height:100%;object-fit:cover;display:block}
+#gloss{position:absolute;top:-100px;bottom:-100px;width:160px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);left:-300px}
+#phone{width:560px;height:900px;padding:0;border-radius:64px;background:#05080c;border:10px solid #2a3441}
+#phone .scr{position:absolute;left:28px;right:28px;top:60px;height:520px;border-radius:26px;overflow:hidden}
+#phone .scr img{width:100%;height:100%;object-fit:cover}
+.br{position:absolute;width:70px;height:70px;border:9px solid #fff}
+#pill{position:absolute;left:28px;right:28px;top:610px;height:96px;border-radius:48px;background:#1f2833;font:36px/96px InterB;color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden}
+#cur{display:inline-block;width:4px;height:42px;background:var(--mint);vertical-align:middle;margin-left:4px}
+.stamp{position:absolute;z-index:5;font:104px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.88);white-space:nowrap}
+.stamp.x{color:var(--red);border-color:var(--red)}.stamp.a{color:var(--amb);border-color:var(--amb)}.stamp.k{color:var(--mint);border-color:var(--mint)}
+#lim{position:absolute;z-index:5;font:50px InterB;color:#0c1016;background:var(--amb);padding:16px 32px;border-radius:40px;opacity:0;white-space:nowrap}
+#sv{width:840px;padding:40px 48px}#sv .sr{font:68px/1.3 InterB;display:flex;align-items:center}#sv .sr b{font:72px Anton;color:var(--mint);margin-right:30px;font-weight:normal;width:90px}
+.nxt{width:820px;padding:40px 46px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+.nxt .lb{font:34px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:76px/1.1 Anton;margin-top:12px;letter-spacing:1px}
+#lab{position:absolute;z-index:1;left:70px;top:1846px;font-size:22px}
+#bot{position:absolute;z-index:6;left:880px;top:250px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div class="grid" id="grid"></div>
+<div class="hdr"><span class="ser">WE ASKED AI · No. 2</span></div>
+<div class="kick" id="kick"></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div id="big">62%</div>
+<div id="bigc" class="credit">of guesses right · Microsoft study, 12,500 people</div>
+<div id="hk" style="top:810px">Spot <u id="hku">AI photos</u>?</div>
+<div class="card ph" id="p1"><img src="lake.jpg" style="left:-40px;top:-60px"><div class="q">?</div></div>
+<div class="card ph" id="p2"><img src="lake.jpg" style="left:-120px;top:-170px"><div class="q">?</div></div>
+<div class="card ph" id="p3"><img src="lake.jpg" style="left:-10px;top:-230px"><div class="q">?</div></div>
+
+<div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="bub">Spot an AI photo?</div></div><div class="credit" style="margin-top:18px">We asked Claude · Dec 7, 2026 · its real answer</div></div>
+
+<div class="card" id="hand"><div id="palm"></div><div id="fgs"></div></div>
+<div id="mag"></div>
+<div class="stamp a" id="s1">CLUE ONLY</div>
+
+<div class="card" id="lake"><img src="lake.jpg"><div id="gloss"></div></div>
+<div class="stamp k" id="s2">AI-MADE</div>
+<div class="stamp a" id="s3">CLUE ONLY</div>
+
+<div class="card" id="phone"><div class="scr"><img src="lake.jpg"><div class="br" style="left:40px;top:40px;border-right:0;border-bottom:0;border-radius:18px 0 0 0"></div><div class="br" style="right:40px;top:40px;border-left:0;border-bottom:0;border-radius:0 18px 0 0"></div><div class="br" style="left:40px;bottom:40px;border-right:0;border-top:0;border-radius:0 0 0 18px"></div><div class="br" style="right:40px;bottom:40px;border-left:0;border-top:0;border-radius:0 0 18px 0"></div></div><div id="pill"><span id="ptx">Is this AI generated?</span><span id="cur"></span></div><div class="credit" style="position:absolute;left:40px;right:40px;top:740px;text-align:center;font-size:24px">Google Lens / Circle to Search · Google, May 19, 2026 · illustration</div></div>
+<div class="stamp k" id="s4">TRUE</div>
+<div id="lim">Watermarks only</div>
+
+<div class="card" id="sv"><div class="sr" id="r1"><b>01</b>“AI info” tag</div><div class="sr" id="r2"><b>02</b>Ask Lens</div><div class="sr" id="r3"><b>03</b>Reverse search</div></div>
+<div class="card nxt" id="nx"><div class="lb">MON, DEC 14</div><div class="who">No. 3: AI voice scams</div></div>
+<div id="lab" class="credit">Claude’s real answer, fact-checked by us · Lake photo: Made with AI · Voice: AI-generated</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const CH=[0,5.85,8.85,12.85,16.65,22.3,25.3], END=28.2;
+const KICK=["THE TEST","WE ASKED CLAUDE","TIP 1 · HANDS + TEXT","TIP 2 · TOO PERFECT","TIP 3 · ASK LENS","SAVE THIS CHECK","NEXT EPISODE"];
+// fingers (5, the AI-era "clean" hand)
+[[262,130,-14],[318,70,-5],[378,60,3],[436,80,10],[200,300,-48]].forEach(([x,h,r],i)=>{const d=document.createElement('div');d.className='fg';d.id='f'+i;d.style.left=x+'px';d.style.top=(300-h-140+ (i==4?160:0))+'px';d.style.height=(i==4?150:h+170)+'px';d.style.transform=`rotate(${r}deg)`;$('fgs').appendChild(d);
+ const c=document.createElement('div');c.className='cnt';c.id='n'+i;c.textContent=i+1;$('hand').appendChild(c)});
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${(t*8)%44}px,${(t*-5)%44}px)`;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=Math.min(ci,4)?'on':'');
+ // C0 hook: 62% + three "?" photos (all AI, revealed later)
+ const g0=1-clamp((t-5.5)/0.3);
+ const n=Math.round(62*ease(t/0.9));
+ $('big').textContent=Math.max(n,1)+'%';$('big').style.opacity=g0;$('big').style.transform=`scale(${1+0.03*Math.sin(t*3)}) rotate(${-2+Math.sin(t*1.3)}deg)`;
+ $('bigc').style.opacity=g0*clamp((t-0.3)/0.3);
+ $('hk').style.opacity=g0;$('hku').style.setProperty('--s',ease((t-0.4)/0.5));$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px)`;
+ [['p1',225,-8],['p2',540,3],['p3',855,9]].forEach(([id,x,r],k)=>{show(id,-0.3+k*0.12,t,{x,y:1170,rot:r,from:1.15,out:5.5});
+  $(id).querySelector('img').style.transform=`scale(${1.05+0.05*Math.sin(t*0.9+k)})`;
+  $(id).querySelector('.q').style.transform=`scale(${1+0.14*Math.max(0,Math.sin(t*4-k*1.3))})`});
+ // C1 we asked Claude
+ show('chat',5.8,t,{y:900,rot:-1.5,out:8.6});
+ $('ico').style.transform=`rotate(${Math.sin(t*3)*6}deg)`;
+ // C2 tip 1: hands + text -> CLUE ONLY (a clean 5-finger hand)
+ show('hand',8.75,t,{y:930,rot:1.5,out:12.6});
+ for(let i=0;i<5;i++){const v=8.95+i*0.22;const c=$('n'+i);const f=$('f'+i);const L=[262,318,378,436,200][i],T=[120,60,40,70,330][i];
+  c.style.left=(L+8)+'px';c.style.top=(T-10+Math.sin(t*3+i)*4)+'px';c.style.opacity=t<v?0:clamp((t-v)/0.12)*(1-clamp((t-12.6)/0.3));
+  f.style.filter=t>=v?'brightness(1.08)':'none'}
+ const mg=$('mag');const mo=clamp((t-8.95)/0.2)*(1-clamp((t-12.6)/0.3));mg.style.opacity=t<8.95?0:mo;mg.style.left=(330+260*ease((t-9.0)/1.2)+Math.sin(t*2)*10)+'px';mg.style.top=(720+Math.sin(t*2.5)*12)+'px';
+ stamp('s1',10.26,t,540,1110,-6,12.6);
+ // C3 the lake reveal -> MADE WITH AI ; C4 too perfect -> CLUE ONLY
+ show('lake',12.75,t,{y:920,rot:-2,from:1.3,out:16.4});
+ $('lake').querySelector('img').style.transform=`scale(${1.02+0.04*clamp((t-12.75)/4)})`;
+ $('gloss').style.left=(t>=14.9?-300+1200*clamp((t-14.9)/0.8):-300)+'px';
+ stamp('s2',13.55,t,540,1170,-6,14.9);
+ stamp('s3',15.6,t,540,1170,-6,16.4);
+ // C5 ask Lens -> TRUE, limit
+ show('phone',16.55,t,{y:900,rot:1.5,out:22.05});
+ const typed=Math.floor(clamp((t-17.6)/0.9)*21);$('ptx').textContent='Is this AI generated?'.slice(0,Math.max(typed,0));
+ $('cur').style.opacity=(Math.floor(t*3)%2)?1:0.2;
+ [...$('phone').querySelectorAll('.br')].forEach((b,k)=>{const p=8*Math.sin(t*4);b.style.transform=`translate(${(k%2?1:-1)*p}px,${(k<2?-1:1)*p}px)`});
+ stamp('s4',19.62,t,540,520,-6,22.05);
+ const lm=$('lim');const lo=t<20.6?0:clamp((t-20.6)/0.15)*(1-clamp((t-22.05)/0.3));lm.style.opacity=lo;lm.style.left=(540-lm.offsetWidth/2)+'px';lm.style.top=(1290+Math.sin(t*2)*4)+'px';lm.style.transform=`rotate(-2deg) scale(${1+0.6*(1-back((t-20.6)/0.3))})`;
+ // C6 save card
+ show('sv',22.2,t,{y:900,rot:-1.2,from:1.3,out:25.1});[...$('sv').querySelectorAll('.sr')].forEach((r,k)=>{const v=[22.5,22.95,23.4][k];r.style.color=t>=v?'#3DF5C8':'#f3f5f7';r.style.opacity=t<v-0.3?0.35:1;r.style.transform=`scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
+ // C7 next
+ show('nx',25.2,t,{y:960,rot:1.2,from:1.4});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=25.2?1.4:1})`;
+ const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
