@@ -50,6 +50,22 @@ for i in range(N):
     d.text((x0+135,72),"AI Signal Daily",font=f(IB,28),fill=INK); d.text((x0+135,104),"@aisignaldaily.news",font=f(IM,20),fill=MUTED)
     t=f"{i+1}/8"; d.rounded_rectangle((x0+W-150,72,x0+W-70,118),23,fill=(230,227,219)); d.text((x0+W-136,80),t,font=f(IB,26),fill=INK)
 
+def robot(scale=1.0):
+    """Our robot mascot (code-drawn, from media/2026-12-06-practical/build.py, no keys)."""
+    s=scale; w,h=int(360*s),int(440*s)
+    c=Image.new("RGBA",(w,h),(0,0,0,0)); dd=ImageDraw.Draw(c)
+    S=lambda *v: tuple(int(a*s) for a in v)
+    dd.line(S(180,20,180,62),fill=INK,width=int(8*s)); dd.ellipse(S(164,4,196,36),fill=MINT,outline=INK,width=int(5*s))
+    dd.rounded_rectangle(S(70,60,290,210),int(46*s),fill="white",outline=INK,width=int(7*s))
+    dd.rounded_rectangle(S(98,92,262,180),int(30*s),fill=INK)
+    dd.ellipse(S(130,116,162,148),fill=MINT); dd.ellipse(S(198,116,230,148),fill=MINT)
+    dd.arc(S(150,136,210,170),20,160,fill=MINT,width=int(6*s))
+    dd.rounded_rectangle(S(95,222,265,380),int(34*s),fill="white",outline=INK,width=int(7*s))
+    dd.rounded_rectangle(S(140,262,220,300),int(12*s),fill=MINT,outline=INK,width=int(4*s))
+    dd.line(S(95,270,40,330),fill=INK,width=int(14*s)); dd.line(S(265,270,318,318),fill=INK,width=int(14*s))
+    dd.rounded_rectangle(S(118,380,158,430),int(10*s),fill=INK); dd.rounded_rectangle(S(202,380,242,430),int(10*s),fill=INK)
+    return c
+
 def doc_card(w,h):
     c=shadow_card(w,h,r=20,fill=CARD); cd=ImageDraw.Draw(c); X=40+50; Y=40+46
     cd.rounded_rectangle((X,Y,X+250,Y+46),12,fill=(232,238,250)); cd.text((X+18,Y+8),"Letter.docx",font=f(IB,26),fill=(40,70,140))
@@ -64,9 +80,10 @@ d.rounded_rectangle((70,170,450,226),28,fill=MINT); d.text((96,180),"FREE SWAPS 
 F1=f(IB,88)
 d.text((70,250),"Microsoft gives you",font=F1,fill=INK)
 xx=70; d.text((xx,348),"Word for",font=F1,fill=INK); xx+=d.textlength("Word for ",font=F1); w=hl(xx,348,"$0.",F1)
-d.text((70,452),"You pay $99.99 a year.",font=f(IB,56),fill=RED)
+d.text((70,452),"Your renewal: $99.99/yr.",font=f(IB,56),fill=RED)
 paste_rot(doc_card(560,470),-5,360,850)
 paste_rot(stamp("$0","ON THE WEB",210,INK,MINT,MINT,86,22,34,136),-14,560,670)
+paste_rot(robot(0.42),8,160,1060)
 for k,(a,p_,yy,ang) in enumerate([("365 PERSONAL","$99.99/yr",660,6),("365 FAMILY","$129.99/yr",820,-5),("365 PREMIUM","$199.99/yr",980,5)]):
     paste_rot(price_tag(a,p_),ang,880,yy)
 d.text((70,1265),"Regular US prices, billed yearly (first-year promo right now: Personal $69.99,",font=f(IM,22),fill=MUTED)
@@ -88,13 +105,13 @@ for k,(a,n) in enumerate(rows):
     cd.text((70,64),n,font=f(IB,26),fill=MUTED); cd.text((124,58),a,font=f(IB,34),fill=INK)
     cd.text((720,56),"→",font=f(IB,40),fill=INK); cd.rounded_rectangle((790,54,920,110),20,fill=MINT); cd.text((838,52),"?",font=f(IB,46),fill=INK)
     pan.alpha_composite(c,(x0+30,y-40)); y+=118
-d.text((x0+70,1052),"Each answer is $0. 01 is next →",font=f(IB,32),fill=INK)
+d.text((x0+70,1052),"All 3 answers cost $0. Swipe →",font=f(IB,32),fill=INK)
 d.text((x0+70,1270),"For the parent paying $99.99 a year to write a few letters.",font=f(IB,22),fill=MUTED)
 d.text((x0+70,1300),"Price card: Microsoft 365 compare page, microsoft.com, Dec 7, 2026.",font=f(IM,20),fill=MUTED)
 
 # ---------- slides 3-5 swaps
 swaps=[
- dict(free="Word for the web",l1="Same Word + Excel?",l2=("Microsoft:","$0."),img="c_msweb.jpg",ft="365 FOR THE WEB",pill="SWAP 01",mw=760,mh=470,vs=("365 PERSONAL","$99.99/yr"),
+ dict(free="Word for the web",l1="Just Word + Excel?",l2=("Microsoft:","$0."),img="c_msweb.jpg",ft="365 FOR THE WEB",pill="SWAP 01",mw=760,mh=470,vs=("365 PERSONAL","$99.99/yr"),
       body="Word, Excel and PowerPoint in your browser, free with a Microsoft account. 5 GB cloud storage.",
       catch="Catch: online only, fewer features; files save to OneDrive.",src="Image: microsoft.com, free Microsoft 365 for the web page"),
  dict(free="Google Docs",l1="Share with family?",l2=("Google Docs:","$0."),img="c_gdocs.jpg",ft="DOCS + SHEETS",pill="SWAP 02",mw=820,mh=400,vs=("365 FAMILY","$129.99/yr"),
@@ -115,7 +132,7 @@ for k,s in enumerate(swaps):
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
     c=img_card(IMG+s['img'],s['mw'],s['mh'],minpad=24)
     paste_rot(c,angles[k],x0+540,(745 if k!=1 else 700))
-    vx,vy=[(x0+860,470),(x0+865,505),(x0+205,545)][k]
+    vx,vy=[(x0+860,470),(x0+885,545),(x0+205,545)][k]
     paste_rot(price_tag(s["vs"][0],s["vs"][1]),[-6,-7,7][k],vx,vy)
     paste_rot(price_tag(s['ft'],"FREE $0",fill=MINT,namecol=INK,pcol=INK),-6 if k%2==0 else 6,x0+870 if k%2==0 else x0+215,(985 if k!=1 else 945))
     bw=560; words=s['body'].split(); lines=[]; cur=""
@@ -180,6 +197,7 @@ paste_rot(btn,-2,x0+540,700)
 nx=shadow_card(840,150,r=30,fill=CARD); nd=ImageDraw.Draw(nx)
 nd.text((76,66),"NEXT · FREE SWAPS No. 8",font=f(IB,26),fill=DMINT); nd.text((76,104),"Wed Dec 9, 9:15 AM CT: PDF apps",font=f(IB,32),fill=INK)
 paste_rot(nx,2.5,x0+520,930)
+paste_rot(robot(0.5),-6,x0+905,960)
 chips=["Word for the web","Google Docs","LibreOffice"]; cx=x0+90
 for k,cname in enumerate(chips):
     w=d.textlength(cname,font=f(IB,24))+40
