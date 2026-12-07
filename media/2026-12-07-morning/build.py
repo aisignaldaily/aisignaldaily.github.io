@@ -83,7 +83,7 @@ xx=70; d.text((xx,348),"Word for",font=F1,fill=INK); xx+=d.textlength("Word for 
 d.text((70,452),"Your renewal: $99.99/yr.",font=f(IB,56),fill=RED)
 paste_rot(doc_card(560,470),-5,360,850)
 paste_rot(stamp("$0","ON THE WEB",210,INK,MINT,MINT,86,22,34,136),-14,560,670)
-paste_rot(robot(0.42),8,160,1060)
+paste_rot(robot(0.42),8,700,1095)
 for k,(a,p_,yy,ang) in enumerate([("365 PERSONAL","$99.99/yr",660,6),("365 FAMILY","$129.99/yr",820,-5),("365 PREMIUM","$199.99/yr",980,5)]):
     paste_rot(price_tag(a,p_),ang,880,yy)
 d.text((70,1265),"Regular US prices, billed yearly (first-year promo right now: Personal $69.99,",font=f(IM,22),fill=MUTED)
@@ -98,7 +98,7 @@ paste_rot(img_card(IMG+"c_mscmp.jpg",470,155,minpad=18),-2,x0+320,505)
 for k,(a,pr_) in enumerate([("365 Family","$129.99/yr"),("365 Premium","$199.99/yr")]):
     c=shadow_card(250,110,r=26); cd=ImageDraw.Draw(c); cd.text((64,54),a,font=f(IB,24),fill=INK); cd.text((64,88),pr_,font=f(IB,32),fill=RED)
     paste_rot(c,[2,-2][k],x0+700+k*215,500)
-rows=[("Want the same Word + Excel?","01"),("Share docs with your family?","02"),("Offline, no account at all?","03")]
+rows=[("Just need Word + Excel?","01"),("Share docs with your family?","02"),("Offline, no account at all?","03")]
 y=690
 for k,(a,n) in enumerate(rows):
     c=shadow_card(940,96,r=24); cd=ImageDraw.Draw(c)
@@ -132,7 +132,7 @@ for k,s in enumerate(swaps):
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
     c=img_card(IMG+s['img'],s['mw'],s['mh'],minpad=24)
     paste_rot(c,angles[k],x0+540,(745 if k!=1 else 700))
-    vx,vy=[(x0+860,470),(x0+885,545),(x0+205,545)][k]
+    vx,vy=[(x0+860,470),(x0+860,915),(x0+205,545)][k]
     paste_rot(price_tag(s["vs"][0],s["vs"][1]),[-6,-7,7][k],vx,vy)
     paste_rot(price_tag(s['ft'],"FREE $0",fill=MINT,namecol=INK,pcol=INK),-6 if k%2==0 else 6,x0+870 if k%2==0 else x0+215,(985 if k!=1 else 945))
     bw=560; words=s['body'].split(); lines=[]; cur=""
