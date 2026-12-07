@@ -30,6 +30,7 @@ for fx in a.fix:
     best = min(W, key=lambda w: abs(w["s"] - float(sec) / a.speed))
     if abs(best["s"] - float(sec) / a.speed) < 0.1:
         best["w"] = word
+W = [w for w in W if w["w"]]  # --fix SEC= (empty) drops a word, e.g. to join "fact" + "checked" into one fixed token
 
 chunks, cur = [], []
 for w in W:
