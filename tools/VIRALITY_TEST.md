@@ -9,3 +9,19 @@
 | Nov 24-29 | Builder lessons No. 2 (voiced Reel, Sun 9:26 PM) | 6.63 exception / 7 / 7 / 6 / 6 | 29 | 12.7 s | 0 | 0 | lowest score, best reach + watch of the three |
 
 Week 1 verdict (Nov 30): ranking is INVERSE on 3 posts (Spearman -1). Not predictive yet; tiny reach (2-29) means noise dominates. Shares column = Buffer "shares". Two more weeks before a keep/drop call.
+
+## Week Nov 30-Dec 6 (logged Dec 7; Buffer metrics as of Dec 7, 6:03 AM CT)
+
+| Week | Post | Our virality score (final avg; band) | Real reach | Avg watch | Saves | Sends | Notes |
+|---|---|---|---|---|---|---|---|
+| Nov 30-Dec 6 | Viral claim No. 1, Riemann (Reel, Mon 7:50 PM, voiced, magi_2 clip) | 6.38 all / 6.57 w/o save; posted on Raheel's decision | 108 | 6.3 s | 0 | 0 | lowest score, best reach |
+| Nov 30-Dec 6 | Wild but true No. 2, CellGemma cancer (Reel, Thu 12:31 PM, silent) | 6.4 all / 6.6 w/o save; flex | 58 | 3.8 s | 3 | 0 | 4 likes, only multi-save post |
+| Nov 30-Dec 6 | We asked AI No. 1, remember what you read (Reel, Mon 4:02 PM late backup, voiced) | 6.63 flex | 21 | 3.7 s | 0 | 0 | |
+| Nov 30-Dec 6 | Built with AI No. 1, Secret Santa (Reel, Wed 12:31 PM, voiced) | 6.9 flex | 17 | 6.6 s | 0 | 0 | |
+| Nov 30-Dec 6 | Wild but true extra, Sans AI font (Reel, Sat 12:31 PM, silent) | 6.6 (6.9 w/o save) flex | 14 | 6.9 s | 0 | 0 | |
+| Nov 30-Dec 6 | Wild but true No. 1, dwarf planet (Reel, Tue 12:33 PM, silent) | 6.9 flex (try 3) | 10 | 5.6 s | 0 | 0 | |
+| Nov 30-Dec 6 | Viral claim No. 2, encryption (Reel, Wed 7:46 PM, voiced, magi_2 clip) | ~6.6 w/o save flex | 8 | 9.9 s | 0 | 0 | |
+| Nov 30-Dec 6 | We tested it No. 1, scam texts (Reel, Thu 7:46 PM, silent) | 6.63 flex | 5 | 11.4 s | 0 | 0 | best watch, worst Reel reach |
+| Nov 30-Dec 6 | 14 carousels (Free swaps 3-6, Make an app 1, scams, blueprints x2, Hand it off, fine print, Talk to anyone, The List 2, parents, What is X 1) | 6.6-7.4 (6 medium-high) | 1-6 each (median 2.5) | n/a | 4 total (1 each on 4 posts) | 0 | no relation between score and reach |
+
+Week 2 verdict (Dec 7): Reels, Spearman between final score and reach is about -0.5 (the two lowest-scored Reels are the top two). Carousels: all 1-6 reach whatever the score. Two weeks in a row the checker does not predict reach; format and topic stake explain far more. One more week (Dec 14) before the keep-as-gate / stop-redoing-for-decimals call, but the rule change is already in STYLE.md Weekly report rules Dec 7, item 3. Credits used on this step: 0 (Higgsfield predictor removed).
