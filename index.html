@@ -111,6 +111,11 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 7, 2026', tag:'Built with AI', title:'Normal \u2192 AI No. 1: only the door is real (POV: bathroom break)',
+     note:"What's real: our phone video, the door, the hand, the walk in. What's AI: the valley, the stone throne and the tiny world in the bowl, made with Seedance 2.5 in Higgsfield (4 short clips, no people in any AI frame). The method: 1) film 15 s on your phone: open a door, walk in, look at something ordinary; 2) make short AI clips of a world with no people, joined on exact start/end frames so the camera never cuts; 3) put the AI world only in the gap behind the real door, traced frame by frame. Honest limit: AI can't follow a shaky phone camera on its own; matching the door edge took longer than making the clips. Next: Normal \u2192 AI No. 2, the fridge, Wed Dec 16, 12:30 PM CT. Some links are affiliate links; we may earn a commission at no cost to you.",
+     links:[
+       {label:'Try Higgsfield (affiliate link)', sub:'we use it ourselves; independent affiliate', url:'https://higgsfield.ai?fpr=mohammad-raheel-29168d'}
+     ]},
     {date:'Dec 7, 2026', tag:'We asked AI', title:'We asked AI No. 2: how to spot an AI photo (fact-checked)',
      note:"Real or AI? In a Microsoft study (12,500+ people, ~287,000 guesses, July 2025) people were right only 62% of the time, worst on landscapes. Our prompt to Claude: 'How can a normal person tell if a photo online was made by AI?' Claude's 5 tips + our verdicts: hands, teeth, garbled text = CLUE ONLY (newer image tools often get them right); background/shadows = not checked; too-perfect plastic look = CLUE ONLY (real photos get filters too); reverse image search + AI labels = TRUE (ask Google Lens or Circle to Search 'Is this AI generated?', Google, May 19, 2026; limit: it mainly catches hidden watermarks like SynthID, so 'nothing found' does not mean real); photos built to make you feel something fast = good advice, not checked. Bottom line 'no single sign proves anything' = TRUE. Our 3-step check: 1) look for an 'AI info' / 'Made with AI' tag, 2) ask Lens 'Is this AI generated?', 3) reverse search: who posted it first? The lake in the Reel is Made with AI. Next: Mon Dec 14, We asked AI No. 3, AI voice scam calls.",
      links:[
@@ -346,12 +351,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'MAGI-2 on Sand.ai (API + pricing)', sub:'platform.sand.ai', url:'https://platform.sand.ai/'},
        {label:'Sand.ai', sub:'official site', url:'https://sand.ai/'},
        {label:'Try MAGI-2 on Higgsfield (affiliate link)', sub:'we use it ourselves; independent affiliate', url:'https://higgsfield.ai?fpr=mohammad-raheel-29168d'}
-     ]},
-    {date:'Nov 27, 2026', tag:'How-to', title:'Gemini will call the mechanic for you. Free',
-     note:"Gemini Tasks: open the Gemini app (Android, iOS or web), flip the home-screen toggle from Chat to Task, and say the job in plain English. Try: \"Call the 2 nearest auto shops and book an oil change Friday morning.\" It checks with you before key steps like paying. Free since Nov 17, 2026 in the US, Japan, Korea, Canada, Australia and India. Calls, Google Pay checkout, texting and forwarding emails to gemini@google.com start in the US. On calls it says it's an AI; some sites make you click the last button; connect only the apps you need and set a spending cap.",
-     links:[
-       {label:'Read Google\'s announcement + how to try it', sub:'Google blog, Nov 17, 2026', url:'https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/'},
-       {label:'Open Gemini', sub:'gemini.google.com', url:'https://gemini.google.com/'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
