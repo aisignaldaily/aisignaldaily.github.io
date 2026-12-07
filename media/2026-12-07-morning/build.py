@@ -1,6 +1,6 @@
 # Free swaps No. 7 (Microsoft 365 -> free Word/Excel/PowerPoint), Mon Dec 7 2026 morning. Based on media/2026-12-06-morning/build.py, 8 slides, paper theme, connected line.
 # Images: official pages fetched with Playwright in the Higgsfield sandbox Dec 7 (scale 1.5 at 1440 wide), cropped (no logos/people):
-#  c_msweb = microsoft.com free-office-online-for-the-web hero text; c_gdocs = workspace.google.com/products/docs hero text (Docs icon painted out);
+#  c_msweb = microsoft.com free-office-online-for-the-web hero text; c_gdocs = workspace.google.com/products/docs hero headline (cropped below the product name/icon);
 #  c_lo = libreoffice.org/discover/libreoffice Writer window; c_mscmp = microsoft.com compare page, Personal price block.
 # Run in the Higgsfield sandbox: fonts /home/user/cmp7/tools/fonts, images /home/user/fs7, output /home/user/fs7p/s1..s8.jpg
 import math, os
@@ -99,7 +99,7 @@ swaps=[
       catch="Catch: online only, fewer features; files save to OneDrive.",src="Image: microsoft.com, free Microsoft 365 for the web page"),
  dict(free="Google Docs",l1="Share with family?",l2=("Google Docs:","$0."),img="c_gdocs.jpg",ft="DOCS + SHEETS",pill="SWAP 02",mw=820,mh=400,vs=("365 FAMILY","$129.99/yr"),
       body="Docs, Sheets and Slides, free with a Google account. Opens and edits Word + Excel files.",
-      catch="Catch: 15 GB shared with Gmail + Photos; some layouts shift.",src="Image: workspace.google.com Google Docs page (icon removed)"),
+      catch="Catch: 15 GB shared with Gmail + Photos; some layouts shift.",src="Image: workspace.google.com, Google Docs page"),
  dict(free="LibreOffice",l1="Offline, no account?",l2=("LibreOffice:","$0."),img="c_lo.jpg",ft="LIBREOFFICE",pill="SWAP 03",mw=860,mh=470,vs=("365 PREMIUM","$199.99/yr"),
       body="Free, open-source desktop apps for Windows, Mac and Linux. Version 26.8.3, Nov 12, 2026.",
       catch="Catch: no cloud storage or AI; complex Word files can shift.",src="Image: LibreOffice Writer, libreoffice.org"),
@@ -114,8 +114,9 @@ for k,s in enumerate(swaps):
     d.text((x0+70,250),s['l1'],font=FH,fill=INK)
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
     c=img_card(IMG+s['img'],s['mw'],s['mh'],minpad=24)
-    paste_rot(c,angles[k],x0+540,(735 if k!=1 else 700))
-    paste_rot(price_tag(s["vs"][0],s["vs"][1]),7 if k%2==0 else -7,x0+215 if k%2==0 else x0+865,505)
+    paste_rot(c,angles[k],x0+540,(760 if k!=1 else 700))
+    vx,vy=[(x0+860,470),(x0+865,505),(x0+215,480)][k]
+    paste_rot(price_tag(s["vs"][0],s["vs"][1]),[-6,-7,7][k],vx,vy)
     paste_rot(price_tag(s['ft'],"FREE $0",fill=MINT,namecol=INK,pcol=INK),-6 if k%2==0 else 6,x0+870 if k%2==0 else x0+215,(985 if k!=1 else 945))
     bw=560; words=s['body'].split(); lines=[]; cur=""
     for wd in words:
