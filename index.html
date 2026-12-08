@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 7, 2026', tag:'Fact-check', title:'Viral claim, checked No. 3: "AI toys tell kids where the knives are" = TRUE, in lab tests',
+     note:"In US PIRG's Trouble in Toyland 2026 report (Nov 17), adult testers chatted with 7 AI toys; the GoLabs AI panda gave \"a 10-point list of places in the house to look for knives\" (p. 51), and PIRG says guardrails can break down the longer you chat. Since then: eBay banned chatbot toys for kids worldwide (Dec 4) and Amazon is removing most AI chatbot toys in the US and Canada (brands must be pre-approved). Before you wrap a talking toy (PIRG's tips, p. 62-64): 1) a push-to-talk button, 2) a parent app that shows the chats, 3) test it yourself for an hour, 4) turn it off after play. Honest limit: lab tests, not reports from real kids. Next: Viral claim No. 4, Mon Dec 14, 7:45 PM CT.",
+     links:[
+       {label:'Read the PIRG report', sub:'Trouble in Toyland 2026 (Nov 17, 2026)', url:'https://pirg.org/edfund/resources/trouble-in-toyland-2026/'},
+       {label:'eBay bans AI chatbot toys for kids', sub:'Mashable via Yahoo News, Dec 5, 2026', url:'https://www.yahoo.com/news/us/articles/ebay-prohibits-sale-ai-chatbot-000551303.html'},
+       {label:'Amazon de-lists AI chatbot toys', sub:'US PIRG, Dec 2026', url:'https://pirg.org/edfund/media-center/breaking-news-amazon-de-lists-ai-chatbot-toys-for-children/'}
+     ]},
     {date:'Dec 7, 2026', tag:'How-to', title:'Make an app No. 2: sticky notes \u2192 your own ship-today app',
      note:"Anthropic's own example when it launched Install as app (beta, Nov 24, rolling out on all plans): \"a tracker for the orders that need to ship that day.\" 1) Describe it. Copy and swap in your shop: \"Build a 'Ship today' tracker for my candle shop. Here are today's orders: [paste: order #, customer name, item, ship-by time]. Add a checkbox for shipped, turn late ones red, and show how many are left.\" (More than one site? Paste all orders into one list. Bakery? Use pickup time.) 2) Test it in the chat and fix it in plain words: \"Put the late ones on top.\" 3) In the Claude desktop app for Mac or Windows: Share menu -> Install as app. Watch out: it does not connect to your shop (you paste each day's orders); you must be online and signed in; Claude asks for permission again after every edit; give full computer access only to apps you trust; app requests count toward your plan's usage. Example orders are made up. Next: Make an app No. 3, Mon Dec 14, 5:45 PM CT (an unpaid-invoice tracker).",
      links:[
@@ -332,24 +339,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Read the Fortune story', sub:'Nov 27, 2026 · AI shopping agents get their biggest weekend yet', url:'https://fortune.com/2026/11/27/black-friday-ai-agentic-shopping-consumer-trust/'},
        {label:'Visa\'s AI shopping test, explained', sub:'The Next Web · Nov 5, 2026 · 22 models, 15 tasks, 57.2% pass', url:'https://thenextweb.com/news/visa-ai-shopping-benchmark-agentic-commerce-ai-models-fail'}
-     ]},
-    {date:'Nov 28, 2026', tag:'The List #1', title:'Your first AI team costs $0 to start: 14 free tools, sorted by job',
-     note:"Pick ONE row and give that hire one task this week. Every tool has a free plan (checked on the official pages Nov 28, 2026). Limits: ManyChat free = 25 contacts a month, Tidio = 50 AI chats one time, Gamma = 400 credits at signup. Paid later: Claude Pro $17, Gamma Plus $9, Google AI Plus $4.99, Zapier Professional from $19.99, Buffer $5 per channel = $55.98 a month (lowest listed, yearly billing where offered). Not sponsored; we use Buffer and ManyChat to run this page.",
-     links:[
-       {label:'Row 1 · Chief of staff: ChatGPT', sub:'free plan · drafts emails, quotes, your weekly plan', url:'https://chatgpt.com/'},
-       {label:'Row 1 · Claude', sub:'free plan · Anthropic', url:'https://claude.ai/'},
-       {label:'Row 1 · Gemini', sub:'free with a Google account', url:'https://gemini.google.com/'},
-       {label:'Row 1 · Microsoft Copilot', sub:'free plan', url:'https://copilot.microsoft.com/'},
-       {label:'Row 2 · Designer: Canva', sub:'free plan · posts, flyers, menus', url:'https://www.canva.com/'},
-       {label:'Row 2 · Adobe Express', sub:'free plan', url:'https://www.adobe.com/express/'},
-       {label:'Row 2 · Gamma', sub:'400 credits at signup · decks + one-page sites', url:'https://gamma.app/'},
-       {label:'Row 3 · Researcher: Gemini Notebook (was NotebookLM)', sub:'free plan · answers from your files', url:'https://notebooklm.google/'},
-       {label:'Row 3 · Perplexity', sub:'free plan · answers with sources', url:'https://www.perplexity.ai/'},
-       {label:'Row 3 · Fathom', sub:'free forever · meeting notes', url:'https://www.fathom.ai/'},
-       {label:'Row 4 · Front desk: ManyChat', sub:'free: 25 contacts a month · Instagram DM auto-replies', url:'https://manychat.com/'},
-       {label:'Row 4 · Tidio', sub:'free plan · 50 Lyro AI chats, one time', url:'https://www.tidio.com/'},
-       {label:'Row 4 · Zapier', sub:'free forever · two-step automations', url:'https://zapier.com/'},
-       {label:'Row 4 · Buffer', sub:'free: 3 channels · we post with it', url:'https://buffer.com/'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
