@@ -23,7 +23,7 @@ This file is the short brief. The full playbook is `tools/STYLE.md` (read it ful
 - Label "Made with AI" (and "Voice: AI-generated") when used; Instagram isAiGenerated true when any AI visual is used.
 - No music (copyright). Never state a fixed number of posts per day.
 - Write "Allyzent AI" and "Latis AI" exactly. Company mentions carry "Full disclosure: Allyzent AI / Latis AI is our team." Company posts are paused until ~400-500 followers (`tools/COMPANY_POSTS.txt`), except listed one-offs.
-- Every post gets a preview email to Raheel 5 minutes before it goes out; a reply stops it; PAUSE stops everything until RESUME.
+- NO per-post emails (Raheel, Dec 8): no preview email and no 'posted' email. Email Raheel ONLY when something went wrong (slot skipped, post failed/rejected, spam flag, channel disconnected, a blocking tool/credit problem, a promised part slips) with the reason and what he must do. PAUSE still stops everything until RESUME (runs check Gmail before posting); the Monday report email continues. Banner at the top of STYLE.md overrides older 'preview email' lines and task prompts.
 
 ## How posting works
 - Scheduled cloud tasks post through **Buffer** (org 6b06f0d4dc0cc7b427fd05ce, Instagram channel 6b06f1348541f09ecb9dc442).
