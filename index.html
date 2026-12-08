@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 8, 2026', tag:'Wild but true', title:'Wild but true No. 3: AI caught lung spots on 121 chest X-rays that doctors didn\'t flag',
+     note:"RSNA 2026 Daily Bulletin (Dec 2): in a randomized trial at University Hospitals (Ohio), an FDA-cleared AI (qXR-LN) read chest X-rays of 24,751 patients alongside radiologists; 24,770 others got radiologists only. Interim results (data to Apr 30, 2026): the AI flagged nodules in 370 more X-rays, an expert confirmed 121, 41 patients needed follow-up, and so far 20 had more scans, confirming 16 nodules incl. one stage 1 lung cancer. About a third of the spots in the disagreements were benign, so an expert checks every flag; the radiologist makes the final call. News, not medical advice: talk to your doctor.",
+     links:[
+       {label:'RSNA Daily Bulletin: AI found lung nodules radiologists missed', sub:'RSNA 2026 Daily Bulletin (Dec 2, 2026)', url:'https://dailybulletin.rsna.org/en/2026/wed/wed08'},
+       {label:'Next: AI detects bone loss on routine chest X-rays', sub:'RSNA 2026 Daily Bulletin (Dec 2, 2026), our No. 4 on Dec 15', url:'https://dailybulletin.rsna.org/en/2026/wed/wed13'}
+     ]},
     {date:'Dec 8, 2026', tag:'Breaking', title:'Google launches Nano Banana 3: edit one thing in a picture, keep the rest',
      note:"Google's Dec 8 announcement: Nano Banana 3 adds object-level editing, transparent backgrounds for stickers and icons, and a redesigned image experience in the Gemini app. All Gemini users 18+ get it (up to 4 images at once; 10 for Google AI Pro and Ultra). Outputs carry SynthID and C2PA Content Credentials.",
      links:[
@@ -331,13 +337,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Stirling PDF (Smallpdf twin)', sub:'stirling.com/pricing · free plan', url:'https://www.stirling.com/pricing'},
        {label:'Read aloud in Microsoft Edge (Speechify twin)', sub:'Microsoft Support · Edge accessibility', url:'https://support.microsoft.com/en-us/accessibility/edge/accessibility-features-in-microsoft-edge'},
        {label:'Paid prices we checked', sub:'Grammarly · Topaz · Loom · Smallpdf · Speechify', url:'https://support.grammarly.com/hc/en-us/articles/115000090011-How-much-does-Grammarly-Pro-cost'}
-     ]},
-    {date:'Nov 29, 2026', tag:'AI news, checked', title:'43% of new Tidal uploads were 100% AI. From Dec 9, Tidal removes them',
-     note:"Tidal's own numbers: 43% of tracks delivered in the last 90 days were fully AI-made (over 60% on Nov 6), and 96% of those AI tracks got zero streams in 3 months. From Dec 9, Tidal rejects and removes tracks it finds 100% AI (Tidal counts about 27 million tagged that way; press reports say about 29 million will go). Songs made WITH AI tools are still allowed. Spotify and Apple Music still keep AI tracks (Spotify pulled 50M+ from recommendations; Apple labels AI content). Limit: Tidal's detection decides what counts as fully AI, and it hasn't said how artists can appeal. Next: We asked AI No. 1, Mon Nov 30, 12:30 PM CT: how to spot an AI song, fact-checked.",
-     links:[
-       {label:'Read Tidal: AI Music Is Banned', sub:'Tidal Magazine · Nov 25, 2026 · 43%, 96%, Dec 9', url:'https://tidal.com/magazine/article/ai-music-is-banned/1-99745'},
-       {label:'Gizmodo: Tidal will soon ban fully AI-generated songs', sub:'Nov 24, 2026 · 80-85K rejections a day', url:'https://gizmodo.com/tidal-will-soon-ban-fully-ai-generated-songs-2000844674'},
-       {label:'Latin Times: Tidal to remove ~29M AI songs', sub:'Spotify and Apple Music policies compared', url:'https://www.latintimes.com/tidal-remove-wholly-ai-generated-music-601939'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
