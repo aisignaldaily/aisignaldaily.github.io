@@ -3,7 +3,7 @@
 Everything is generated from numpy maths, so it is ours and safe to publish (label stays "Voice: AI-generated" only when a voice is used).
 
 Usage:  python3 tools/sound.py spec.json out.wav
-        ffmpeg -i video.mp4 -i out.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest final.mp4
+        ffmpeg -i video.mp4 -i out.wav -map 0:v -map 1:a -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 160k -shortest final.mp4
 spec = {"dur": 15, "bed": "night" | "air" | "rain" | "none", "bed_db": -30,
         "cues": [[0.2, "pop"], [2.9, "whoosh", {"len": 0.9}], [8.0, "chime"], ...]}
 Cue names: pop (soft bubble in), pop_hi (reply), tick (key/row tick), whoosh (camera travel; opts len, up=true for rising),
@@ -44,7 +44,8 @@ def whoosh(length=0.9, up=False, g=0.45):
     for i in range(0, n, seg):  # sweeping band-pass via blockwise filtering
         p = i / n; c = (500 + 2600 * p) if up else (2800 - 2200 * p); blk = x[i:i + seg]
         out[i:i + seg] = bp(np.pad(blk, (0, 0)), c * 0.6, c * 1.5) if len(blk) > 8 else 0
-    out = lp_fast(out, 5200) * np.sin(np.linspace(0, np.pi, n)) ** 2; out /= (np.abs(out).max() + 1e-9)
+    k = int(n * 0.28); shape = np.concatenate([np.sin(np.linspace(0, np.pi / 2, k)) ** 2, np.cos(np.linspace(0, np.pi / 2, n - k)) ** 2])
+    out = lp_fast(out, 5200) * shape; out /= (np.abs(out).max() + 1e-9)  # peak at ~28% of len (was 50%: Earshot found whooshes landing 0.14-0.23 s after the cue, Dec 8)
     pan = np.linspace(-0.6, 0.6, n) * (1 if up else -1); l = out * np.cos((pan + 1) * np.pi / 4); r = out * np.sin((pan + 1) * np.pi / 4)
     return np.stack([l, r], 1) * g
 def chime(g=0.4, base=880):
@@ -56,7 +57,7 @@ def stamp(g=0.7):
 def ring(g=0.28):
     t = t_(0.5); one = (np.sin(2 * np.pi * 740 * t) + np.sin(2 * np.pi * 988 * t) * .7) * env(len(t), .01, .3) * np.exp(-t * 3)
     gap = np.zeros(int(0.12 * SR)); x = np.concatenate([one, gap, one]); return stereo(x * g, 0)
-def swell(g=0.4, length=1.4):
+def swell(g=0.75, length=1.4):  # was 0.4: Earshot heard no swell at all at the end of Normal -> AI No. 1 (Dec 8)
     t = t_(length); x = np.sin(2 * np.pi * 330 * t) * 0.5 + np.sin(2 * np.pi * 495 * t) * 0.35 + np.sin(2 * np.pi * 660 * t) * 0.2
     return stereo(x * np.sin(np.linspace(0, np.pi, len(t))) ** 2 * g, 0)
 CUES = {"pop": lambda o: pop(520, 860), "pop_hi": lambda o: pop(700, 1150, 0.18), "tick": lambda o: tick(), "click": lambda o: click(),
@@ -66,7 +67,7 @@ CUES = {"pop": lambda o: pop(520, 860), "pop_hi": lambda o: pop(700, 1150, 0.18)
 def bed(kind, dur):
     n = int(SR * dur); t = np.arange(n) / SR
     if kind == "none": return np.zeros((n, 2))
-    base = rng.standard_normal(n); wind = lp_fast(base, 380) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t + 1.0)) ** 2
+    base = rng.standard_normal(n); wind = lp_fast(base, 380) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.11 * t + 1.0)) ** 2  # was 0.6/0.4: dipped to ~-28 dB, Earshot heard 0.5-1.4 s 'silent' holes (Dec 8)
     if kind == "air":  # soft room air / distant wind
         x = wind / (np.abs(wind).max() + 1e-9); return np.stack([x, np.roll(x, 900)], 1)
     if kind == "rain":
