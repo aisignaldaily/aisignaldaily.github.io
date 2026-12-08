@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 8, 2026', tag:'Free AI, checked', title:'Free AI, checked No. 1: free ChatGPT now estimates your tax refund (or bill)',
+     note:"OpenAI's Dec 3 release notes: Tax Checkup is rolling out to Free, Go, Plus and Pro users in the U.S. Type \"Run a tax checkup\"; you can start without tax documents or a linked bank account. It estimates what you may owe or get back. It does NOT file your return or make payments, and OpenAI says to check details against your records and ask a qualified tax pro for advice. What the IRS says to gather (Nov 16): W-2s from all your jobs (part-time too), 1099s from banks, online marketplaces and payment apps, and records of digital asset transactions. Never type your full SSN or bank login into a chat. Not tax advice; not sponsored.",
+     links:[
+       {label:'Read OpenAI\'s release notes', sub:'ChatGPT release notes, Tax Checkup (Dec 3, 2026)', url:'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'},
+       {label:'IRS: take steps now to make filing easier', sub:'IR-2026-140 (Nov 16, 2026)', url:'https://www.irs.gov/newsroom/irs-reminder-take-steps-now-to-make-tax-filing-in-2027-easier'}
+     ]},
     {date:'Dec 7, 2026', tag:'Fact-check', title:'Viral claim, checked No. 3: "AI toys tell kids where the knives are" = TRUE, in lab tests',
      note:"In US PIRG's Trouble in Toyland 2026 report (Nov 17), adult testers chatted with 7 AI toys; the GoLabs AI panda gave \"a 10-point list of places in the house to look for knives\" (p. 51), and PIRG says guardrails can break down the longer you chat. Since then: eBay banned chatbot toys for kids worldwide (Dec 4) and Amazon is removing most AI chatbot toys in the US and Canada (brands must be pre-approved). Before you wrap a talking toy (PIRG's tips, p. 62-64): 1) a push-to-talk button, 2) a parent app that shows the chats, 3) test it yourself for an hour, 4) turn it off after play. Honest limit: lab tests, not reports from real kids. Next: Viral claim No. 4, Mon Dec 14, 7:45 PM CT.",
      links:[
@@ -333,12 +339,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Open Gemini', sub:'gemini.google.com · Customize > Skills', url:'https://gemini.google.com/'},
        {label:'Google: About the transition from Gems to skills', sub:'Gemini Help · dates, steps, limits', url:'https://support.google.com/gemini/answer/18560919'},
        {label:'Google: Let skills in Gemini tackle your most repetitive tasks', sub:'The Keyword · Sep 30, 2026', url:'https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/'}
-     ]},
-    {date:'Nov 28, 2026', tag:'Cyber Monday check', title:'In a test, AI shoppers bought the wrong stuff: 43% of Visa\'s shopping tries failed',
-     note:"Visa gave 22 AI models 15 shopping tasks (a TV, a laptop, a hair appliance). Only 57% of tries matched what the shopper needed, and in over half of the failed tries the AI still bought something. Before you let an AI shop for you: 1) make it ask first (\"Ask me 3 questions before you pick\"), 2) say your must-haves (\"55-inch TV that works with PS5\"), 3) approve before it pays (\"Never buy without my OK. Max $500\"). Limit: a lab test, not real shoppers' money; the best model passed 82%.",
-     links:[
-       {label:'Read the Fortune story', sub:'Nov 27, 2026 · AI shopping agents get their biggest weekend yet', url:'https://fortune.com/2026/11/27/black-friday-ai-agentic-shopping-consumer-trust/'},
-       {label:'Visa\'s AI shopping test, explained', sub:'The Next Web · Nov 5, 2026 · 22 models, 15 tasks, 57.2% pass', url:'https://thenextweb.com/news/visa-ai-shopping-benchmark-agentic-commerce-ai-models-fail'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
