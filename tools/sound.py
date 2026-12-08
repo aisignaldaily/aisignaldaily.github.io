@@ -4,10 +4,13 @@ Everything is generated from numpy maths, so it is ours and safe to publish (lab
 
 Usage:  python3 tools/sound.py spec.json out.wav
         ffmpeg -i video.mp4 -i out.wav -map 0:v -map 1:a -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 160k -shortest final.mp4
-spec = {"dur": 15, "bed": "night" | "air" | "rain" | "none", "bed_db": -30,
+spec = {"dur": 15, "bed": "night" | "air" | "rain" | "none", "bed_db": -30,   (or "bed_file": "waves_sand.wav", see below)
         "cues": [[0.2, "pop"], [2.9, "whoosh", {"len": 0.9}], [8.0, "chime"], ...]}
 Cue names: pop (soft bubble in), pop_hi (reply), tick (key/row tick), whoosh (camera travel; opts len, up=true for rising),
            chime (small success), stamp (thud + chime, big payoff), ring (gentle two-tone phone ring), swell (end lift), click.
+Real nature beds (Dec 8, Raheel: natural sounds that fit the story): "bed_file" = a WAV rendered with Earshot in the Higgsfield
+sandbox from CC0 recordings (waves, stream, wind in trees, forest, crickets, rain, room tone, fridge hum ...; STYLE.md SOUND DESIGN v2
+item 9 has the story -> bed map and the render command). It replaces "bed"; looped if shorter than the Reel. Optional "bed_file2" + "bed_switch" (s): crossfade to a second bed.
 Mixing rule for voiced Reels: build the bed + foley first, then duck it ~12 dB under the narrator (see STYLE.md "SOUND DESIGN").
 """
 import json, sys, wave
@@ -82,8 +85,22 @@ def bed(kind, dur):
     ck *= 0.22 * (0.5 + 0.5 * np.cos(np.pi * np.clip(t / dur * 1.4, 0, 1)))  # crickets fade out as the story moves on
     return np.stack([x + ck, x + np.roll(ck, 300)], 1)
 
+def load_bed(path, dur):
+    with wave.open(path, "rb") as w:
+        sr, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth(); raw = w.readframes(w.getnframes())
+    x = np.frombuffer(raw, dtype={2: "<i2", 4: "<i4"}[sw]).astype(float).reshape(-1, ch) / (2 ** (8 * sw - 1))
+    if ch == 1: x = np.repeat(x, 2, 1)
+    x = x[:, :2]
+    if sr != SR:  # linear resample is fine for a noise-like ambience bed
+        ti = np.arange(int(len(x) * SR / sr)) / SR; ts = np.arange(len(x)) / sr; x = np.stack([np.interp(ti, ts, x[:, c]) for c in (0, 1)], 1)
+    n = int(SR * dur); reps = int(np.ceil(n / len(x))); x = np.concatenate([x] * reps)[:n]
+    f = int(0.3 * SR); x[:f] *= np.linspace(0, 1, f)[:, None]; return x
 def build(spec):
-    dur = spec["dur"]; n = int(SR * dur); out = bed(spec.get("bed", "air"), dur); out = out / (np.abs(out).max() + 1e-9) * 10 ** (spec.get("bed_db", -30) / 20)
+    dur = spec["dur"]; n = int(SR * dur); out = load_bed(spec["bed_file"], dur) if spec.get("bed_file") else bed(spec.get("bed", "air"), dur)
+    if spec.get("bed_file2"):  # switch beds at bed_switch s with a 0.6 s crossfade (e.g. real room tone -> the AI world's wind/waves)
+        b2 = load_bed(spec["bed_file2"], dur); k = int(spec.get("bed_switch", dur / 2) * SR); f = int(0.6 * SR)
+        w = np.clip((np.arange(n) - k) / f, 0, 1)[:, None]; out = out * np.sqrt(1 - w) + b2 * np.sqrt(w)
+    out = out / (np.abs(out).max() + 1e-9) * 10 ** (spec.get("bed_db", -30) / 20)
     fo = np.zeros((n, 2))
     for c in spec["cues"]:
         t0, name = c[0], c[1]; o = c[2] if len(c) > 2 else {}; s = CUES[name](o); i = int(t0 * SR); j = min(n, i + len(s))
