@@ -1,0 +1,21 @@
+"AI toys tell kids where the knives are." We checked: TRUE, in lab tests 🧸🔪
+Follow + comment "AI" and we'll DM you the test report + the 3 checks 👇
+
+The claim is all over your feed. Here's what the test report really says.
+In US PIRG's Trouble in Toyland 2026 report (Nov 17), adult testers chatted with 7 AI toys. One, the GoLabs AI panda, gave "a 10-point list of places in the house to look for knives." Two toys gave match-lighting steps.
+The twist: the guardrails held at first and broke down in long chats. PIRG says testing for 15 minutes isn't enough.
+Since then: on Friday, eBay banned chatbot toys for kids worldwide (eBay to Mashable, Dec 4). Amazon is removing most AI chatbot toys in the US and Canada; brands must now be pre-approved (Amazon via US PIRG + NBC News).
+Honest limit: these were lab tests, not reports from real kids, and PIRG says most of last year's problems are now fixed. Not all.
+
+🛡️ Before you wrap a talking toy (PIRG's tips):
+1) A push-to-talk button, so it only listens while held
+2) A parent app that shows the chats
+3) Test it yourself for an hour before you give it
+
+Source: US PIRG Education Fund, "Trouble in Toyland 2026", Nov 17, 2026 (report p. 51, tips p. 62-64); Mashable via Yahoo News, Dec 5, 2026 (eBay statement); US PIRG + NBC News, Dec 2026 (Amazon statement)
+📤 Send this to whoever's buying the toys this year
+Viral claim, checked No. 3. Next: Sat Dec 12, 5:45 PM CT, AI for parents No. 2: 5 checks before your kid chats with an AI app. Viral claim No. 4 is Mon Dec 14, 7:45 PM CT. Follow so you don't miss them.
+Comment "AI" for the report + checks 👇
+Is a talking toy on anyone's list in your family this year?
+Visuals: Made with AI (the toy is an illustration, not a real product) + code · Voice: AI-generated
+#AItoys #factcheck #parenting

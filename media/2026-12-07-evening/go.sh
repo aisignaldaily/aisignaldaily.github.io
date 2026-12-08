@@ -1,7 +1,7 @@
 #!/bin/bash
 # Sandbox render, run from repo/media/2026-12-07-evening (needs clip/ frames + voice.wav already there).
 set -e
-D=27.0; N=$(python3 -c "print(int($D*30))"); P=8; S=$(( (N+P-1)/P ))
+D=25.6; N=$(python3 -c "print(int($D*30))"); P=8; S=$(( (N+P-1)/P ))
 rm -rf frames; for i in $(seq 0 $((P-1))); do a=$((i*S)); b=$(( (i+1)*S )); [ $b -gt $N ] && b=$N; NODE_PATH=$(npm root -g) node render.js reel.html $D $a $b frames & done; wait
 ffmpeg -y -loglevel error -framerate 30 -i frames/f%04d.png -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p silent.mp4
 python3 ../../tools/sound.py sound.json sfx.wav
