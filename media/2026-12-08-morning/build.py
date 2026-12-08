@@ -107,7 +107,8 @@ def check(cd,x,y,ok):
 # ---------- 1 cover
 d.rounded_rectangle((W-200,128,W-64,160),16,fill=(0,0,0)); d.text((W-186,133),"Made with AI",font=f(IB,20),fill=SOFT)
 d.rounded_rectangle((64,158,470,206),24,fill=MINT); d.text((86,165),"FREE AI, CHECKED · No. 1",font=f(IB,28),fill=INK)
-d.rounded_rectangle((64,218,352,256),19,fill=(6,9,15)); d.text((82,223),"New in ChatGPT · Dec 3",font=f(IB,24),fill=WHITE)
+d.rounded_rectangle((64,218,376,256),19,fill=(6,9,15)); d.text((84,223),"New in ChatGPT · Dec 3",font=f(IB,24),fill=WHITE)
+d.rounded_rectangle((W-224,176,W-64,216),20,fill=MINT); d.text((W-206,183),"SAVE THIS",font=f(IB,24),fill=INK)
 y=720
 for ln in ["FREE CHATGPT NOW","ESTIMATES YOUR","*TAX REFUND* (OR BILL)."]:
     y=words(70,y,ln,f(AN,104),960,118)
@@ -119,13 +120,14 @@ foot(0,"Source: OpenAI, ChatGPT release notes, Dec 3, 2026")
 x0=W
 d.text((x0+70,170),"ROLLING OUT IN CHATGPT SINCE DEC 3, 2026",font=f(IB,28),fill=MINT)
 y=words(x0+70,214,"MEET CHATGPT'S NEW *TAX CHECKUP.*",f(AN,100),940,110)
-c=shadow_card(900,330,r=34,fill=CARD2,outline=MINT,alpha=170); cd=ImageDraw.Draw(c)
+c=shadow_card(900,250,r=34,fill=CARD2,outline=MINT,alpha=170); cd=ImageDraw.Draw(c)
 cd.text((85,58),"OPENAI'S DEC 3 RELEASE NOTES, IN SHORT",font=f(IB,26),fill=MINT)
 y2=wrap(cd,85,110,"Tax Checkup helps you gather and organize your info for tax season.",f(IB,40),760,52,WHITE)
 wrap(cd,85,y2+4,"It estimates what you may owe or get back.",f(IM,34),760,44,SOFT)
-paste_rot(c,-2,x0+W/2,y+225)
+paste_rot(c,-2,x0+W/2,y+190)
 d=ImageDraw.Draw(pan)
-px=x0+80; py=y+445
+d.text((x0+80,y+375),"WHO GETS IT",font=f(IB,28),fill=MINT)
+px=x0+80; py=y+420
 for t in ["Free","Go","Plus","Pro"]:
     ft=f(AN,64); tw=d.textlength(t,font=ft)
     d.rounded_rectangle((px,py,px+tw+60,py+96),30,fill=MINT if t=="Free" else CARD2,outline=MINT,width=3); d.text((px+30,py+8),t,font=ft,fill=INK if t=="Free" else WHITE); px+=tw+84
@@ -163,7 +165,7 @@ for k,(n,a,b) in enumerate(steps):
 d=ImageDraw.Draw(pan)
 d.text((x0+80,y+700),"Not showing yet? It is still rolling out.",font=f(IM,30),fill=MUTED)
 teaser(3,"Save the next slide: what to have ready  →")
-foot(3,"Steps: OpenAI, ChatGPT release notes, Dec 3, 2026")
+foot(3,"Source: OpenAI, ChatGPT release notes, Dec 3, 2026")
 
 # ---------- 5 SAVE card
 x0=4*W
