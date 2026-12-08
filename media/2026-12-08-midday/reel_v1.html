@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- Midday Reel Tue Dec 8, 2026: "Wild but true No. 3": AI second reader on chest X-rays (RSNA 2026 Daily Bulletin, Wed Dec 2, 2026). Silent (Tue), dark, FLOW v2, synthesized sound.
+Facts: dailybulletin.rsna.org/en/2026/wed/wed08. Background xray.jpg = gpt_image_2_6 illustration (Made with AI). head.jpg = real RSNA headline crop. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:#06090f}
+#bgw{position:absolute;left:0;top:0;width:1080px;height:1920px;background:url(xray.jpg) center/cover;transform-origin:752px 857px}
+#veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,15,.92) 0%,rgba(6,9,15,.55) 26%,rgba(6,9,15,.1) 40%,rgba(6,9,15,.1) 66%,rgba(6,9,15,.9) 80%)}
+#box{position:absolute;z-index:2;left:705px;top:810px;width:94px;height:94px;border:5px solid var(--mint);border-radius:8px;box-shadow:0 0 30px rgba(61,245,200,.8),inset 0 0 20px rgba(61,245,200,.4)}
+#scan{position:absolute;z-index:2;left:150px;width:800px;height:8px;background:var(--mint);box-shadow:0 0 30px 8px rgba(61,245,200,.5);border-radius:4px}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:640px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+.card{position:absolute;z-index:3;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.6);color:var(--ink);opacity:0}
+.credit{font:24px InterM;color:#b5c0cb;letter-spacing:.3px}
+#big{position:absolute;z-index:4;left:70px;top:395px;font:230px/1 Anton;color:var(--mint);letter-spacing:-1px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#hk{position:absolute;z-index:4;left:74px;top:640px;font:64px/1.16 InterB;color:var(--ink);letter-spacing:-1px;width:930px;text-shadow:0 6px 30px rgba(0,0,0,.95)}
+#hk u{text-decoration:none;display:inline-block;white-space:nowrap;position:relative;isolation:isolate;color:#0c1016;padding:0 8px;text-shadow:none}
+#hk u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+.stamp{position:absolute;z-index:5;font:76px Anton;border:9px solid;border-radius:20px;padding:0 28px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.92);white-space:nowrap}
+.stamp.a{color:var(--amb);border-color:var(--amb)}.stamp.k{color:var(--mint);border-color:var(--mint)}
+/* proof card */
+#proof{width:760px;padding:0;background:#f4f5f7;border:0;overflow:hidden;border-radius:22px}
+#proof .bar{height:40px;background:#dfe3e8;display:flex;gap:10px;align-items:center;padding-left:20px}
+#proof .bar i{width:14px;height:14px;border-radius:50%;background:#aab3bd;display:block}
+#proof img{display:block;width:700px;margin:22px 30px 26px}
+#proof .ul{position:absolute;left:300px;top:152px;height:8px;background:var(--mint);border-radius:4px;width:0}
+/* funnel */
+#fun{position:absolute;z-index:3;left:70px;top:750px;width:940px}
+.row{position:relative;height:144px;margin-bottom:20px;opacity:0}
+.row .bar2{position:absolute;left:0;top:0;bottom:0;border-radius:24px;background:linear-gradient(90deg,#1f2a36,#263443);border:3px solid #33445a;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.row .n{position:absolute;left:30px;top:14px;font:110px/1 Anton;color:var(--ink);letter-spacing:1px}
+.row .l{position:absolute;top:42px;font:52px/1.1 InterB;color:var(--ink);white-space:nowrap}
+.row.last .bar2{background:linear-gradient(90deg,#0f3b33,#145247);border-color:var(--mint);box-shadow:0 0 40px rgba(61,245,200,.45)}
+.row.last .n{color:var(--mint)}
+/* hype */
+#sv{width:880px;padding:40px 46px}
+#sv .tt{font:76px/1.05 Anton;letter-spacing:1px}#sv .tt b{color:var(--mint);font-weight:normal}
+#sv .sr{display:flex;justify-content:space-between;align-items:center;font:60px/1.25 InterB;margin-top:30px}
+#sv em{font-style:normal;font:56px Anton;letter-spacing:2px;padding:4px 22px;border-radius:14px;border:5px solid;white-space:nowrap}
+#sv em.ok{color:var(--mint);border-color:var(--mint)}#sv em.no{color:var(--amb);border-color:var(--amb)}
+.nxt{width:860px;padding:46px 50px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+.nxt .who{font:110px/1.02 Anton;letter-spacing:1px}
+.nxt .sd{font:60px/1.12 InterB;margin-top:22px;color:#0b3d33}
+.nxt .snd{font:44px/1.15 InterB;margin-top:26px;padding-top:22px;border-top:4px solid rgba(12,16,22,.35);color:#0c1016}
+#lab{position:absolute;z-index:6;left:70px;top:1440px;width:860px;line-height:1.35}
+#bot{position:absolute;z-index:6;left:900px;top:255px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div id="bgw"></div><div id="veil"></div><div id="box"></div><div id="scan"></div>
+<div class="hdr"><span class="ser">WILD BUT TRUE · No. 3</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i></div>
+
+<div id="big">121</div>
+<div id="hk">lung spots doctors didn’t flag. <u id="hku">AI did.</u></div>
+<div class="stamp k" id="s1">1 EARLY CANCER</div>
+
+<div class="card" id="proof"><div class="bar"><i></i><i></i><i></i></div><img src="head.jpg"><div class="ul" id="ul"></div></div>
+<div id="fun">
+<div class="row" id="f1"><div class="bar2"></div><div class="n" data-v="370">370</div><div class="l">AI flags</div></div>
+<div class="row" id="f2"><div class="bar2"></div><div class="n" data-v="121">121</div><div class="l">confirmed real</div></div>
+<div class="row" id="f3"><div class="bar2"></div><div class="n" data-v="41">41</div><div class="l">needed follow-up</div></div>
+<div class="row last" id="f4"><div class="bar2"></div><div class="n" data-v="1">1</div><div class="l">early lung cancer</div></div>
+</div>
+
+<div class="card" id="sv"><div class="tt"><b>Hype</b> check</div><div class="sr" id="r1"><span>Real trial?</span><em class="ok">YES</em></div><div class="sr" id="r2"><span>Final results?</span><em class="no">NOT YET</em></div><div class="sr" id="r3"><span>Every spot bad?</span><em class="no">NO</em></div></div>
+
+<div class="card nxt" id="nx"><div class="who">No. 4 · TUE DEC 15</div><div class="sd">AI spots bone loss on X&#8209;rays</div><div class="snd" id="snd">For your “AI is useless” friend</div></div>
+<div id="lab" class="credit">Interim · RSNA, Dec 2<br>X-ray: Made with AI</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const CH=[0,4.6,11.2,17.0], END=22.0;
+const KICK=["01 / 03 · THE RESULT","02 / 03 · THE HONEST MATH","03 / 03 · REAL OR HYPE?","NEXT EPISODE"];
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+const ROWS=[['f1',4.9,940],['f2',6.1,700],['f3',7.3,560],['f4',8.4,940]];
+window.seek=function(t){
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=Math.min(ci,2)?'on':'');
+ // background: X-ray, slow push toward the spot; dims after the hook
+ const z=1.0+0.10*(t/END)+(t<4.6?0:0.05);
+ $('bgw').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*10}px,${Math.cos(t*0.4)*12}px)`;
+ $('bgw').style.opacity=t<4.6?0.95:(t<17.0?0.32:0.5);
+ // AI box pulse + scan line (hook only)
+ const hb=t<4.6?1:Math.max(0,1-(t-4.6)/0.3);
+ $('box').style.opacity=hb*(0.75+0.25*Math.sin(t*7));$('box').style.transform=`scale(${1+0.06*Math.sin(t*7)})`;
+ const sp=(t*0.55)%1;$('scan').style.top=(830+sp*420)+'px';$('scan').style.opacity=(t<4.6?0.8:0)*(sp<0.9?1:0);
+ // C0 hook
+ const g0=1-clamp((t-4.5)/0.3);
+ $('big').style.opacity=g0;$('big').style.transform=`translateX(${Math.sin(t*1.7)*6}px) rotate(${-1.5+Math.sin(t*1.3)*0.6}deg) scale(${1+0.03*Math.sin(t*2.5)})`;
+ $('hk').style.opacity=g0;$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px)`;
+ $('hku').style.setProperty('--s',t<0.5?0.4+1.2*t:1);
+ stamp('s1',1.2,t,540,1060,-4,4.5);
+ // C1 honest math: proof card + funnel
+ show('proof',4.75,t,{y:560,rot:-2.2,out:11.0,from:1.15});
+ $('ul').style.width=(t<5.4?0:ease((t-5.4)/0.5)*380)+'px';
+ ROWS.forEach(([id,a,w],k)=>{const e=$(id);const out=1-clamp((t-11.0)/0.3);e.style.opacity=(t<a?0:clamp((t-a)/0.15))*out;
+   e.style.transform=`translateX(${(1-ease((t-a)/0.35))*-120}px) translateY(${Math.sin(t*2+k)*4}px) rotate(${k%2?0.6:-0.6}deg)`;
+   const bw=w*(0.3+0.7*ease((t-a)/0.5));e.querySelector('.bar2').style.width=bw+'px';
+   const n=e.querySelector('.n');const v=+n.dataset.v;n.textContent=v;n.style.transform=`scale(${1+0.5*(1-back((t-a)/0.35))})`;n.style.transformOrigin='left center';
+   const l=e.querySelector('.l');l.style.left=(n.offsetWidth+60)+'px';
+   if(k==3){e.style.transform+=` scale(${1+0.6*(1-back((t-a)/0.4))})`;}});
+ // C2 hype
+ show('sv',11.45,t,{y:960,rot:-1.2,from:1.3,out:16.8});
+ [['r1',11.9,12.3],['r2',13.0,13.4],['r3',14.2,14.6]].forEach(([id,a,b])=>{const e=$(id);e.style.opacity=t<a?0:clamp((t-a)/0.15);e.style.transform=`translateX(${(1-ease((t-a)/0.3))*-60}px)`;const m=e.querySelector('em');m.style.opacity=t<b?0:1;m.style.transform=`scale(${1+1.2*(1-back((t-b)/0.35))}) rotate(-4deg)`});
+ // end
+ show('nx',17.25,t,{y:960+Math.sin(t*1.1)*22,rot:-1.2+Math.sin(t*1.5)*1.4,from:1.4});
+ $('snd').style.opacity=t<18.2?0:clamp((t-18.2)/0.2);$('snd').style.transform=`translateY(${(1-ease((t-18.2)/0.3))*30}px)`;
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=17.25?1.4+0.1*Math.sin(t*4):1})`;
+ const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>Promise.all(['xray.jpg','head.jpg'].map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=s})))).then(()=>{window.READY=true;seek(0)});
+</script></body></html>

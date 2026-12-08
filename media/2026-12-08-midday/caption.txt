@@ -1,0 +1,22 @@
+121 chest X-rays had lung spots doctors didn't flag. An AI reading alongside them did. And one was an early cancer 🫁🤖
+Comment "AI" and we'll DM you the RSNA report + today's tools + our free AI toolkit 👇
+
+Wild but true No. 3, the honest math:
+A hospital system in Ohio ran a randomized trial. Chest X-rays of 24,751 patients were read by a radiologist AND an AI (qXR-LN, FDA-cleared). 24,770 other patients got the radiologist only.
+The AI flagged nodules in 370 more X-rays than the radiologists did. An expert confirmed 121 of them. 41 patients needed follow-up. So far 20 have had more scans: 16 nodules confirmed, including one stage 1 lung cancer.
+
+Hype check (ask these 3 about any AI health headline, and save this):
+1. Real trial? Yes, randomized, nearly 50,000 patients.
+2. Final results? Not yet. These are interim results (data to Apr 30, 2026); the head-to-head comparison comes later.
+3. All flags cancer? No. About a third of the spots in the disagreements were harmless, so an expert checks every flag. The team calls it a "safety net": AI works in the background, the radiologist makes the final call.
+This is news, not medical advice. Questions about your own X-ray? Talk to your doctor.
+
+Source: RSNA 2026 Daily Bulletin, Dec 2, 2026 ("AI Found Lung Nodules in Chest X-Rays That Radiologists Missed")
+
+📤 Send this to the friend who says AI can't do anything real
+Follow for Wild but true No. 4: Tue, Dec 15, 12:30 PM CT, the AI that spots bone loss on routine chest X-rays
+Comment "AI" and we'll DM you the RSNA report + today's tools + our free AI toolkit 👇
+
+Real or hype? One word.
+
+Visuals: Made with AI (X-ray = illustration)
