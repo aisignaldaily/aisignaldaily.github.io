@@ -111,6 +111,15 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 8, 2026', tag:'Free tool, verified', title:'Free tool, verified No. 1: 4 free AI notetakers quit on you. 1 doesn\'t',
+     note:"Free plans checked on the official pages Dec 8, 2026. Read AI: 5 meetings a month, 1 hour max. Fireflies: 400 minutes of storage per team, 3 transcriptions unless Auto Join is on, 20 one-time AI credits. Otter: 300 minutes a month, 30 minutes per call. tl;dv: unlimited recordings, AI notes on 10 meetings for the life of the account. Fathom: unlimited recordings, transcripts, storage and general AI summaries; 15+ templates on your first 5 calls a month; AI action items limited (Premium $16/mo billed yearly). Ask before you record a call.",
+     links:[
+       {label:'Fathom pricing (free plan)', sub:'Official page, checked Dec 8, 2026', url:'https://www.fathom.ai/pricing'},
+       {label:'Read AI plans', sub:'Official page, checked Dec 8, 2026', url:'https://www.read.ai/plans-pricing'},
+       {label:'Fireflies free tier', sub:'Fireflies help, checked Dec 8, 2026', url:'https://guide.fireflies.ai/articles/6176608577-free-tier-features'},
+       {label:'Otter pricing', sub:'Official page, checked Dec 8, 2026', url:'https://otter.ai/pricing'},
+       {label:'tl;dv: the true cost of free AI note tools', sub:'tl;dv blog (updated Dec 1, 2026)', url:'https://tldv.io/blog/true-cost-free-ai-note-tools/'}
+     ]},
     {date:'Dec 8, 2026', tag:'Wild but true', title:'Wild but true No. 3: AI caught lung spots on 121 chest X-rays that doctors didn\'t flag',
      note:"RSNA 2026 Daily Bulletin (Dec 2): in a randomized trial at University Hospitals (Ohio), an FDA-cleared AI (qXR-LN) read chest X-rays of 24,751 patients alongside radiologists; 24,770 others got radiologists only. Interim results (data to Apr 30, 2026): the AI flagged nodules in 370 more X-rays, an expert confirmed 121, 41 patients needed follow-up, and so far 20 had more scans, confirming 16 nodules incl. one stage 1 lung cancer. About a third of the spots in the disagreements were benign, so an expert checks every flag; the radiologist makes the final call. News, not medical advice: talk to your doctor.",
      links:[
@@ -328,16 +337,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Affinity by Canva (InDesign swap)', sub:'affinity.studio · $0, Mac/Windows/iPad', url:'https://www.affinity.studio/get-affinity'},
        {label:'Adobe prices we checked', sub:'adobe.com · Creative Cloud plans', url:'https://www.adobe.com/creativecloud/plans.html'}
      ]},
-    {date:'Nov 29, 2026', tag:'How-to', title:'Free swaps No. 2: $732 a year on 5 apps, and the free twin for each',
-     note:"Regular prices, 1 user, billed yearly, checked Nov 29 on each official pricing page: Grammarly Pro $144 -> Harper (free, open-source, on-device grammar; no AI rewrites). Topaz Gigapixel $149 (Black Friday sale this week) -> Upscayl (free, open-source AI upscaler up to 16x; needs a Vulkan graphics card). Loom Business $180 -> Cap (free for personal use; work use $58 one-time). Smallpdf Pro $120 -> Stirling PDF (100+ PDF tools on a free plan; AI tools use credits, 1,000 free a month). Speechify Premium $139 -> Read aloud in Microsoft Edge (built in; right-click a page > Read aloud; only inside Edge). Switch safely: try the free twin for a week, export your files, then cancel before renewal. Not sponsored. Next: Free swaps No. 3, Mon Nov 30, 9:15 AM CT (photo + design apps).",
-     links:[
-       {label:'Harper (Grammarly twin)', sub:'writewithharper.com · free, open-source', url:'https://writewithharper.com/'},
-       {label:'Upscayl (Topaz Gigapixel twin)', sub:'upscayl.org · free, open-source', url:'https://upscayl.org/'},
-       {label:'Cap (Loom twin)', sub:'cap.so/pricing · free personal, $58 work license', url:'https://cap.so/pricing'},
-       {label:'Stirling PDF (Smallpdf twin)', sub:'stirling.com/pricing · free plan', url:'https://www.stirling.com/pricing'},
-       {label:'Read aloud in Microsoft Edge (Speechify twin)', sub:'Microsoft Support · Edge accessibility', url:'https://support.microsoft.com/en-us/accessibility/edge/accessibility-features-in-microsoft-edge'},
-       {label:'Paid prices we checked', sub:'Grammarly · Topaz · Loom · Smallpdf · Speechify', url:'https://support.grammarly.com/hc/en-us/articles/115000090011-How-much-does-Grammarly-Pro-cost'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
