@@ -85,8 +85,8 @@ def pdf_card(w,h):
 # ---------- slide 1 cover
 d.rounded_rectangle((70,170,450,226),28,fill=MINT); d.text((96,180),"FREE SWAPS · No. 8",font=f(IB,30),fill=INK)
 F1=f(IB,80)
-d.text((70,250),"Your computer signs",font=F1,fill=INK)
-xx=70; d.text((xx,342),"PDFs for",font=F1,fill=INK); xx+=d.textlength("PDFs for ",font=F1); hl(xx,342,"$0.",F1)
+d.text((70,250),"Your Mac or browser",font=F1,fill=INK)
+xx=70; d.text((xx,342),"signs PDFs for",font=F1,fill=INK); xx+=d.textlength("signs PDFs for ",font=F1); hl(xx,342,"$0.",F1)
 d.text((70,446),"Acrobat Pro: $239.88/yr.",font=f(IB,56),fill=RED)
 paste_rot(pdf_card(560,470),-5,360,850)
 paste_rot(stamp("$0","SIGNED FREE",210,INK,MINT,MINT,86,22,34,136),-14,560,670)
@@ -129,7 +129,7 @@ swaps=[
  dict(free="Preview",l1="Sign on a Mac?",l2=("Preview:","$0."),img="c_prev.jpg",ft="BUILT INTO MAC",pill="SWAP 01",mw=760,mh=440,vs=("ACROBAT STANDARD","$179.88/yr"),
       body="Already on every Mac. Fill in form fields and add your signature with the trackpad, camera or iPhone.",
       catch="Catch: Mac only; a drawn signature, not a certified e-signature.",src="Image: Preview User Guide, support.apple.com"),
- dict(free="Adobe Fill & Sign online",l1="Sign on any PC?",l2=("Adobe:","$0."),img=None,ft="FILL & SIGN ONLINE",pill="SWAP 02",mw=0,mh=0,vs=("ACROBAT PRO","$239.88/yr"),
+ dict(free="Adobe Fill & Sign online",l1="Sign on any PC?",l2=("Adobe online:","$0."),img=None,ft="FILL & SIGN ONLINE",pill="SWAP 02",mw=0,mh=0,vs=("ACROBAT PRO","$239.88/yr"),
       body="Adobe's own free online tool. Works in your web browser on Windows or Mac, nothing to install.",
       catch="Catch: you must sign in; asking others to sign may need a paid plan.",src="Quote: adobe.com/acrobat/online/sign-pdf, checked Dec 9, 2026"),
  dict(free="PDFsam Basic",l1="Merge or split?",l2=("PDFsam:","$0."),img="c_pdfsam.jpg",ft="PDFSAM BASIC",pill="SWAP 03",mw=860,mh=420,vs=("iLOVEPDF PREMIUM","$60/yr"),
@@ -194,9 +194,9 @@ for k,(a,b,col) in enumerate(notes):
     paste_rot(c,[-2.5,2,1.5,-2][k],x0+290+(k%2)*500,520+(k//2)*165)
 ck=shadow_card(940,330,r=26,fill=CARD); cd=ImageDraw.Draw(ck)
 cd.text((70,58),"BEFORE YOU CANCEL ADOBE",font=f(IB,24),fill=DMINT)
-for j,tx in enumerate(["1. Check your plan type in your Adobe account","2. Annual, paid monthly: fee = 50% of what's left","3. Annual, prepaid: no refund after 14 days"]):
+for j,tx in enumerate(["1. Check your plan type in your Adobe account","2. Annual, paid monthly: after 14 days, 50% fee","3. Annual, prepaid: no refund after 14 days"]):
     cd.text((70,100+j*56),tx,font=f(IB,30),fill=INK)
-cd.text((70,268),"4. Monthly plan: cancel anytime, no fee",font=f(IB,30),fill=RED)
+cd.text((70,268),"4. Monthly plan: cancel anytime, no fee",font=f(IB,30),fill=DMINT)
 paste_rot(ck,1,x0+540,1000)
 d.text((x0+70,1268),"Adobe Subscription and Cancellation Terms, effective Aug 1, 2026",font=f(IM,22),fill=MUTED)
 d.text((x0+70,1300),"(adobe.com/legal). California: 30% of the annual commitment instead.",font=f(IM,22),fill=MUTED)
@@ -211,7 +211,7 @@ btn=shadow_card(880,170,r=40,fill=INK); bd=ImageDraw.Draw(btn)
 bd.text((80,66),'Comment "AI" for all 3 links',font=f(IB,46),fill=MINT); bd.text((80,130),"We DM every link + our free AI toolkit. Follow first.",font=f(IM,26),fill=(220,224,230))
 paste_rot(btn,-2,x0+540,700)
 nx=shadow_card(840,150,r=30,fill=CARD); nd=ImageDraw.Draw(nx)
-nd.text((76,66),"NEXT · FREE SWAPS GO VIDEO",font=f(IB,26),fill=DMINT); nd.text((76,104),"Free tool Reels, 5:45 PM CT weekdays",font=f(IB,32),fill=INK)
+nd.text((76,66),"NEXT · FREE SWAPS, VIDEO VERSION",font=f(IB,26),fill=DMINT); nd.text((76,104),"Reel, Wed Dec 16, 5:45 PM CT",font=f(IB,32),fill=INK)
 paste_rot(nx,2.5,x0+520,930)
 paste_rot(robot(0.5),-6,x0+905,960)
 chips=["Preview","Adobe Fill & Sign","PDFsam Basic"]; cx=x0+90
