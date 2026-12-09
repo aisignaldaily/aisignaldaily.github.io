@@ -27,7 +27,7 @@ This file is the short brief. The full playbook is `tools/STYLE.md` (read it ful
 
 ## How posting works
 - Scheduled cloud tasks post through **Buffer** (org 6b06f0d4dc0cc7b427fd05ce, Instagram channel 6b06f1348541f09ecb9dc442).
-  - Daily slots (CT): 9:15 morning carousel · 12:30 midday Reel · 5:45 practical carousel · 7:45 evening Reel · 8:30 Stories. The 3:45 afternoon carousel is OFF from Nov 27 (Raheel, Nov 26: quality over volume).
+  - Daily slots (CT) FROM DEC 9 (Raheel Dec 8, Reels first, 3 feed posts a day): Mon-Fri 12:30 Reel · 5:45 Reel (AI-you-can-use; Tue/Thu Build it) · 7:45 Reel; Sat 9:15 The List carousel · 12:30 Reel · 7:45 Reel; Sun 12:30 Reel · 5:45 What is X carousel · 7:45 Builder lessons Reel; 8:30 Stories daily. 9:15 runs only on Saturday; Free swaps carousels paused (idea folded into the 5:45 Reel). Also: payoff on screen by 3 s, one on-screen action at the payoff, Signal Worlds clips Mon/Wed/Fri, Dec 14 report decides the cut to 3 core series. Banner 'DEC 8 UPDATE' at the top of STYLE.md.
   - Also: hourly breaking-news watch (max 1/day) · watchdog · Monday 7:23 weekly report.
 - Runs start ~88 min before the slot (7:47, 11:03, 4:17, 6:17 CT; Nov 27) so all four checks fit; never skip a check for time. Every Reel follows the STORY LOOP (care, curious, surprise, curious again; from @danishmoosaa, Nov 28), checked in the topic plan, the full review (STAY) and the virality check (attention).
 - Before making a post, a run claims its slot with `claims/YYYY-MM-DD-<slot>.txt`. If the file exists, someone else owns that slot.
