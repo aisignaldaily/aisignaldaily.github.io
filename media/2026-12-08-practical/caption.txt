@@ -1,0 +1,30 @@
+Date night shows, found by free ChatGPT in 1 message 🎟️
+Build it No. 1. Follow + comment "AI" and we'll DM you the full blueprint.
+
+What's new (OpenAI release notes, Nov 30): ChatGPT can find live events (concerts, sports, comedy, theater) in a city or at a venue, show the details, and link you to the ticket site. Free and paid plans, U.S., rolling out gradually.
+
+The 3 steps:
+1. Copy this prompt and fill in the brackets:
+"Find comedy or live music shows in [your city] this [Saturday] night for [2] people, under $[40] per ticket. List each show's date, time, venue and price, with the ticket link."
+2. Pick a show from the list.
+3. Tap the ticket link and buy on that site.
+
+⚠️ Watch out:
+• ChatGPT doesn't sell or hold tickets. You buy on the ticket site, and nothing is reserved until you pay.
+• Prices can change before checkout. Compare a second site before you pay.
+• Smaller shows can be missing. Check the venue's own page too.
+• Not showing up yet? It's still rolling out in the U.S.
+
+The ticket in the Reel is our example, not ChatGPT's screen.
+
+Source: OpenAI, ChatGPT release notes, "Find live events in ChatGPT" (Nov 30, 2026); TechRadar hands-on (Dec 3, 2026)
+
+📌 Save this for your next free weekend
+📤 Send this to your date-night person
+
+Next: Thu, Dec 10, 5:45 PM CT, Build it No. 2: holiday gifts, sorted in 1 message.
+
+Comment "AI" and we'll DM you the full blueprint 👇 (follow first so the DM can reach you)
+Comedy or live music this weekend?
+
+Visuals: made with code
