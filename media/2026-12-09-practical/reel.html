@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- Practical Reel Wed Dec 9, 2026: Hand it off No. 2 (Tasks in Gemini, FREE plan: a daily evening schedule plans tomorrow's dinner + a buy-on-the-way-home list).
+v2 after the full review's fact-check: free accounts can schedule tasks "up to once a day during a general time window: overnight, daytime, or evening"
+(support.google.com/gemini/answer/17094710, checked Dec 9); weekly / exact-time schedules need Google AI Pro or Ultra. So no "Sunday 5 PM" claim.
+Silent, paper theme, code-made. Proof = Google's official Tasks in Gemini page crop. Dinner cards are an EXAMPLE (illustration), labelled. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#f5f0e6;--ink:#1b1f24;--mut:#7b7468;--card:#fffdf8;--line:#e2d9c8;--mint:#3DF5C8;--deep:#0b6b55;--red:#e0485a}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 42%,#fbf8f1 0%,#efe8da 75%)}
+#dotsbg{position:absolute;left:-100px;top:-100px;width:1280px;height:2120px;background-image:radial-gradient(rgba(27,31,36,.07) 2px,transparent 2.5px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--ink);color:var(--mint);padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:336px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.prog{position:absolute;z-index:6;left:600px;top:345px;display:flex;gap:10px}
+.prog i{width:40px;height:8px;border-radius:4px;background:#ddd3c1;display:block}
+.prog i.on{background:var(--ink)}
+.hl{position:absolute;z-index:6;left:70px;top:396px;font:76px/1.12 InterB;color:var(--ink);letter-spacing:-2px;white-space:nowrap;opacity:0}
+.hl u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 10px}
+.hl u::before{content:"";position:absolute;left:-2px;right:-2px;top:14px;bottom:4px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--hx,1))}
+.card{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 28px 60px rgba(60,45,20,.22),0 6px 14px rgba(60,45,20,.12);color:var(--ink);opacity:0}
+.card h3{margin:0 0 12px;font:30px InterB;letter-spacing:2px;color:var(--deep)}
+#din{z-index:4;width:700px;padding:44px 48px 40px;left:80px;top:620px}
+#din .big{font:100px/1.05 InterB;letter-spacing:-2.5px}
+#din .chip{display:inline-block;margin-top:22px;background:var(--mint);border-radius:16px;padding:8px 20px;font:36px InterB}
+#list{z-index:5;width:390px;padding:32px 36px;left:545px;top:990px}
+.li{font:44px/1.55 InterM;color:#2e2e2e}
+.li i{font-style:normal;display:inline-block;width:34px;height:34px;border:4px solid var(--ink);border-radius:8px;margin-right:16px;vertical-align:-4px;box-sizing:border-box}
+.ex{position:absolute;z-index:6;left:96px;top:1400px;font:24px InterM;color:var(--mut);letter-spacing:.5px}
+.stamp{position:absolute;z-index:7;font:78px Anton;border:9px solid;border-radius:20px;padding:0 26px;opacity:0;letter-spacing:4px;background:rgba(255,253,248,.95);white-space:nowrap}
+.stamp.k{color:var(--deep);border-color:var(--deep)}
+#page{z-index:4;width:900px;height:333px;left:70px;top:680px;padding:0;overflow:hidden;border:none;background:#000}
+#page img{width:900px;height:333px;display:block}
+#ring{position:absolute;z-index:6;opacity:0;left:84px;top:760px}
+#src{position:absolute;z-index:6;left:96px;top:1050px;font:30px InterB;color:var(--ink);opacity:0;white-space:nowrap}
+#src span{background:var(--ink);color:var(--mint);border-radius:12px;padding:6px 14px;margin-right:10px}
+#pr{z-index:5;width:760px;padding:40px 44px;left:90px;top:660px;border:4px solid var(--ink)}
+#pr .lb{font:30px InterB;letter-spacing:3px;color:var(--deep)}
+#pr .tx{white-space:nowrap;font:72px/1.14 InterB;letter-spacing:-1.5px;margin-top:14px}
+#pr .tx i{display:inline-block;width:6px;height:62px;background:var(--ink);vertical-align:-8px;margin-left:6px}
+#pr .ft{font:24px InterM;color:var(--mut);margin-top:22px}
+#moon{position:absolute;z-index:4;left:390px;top:1110px;width:300px;height:300px;opacity:0}
+#strip{position:absolute;z-index:5;left:70px;top:640px;display:flex;gap:12px;opacity:0}
+#strip i{font-style:normal;width:112px;height:200px;border-radius:20px;background:var(--card);border:2px solid var(--line);box-shadow:0 10px 20px rgba(60,45,20,.12);position:relative}
+#strip i b{position:absolute;left:31px;top:30px;width:50px;height:50px;border-radius:50%;background:#e6dece}
+#strip i s{position:absolute;left:26px;bottom:24px;width:60px;height:10px;border-radius:5px;background:#e6dece}
+#strip i.on{background:var(--ink);border-color:var(--ink)}
+#strip i.on b{background:var(--mint)}
+#strip i.on s{background:var(--mint)}
+.act{z-index:7;width:780px;padding:40px 44px;left:90px;top:1000px;background:var(--ink);border-color:var(--ink);color:#fff}
+.act .lb{font:30px InterB;letter-spacing:3px;color:var(--mint)}.act .who{font:64px/1.12 InterB;letter-spacing:-1.5px;margin-top:10px}
+.nxt{z-index:7;width:780px;padding:44px 48px;left:90px;top:700px;background:var(--mint);border:4px solid var(--ink)}
+.nxt .lb{font:32px InterB;letter-spacing:3px;color:var(--deep)}.nxt .who{font:84px/1.08 InterB;letter-spacing:-2px;margin-top:14px}
+.credit{position:absolute;z-index:6;left:70px;top:1478px;font:22px InterM;color:var(--mut);letter-spacing:.5px;white-space:nowrap}
+.wipe{position:absolute;z-index:9;top:-200px;bottom:-200px;width:440px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+#bit{position:absolute;z-index:6;left:850px;top:236px;width:84px;height:84px}
+</style></head><body><div id="st">
+<div id="dotsbg"></div>
+<div class="hdr"><span class="ser">HAND IT OFF · No. 2</span></div>
+<div class="kick" data-nocount>AI YOU CAN USE</div>
+<div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+<svg id="bit" viewBox="0 0 84 84"><rect x="12" y="20" width="60" height="50" rx="16" fill="#1b1f24"/><rect x="39" y="6" width="6" height="14" fill="#1b1f24"/><circle cx="42" cy="6" r="6" fill="#3DF5C8"/><path d="M26 44 q6 -8 12 0" stroke="#3DF5C8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M46 44 q6 -8 12 0" stroke="#3DF5C8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+
+<div class="hl" id="h1">Tomorrow's <u>dinner</u>,<br>already planned.</div>
+<div class="hl" id="h2">Free Gemini<br>does it <u>nightly</u>.</div>
+<div class="hl" id="h3">Set it <u>once</u>.</div>
+<div class="hl" id="h4">Every <u>evening</u>.</div>
+
+<div class="card" id="din"><h3>TOMORROW'S DINNER</h3><div class="big">Chicken tacos</div><span class="chip">25 min</span></div>
+<div class="card" id="list"><h3>BUY ON THE WAY</h3>
+<div class="li"><i></i>Tortillas</div><div class="li"><i></i>Peppers</div><div class="li"><i></i>Cheese</div></div>
+<div class="ex" id="ex" data-nocount>Example result (illustration)</div>
+<div class="stamp k" id="s1">AUTOMATIC</div>
+
+<div class="card" id="page"><img src="../2026-12-02-practical/off_crop.jpg"></div>
+<svg id="ring" width="520" height="150" viewBox="0 0 520 150"><path id="ringp" d="M30 80 C 30 15, 490 10, 500 70 C 510 135, 90 145, 35 105 C 15 88, 40 45, 95 35" stroke="#e0485a" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
+<div id="src" data-nocount><span>OFFICIAL</span>Google's Tasks in Gemini page</div>
+
+<div class="card" id="pr"><div class="lb">PASTE ONCE</div><div class="tx">Every evening: plan<br>tomorrow's dinner<i id="cur"></i></div><div class="ft" data-nocount>Full prompt in the caption</div></div>
+<svg id="moon" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#1b1f24"/><path d="M118 42 a62 62 0 1 0 44 92 a50 50 0 1 1 -44 -92z" fill="#3DF5C8"/><circle id="st1" cx="58" cy="62" r="6" fill="#fffdf8"/><circle id="st2" cx="150" cy="150" r="5" fill="#fffdf8"/><circle id="st3" cx="70" cy="150" r="4" fill="#fffdf8"/></svg>
+
+<div id="strip"><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i></div>
+<div class="card act" id="act"><div class="lb">SEND TO</div><div class="who">your "what's for<br>dinner?" friend</div></div>
+
+<div class="card nxt" id="nxt"><div class="lb">NEXT · FRI DEC 18</div><div class="who">No. 3: school<br>emails, sorted</div></div>
+
+<svg id="bigbit" viewBox="0 0 84 84" style="position:absolute;z-index:6;width:300px;height:300px;opacity:0"><rect x="12" y="20" width="60" height="50" rx="16" fill="#1b1f24"/><rect x="39" y="6" width="6" height="14" fill="#1b1f24"/><circle cx="42" cy="6" r="6" fill="#3DF5C8"/><path d="M26 44 q6 -8 12 0" stroke="#3DF5C8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M46 44 q6 -8 12 0" stroke="#3DF5C8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="credit" id="cred">Free plan: up to once a day, in a time window · Google, Dec 2026 · Made with code</div>
+<div class="wipe" id="w1"></div><div class="wipe" id="w2"></div><div class="wipe" id="w3"></div><div class="wipe" id="w4"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dx=0,dy=0,rot=0,sc=0,d=0.45,out=0.25,bob=6}={}){
+  if(t<a||t>b+out){el.style.opacity=0;return}
+  const i=a<0?1:eb(p(t,a,d)), o=1-eo(p(t,b,out));
+  const k=1-i; const f=Math.sin(t*2.1+a)*bob;
+  el.style.opacity=Math.min(a<0?1:cl(i*1.4),o);
+  el.style.transform=`translate(${dx*k}px,${dy*k+f}px) rotate(${rot+Math.sin(t*1.3+a)*0.6}deg) scale(${1+sc*k})`;
+}
+function wipe(el,t,a){const x=p(t,a,0.32);el.style.left=(x<=0||x>=1)?'-700px':(-700+x*2600)+'px'}
+// beats: B1 0-3.6 | B2 3.6-8.3 | B3 8.3-13.4 | B4 13.4-18.6 | B5 18.6-22.0 | loop 22.0-22.5
+const END=22.5, LOOP=22.0;
+window.seek=function(t){
+  const ch=t<3.6?0:t<8.3?1:t<13.4?2:3;
+  [...$('prog').children].forEach((e,i)=>e.className=i<=ch?'on':'');
+  $('bit').style.transform=`translateY(${Math.sin(t*3)*5}px) rotate(${Math.sin(t*2)*6}deg)`;
+  const lp=t>=LOOP;
+  // B1: the payoff is on screen from frame 0 (hook text + dinner card already placed, gently settling)
+  vis($('h1'),t,-1,3.45,{});
+  $('h1').style.transform='none';
+  $('h1').style.setProperty('--hx',eo(p(t,0.15,0.35)));
+  vis($('din'),t,-1,3.45,{rot:-3,bob:7});
+  if(t<0.5){$('din').style.transform=`translate(${(1-eo(p(t,0,0.5)))*60}px,${Math.sin(t*2.1)*7}px) rotate(-3deg)`}
+  vis($('list'),t,0.25,3.45,{dx:-380,rot:4,d:0.45,bob:9});
+  vis($('ex'),t,-1,3.45,{bob:0});$('ex').style.transform='none';
+  vis($('s1'),t,0.9,3.45,{sc:1.2,d:0.25,rot:-8,bob:2}); $('s1').style.left='120px';$('s1').style.top='1170px';
+  // B2: official page (3.6-8.3)
+  wipe($('w1'),t,3.45);
+  vis($('h2'),t,3.6,8.1,{dx:-160,d:0.35});
+  $('h2').style.setProperty('--hx',eo(p(t,4.2,0.4)));
+  vis($('page'),t,3.65,8.1,{dy:300,rot:-2,d:0.5,bob:5});
+  const rp=$('ringp'),L=2100; rp.style.strokeDasharray=L; rp.style.strokeDashoffset=L*(1-eo(p(t,4.6,0.6)));
+  vis($('ring'),t,4.55,8.1,{d:0.05,bob:0});
+  vis($('src'),t,4.1,8.1,{dy:40,d:0.35,bob:2});
+  const bb=$('bigbit');
+  if(t>=4.6&&t<8.35){vis(bb,t,4.6,8.1,{dy:300,d:0.5,bob:10});bb.style.left='560px';bb.style.top='1120px';}
+  else if(t>=19.0&&t<LOOP){vis(bb,t,19.0,21.85,{dy:300,d:0.5,bob:10,out:0.2});bb.style.left='400px';bb.style.top='1110px';}
+  else bb.style.opacity=0;
+  // B3: the prompt (8.3-13.4)
+  wipe($('w2'),t,8.1);
+  vis($('h3'),t,8.3,13.2,{dx:-160,d:0.35});
+  $('h3').style.setProperty('--hx',eo(p(t,8.8,0.4)));
+  vis($('pr'),t,8.35,13.2,{dy:260,rot:1.5,d:0.5,bob:6});
+  vis($('moon'),t,8.9,13.2,{dy:260,rot:-6,d:0.5,bob:10});
+  $('moon').style.transform+=` rotate(${Math.sin(t*1.5)*8}deg)`;
+  ['st1','st2','st3'].forEach((s,i)=>$(s).style.opacity=0.35+0.65*Math.abs(Math.sin(t*3+i)));
+  $('cur').style.opacity=(Math.floor(t*2.5)%2)?0:1;
+  // B4: every evening + send action (13.4-18.6)
+  wipe($('w3'),t,13.2);
+  vis($('h4'),t,13.4,18.4,{dx:-160,d:0.35});
+  $('h4').style.setProperty('--hx',eo(p(t,13.9,0.4)));
+  vis($('strip'),t,13.45,18.4,{dy:-60,d:0.4,bob:3});
+  [...$('strip').children].forEach((e,i)=>{const a=13.8+i*0.2;const on=t>=a;e.className=on?'on':'';e.style.transform=`scale(${1+0.15*(1-eo(p(t,a,0.25)))*(on?1:0)})`});
+  vis($('act'),t,14.6,18.4,{dy:300,rot:-1,d:0.45,bob:4});
+  // B5: next part (18.6-22.0)
+  wipe($('w4'),t,18.4);
+  vis($('nxt'),t,18.6,21.85,{dx:600,rot:-2,d:0.45,bob:6,out:0.2});
+  // loop beat: the frame-0 scene slides back in
+  if(lp){const k=eo(p(t,LOOP,0.4));
+    $('h1').style.opacity=k;$('ex').style.opacity=k;$('din').style.opacity=k;$('din').style.transform=`translate(${(1-k)*500}px,0) rotate(-3deg)`;}
+  $('cred').style.opacity=1;
+};
+window.READY=false; document.fonts.ready.then(()=>{const im=document.querySelector('#page img'); const go=()=>{seek(0);window.READY=true}; im.complete?go():im.onload=go;});
+</script></body></html>
