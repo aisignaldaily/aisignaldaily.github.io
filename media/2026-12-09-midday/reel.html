@@ -85,10 +85,10 @@ const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const lerp=(a,b,k)=>a+(b-a)*k;
 // chapters
-const CH=[0,3.0,4.9,9.4,12.2], END=18.0;
+const CH=[0,3.0,4.9,9.4,12.2], END=19.0;
 const KICK=["01 / 05 · THE RULE","02 / 05 · THE BUILD","03 / 05 · THE TWIST","04 / 05 · THE PROMPT","05 / 05 · PASS IT ON"];
 // reel time -> recording time (s), real Playwright recording of our run
-const SEG=[[0,3.0,15.8,17.9],[3.0,4.9,0.6,3.4],[4.9,9.4,5.7,9.5],[9.4,12.2,9.7,12.6],[12.2,15.3,12.7,15.6],[15.3,17.3,14.8,16.0],[17.3,18.1,16.0,16.6]];
+const SEG=[[0,3.0,15.8,17.9],[3.0,4.9,0.6,3.4],[4.9,9.4,5.7,9.5],[9.4,12.2,9.7,12.6],[12.2,15.3,12.7,15.6],[15.3,18.3,14.8,16.0],[18.3,19.1,16.0,16.6]];
 function recT(t){for(const [a,b,r0,r1] of SEG){if(t>=a&&t<b)return r0+(r1-r0)*(t-a)/(b-a)}return 16.6}
 // voice lines [start, dur, text]; word timing ~ proportional to length (updated to real takes)
 let VO=[[0.15,2.07,"On the third steal, the gift locks."],[3.05,1.92,"One prompt. Claude built it."],[5.0,3.30,"Get robbed? You go next, but you can't steal it right back."],[9.5,2.0,"Copy the prompt, or play ours free."],[12.3,2.2,"Send this to whoever hosts your White Elephant."]];
@@ -122,14 +122,14 @@ window.seek=function(t){
  const ch0=CH.filter(c=>c<=t).pop();const push=1+0.02*clamp((t-ch0)/3);
  P.style.transform=`scale(${ps*push}) rotate(${lerp(-2.5,3,k3)+Math.sin(t*1.3)*0.6}deg)`;
  // hook text: 0-2.9, and back for the loop at 15.35+
- const hk=(1-clamp((t-2.85)/0.2))+clamp((t-17.35)/0.2);$('hk').style.opacity=clamp(hk);$('hk').style.transform=`translateY(${Math.sin(t*2)*4}px) scale(${t<0.5?0.92+0.08*back(t/0.4):1})`;
+ const hk=(1-clamp((t-3.0)/0.2))+clamp((t-18.35)/0.2);$('hk').style.opacity=clamp(hk);$('hk').style.transform=`translateY(${Math.sin(t*2)*4}px) scale(${t<0.5?0.92+0.08*back(t/0.4):1})`;
  // pop-out A: the real locked row (rec ~16.6 s), frames 0.2-2.95 and loop 15.35+
  drawPop('cvA',415,20,458,920,146);
- const pA=$('popA');const onA=t<3.0||t>=17.35;const tA=t>=17.35?17.35:0;const outA=t>=17.35?99:2.8;
- const oA=(t<3.0?1:clamp((t-tA)/0.15))*(1-clamp((t-outA)/0.2));pA.style.opacity=onA?oA:0;pA.style.left='70px';pA.style.top=(1010+Math.sin(t*2.1)*6)+'px';pA.style.transform=`rotate(-2deg) scale(${t<3.0?1+0.04*Math.sin(t*3):1+0.35*(1-back((t-tA)/0.4))})`;
+ const pA=$('popA');const onA=t<3.0||t>=18.35;const tA=t>=18.35?18.35:0;const outA=t>=18.35?99:3.0;
+ const oA=(t<3.0?1:clamp((t-tA)/0.15))*(1-clamp((t-outA)/0.2));pA.style.opacity=onA?oA:0;pA.style.left='40px';pA.style.top=(1010+Math.sin(t*2.1)*6)+'px';pA.style.transform=`rotate(-2deg) scale(${t<3.0?1+0.04*Math.sin(t*3):1+0.35*(1-back((t-tA)/0.4))})`;
  // pop-out C: the real "Can't steal back" row (rec 8.6 s), 6.9-9.2
  drawPop('cvC',215,32,300,896,146);
- const pC=$('popC');const oC=clamp((t-6.9)/0.15)*(1-clamp((t-9.2)/0.2));pC.style.opacity=oC;pC.style.left='70px';pC.style.top=(1000+Math.sin(t*2.1)*6)+'px';pC.style.width='940px';pC.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-6.9)/0.4))})`;
+ const pC=$('popC');const oC=clamp((t-6.9)/0.15)*(1-clamp((t-9.2)/0.2));pC.style.opacity=oC;pC.style.left='40px';pC.style.top=(1000+Math.sin(t*2.1)*6)+'px';pC.style.width='940px';pC.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-6.9)/0.4))})`;
  // stamps above the phone
  stamp('s2',5.3,t,540,445,-3,9.2);
  // captions
@@ -139,11 +139,11 @@ window.seek=function(t){
  show('pr',9.5,t,{x:540,y:620,rot:-1,from:1.15,out:12.1});
  $('cur').style.opacity=(Math.floor(t*3)%2)?1:0.2;
  // end: action + next, then loop back
- $('dim').style.background=`rgba(6,9,15,${0.6*clamp((t-12.2)/0.4)*(1-clamp((t-17.3)/0.3))})`;
- show('ac',12.3,t,{x:540,y:900,rot:-1.5,from:1.3,out:14.9});
- show('nx',15.0,t,{x:540,y:900+Math.sin(t*1.1)*14,rot:1.5,from:1.3,out:17.3});
+ $('dim').style.background=`rgba(6,9,15,${0.6*clamp((t-12.2)/0.4)*(1-clamp((t-18.3)/0.3))})`;
+ show('ac',12.3,t,{x:540,y:900,rot:-1.5,from:1.3,out:15.45});
+ show('nx',15.5,t,{x:540,y:900+Math.sin(t*1.1)*14,rot:1.5,from:1.3,out:18.3});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;
- const W=$('wipe');let wx=-700;[3.0,4.9,9.4,12.2,17.35].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+ const W=$('wipe');let wx=-700;[3.0,4.9,9.4,12.2,18.35].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 const NF=471, FR=[];
 for(let i=1;i<=NF;i++){const im=new Image();im.src='rec/f'+String(i).padStart(4,'0')+'.jpg';FR.push(im)}
