@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- Midday Reel Wed Dec 9, 2026: Built with AI No. 2, White Elephant swap game. Voiced (Grady), dark, FLOW v2.
+Phone card = OUR real Playwright screen recording (recording.webm -> rec/f0001.jpg... at 25 fps) of the file Claude built from prompt.txt.
+Pop-out cards = crops of the same real frames. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--amb:#ffc542;--red:#ff7a8a}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,#13202a 0%,#06090f 70%)}
+#grid{position:absolute;left:-200px;top:-200px;width:1480px;height:2320px;background-image:linear-gradient(rgba(61,245,200,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(61,245,200,.06) 2px,transparent 2px);background-size:80px 80px}
+.snow{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(243,245,247,.18)}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:700px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+#ph{position:absolute;z-index:2;width:640px;height:933px;border-radius:46px;border:10px solid #1f2935;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px #2d3a49;overflow:hidden;background:#0d1117}
+#ph canvas{width:100%;height:100%;display:block}
+#ph .notch{position:absolute;left:50%;top:10px;width:120px;height:26px;margin-left:-60px;border-radius:14px;background:#06090f;z-index:2}
+#hk{position:absolute;z-index:4;left:70px;top:398px;font:70px/1.02 InterB;white-space:nowrap;color:var(--ink);letter-spacing:-1.5px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hk u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;color:#0c1016;padding:0 12px}
+#hk u::before{content:"";position:absolute;inset:6px -2px 0;background:var(--mint);z-index:-1;border-radius:8px}
+.pop{position:absolute;z-index:5;width:940px;height:150px;border-radius:24px;border:5px solid var(--mint);box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 40px rgba(61,245,200,.25);overflow:hidden;opacity:0;background:#0d1117}
+.pop canvas{width:100%;height:100%;display:block}
+.call{position:absolute;z-index:6;font:46px InterB;color:#0c1016;background:var(--mint);border-radius:18px;padding:10px 26px;opacity:0;white-space:nowrap;box-shadow:0 16px 30px rgba(0,0,0,.5)}
+.call.r{background:var(--red)}
+.lead{position:absolute;z-index:5;width:6px;background:var(--mint);opacity:0;border-radius:3px}
+.stamp{position:absolute;z-index:5;font:84px Anton;border:9px solid;border-radius:20px;padding:0 28px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.9);white-space:nowrap}
+.stamp.k{color:var(--mint);border-color:var(--mint)}.stamp.a{color:var(--amb);border-color:var(--amb)}
+.card{position:absolute;z-index:4;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--ink);opacity:0}
+#pr{width:860px;padding:34px 40px;border-color:var(--mint)}
+#pr .lb{font:28px InterB;letter-spacing:2px;color:var(--mint)}
+#pr .tx{font:84px/1.08 InterB;letter-spacing:-1.5px}
+#pr .tx i{display:inline-block;width:5px;height:58px;background:var(--mint);vertical-align:-8px;margin-left:4px}
+#pr .ft{font:36px InterB;color:var(--mint);margin-top:16px}
+.act{width:860px;padding:36px 44px;border-color:var(--mint);z-index:7}
+.act .lb{font:30px InterB;letter-spacing:2px;color:var(--mint)}.act .who{font:78px/1.02 Anton;margin-top:10px;letter-spacing:1px}
+.nxt{width:860px;padding:34px 44px;background:var(--mint);color:#0c1016;border-color:var(--mint);z-index:7}
+.nxt .lb{font:30px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:70px/1.04 Anton;margin-top:10px;letter-spacing:1px}
+#lab{position:absolute;z-index:6;left:70px;top:1478px;width:980px;font-size:20px!important;white-space:nowrap}
+.credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
+#bot{position:absolute;z-index:6;left:960px;top:258px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+#capbg{position:absolute;z-index:3;left:0;right:0;top:1340px;height:140px;background:linear-gradient(180deg,rgba(6,9,15,0),rgba(6,9,15,.85) 25%,rgba(6,9,15,.85) 75%,rgba(6,9,15,0));opacity:0}
+#cap{position:absolute;z-index:6;left:0;right:0;top:1368px;text-align:center;font:66px InterB;color:var(--ink);letter-spacing:-1px;text-shadow:0 4px 18px rgba(0,0,0,.95)}
+#cap b{color:var(--mint);font-weight:normal}
+#dim{position:absolute;inset:0;z-index:6;background:rgba(6,9,15,0)}
+</style></head><body><div id="st">
+<div id="grid"></div><div id="snow"></div>
+<div class="hdr"><span class="ser">BUILT WITH AI · No. 2</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div id="hk">White Elephant:<br>3rd steal <u>LOCKS</u> it</div>
+
+<div id="ph"><div class="notch"></div><canvas id="cv" width="960" height="1400"></canvas></div>
+
+<div class="pop" id="popA"><canvas id="cvA" width="920" height="146"></canvas></div>
+
+
+<div class="pop" id="popC"><canvas id="cvC" width="896" height="146"></canvas></div>
+
+
+
+<div id="capbg"></div>
+<div id="cap" data-nocount></div>
+<div class="stamp a" id="s2">NO STEAL-BACK</div>
+
+<div class="card" id="pr"><div class="tx">Prompt<br>in caption<i id="cur"></i></div></div>
+
+<div id="dim"></div>
+<div class="card act" id="ac"><div class="lb">SEND TO</div><div class="who">your White Elephant host</div></div>
+<div class="card nxt" id="nx"><div class="who">No. 3 · Dec 23:<br>who-brings-what</div></div>
+<div id="lab" class="credit">Built by Claude from one prompt · recorded by us · Made with AI · Voice: AI-generated</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+// chapters
+const CH=[0,3.0,4.9,9.4,12.2], END=19.0;
+const KICK=["01 / 05 · THE RULE","02 / 05 · THE BUILD","03 / 05 · THE TWIST","04 / 05 · THE PROMPT","05 / 05 · PASS IT ON"];
+// reel time -> recording time (s), real Playwright recording of our run
+const SEG=[[0,3.0,15.8,17.9],[3.0,4.9,0.6,3.4],[4.9,9.4,5.7,9.5],[9.4,12.2,9.7,12.6],[12.2,15.3,12.7,15.6],[15.3,18.3,14.8,16.0],[18.3,19.1,16.0,16.6]];
+function recT(t){for(const [a,b,r0,r1] of SEG){if(t>=a&&t<b)return r0+(r1-r0)*(t-a)/(b-a)}return 16.6}
+// voice lines [start, dur, text]; word timing ~ proportional to length (updated to real takes)
+let VO=[[0.15,2.07,"On the third steal, the gift locks."],[3.05,1.92,"One prompt. Claude built it."],[5.0,3.30,"Get robbed? You go next, but you can't steal it right back."],[9.5,2.0,"Copy the prompt, or play ours free."],[12.3,2.2,"Send this to whoever hosts your White Elephant."]];
+function capAt(t){for(const [s,d,tx] of VO){if(t>=s-0.05&&t<s+d+0.25){const w=tx.split(' ');const L=w.map(x=>x.length+2);const tot=L.reduce((a,b)=>a+b,0);let acc=0,k=0;for(let i=0;i<w.length;i++){acc+=L[i];if((t-s)/d*tot<acc){k=i;break}k=i}const g=Math.floor(k/3)*3;return w.slice(g,g+3).map((x,i)=>g+i==k?'<b>'+x+'</b>':x).join(' ')}}return ''}
+for(let i=0;i<46;i++){const s=document.createElement('i');s.className='snow';s.id='sn'+i;$('snow').appendChild(s)}
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+function fade(el,t0,t1,t,x,y,rot=0){const e=$(el);const o=clamp((t-t0)/0.2)*(1-clamp((t-t1)/0.25));e.style.opacity=o;const w=e.offsetWidth;e.style.left=(x-w/2+(1-ease((t-t0)/0.35))*-80)+'px';e.style.top=(y+Math.sin(t*2.3+t0)*5)+'px';e.style.transform=`rotate(${rot}deg)`}
+function lead(el,t0,t1,t,x,y1,y2){const e=$(el);const g=ease((t-t0)/0.3)*(1-clamp((t-t1)/0.25));e.style.opacity=t<t0?0:g;e.style.left=x+'px';e.style.top=y1+'px';e.style.height=((y2-y1)*ease((t-t0)/0.3))+'px'}
+let popDrawn={};
+function drawPop(cv,fi,sx,sy,sw,sh){if(popDrawn[cv])return;const im=FR[fi-1];if(!im||!im.complete)return;const c=$(cv).getContext('2d');c.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);popDrawn[cv]=1}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${(t*14)%80}px,${(t*22)%80}px)`;
+ for(let i=0;i<46;i++){const s=$('sn'+i);const x=(i*233)%1080+Math.sin(t*0.8+i)*30;const y=((i*397)%1920+t*(40+(i%5)*18))%1960-20;s.style.left=x+'px';s.style.top=y+'px';s.style.transform=`scale(${0.6+(i%4)*0.35})`}
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // phone frame
+ const fi=clamp(Math.round(recT(t)*25),1,NF);const im=FR[fi-1];
+ if(im&&im.complete){const c=$('cv').getContext('2d');c.fillStyle='#0d1117';c.fillRect(0,0,960,1400);c.drawImage(im,0,0,960,1400)}
+ // phone placement: centre; during prompt chapter smaller + lower-right
+ const k3=ease((t-9.3)/0.5)*(1-ease((t-12.1)/0.5));
+ const ps=lerp(0.93,0.70,k3), px=lerp(540,700,k3), py=lerp(1005,1150,k3);
+ const P=$('ph');P.style.left=(px-320)+'px';P.style.top=(py-466+Math.sin(t*1.9)*7)+'px';
+ const ch0=CH.filter(c=>c<=t).pop();const push=1+0.02*clamp((t-ch0)/3);
+ P.style.transform=`scale(${ps*push}) rotate(${lerp(-2.5,3,k3)+Math.sin(t*1.3)*0.6}deg)`;
+ // hook text: 0-2.9, and back for the loop at 15.35+
+ const hk=(1-clamp((t-3.0)/0.2))+clamp((t-18.35)/0.2);$('hk').style.opacity=clamp(hk);$('hk').style.transform=`translateY(${Math.sin(t*2)*4}px) scale(${t<0.5?0.92+0.08*back(t/0.4):1})`;
+ // pop-out A: the real locked row (rec ~16.6 s), frames 0.2-2.95 and loop 15.35+
+ drawPop('cvA',415,20,458,920,146);
+ const pA=$('popA');const onA=t<3.0||t>=18.35;const tA=t>=18.35?18.35:0;const outA=t>=18.35?99:3.0;
+ const oA=(t<3.0?1:clamp((t-tA)/0.15))*(1-clamp((t-outA)/0.2));pA.style.opacity=onA?oA:0;pA.style.left='40px';pA.style.top=(1010+Math.sin(t*2.1)*6)+'px';pA.style.transform=`rotate(-2deg) scale(${t<3.0?1+0.04*Math.sin(t*3):1+0.35*(1-back((t-tA)/0.4))})`;
+ // pop-out C: the real "Can't steal back" row (rec 8.6 s), 6.9-9.2
+ drawPop('cvC',215,32,300,896,146);
+ const pC=$('popC');const oC=clamp((t-6.9)/0.15)*(1-clamp((t-9.2)/0.2));pC.style.opacity=oC;pC.style.left='40px';pC.style.top=(1000+Math.sin(t*2.1)*6)+'px';pC.style.width='940px';pC.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-6.9)/0.4))})`;
+ // stamps above the phone
+ stamp('s2',5.3,t,540,445,-3,9.2);
+ // captions
+ $('capbg').style.opacity=clamp((t-0.1)/0.2)*(1-clamp((t-12.15)/0.2));
+ $('cap').innerHTML=t<12.2?capAt(t):'';
+ // prompt card
+ show('pr',9.5,t,{x:540,y:620,rot:-1,from:1.15,out:12.1});
+ $('cur').style.opacity=(Math.floor(t*3)%2)?1:0.2;
+ // end: action + next, then loop back
+ $('dim').style.background=`rgba(6,9,15,${0.6*clamp((t-12.2)/0.4)*(1-clamp((t-18.3)/0.3))})`;
+ show('ac',12.3,t,{x:540,y:900,rot:-1.5,from:1.3,out:15.45});
+ show('nx',15.5,t,{x:540,y:900+Math.sin(t*1.1)*14,rot:1.5,from:1.3,out:18.3});
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;
+ const W=$('wipe');let wx=-700;[3.0,4.9,9.4,12.2,18.35].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+const NF=471, FR=[];
+for(let i=1;i<=NF;i++){const im=new Image();im.src='rec/f'+String(i).padStart(4,'0')+'.jpg';FR.push(im)}
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>Promise.all(FR.map(im=>im.decode().catch(()=>0)))).then(()=>{window.READY=true;seek(0)});
+</script></body></html>

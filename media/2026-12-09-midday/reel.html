@@ -69,7 +69,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div id="cap" data-nocount></div>
 <div class="stamp a" id="s2">NO STEAL-BACK</div>
 
-<div class="card" id="pr"><div class="tx">Prompt<br>in caption<i id="cur"></i></div></div>
+<div class="stamp k" id="s3">PROMPT IN CAPTION</div>
 
 <div id="dim"></div>
 <div class="card act" id="ac"><div class="lb">SEND TO</div><div class="who">your White Elephant host</div></div>
@@ -85,13 +85,13 @@ const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const lerp=(a,b,k)=>a+(b-a)*k;
 // chapters
-const CH=[0,3.0,4.9,9.4,12.2], END=19.0;
-const KICK=["01 / 05 · THE RULE","02 / 05 · THE BUILD","03 / 05 · THE TWIST","04 / 05 · THE PROMPT","05 / 05 · PASS IT ON"];
+const CH=[0,3.0,4.9,9.4,12.2], END=19.6;
+const KICK=["01 / 05 · THE RULE","02 / 05 · THE BUILD","03 / 05 · THE TWIST","04 / 05 · LIVE: STEAL No. 3","05 / 05 · PASS IT ON"];
 // reel time -> recording time (s), real Playwright recording of our run
-const SEG=[[0,3.0,15.8,17.9],[3.0,4.9,0.6,3.4],[4.9,9.4,5.7,9.5],[9.4,12.2,9.7,12.6],[12.2,15.3,12.7,15.6],[15.3,18.3,14.8,16.0],[18.3,19.1,16.0,16.6]];
+const SEG=[[0,3.0,15.8,17.9],[3.0,4.9,0.6,3.4],[4.9,9.4,5.7,9.5],[9.4,12.2,13.6,16.4],[12.2,15.3,12.7,15.6],[15.3,18.9,14.8,16.0],[18.9,19.7,16.0,16.6]];
 function recT(t){for(const [a,b,r0,r1] of SEG){if(t>=a&&t<b)return r0+(r1-r0)*(t-a)/(b-a)}return 16.6}
 // voice lines [start, dur, text]; word timing ~ proportional to length (updated to real takes)
-let VO=[[0.15,2.07,"On the third steal, the gift locks."],[3.05,1.92,"One prompt. Claude built it."],[5.0,3.30,"Get robbed? You go next, but you can't steal it right back."],[9.5,2.0,"Copy the prompt, or play ours free."],[12.3,2.2,"Send this to whoever hosts your White Elephant."]];
+let VO=[[0.15,2.07,"On the third steal, the gift locks."],[3.05,1.92,"One prompt. Claude built it."],[5.0,3.30,"Get robbed? You go next, but you can't steal it right back."],[9.5,2.0,"Copy the prompt, or play ours free."],[12.3,2.2,"Send this to whoever hosts your White Elephant."],[15.55,3.67,"Number three, December twenty-third: who brings what."]];
 function capAt(t){for(const [s,d,tx] of VO){if(t>=s-0.05&&t<s+d+0.25){const w=tx.split(' ');const L=w.map(x=>x.length+2);const tot=L.reduce((a,b)=>a+b,0);let acc=0,k=0;for(let i=0;i<w.length;i++){acc+=L[i];if((t-s)/d*tot<acc){k=i;break}k=i}const g=Math.floor(k/3)*3;return w.slice(g,g+3).map((x,i)=>g+i==k?'<b>'+x+'</b>':x).join(' ')}}return ''}
 for(let i=0;i<46;i++){const s=document.createElement('i');s.className='snow';s.id='sn'+i;$('snow').appendChild(s)}
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
@@ -116,16 +116,16 @@ window.seek=function(t){
  const fi=clamp(Math.round(recT(t)*25),1,NF);const im=FR[fi-1];
  if(im&&im.complete){const c=$('cv').getContext('2d');c.fillStyle='#0d1117';c.fillRect(0,0,960,1400);c.drawImage(im,0,0,960,1400)}
  // phone placement: centre; during prompt chapter smaller + lower-right
- const k3=ease((t-9.3)/0.5)*(1-ease((t-12.1)/0.5));
+ const k3=0;
  const ps=lerp(0.93,0.70,k3), px=lerp(540,700,k3), py=lerp(1005,1150,k3);
  const P=$('ph');P.style.left=(px-320)+'px';P.style.top=(py-466+Math.sin(t*1.9)*7)+'px';
  const ch0=CH.filter(c=>c<=t).pop();const push=1+0.02*clamp((t-ch0)/3);
  P.style.transform=`scale(${ps*push}) rotate(${lerp(-2.5,3,k3)+Math.sin(t*1.3)*0.6}deg)`;
  // hook text: 0-2.9, and back for the loop at 15.35+
- const hk=(1-clamp((t-3.0)/0.2))+clamp((t-18.35)/0.2);$('hk').style.opacity=clamp(hk);$('hk').style.transform=`translateY(${Math.sin(t*2)*4}px) scale(${t<0.5?0.92+0.08*back(t/0.4):1})`;
+ const hk=(1-clamp((t-3.0)/0.2))+clamp((t-18.95)/0.2);$('hk').style.opacity=clamp(hk);$('hk').style.transform=`translateY(${Math.sin(t*2)*4}px) scale(${t<0.5?0.92+0.08*back(t/0.4):1})`;
  // pop-out A: the real locked row (rec ~16.6 s), frames 0.2-2.95 and loop 15.35+
  drawPop('cvA',415,20,458,920,146);
- const pA=$('popA');const onA=t<3.0||t>=18.35;const tA=t>=18.35?18.35:0;const outA=t>=18.35?99:3.0;
+ const pA=$('popA');const onA=t<3.0||(t>=11.35&&t<12.2)||t>=18.95;const tA=t>=18.95?18.95:(t>=11.35?11.35:0);const outA=t>=18.95?99:(t>=11.35?12.0:3.0);
  const oA=(t<3.0?1:clamp((t-tA)/0.15))*(1-clamp((t-outA)/0.2));pA.style.opacity=onA?oA:0;pA.style.left='40px';pA.style.top=(1010+Math.sin(t*2.1)*6)+'px';pA.style.transform=`rotate(-2deg) scale(${t<3.0?1+0.04*Math.sin(t*3):1+0.35*(1-back((t-tA)/0.4))})`;
  // pop-out C: the real "Can't steal back" row (rec 8.6 s), 6.9-9.2
  drawPop('cvC',215,32,300,896,146);
@@ -136,14 +136,13 @@ window.seek=function(t){
  $('capbg').style.opacity=clamp((t-0.1)/0.2)*(1-clamp((t-12.15)/0.2));
  $('cap').innerHTML=t<12.2?capAt(t):'';
  // prompt card
- show('pr',9.5,t,{x:540,y:620,rot:-1,from:1.15,out:12.1});
- $('cur').style.opacity=(Math.floor(t*3)%2)?1:0.2;
+ stamp('s3',9.55,t,540,445,-3,12.1);
  // end: action + next, then loop back
- $('dim').style.background=`rgba(6,9,15,${0.6*clamp((t-12.2)/0.4)*(1-clamp((t-18.3)/0.3))})`;
+ $('dim').style.background=`rgba(6,9,15,${0.6*clamp((t-12.2)/0.4)*(1-clamp((t-18.9)/0.3))})`;
  show('ac',12.3,t,{x:540,y:900,rot:-1.5,from:1.3,out:15.45});
- show('nx',15.5,t,{x:540,y:900+Math.sin(t*1.1)*14,rot:1.5,from:1.3,out:18.3});
+ show('nx',15.5,t,{x:540,y:900+Math.sin(t*1.1)*14,rot:1.5,from:1.3,out:18.9});
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;
- const W=$('wipe');let wx=-700;[3.0,4.9,9.4,12.2,18.35].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+ const W=$('wipe');let wx=-700;[3.0,4.9,9.4,12.2,18.95].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 const NF=471, FR=[];
 for(let i=1;i<=NF;i++){const im=new Image();im.src='rec/f'+String(i).padStart(4,'0')+'.jpg';FR.push(im)}
