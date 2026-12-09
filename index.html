@@ -111,6 +111,16 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 9, 2026', tag:'Free swaps', title:'Free swaps No. 8: your Mac or browser signs PDFs for $0 (Acrobat Pro is $239.88 a year)',
+     note:"US prices checked Dec 9, 2026, billed yearly: Acrobat Pro $239.88, Acrobat Standard $179.88 (annual prepaid), iLovePDF Premium $60. Free swaps by job: fill + sign on a Mac with Preview (built in); fill + sign on any PC with Adobe's own free online Fill & Sign (sign-in required; asking others to sign may need a paid plan); merge, split and rotate with PDFsam Basic 6.0.11 (free, open source, offline; download Basic, the site also sells paid versions). Paid Acrobat still wins for editing text, turning scans into editable text and redaction. Before cancelling Adobe: annual plan paid monthly = 50% of what's left after 14 days (30% in California); annual prepaid = no refund after 14 days.",
+     links:[
+       {label:'Preview: fill out and sign PDF forms', sub:'Apple Preview User Guide, checked Dec 9, 2026', url:'https://support.apple.com/guide/preview/fill-in-and-sign-pdf-forms-prvw35725/mac'},
+       {label:'Adobe Fill & Sign online (free)', sub:'Official page, checked Dec 9, 2026', url:'https://www.adobe.com/acrobat/online/sign-pdf.html'},
+       {label:'PDFsam Basic (free, open source)', sub:'Official page; v6.0.11, Nov 19, 2026', url:'https://pdfsam.org/pdfsam-basic/'},
+       {label:'Adobe Acrobat plans', sub:'Official pricing, checked Dec 9, 2026', url:'https://www.adobe.com/acrobat/plans.html'},
+       {label:'Adobe Subscription and Cancellation Terms', sub:'Effective Aug 1, 2026', url:'https://www.adobe.com/legal/subscription-terms.html'},
+       {label:'iLovePDF pricing', sub:'Official page, checked Dec 9, 2026', url:'https://www.ilovepdf.com/pricing'}
+     ]},
     {date:'Dec 8, 2026', tag:'Free tool, verified', title:'Free tool, verified No. 1: 4 free AI notetakers quit on you. 1 doesn\'t',
      note:"Free plans checked on the official pages Dec 8, 2026. Read AI: 5 meetings a month, 1 hour max. Fireflies: 400 minutes of storage per team, 3 transcriptions unless Auto Join is on, 20 one-time AI credits. Otter: 300 minutes a month, 30 minutes per call. tl;dv: unlimited recordings, AI notes on 10 meetings for the life of the account. Fathom: unlimited recordings, transcripts, storage and general AI summaries; 15+ templates on your first 5 calls a month; AI action items limited (Premium $16/mo billed yearly). Ask before you record a call.",
      links:[
@@ -327,16 +337,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Read the testing-effect study summary', sub:'WashU · Roediger & Karpicke 2006 · 61% vs 40%', url:'https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/'},
        {label:'Which study strategies make the grade?', sub:'APS · Dunlosky et al. 2013 · 10 techniques rated', url:'https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html'},
        {label:'Full review (Psychological Science in the Public Interest)', sub:'Dunlosky et al. 2013', url:'https://www.psychologicalscience.org/journals/pspi/1529100612453266/'}
-     ]},
-    {date:'Nov 30, 2026', tag:'How-to', title:'Free swaps No. 3: Photoshop is $276 a year. Here are 4 free Adobe swaps',
-     note:"US prices, annual plan billed monthly, checked Nov 30 on adobe.com: Photoshop $22.99/mo ($275.88/yr) -> Photopea (free photo editor in your browser, opens and saves PSD; free version shows ads). Illustrator $22.99/mo -> Inkscape (free, open-source vector editor; new menus to learn). Lightroom $11.99/mo ($143.88/yr) -> darktable (free, open-source raw editor; no cloud sync, Lightroom edits don't carry over). InDesign $22.99/mo -> Affinity by Canva (free; layout, photo and vector in one app; opens PSD, AI, IDML; needs a free Canva account, AI tools need paid Canva). Need Photoshop + Lightroom? Adobe's Photography plan is $19.99/mo; all apps: Creative Cloud Pro $69.99/mo. Switch safely: try the free swap for a week, open your old files in it, then cancel before renewal. Not sponsored. Next: Free swaps No. 4, Wed Dec 2, 9:15 AM CT (video + audio apps).",
-     links:[
-       {label:'Photopea (Photoshop swap)', sub:'photopea.com · free in the browser, ads', url:'https://www.photopea.com/'},
-       {label:'Inkscape (Illustrator swap)', sub:'inkscape.org · free, open-source', url:'https://inkscape.org/'},
-       {label:'darktable (Lightroom swap)', sub:'darktable.org · free, open-source', url:'https://www.darktable.org/'},
-       {label:'Affinity by Canva (InDesign swap)', sub:'affinity.studio · $0, Mac/Windows/iPad', url:'https://www.affinity.studio/get-affinity'},
-       {label:'Adobe prices we checked', sub:'adobe.com · Creative Cloud plans', url:'https://www.adobe.com/creativecloud/plans.html'}
-     ]},
+     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
