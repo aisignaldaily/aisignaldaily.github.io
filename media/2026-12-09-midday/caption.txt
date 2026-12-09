@@ -1,0 +1,27 @@
+The 3rd steal locks the gift: a White Elephant game with no steal fights 🎁🤖
+Comment "AI" and we'll DM you the exact prompt + the free game link + our AI toolkit (follow first) 👇
+
+Built with AI No. 2: we typed one prompt, and Claude built a White Elephant gift swap game as one HTML file. We screen-recorded our real run:
+• Type everyone's names, then a fair shuffle sets the turn order
+• Each turn: open a wrapped gift (type what was inside) or steal an opened one
+• A gift locks after its 3rd steal
+• Get robbed? You go next, but you can't steal that gift right back
+
+No sign-up, works offline, and the game stays on your phone (nothing is sent anywhere).
+
+Honest limits: it's one shared phone you pass around, it runs on trust, and it doesn't do the "first player gets one last swap" house rule (ask Claude to add it).
+
+📌 The exact prompt we typed: "Build a White Elephant gift swap game as one HTML file I can open on my phone. Let me type everyone's names, then shuffle a fair turn order. On each turn the player either opens a new wrapped gift (I type what it was) or steals an opened gift from someone else. A gift can be stolen at most 3 times, then it's locked. You can't steal back the gift that was just taken from you. Whoever gets stolen from goes next. Always show whose turn it is and every gift with its owner and steal count. Dark theme with mint green, works offline, no sign-up."
+
+Play ours free: it's on our links page (link in bio).
+
+Source: our own build with Claude on Dec 9, 2026 (one prompt, no edits), recorded by us
+
+📤 Send this to whoever hosts your family or office White Elephant.
+📌 Save this for party night.
+Follow: Built with AI drops every Wednesday. No. 3 on Wed, Dec 23, at 12:30 PM CT: a who-brings-what list for holiday dinner.
+
+White Elephant or Secret Santa at your place this year?
+
+Made with AI (the app was built by Claude) · Voice: AI-generated
+#WhiteElephant #AItools #Claude

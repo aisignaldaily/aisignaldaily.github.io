@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1413">
+<title>White Elephant Swap</title>
+<style>
+  :root {
+    --bg: #0f1413;
+    --panel: #171e1c;
+    --panel-2: #1f2825;
+    --line: #2c3833;
+    --text: #e8f1ee;
+    --muted: #93a39d;
+    --mint: #5ef2b5;
+    --mint-dim: #2a6b52;
+    --mint-ink: #06291c;
+    --warn: #ffb86b;
+    --lock: #ff7b8a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  h1 { font-size: 1.3rem; margin: 0; letter-spacing: .2px; }
+  h1 span { color: var(--mint); }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; }
+  .row { display: flex; gap: 8px; }
+  input[type=text] {
+    flex: 1; min-width: 0; font: inherit; color: var(--text);
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px; outline: none;
+  }
+  input[type=text]:focus { border-color: var(--mint); }
+  button {
+    font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 12px 14px;
+    cursor: pointer; background: var(--mint); color: var(--mint-ink); touch-action: manipulation;
+  }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  button.small { padding: 8px 11px; font-size: .88rem; }
+  button.block { width: 100%; }
+  .hint { color: var(--muted); font-size: .85rem; margin: 8px 0 0; }
+  .err { color: var(--warn); font-size: .88rem; min-height: 1.2em; margin: 6px 0 0; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  #player-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; background: var(--panel-2); border-radius: 10px; margin-top: 6px;
+  }
+  #player-list .num { color: var(--mint); font-variant-numeric: tabular-nums; margin-right: 8px; }
+  .x { background: transparent; color: var(--muted); padding: 4px 8px; font-size: 1.1rem; }
+
+  #turn-display {
+    border: 1px solid var(--mint-dim);
+    background: linear-gradient(160deg, #143229, var(--panel));
+  }
+  #turn-display .who { font-size: 1.6rem; font-weight: 700; color: var(--mint); word-break: break-word; }
+  #turn-display .why { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+  #turn-display .stats { display: flex; gap: 14px; margin-top: 10px; font-size: .85rem; color: var(--muted); }
+  #turn-display .stats b { color: var(--text); }
+
+  .gift {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center;
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; margin-top: 8px;
+  }
+  .gift.locked { border-color: #5a2e35; }
+  .gift.blocked { opacity: .6; }
+  .gift .g-name { font-weight: 600; word-break: break-word; }
+  .gift .g-meta { grid-column: 1 / 2; color: var(--muted); font-size: .85rem; }
+  .gift .g-meta .owner { color: var(--text); }
+  .pips { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 4px; }
+  .pip { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--mint-dim); }
+  .pip.on { background: var(--mint); border-color: var(--mint); }
+  .locked .pip.on { background: var(--lock); border-color: var(--lock); }
+  .tag { font-size: .75rem; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .tag.lock { color: var(--lock); border-color: #5a2e35; }
+  .gift .side { grid-row: 1 / 3; grid-column: 2; display: flex; align-items: center; }
+  .wrapped { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+
+  #log { max-height: 220px; overflow-y: auto; font-size: .88rem; color: var(--muted); }
+  #log li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  #log li b { color: var(--text); font-weight: 600; }
+  .done-banner { text-align: center; }
+  .done-banner .who { font-size: 1.3rem; }
+  .hidden { display: none !important; }
+  .rules { color: var(--muted); font-size: .85rem; margin: 0; padding-left: 18px; list-style: disc; }
+  .rules li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>White Elephant <span>Swap</span></h1>
+    <div class="row">
+      <button id="undo-btn" class="ghost small" type="button" disabled>Undo</button>
+      <button id="reset-btn" class="ghost small" type="button">New game</button>
+    </div>
+  </header>
+
+  <!-- SETUP -->
+  <section id="setup-screen">
+    <div class="card">
+      <h2>Players</h2>
+      <form id="add-form" class="row" autocomplete="off">
+        <input id="name-input" type="text" placeholder="Type a name" maxlength="40" enterkeyhint="done">
+        <button id="add-player-btn" type="submit">Add</button>
+      </form>
+      <p id="setup-error" class="err"></p>
+      <ul id="player-list"></ul>
+      <p class="hint" id="player-count">Add at least 2 players. One wrapped gift per player.</p>
+    </div>
+    <button id="start-btn" class="block" type="button" disabled>Shuffle turn order &amp; start</button>
+    <div class="card" style="margin-top:14px">
+      <h2>Rules</h2>
+      <ul class="rules">
+        <li>On your turn: open a new wrapped gift, or steal an opened gift from someone else.</li>
+        <li>A gift can be stolen at most 3 times. After the 3rd steal it is locked.</li>
+        <li>You can't steal back the gift that was just taken from you.</li>
+        <li>Whoever gets stolen from goes next. Opening a gift ends the chain.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game-screen" class="hidden">
+    <div id="turn-display" class="card" aria-live="polite"></div>
+
+    <div id="action-card" class="card">
+      <h2>Open a new gift</h2>
+      <form id="open-form" class="row" autocomplete="off">
+        <input id="gift-name-input" type="text" placeholder="What was inside?" maxlength="60" enterkeyhint="done">
+        <button id="open-gift-btn" type="submit">Open</button>
+      </form>
+      <p id="game-error" class="err"></p>
+      <p class="hint" id="steal-hint">Or tap <b>Steal</b> on a gift below.</p>
+    </div>
+
+    <div class="card">
+      <h2>Gifts</h2>
+      <ul id="gift-list"></ul>
+      <p id="wrapped-count" class="wrapped"></p>
+    </div>
+
+    <div class="card">
+      <h2>Turn order</h2>
+      <ul id="order-list" class="rules" style="list-style:decimal"></ul>
+    </div>
+
+    <div class="card">
+      <h2>History</h2>
+      <ul id="log"></ul>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var MAX_STEALS = 3;
+  var KEY = "white-elephant-v1";
+
+  // ---------- state ----------
+  function freshState() {
+    return {
+      phase: "setup",        // setup | play | done
+      players: [],           // names in entry order (setup)
+      order: [],             // shuffled names (play)
+      nextIdx: 0,            // index into order of next player who hasn't had a turn
+      current: null,         // name whose turn it is
+      blockedGiftId: null,   // gift the current player may not steal (just taken from them)
+      reason: "",            // why current player is up
+      gifts: [],             // {id, name, owner, steals}
+      log: [],
+      seq: 0
+    };
+  }
+  var state = load() || freshState();
+  var history = []; // undo stack of serialized states
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      return (s && s.phase) ? s : null;
+    } catch (e) { return null; }
+  }
+  function snapshot() { history.push(JSON.stringify(state)); if (history.length > 200) history.shift(); }
+
+  // ---------- helpers ----------
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function randInt(n) {
+    // unbiased random integer in [0, n)
+    if (window.crypto && crypto.getRandomValues) {
+      var max = Math.floor(0x100000000 / n) * n, buf = new Uint32Array(1);
+      do { crypto.getRandomValues(buf); } while (buf[0] >= max);
+      return buf[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+  function shuffle(arr) { // Fisher-Yates
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = randInt(i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function giftOf(name) {
+    for (var i = 0; i < state.gifts.length; i++) if (state.gifts[i].owner === name) return state.gifts[i];
+    return null;
+  }
+  function giftById(id) {
+    for (var i = 0; i < state.gifts.length; i++) if (state.gifts[i].id === id) return state.gifts[i];
+    return null;
+  }
+  function wrappedLeft() { return state.order.length - state.gifts.length; }
+
+  // Why a gift can't be stolen by the current player (or "" if it can)
+  function stealBlockReason(g) {
+    if (state.phase !== "play") return "game over";
+    if (g.owner === state.current) return "yours";
+    if (g.steals >= MAX_STEALS) return "locked";
+    if (g.id === state.blockedGiftId) return "no steal-back";
+    return "";
+  }
+  function addLog(html) { state.log.unshift(html); }
+
+  // ---------- setup actions ----------
+  function addPlayer(name) {
+    name = name.replace(/\s+/g, " ").trim();
+    if (!name) return "Type a name first.";
+    var lower = name.toLowerCase();
+    if (state.players.some(function (p) { return p.toLowerCase() === lower; }))
+      return "“" + name + "” is already in. Add an initial to tell them apart.";
+    snapshot();
+    state.players.push(name);
+    save();
+    return "";
+  }
+  function removePlayer(i) {
+    snapshot();
+    state.players.splice(i, 1);
+    save();
+  }
+  function startGame() {
+    if (state.players.length < 2) return;
+    snapshot();
+    state.order = shuffle(state.players);
+    state.phase = "play";
+    state.gifts = [];
+    state.log = [];
+    state.nextIdx = 1;
+    state.current = state.order[0];
+    state.blockedGiftId = null;
+    state.reason = "First up in the shuffled order";
+    addLog("Turn order shuffled: " + state.order.map(esc).join(" → "));
+    save();
+  }
+
+  // ---------- turn actions ----------
+  function advanceAfterOpen() {
+    state.blockedGiftId = null;
+    if (state.nextIdx >= state.order.length) {
+      state.phase = "done";
+      state.current = null;
+      state.reason = "";
+      addLog("<b>Game over.</b> Every gift is opened.");
+    } else {
+      state.current = state.order[state.nextIdx];
+      state.nextIdx++;
+      state.reason = "Next in turn order";
+    }
+  }
+  function openGift(name) {
+    if (state.phase !== "play") return "The game is over.";
+    name = name.replace(/\s+/g, " ").trim();
+    if (!name) return "Type what was inside the gift.";
+    if (wrappedLeft() <= 0) return "No wrapped gifts left.";
+    snapshot();
+    var g = { id: "g" + (++state.seq), name: name, owner: state.current, steals: 0 };
+    state.gifts.push(g);
+    addLog("<b>" + esc(state.current) + "</b> opened <b>" + esc(name) + "</b>");
+    advanceAfterOpen();
+    save();
+    return "";
+  }
+  function stealGift(id) {
+    var g = giftById(id);
+    if (!g) return "That gift doesn't exist.";
+    var why = stealBlockReason(g);
+    if (why === "locked") return "“" + g.name + "” is locked (stolen " + MAX_STEALS + " times).";
+    if (why === "no steal-back") return "You can't steal back the gift that was just taken from you.";
+    if (why) return "You can't steal that gift.";
+    snapshot();
+    var victim = g.owner, thief = state.current;
+    g.owner = thief;
+    g.steals++;
+    var lockNote = g.steals >= MAX_STEALS ? " — now <b>locked</b>" : "";
+    addLog("<b>" + esc(thief) + "</b> stole <b>" + esc(g.name) + "</b> from <b>" + esc(victim) +
+      "</b> (steal " + g.steals + "/" + MAX_STEALS + ")" + lockNote);
+    state.current = victim;
+    state.blockedGiftId = g.id;   // victim can't immediately steal it back
+    state.reason = thief + " stole “" + g.name + "” from you";
+    save();
+    return "";
+  }
+  function undo() {
+    if (!history.length) return;
+    state = JSON.parse(history.pop());
+    save();
+    render();
+  }
+  function resetGame() {
+    if (!confirm("Start a new game? Keep the same players?")) {
+      if (!confirm("Clear everything, including players?")) return;
+      snapshot(); state = freshState();
+    } else {
+      snapshot();
+      var players = state.players.slice();
+      state = freshState(); state.players = players;
+    }
+    save(); render();
+  }
+
+  // ---------- render ----------
+  function render() {
+    var setup = state.phase === "setup";
+    $("setup-screen").classList.toggle("hidden", !setup);
+    $("game-screen").classList.toggle("hidden", setup);
+    $("undo-btn").disabled = history.length === 0;
+    if (setup) renderSetup(); else renderGame();
+  }
+
+  function renderSetup() {
+    var ul = $("player-list");
+    ul.innerHTML = state.players.map(function (p, i) {
+      return '<li class="player" data-index="' + i + '"><span><span class="num">' + (i + 1) + '</span>' + esc(p) +
+        '</span><button class="x remove-player-btn" type="button" data-index="' + i + '" aria-label="Remove ' + esc(p) + '">×</button></li>';
+    }).join("");
+    var n = state.players.length;
+    $("player-count").textContent = n < 2
+      ? "Add at least 2 players. One wrapped gift per player."
+      : n + " players · " + n + " wrapped gifts.";
+    $("start-btn").disabled = n < 2;
+  }
+
+  function pips(n, locked) {
+    var s = '<span class="pips" aria-hidden="true">';
+    for (var i = 0; i < MAX_STEALS; i++) s += '<span class="pip' + (i < n ? " on" : "") + '"></span>';
+    return s + "</span>";
+  }
+
+  function renderGame() {
+    var td = $("turn-display");
+    var playing = state.phase === "play";
+    if (playing) {
+      var stealable = state.gifts.filter(function (g) { return !stealBlockReason(g); }).length;
+      td.className = "card";
+      td.innerHTML =
+        '<h2>Whose turn</h2>' +
+        '<div class="who" id="current-player">' + esc(state.current) + '</div>' +
+        '<div class="why" id="turn-reason">' + esc(state.reason) + '</div>' +
+        '<div class="stats"><span>Wrapped left: <b id="wrapped-left">' + wrappedLeft() + '</b></span>' +
+        '<span>Can steal: <b id="stealable-count">' + stealable + '</b></span></div>';
+      $("steal-hint").innerHTML = stealable
+        ? "Or tap <b>Steal</b> on a gift below."
+        : "No gifts can be stolen right now, so open a new one.";
+    } else {
+      td.className = "card done-banner";
+      td.innerHTML = '<h2>Game over</h2><div class="who" id="current-player">Everyone has a gift 🎁</div>' +
+        '<div class="why" id="turn-reason">Tap Undo to change the last move, or New game to play again.</div>';
+    }
+    $("action-card").classList.toggle("hidden", !playing);
+
+    // gifts, newest first
+    var list = state.gifts.slice().reverse();
+    $("gift-list").innerHTML = list.length ? list.map(function (g) {
+      var why = stealBlockReason(g);
+      var locked = g.steals >= MAX_STEALS;
+      var side;
+      if (!playing) side = locked ? '<span class="tag lock">Locked</span>' : "";
+      else if (!why) side = '<button class="small steal-btn" type="button" data-gift-id="' + g.id + '">Steal</button>';
+      else if (why === "locked") side = '<span class="tag lock">Locked</span>';
+      else if (why === "yours") side = '<span class="tag">Yours</span>';
+      else side = '<span class="tag" title="Just taken from you">Can’t steal back</span>';
+      return '<li class="gift' + (locked ? " locked" : "") + (why === "no steal-back" ? " blocked" : "") +
+        '" data-gift-id="' + g.id + '" data-owner="' + esc(g.owner) + '" data-steals="' + g.steals + '">' +
+        '<div class="g-name">' + esc(g.name) + '</div>' +
+        '<div class="side">' + side + '</div>' +
+        '<div class="g-meta">with <span class="owner">' + esc(g.owner) + '</span> · stolen ' +
+        '<span class="steal-count">' + g.steals + '</span>/' + MAX_STEALS + pips(g.steals, locked) + '</div>' +
+        '</li>';
+    }).join("") : '<li class="hint">No gifts opened yet.</li>';
+    var left = wrappedLeft();
+    $("wrapped-count").textContent = left > 0 ? left + " wrapped gift" + (left === 1 ? "" : "s") + " still under the tree." : "";
+
+    $("order-list").innerHTML = state.order.map(function (p) {
+      var g = giftOf(p);
+      var mark = p === state.current ? ' <b style="color:var(--mint)">← now</b>' : "";
+      return "<li>" + esc(p) + (g ? ' <span class="hint">(' + esc(g.name) + ")</span>" : "") + mark + "</li>";
+    }).join("");
+
+    $("log").innerHTML = state.log.map(function (l) { return "<li>" + l + "</li>"; }).join("");
+  }
+
+  // ---------- events ----------
+  $("add-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = addPlayer($("name-input").value);
+    $("setup-error").textContent = err;
+    if (!err) $("name-input").value = "";
+    $("name-input").focus();
+    render();
+  });
+  $("player-list").addEventListener("click", function (e) {
+    var b = e.target.closest(".remove-player-btn");
+    if (!b) return;
+    removePlayer(+b.getAttribute("data-index"));
+    render();
+  });
+  $("start-btn").addEventListener("click", function () { startGame(); render(); window.scrollTo(0, 0); });
+  $("open-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = openGift($("gift-name-input").value);
+    $("game-error").textContent = err;
+    if (!err) $("gift-name-input").value = "";
+    render();
+  });
+  $("gift-list").addEventListener("click", function (e) {
+    var b = e.target.closest(".steal-btn");
+    if (!b) return;
+    var err = stealGift(b.getAttribute("data-gift-id"));
+    $("game-error").textContent = err;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  $("undo-btn").addEventListener("click", function () { $("game-error").textContent = ""; undo(); });
+  $("reset-btn").addEventListener("click", resetGame);
+
+  render();
+})();
+</script>
+</body>
+</html>

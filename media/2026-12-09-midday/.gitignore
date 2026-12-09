@@ -1,0 +1,8 @@
+rec/
+render_out/
+*.webm
+fr/
+chk/
+vframes/
+vo/
+rec_out/
