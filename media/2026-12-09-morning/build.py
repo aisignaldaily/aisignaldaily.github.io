@@ -126,7 +126,7 @@ def quote_card(w,h):
 
 # ---------- slides 3-5 swaps
 swaps=[
- dict(free="Preview",l1="Sign on a Mac?",l2=("Preview:","$0."),img="c_prev.jpg",ft="BUILT INTO MAC",pill="SWAP 01",mw=820,mh=300,vs=("ACROBAT STANDARD","$179.88/yr"),
+ dict(free="Preview",l1="Sign on a Mac?",l2=("Preview:","$0."),img="c_prev.jpg",ft="BUILT INTO MAC",pill="SWAP 01",mw=760,mh=440,vs=("ACROBAT STANDARD","$179.88/yr"),
       body="Already on every Mac. Fill in form fields and add your signature with the trackpad, camera or iPhone.",
       catch="Catch: Mac only; a drawn signature, not a certified e-signature.",src="Image: Preview User Guide, support.apple.com"),
  dict(free="Adobe Fill & Sign online",l1="Sign on any PC?",l2=("Adobe:","$0."),img=None,ft="FILL & SIGN ONLINE",pill="SWAP 02",mw=0,mh=0,vs=("ACROBAT PRO","$239.88/yr"),
@@ -147,16 +147,16 @@ for k,s in enumerate(swaps):
     w=hl(x0+70,348,s['l2'][0],FH,pad=6); d.text((x0+70+w+24,348),s['l2'][1],font=FH,fill=MUTED)
     c=img_card(IMG+s['img'],s['mw'],s['mh'],minpad=24) if s['img'] else quote_card(780,440)
     paste_rot(c,angles[k],x0+520,[700,720,760][k])
-    vx,vy=[(x0+860,500),(x0+860,960),(x0+885,500)][k]
+    vx,vy=[(x0+880,470),(x0+830,975),(x0+885,500)][k]
     paste_rot(price_tag(s["vs"][0],s["vs"][1]),[-6,-7,7][k],vx,vy)
-    paste_rot(price_tag(s['ft'],"FREE $0",fill=MINT,namecol=INK,pcol=INK),-6 if k%2==0 else 6,x0+870 if k%2==0 else x0+215,[985,955,1050][k])
+    paste_rot(price_tag(s['ft'],"FREE $0",fill=MINT,namecol=INK,pcol=INK),-6 if k%2==0 else 6,x0+870 if k%2==0 else x0+260,[985,975,1050][k])
     bw=560; words=s['body'].split(); lines=[]; cur=""
     for wd in words:
         t=(cur+" "+wd).strip()
         if d.textlength(t,font=f(IM,30))>bw: lines.append(cur); cur=wd
         else: cur=t
     lines.append(cur)
-    bx=x0+70 if k%2==0 else x0+450; yb=1040 if k!=1 else 1010
+    bx=x0+70 if k%2==0 else x0+70; yb=1040 if k!=1 else 1065
     for ln in lines: d.text((bx,yb),ln,font=f(IM,30),fill=INK); yb+=40
     d.text((x0+70,1268),s['catch'],font=f(IB,27),fill=RED)
     d.text((x0+70,1306),s['src'],font=f(IM,20),fill=MUTED)
