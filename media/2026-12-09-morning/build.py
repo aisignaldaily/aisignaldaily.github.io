@@ -130,7 +130,7 @@ swaps=[
       body="Already on every Mac. Fill in form fields and add your signature with the trackpad, camera or iPhone.",
       catch="Catch: Mac only; a drawn signature, not a certified e-signature.",src="Image: Preview User Guide, support.apple.com"),
  dict(free="Adobe Fill & Sign online",l1="Sign on any PC?",l2=("Adobe:","$0."),img=None,ft="FILL & SIGN ONLINE",pill="SWAP 02",mw=0,mh=0,vs=("ACROBAT PRO","$239.88/yr"),
-      body="Adobe's own free online tool works in any browser on Windows, Mac or Chromebook.",
+      body="Adobe's own free online tool. Works in your web browser on Windows or Mac, nothing to install.",
       catch="Catch: you must sign in; asking others to sign may need a paid plan.",src="Quote: adobe.com/acrobat/online/sign-pdf, checked Dec 9, 2026"),
  dict(free="PDFsam Basic",l1="Merge or split?",l2=("PDFsam:","$0."),img="c_pdfsam.jpg",ft="PDFSAM BASIC",pill="SWAP 03",mw=860,mh=420,vs=("iLOVEPDF PREMIUM","$60/yr"),
       body="Free, open-source app: merge, split, rotate, extract pages. Offline, no watermarks. v6.0.11, Nov 19, 2026.",
