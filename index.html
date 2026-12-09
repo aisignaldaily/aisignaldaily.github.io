@@ -111,6 +111,11 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 9, 2026', tag:'Built with AI', title:'Built with AI No. 2: a White Elephant game where the 3rd steal locks the gift',
+     note:"Claude built this from one prompt (no edits), we recorded our real run. Type the names, a fair shuffle sets the order, each turn open a gift or steal one; a gift locks after its 3rd steal and you can't steal back the gift that was just taken from you. Works offline on one phone you pass around; the game stays on that phone. Full prompt: \"Build a White Elephant gift swap game as one HTML file I can open on my phone. Let me type everyone's names, then shuffle a fair turn order. On each turn the player either opens a new wrapped gift (I type what it was) or steals an opened gift from someone else. A gift can be stolen at most 3 times, then it's locked. You can't steal back the gift that was just taken from you. Whoever gets stolen from goes next. Always show whose turn it is and every gift with its owner and steal count. Dark theme with mint green, works offline, no sign-up.\"",
+     links:[
+       {label:'Play the White Elephant game (free)', sub:'aisignaldaily.github.io · free, no sign-up', url:'https://aisignaldaily.github.io/builds/white-elephant/'}
+     ]},
     {date:'Dec 9, 2026', tag:'Free swaps', title:'Free swaps No. 8: your Mac or browser signs PDFs for $0 (Acrobat Pro is $239.88 a year)',
      note:"US prices checked Dec 9, 2026, billed yearly: Acrobat Pro $239.88, Acrobat Standard $179.88 (annual prepaid), iLovePDF Premium $60. Free swaps by job: fill + sign on a Mac with Preview (built in); fill + sign on any PC with Adobe's own free online Fill & Sign (sign-in required; asking others to sign may need a paid plan); merge, split and rotate with PDFsam Basic 6.0.11 (free, open source, offline; download Basic, the site also sells paid versions). Paid Acrobat still wins for editing text, turning scans into editable text and redaction. Before cancelling Adobe: annual plan paid monthly = 50% of what's left after 14 days (30% in California); annual prepaid = no refund after 14 days.",
      links:[
@@ -331,13 +336,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:"Read Anthropic's guide: Turn artifacts into Mac and Windows apps", sub:'claude.com · Nov 24, 2026 · beta', url:'https://claude.com/resources/articles/install-as-app'},
        {label:'Get the Claude desktop app', sub:'claude.com/download · Mac and Windows', url:'https://claude.com/download'}
      ]},
-    {date:'Nov 30, 2026', tag:'We asked AI', title:'We asked AI No. 1: the fastest way to remember what you read, fact-checked',
-     note:"Our exact prompt in Claude: \"What's the fastest way to remember what I read?\" Claude's 4 tips, checked: recall it from memory = TRUE (Roediger & Karpicke 2006: one week later 61% vs 40% for rereading, though the reread group read it ~14 times); spaced reviews = TRUE (Dunlosky et al. 2013: high utility); explain it in your own words = PARTLY TRUE (moderate utility); a one-line summary = WEAK ALONE (summaries, highlighting and rereading rated low utility; write it from memory instead). The 3-step rule: close the book, recall it, repeat a few days later. Next: We asked AI No. 2, Mon Dec 7, 12:30 PM CT: how to spot an AI photo.",
-     links:[
-       {label:'Read the testing-effect study summary', sub:'WashU · Roediger & Karpicke 2006 · 61% vs 40%', url:'https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/'},
-       {label:'Which study strategies make the grade?', sub:'APS · Dunlosky et al. 2013 · 10 techniques rated', url:'https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html'},
-       {label:'Full review (Psychological Science in the Public Interest)', sub:'Dunlosky et al. 2013', url:'https://www.psychologicalscience.org/journals/pspi/1529100612453266/'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
