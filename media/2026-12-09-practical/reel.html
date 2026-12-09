@@ -18,7 +18,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .prog i{width:40px;height:8px;border-radius:4px;background:#ddd3c1;display:block}
 .prog i.on{background:var(--ink)}
 .hl{position:absolute;z-index:6;left:70px;top:396px;font:76px/1.12 InterB;color:var(--ink);letter-spacing:-2px;white-space:nowrap;opacity:0}
-.hl u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 10px}
+.hl u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 8px;margin-right:-8px}
 .hl u::before{content:"";position:absolute;left:-2px;right:-2px;top:14px;bottom:4px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--hx,1))}
 .card{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 28px 60px rgba(60,45,20,.22),0 6px 14px rgba(60,45,20,.12);color:var(--ink);opacity:0}
 .card h3{margin:0 0 12px;font:30px InterB;letter-spacing:2px;color:var(--deep)}
@@ -78,13 +78,13 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <svg id="ring" width="520" height="150" viewBox="0 0 520 150"><path id="ringp" d="M30 80 C 30 15, 490 10, 500 70 C 510 135, 90 145, 35 105 C 15 88, 40 45, 95 35" stroke="#e0485a" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
 <div id="src" data-nocount><span>OFFICIAL</span>Google's Tasks in Gemini page</div>
 
-<div class="card" id="pr"><div class="lb">PASTE ONCE</div><div class="tx">Every evening: plan<br>tomorrow's dinner<i id="cur"></i></div><div class="ft" data-nocount>Full prompt in the caption</div></div>
+<div class="card" id="pr"><div class="tx">Every evening: plan<br>tomorrow's dinner<i id="cur"></i></div><div class="ft" data-nocount>Full prompt in the caption</div></div>
 <svg id="moon" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#1b1f24"/><path d="M118 42 a62 62 0 1 0 44 92 a50 50 0 1 1 -44 -92z" fill="#3DF5C8"/><circle id="st1" cx="58" cy="62" r="6" fill="#fffdf8"/><circle id="st2" cx="150" cy="150" r="5" fill="#fffdf8"/><circle id="st3" cx="70" cy="150" r="4" fill="#fffdf8"/></svg>
 
 <div id="strip"><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i></div>
 <div class="card act" id="act"><div class="lb">SEND TO</div><div class="who">your "what's for<br>dinner?" friend</div></div>
 
-<div class="card nxt" id="nxt"><div class="lb">NEXT · FRI DEC 18</div><div class="who">No. 3: school<br>emails, sorted</div></div>
+<div class="card nxt" id="nxt"><div class="lb">NEXT FRI · No. 3</div><div class="who">School emails,<br>sorted</div></div>
 
 <svg id="bigbit" viewBox="0 0 84 84" style="position:absolute;z-index:6;width:300px;height:300px;opacity:0"><rect x="12" y="20" width="60" height="50" rx="16" fill="#1b1f24"/><rect x="39" y="6" width="6" height="14" fill="#1b1f24"/><circle cx="42" cy="6" r="6" fill="#3DF5C8"/><path d="M26 44 q6 -8 12 0" stroke="#3DF5C8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M46 44 q6 -8 12 0" stroke="#3DF5C8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
 <div class="credit" id="cred">Free plan: up to once a day, in a time window · Google, Dec 2026 · Made with code</div>
@@ -105,7 +105,7 @@ function vis(el,t,a,b,{dx=0,dy=0,rot=0,sc=0,d=0.45,out=0.25,bob=6}={}){
 }
 function wipe(el,t,a){const x=p(t,a,0.32);el.style.left=(x<=0||x>=1)?'-700px':(-700+x*2600)+'px'}
 // beats: B1 0-3.6 | B2 3.6-8.3 | B3 8.3-13.4 | B4 13.4-18.6 | B5 18.6-22.0 | loop 22.0-22.5
-const END=22.5, LOOP=22.0;
+const END=23.1, LOOP=22.6;
 window.seek=function(t){
   const ch=t<3.6?0:t<8.3?1:t<13.4?2:3;
   [...$('prog').children].forEach((e,i)=>e.className=i<=ch?'on':'');
@@ -114,7 +114,7 @@ window.seek=function(t){
   // B1: the payoff is on screen from frame 0 (hook text + dinner card already placed, gently settling)
   vis($('h1'),t,-1,3.45,{});
   $('h1').style.transform='none';
-  $('h1').style.setProperty('--hx',eo(p(t,0.15,0.35)));
+  $('h1').style.setProperty('--hx',1);
   vis($('din'),t,-1,3.45,{rot:-3,bob:7});
   if(t<0.5){$('din').style.transform=`translate(${(1-eo(p(t,0,0.5)))*60}px,${Math.sin(t*2.1)*7}px) rotate(-3deg)`}
   vis($('list'),t,0.25,3.45,{dx:-380,rot:4,d:0.45,bob:9});
@@ -130,14 +130,14 @@ window.seek=function(t){
   vis($('src'),t,4.1,8.1,{dy:40,d:0.35,bob:2});
   const bb=$('bigbit');
   if(t>=4.6&&t<8.35){vis(bb,t,4.6,8.1,{dy:300,d:0.5,bob:10});bb.style.left='560px';bb.style.top='1120px';}
-  else if(t>=19.0&&t<LOOP){vis(bb,t,19.0,21.85,{dy:300,d:0.5,bob:10,out:0.2});bb.style.left='400px';bb.style.top='1110px';}
+  else if(t>=19.0&&t<LOOP){vis(bb,t,19.0,22.4,{dy:300,d:0.5,bob:10,out:0.2});bb.style.left='400px';bb.style.top='1110px';}
   else bb.style.opacity=0;
   // B3: the prompt (8.3-13.4)
   wipe($('w2'),t,8.1);
   vis($('h3'),t,8.3,13.2,{dx:-160,d:0.35});
   $('h3').style.setProperty('--hx',eo(p(t,8.8,0.4)));
   vis($('pr'),t,8.35,13.2,{dy:260,rot:1.5,d:0.5,bob:6});
-  vis($('moon'),t,8.9,13.2,{dy:260,rot:-6,d:0.5,bob:10});
+  vis($('moon'),t,8.9,13.2,{dy:50,rot:-6,sc:-0.6,d:0.5,bob:10});
   $('moon').style.transform+=` rotate(${Math.sin(t*1.5)*8}deg)`;
   ['st1','st2','st3'].forEach((s,i)=>$(s).style.opacity=0.35+0.65*Math.abs(Math.sin(t*3+i)));
   $('cur').style.opacity=(Math.floor(t*2.5)%2)?0:1;
@@ -150,7 +150,7 @@ window.seek=function(t){
   vis($('act'),t,14.6,18.4,{dy:300,rot:-1,d:0.45,bob:4});
   // B5: next part (18.6-22.0)
   wipe($('w4'),t,18.4);
-  vis($('nxt'),t,18.6,21.85,{dx:600,rot:-2,d:0.45,bob:6,out:0.2});
+  vis($('nxt'),t,18.6,22.4,{dx:600,rot:-2,d:0.45,bob:6,out:0.2});
   // loop beat: the frame-0 scene slides back in
   if(lp){const k=eo(p(t,LOOP,0.4));
     $('h1').style.opacity=k;$('ex').style.opacity=k;$('din').style.opacity=k;$('din').style.transform=`translate(${(1-k)*500}px,0) rotate(-3deg)`;}
