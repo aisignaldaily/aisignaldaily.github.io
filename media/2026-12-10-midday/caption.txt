@@ -1,7 +1,7 @@
 Stanford-led researchers had ChatGPT users quit AI for 2 weeks. Loneliness dropped, and their work time didn't change 📵☕
-What happens if No. 1. Follow + comment "AI" and we'll DM you the full study 👇
+What happens if No. 1. Follow + comment "AI" and we'll DM you the full study + our free AI toolkit 👇
 
-The test: 625 active US ChatGPT users (15+ min a day). About half were randomly picked to stop using ChatGPT and every other AI chatbot for 14 days (a browser extension blocked 36 AI sites). The rest stopped for just 1 day.
+The test: 625 active US ChatGPT users (15+ min a day). About half were randomly picked to stop using ChatGPT and other AI assistants for 14 days (a browser extension blocked 36 AI assistant sites). The rest stopped for just 1 day.
 
 What changed, compared with the 1-day group:
 1️⃣ A little less lonely, and still a little less lonely 2 weeks after they went back to AI
@@ -11,15 +11,13 @@ What changed, compared with the 1-day group:
 
 Our favourite line from the paper, a participant: "because I could not ask the AI, I found myself messaging my mother-in-law instead."
 
-⚠️ Honest limits: the effect is small, it's a preprint (not peer-reviewed yet), and the authors don't say "quit AI". Their advice: be more intentional about how you use it.
+⚠️ Honest limits: the effect is small, it's a preprint (not peer-reviewed yet), and the lead author, Dora Zhao, said in Upworthy's coverage that they don't want people to stop using AI altogether. The takeaway: be more intentional about how you use it.
 
 Source: Zhao, Wang, Zhang, Ibrahim, Kraut & Yang, "AI Deactivation Reduces Loneliness and Increases Social Interaction", arXiv 2611.25263, Nov 18, 2026 (Stanford, University of Oxford, Carnegie Mellon). Coverage: Upworthy, Dec 8, 2026.
 
 📤 Send this to the friend who asks ChatGPT everything (yes, even what to text back)
 
-Follow: What happens if No. 2 lands Fri, Dec 18, at 7:45 PM CT, another real AI experiment with real data, checked the same way.
-
-Comment "AI" and we'll DM you today's tools + our free AI toolkit 👇
+Follow: What happens if No. 2 lands Fri, Dec 18, at 7:45 PM CT: can AI catch AI cheaters? Google DeepMind gave 100 AI agents the power to expel 5 cheaters among them. It worked, until the cheaters teamed up.
 
 Could you go 2 weeks without AI? Yes or no
 

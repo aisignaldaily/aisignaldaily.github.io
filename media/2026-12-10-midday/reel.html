@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v2 (after full review r1 + look check r1). Midday Reel Thu Dec 10, 2026: "What happens if No. 1": ChatGPT users quit AI for 2 weeks (arXiv 2611.25263, Zhao et al., Stanford/Oxford/CMU, Nov 18, 2026). Silent (Thu), dark, FLOW v2, synthesized sound.
+<!-- v3 look fixes; v2 (after full review r1 + look check r1). Midday Reel Thu Dec 10, 2026: "What happens if No. 1": ChatGPT users quit AI for 2 weeks (arXiv 2611.25263, Zhao et al., Stanford/Oxford/CMU, Nov 18, 2026). Silent (Thu), dark, FLOW v2, synthesized sound.
 cafe.jpg = gpt_image_2_6 (Made with AI). title.jpg / quote.jpg = real crops of the paper PDF (pages 1 and 7). window.seek(t) deterministic. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
@@ -25,12 +25,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .stamp{position:absolute;z-index:5;font:84px Anton;border:9px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.92);white-space:nowrap}
 .stamp.k{color:var(--mint);border-color:var(--mint);box-shadow:0 0 50px rgba(61,245,200,.35)}
 /* no-AI bubble + day counter */
-#nob{position:absolute;z-index:4;left:540px;top:1080px;width:170px;height:120px;opacity:0}
+#nob{position:absolute;z-index:4;left:490px;top:1080px;width:170px;height:120px;opacity:0}
 #nob .b{position:absolute;inset:0;border-radius:40px;background:rgba(243,245,247,.95);box-shadow:0 20px 40px rgba(0,0,0,.6)}
 #nob .b::after{content:"";position:absolute;left:34px;bottom:-26px;border:18px solid transparent;border-top:26px solid rgba(243,245,247,.95);border-left:6px solid transparent}
 #nob .d{position:absolute;top:50px;width:22px;height:22px;border-radius:50%;background:#7b8794}
 #nob .x{position:absolute;left:-14px;top:52px;width:200px;height:16px;border-radius:8px;background:var(--amb);transform:rotate(-30deg);box-shadow:0 0 20px rgba(255,197,66,.6)}
-#day{position:absolute;z-index:4;left:740px;top:1100px;font:44px Anton;color:#0c1016;background:var(--amb);padding:6px 22px;border-radius:16px;letter-spacing:2px;opacity:0;white-space:nowrap}
+#day{position:absolute;z-index:4;left:680px;top:1100px;font:44px Anton;color:#0c1016;background:var(--amb);padding:6px 22px;border-radius:16px;letter-spacing:2px;opacity:0;white-space:nowrap}
 /* paper cards */
 .pap{padding:0;background:#fff;border:0;overflow:hidden;border-radius:20px}
 .pap .bar{height:38px;background:#dfe3e8;display:flex;gap:10px;align-items:center;padding-left:20px;font:20px InterB;color:#5b6670}
@@ -45,14 +45,14 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #qt .q u{text-decoration:none;color:#0c1016;background:var(--mint);border-radius:10px;padding:0 10px}
 #qt .who{margin-top:24px}
 /* rows */
-.row{position:absolute;z-index:3;left:70px;width:940px;height:150px;opacity:0}
+.row{position:absolute;z-index:3;left:70px;width:860px;height:150px;opacity:0}
 .row .bx{position:absolute;inset:0;border-radius:26px;background:linear-gradient(90deg,#1f2a36,#263443);border:3px solid #33445a;box-shadow:0 20px 40px rgba(0,0,0,.5)}
-.row .l{position:absolute;left:34px;top:51px;font:44px/1.1 InterB;color:var(--ink);white-space:nowrap}
-.row em{position:absolute;right:26px;top:34px;font-style:normal;font:60px Anton;letter-spacing:2px;padding:0 22px;border-radius:14px;border:6px solid var(--mint);color:var(--mint);background:#0c1016;white-space:nowrap}
+.row .l{position:absolute;left:30px;top:53px;font:42px/1.1 InterB;color:var(--ink);white-space:nowrap}
+.row em{position:absolute;right:22px;top:38px;font-style:normal;font:54px Anton;letter-spacing:2px;padding:0 22px;border-radius:14px;border:6px solid var(--mint);color:var(--mint);background:#0c1016;white-space:nowrap}
 #lim{position:absolute;z-index:4;left:70px;top:1330px;font:38px InterB;color:var(--amb);opacity:0;white-space:nowrap}
-.nxt{width:880px;padding:46px 52px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+.nxt{width:790px;padding:46px 52px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
 .nxt .who{font:120px/1.0 Anton;letter-spacing:1px}
-.nxt .sd{font:64px/1.12 InterB;margin-top:18px;color:#0c1016}
+.nxt .sd{font:58px/1.12 InterB;margin-top:18px;color:#0c1016}
 .nxt .snd{font:46px/1.15 InterB;margin-top:28px;padding-top:24px;border-top:4px solid rgba(12,16,22,.35);color:#0b3d33}
 #lab b{color:var(--amb);font-family:InterB}
 #act{position:absolute;z-index:5;left:70px;top:1270px;font:40px InterB;color:#0c1016;background:var(--mint);padding:14px 28px;border-radius:40px;white-space:nowrap;opacity:0;box-shadow:0 14px 34px rgba(0,0,0,.6)}
@@ -79,7 +79,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="row" id="r1"><div class="bx"></div><div class="l">Work time</div><em>NO CHANGE</em></div>
 <div class="row" id="r2"><div class="bx"></div><div class="l">Loneliness 2 wks after</div><em>STILL LOWER</em></div>
 
-<div class="card nxt" id="nx"><div class="who">NEXT: No. 2</div><div class="sd">100 AI agents vs 5 cheaters</div><div class="snd" id="snd">Fri Dec 18 · 7:45 PM CT</div></div>
+<div class="card nxt" id="nx"><div class="who">NEXT: No. 2</div><div class="sd">Can AI catch AI cheaters?</div><div class="snd" id="snd">Fri Dec 18 · 7:45 PM CT</div></div>
 <div id="lab" class="credit"><b>Small effect · preprint, not peer-reviewed</b><br>Zhao et al., Stanford · Oxford · CMU, arXiv, Nov 18, 2026<br>Photo: Made with AI</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
@@ -109,7 +109,7 @@ window.seek=function(t){
  $('bgw').style.opacity=t<4.2?1:0.3+0.7*clamp((t-18.2)/0.9);
  // C0 hook
  const g0=1-clamp((t-4.0)/0.3);
- $('hk').style.opacity=clamp(t/0.12)*g0;$('hk').style.transform=`translateX(${(1-ease(t/0.35))*-80}px) translateY(${Math.sin(t*2)*5}px) rotate(${-1+Math.sin(t*1.3)*0.4}deg)`;
+ $('hk').style.opacity=g0;$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px) rotate(${-1+Math.sin(t*1.3)*0.4}deg)`;
  $('hku').style.setProperty('--s',t<0.7?clamp(t/0.7):1);
  $('sub').style.opacity=(t<0.5?0:clamp((t-0.5)/0.2))*g0;
  stamp('s1',1.2,t,540,780,-4,4.0);
