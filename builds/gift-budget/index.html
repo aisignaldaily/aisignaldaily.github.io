@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1512">
+<title>Gift Budget</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#17201b; --muted:#66706a; --line:#e3e0d8;
+  --accent:#1f9d6b; --accent-ink:#ffffff; --bad:#d23b3b; --bad-soft:#fde8e8; --good-soft:#e3f5ec;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1512; --card:#18201c; --ink:#eef3ef; --muted:#9aa69f; --line:#2a342f;
+    --accent:#3ccf94; --accent-ink:#06110c; --bad:#ff6b6b; --bad-soft:#3a1c1c; --good-soft:#15302a;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:16px 16px calc(24px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+main{max-width:520px;margin:0 auto}
+h1{font-size:20px;margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+input{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:10px;padding:12px;min-height:46px;
+}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.money input{padding-left:26px}
+#budget{font-size:22px;font-weight:700}
+.summary{text-align:center;transition:background .2s}
+.summary.over{background:var(--bad-soft);border-color:var(--bad)}
+.summary .k{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#left{font-size:clamp(44px,15vw,72px);font-weight:800;line-height:1.05;margin:6px 0 4px;color:var(--accent);font-variant-numeric:tabular-nums;word-break:break-all}
+.summary.over #left{color:var(--bad)}
+#leftNote{font-size:15px;font-weight:600;min-height:21px}
+.summary.over #leftNote{color:var(--bad)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.summary.over .bar i{background:var(--bad)}
+.stats{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);gap:8px;flex-wrap:wrap}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.row2{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:420px){.row2{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:10px}
+button{
+  font:inherit;font-weight:700;border:0;border-radius:10px;min-height:46px;padding:0 16px;cursor:pointer;
+}
+.primary{width:100%;background:var(--accent);color:var(--accent-ink);font-size:16px}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.tick{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--muted);background:transparent;
+  padding:0;min-height:0;display:grid;place-items:center;color:var(--accent-ink);
+}
+li.bought .tick{background:var(--accent);border-color:var(--accent)}
+.tick svg{width:16px;height:16px;opacity:0}
+li.bought .tick svg{opacity:1}
+.info{flex:1;min-width:0}
+.name{font-weight:700;overflow-wrap:anywhere}
+.idea{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+li.bought .idea{text-decoration:line-through}
+.price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.del{background:transparent;color:var(--muted);min-height:40px;width:40px;padding:0;font-size:22px;line-height:1}
+.del:hover{color:var(--bad)}
+.empty{color:var(--muted);text-align:center;padding:10px 0;font-size:15px}
+.listhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.listhead h2{font-size:17px;margin:0}
+.listhead span{font-size:13px;color:var(--muted)}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
+.warn{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎁 Holiday Gift Budget</h1>
+
+  <section class="card">
+    <label for="budget">My total budget</label>
+    <div class="money"><span>$</span><input id="budget" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+  </section>
+
+  <section class="card summary" id="summary" aria-live="polite">
+    <div class="k" id="leftLabel">Left to spend</div>
+    <div id="left">$0</div>
+    <div id="leftNote"></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="stats">
+      <span>Planned <b id="planned">$0</b></span>
+      <span>Bought <b id="spent">$0</b></span>
+      <span>Budget <b id="budgetOut">$0</b></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <form id="addForm" novalidate>
+      <div class="field">
+        <label for="pName">Person</label>
+        <input id="pName" placeholder="e.g. Mom" autocomplete="off" maxlength="60">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pIdea">Gift idea</label>
+          <input id="pIdea" placeholder="e.g. Cozy scarf" autocomplete="off" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="pPrice">Price</label>
+          <div class="money"><span>$</span><input id="pPrice" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+        </div>
+      </div>
+      <button class="primary" type="submit">Add gift</button>
+      <div class="err" id="err"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="listhead"><h2>My list</h2><span id="count"></span></div>
+    <ul id="list"></ul>
+    <div class="empty" id="empty">No gifts yet. Add your first person above.</div>
+  </section>
+
+  <p class="foot" id="foot">Saved on this device only. No sign-up, no ads.</p>
+</main>
+
+<script>
+(function(){
+  var KEY = 'giftBudget.v1';
+  var state = { budget: 0, items: [] };
+  var canSave = true;
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && typeof d === 'object') {
+          state.budget = Number(d.budget) || 0;
+          state.items = Array.isArray(d.items) ? d.items.filter(function(x){ return x && typeof x.name === 'string'; }).map(function(x){
+            return { id: String(x.id || Math.random()), name: x.name, idea: String(x.idea || ''), price: Number(x.price) || 0, bought: !!x.bought };
+          }) : [];
+        }
+      }
+    } catch (e) { canSave = false; }
+  }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); canSave = true; }
+    catch (e) { canSave = false; }
+    var f = document.getElementById('foot');
+    f.textContent = canSave ? 'Saved on this device only. No sign-up, no ads.' : 'Saving is blocked in this browser (private mode?). Your list will not be kept.';
+    f.className = canSave ? 'foot' : 'foot warn';
+  }
+
+  function parseMoney(s){
+    s = String(s || '').replace(/[^0-9.,]/g, '').replace(/,/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : NaN;
+  }
+  function fmt(n){
+    var whole = Math.abs(n) % 1 === 0;
+    return '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var budgetIn = $('budget');
+
+  function render(){
+    var planned = 0, spent = 0;
+    state.items.forEach(function(it){ planned += it.price; if (it.bought) spent += it.price; });
+    planned = Math.round(planned * 100) / 100;
+    spent = Math.round(spent * 100) / 100;
+    var left = Math.round((state.budget - planned) * 100) / 100;
+    var over = left < 0;
+
+    $('summary').classList.toggle('over', over);
+    $('leftLabel').textContent = over ? 'Over budget' : 'Left to spend';
+    $('left').textContent = (over ? '-' : '') + fmt(left);
+    if (over) $('leftNote').textContent = 'You are ' + fmt(left) + ' over budget';
+    else if (state.budget === 0 && planned === 0) $('leftNote').textContent = 'Type your budget to start';
+    else if (state.budget === 0) $('leftNote').textContent = 'Set a budget at the top';
+    else $('leftNote').textContent = 'of ' + fmt(state.budget);
+
+    var pct = state.budget > 0 ? Math.min(100, planned / state.budget * 100) : (planned > 0 ? 100 : 0);
+    $('bar').style.width = pct + '%';
+    $('planned').textContent = fmt(planned);
+    $('spent').textContent = fmt(spent);
+    $('budgetOut').textContent = fmt(state.budget);
+
+    var ul = $('list');
+    ul.textContent = '';
+    state.items.forEach(function(it){
+      var li = document.createElement('li');
+      if (it.bought) li.className = 'bought';
+
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'tick';
+      t.setAttribute('aria-label', (it.bought ? 'Mark not bought: ' : 'Mark bought: ') + it.name);
+      t.setAttribute('aria-pressed', it.bought ? 'true' : 'false');
+      t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      t.onclick = function(){ it.bought = !it.bought; save(); render(); };
+
+      var info = document.createElement('div'); info.className = 'info';
+      var n = document.createElement('div'); n.className = 'name'; n.textContent = it.name;
+      var i = document.createElement('div'); i.className = 'idea'; i.textContent = it.idea || 'No idea yet';
+      info.appendChild(n); info.appendChild(i);
+
+      var p = document.createElement('div'); p.className = 'price'; p.textContent = fmt(it.price);
+
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'del'; d.textContent = '×';
+      d.setAttribute('aria-label', 'Remove ' + it.name);
+      d.onclick = function(){
+        if (!confirm('Remove ' + it.name + ' from the list?')) return;
+        state.items = state.items.filter(function(x){ return x.id !== it.id; });
+        save(); render();
+      };
+
+      li.appendChild(t); li.appendChild(info); li.appendChild(p); li.appendChild(d);
+      ul.appendChild(li);
+    });
+    $('empty').style.display = state.items.length ? 'none' : 'block';
+    var b = state.items.filter(function(x){ return x.bought; }).length;
+    $('count').textContent = state.items.length ? b + ' of ' + state.items.length + ' bought' : '';
+  }
+
+  budgetIn.addEventListener('input', function(){
+    var v = parseMoney(budgetIn.value);
+    state.budget = isNaN(v) ? 0 : v;
+    save(); render();
+  });
+
+  $('addForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('pName').value.trim();
+    var idea = $('pIdea').value.trim();
+    var priceRaw = $('pPrice').value.trim();
+    var price = priceRaw === '' ? 0 : parseMoney(priceRaw);
+    if (!name) { $('err').textContent = 'Add a name first.'; $('pName').focus(); return; }
+    if (isNaN(price)) { $('err').textContent = 'Price should be a number, like 25 or 19.99.'; $('pPrice').focus(); return; }
+    $('err').textContent = '';
+    state.items.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, idea: idea, price: price, bought: false });
+    $('pName').value = ''; $('pIdea').value = ''; $('pPrice').value = '';
+    save(); render();
+    $('pName').focus();
+  });
+
+  load();
+  if (state.budget) budgetIn.value = state.budget;
+  render();
+  if (!canSave) save();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Build me a one-page holiday gift budget tracker I can use on my phone. I type my total budget at the top. Then I add people: name, gift idea, price. Show how much I have left in big numbers. When I go over budget, turn the total red and show how much I'm over. Let me tick a gift off when it's bought. Save my list on this device so it's still there tomorrow. No sign-up, no ads.
