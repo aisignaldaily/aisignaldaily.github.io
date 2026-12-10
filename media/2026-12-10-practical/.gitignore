@@ -1,0 +1,11 @@
+fr/
+rec/
+rec2/
+rec3/
+chk/
+vir/
+vir_try2/
+*.wav
+render.log
+snap_*.png
+final_try*.mp4
