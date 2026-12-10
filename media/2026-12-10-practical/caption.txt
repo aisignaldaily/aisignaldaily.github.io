@@ -14,7 +14,7 @@ Skip the setup: the exact app from our run is free on our links page (link in bi
 
 ⚠️ Watch out: the list lives in that one browser on that one device. Clearing site data or using a private window erases it, and it doesn't sync between phone and laptop. We used Claude; other chatbots may build it differently.
 
-Our test (Dec 10, 2026): a fresh Claude chat built it in one go, we made no edits, then we ran it ourselves. Names and prices are our made-up example.
+Our test (Dec 10, 2026): a fresh Claude session built it in one go, we made no edits, then we ran it ourselves. Names and prices are our made-up example.
 Source: Claude (claude.ai), free plan + our own test run.
 
 📌 Save this for later
