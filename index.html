@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 10, 2026', tag:'What happens if', title:'What happens if No. 1: ChatGPT users quit AI for 2 weeks. Loneliness dropped.',
+     note:"A Stanford-led randomized test (with Oxford and Carnegie Mellon; arXiv preprint, Nov 18, 2026, not peer-reviewed): 625 active U.S. ChatGPT users, about half blocked from ChatGPT and other AI assistants for 14 days (36 AI sites), the rest for 1 day. Compared with the 1-day group: a little less lonely, still a little less lonely 2 weeks after going back to AI, more people seen in person; hours worked and overall mood did not change. Open answers: 41.5% better social contact, 42.3% little or no change, 8.8% worse. A participant: \"because I could not ask the AI, I found myself messaging my mother-in-law instead.\" Small effect; the lead author says the takeaway is to be more intentional, not to stop using AI.",
+     links:[
+       {label:'Read the study: AI Deactivation Reduces Loneliness and Increases Social Interaction', sub:'arXiv 2611.25263, Nov 18, 2026 (preprint)', url:'https://arxiv.org/abs/2611.25263'},
+       {label:'Upworthy: people who took a 2-week break from ChatGPT', sub:'Coverage with the lead author, Dec 8, 2026', url:'https://www.upworthy.com/a-new-study-finds-that-people-who-took-a-2-week-break-from-chatgpt-saw-their-lives-measurably-improve/'}
+     ]},
     {date:'Dec 10, 2026', tag:'The fine print', title:'The fine print No. 2: Google\'s free promo-video maker (Pomelli) has 4 catches',
      note:"Google Labs added promo videos to Pomelli on Dec 7, 2026: a few shop photos in, a vertical video out, at no cost (English, ages 18+). Checked on Google's pages Dec 10: 1) free for now (\"currently\", several hundred image + video generations, caps can change); 2) you build a Business Profile first, and Google's own screenshot shows the Google Business Profile box ticked (untick to opt out); 3) a Google Workspace work account may need your admin; a personal Gmail account always works; 4) Google warns AI can change product colors, logos or textures, so watch every scene and label it as AI.",
      links:[
@@ -332,14 +338,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Read Scientific American: Amateur astronomers and AI spot a potential dwarf planet', sub:'scientificamerican.com · Nov 29, 2026', url:'https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/'},
        {label:"Read Joshua Wolk's own write-up", sub:'joshuawolk.com · Nov 11, 2026', url:'https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate'}
      ]},
-    {date:'Dec 1, 2026', tag:'Watch out', title:'AI shopping scams: 42% of Gen Z say they\'ve had one. The 30-second check',
-     note:"Malwarebytes survey (1,500 adults in the US, UK, Germany, Austria and Switzerland, March 2026, published Nov 17): 28% say they experienced an AI-related shopping scam in the past year (Gen Z 42%, Millennials 30%, Gen X 22%, Boomers 9%). Most faked: Amazon, Walmart, Temu, Costco, Steam. The 30-second check: 1) type the store's address yourself, never tap the ad or text link; 2) Google Lens the product photo (same photo on lots of random shops = red flag); 3) search the store name + 'scam' and read reviews off the store's own site; 4) pay by credit card, never Zelle, wire or gift cards. Already paid? Call your card company and dispute the charge, change that password, report it to the FTC.",
-     links:[
-       {label:'Read the Malwarebytes report', sub:'malwarebytes.com · Nov 17, 2026', url:'https://www.malwarebytes.com/blog/threat-intel/2026/11/holiday-shopping-in-a-world-of-fakes-how-ai-is-changing-the-game'},
-       {label:'Google Lens (check a product photo)', sub:'lens.google · free', url:'https://lens.google/'},
-       {label:'Report a scam to the FTC (US)', sub:'reportfraud.ftc.gov · free', url:'https://reportfraud.ftc.gov/'},
-       {label:'Holiday scams to watch (Money)', sub:'money.com · Nov 4, 2026 · pay-by-card tip from Chase', url:'https://money.com/holiday-shopping-scams-2026/'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
