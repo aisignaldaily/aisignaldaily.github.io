@@ -1,0 +1,27 @@
+This gift budget app turns red at gift 6: $38 over a $500 budget. One prompt to Claude built it 🎁
+Comment "AI" and we'll DM you the full blueprint 👇
+
+Build it No. 1: your own gift budget, in one prompt
+1. Open Claude (the free plan works) and paste the prompt below. Add: "Give me one HTML file."
+2. Download the file and open it in your phone's browser. Saving works there; in the chat preview it may not.
+3. Type your budget, add each person + gift + price. Tick a gift when it's bought.
+4. Go over and the total turns red and shows by how much.
+
+The prompt:
+"Build me a one-page holiday gift budget tracker I can use on my phone. I type my total budget at the top. Then I add people: name, gift idea, price. Show how much I have left in big numbers. When I go over budget, turn the total red and show how much I'm over. Let me tick a gift off when it's bought. Save my list on this device so it's still there tomorrow. No sign-up, no ads."
+
+Skip the setup: the exact app from our run is free on our links page (link in bio). No sign-up.
+
+⚠️ Watch out: the list lives in that one browser on that one device. Clearing site data or using a private window erases it, and it doesn't sync between phone and laptop. We used Claude; other chatbots may build it differently.
+
+Our test (Dec 10, 2026): a fresh Claude chat built it in one go, we made no edits, then we ran it ourselves. Names and prices are our made-up example.
+Source: Claude (claude.ai), free plan + our own test run.
+
+📌 Save this for later
+📤 Send this to whoever buys gifts for the whole family
+
+Follow: Build it No. 2 lands Tue, Dec 15, at 5:45 PM CT: a chore chart your kids can tick off.
+
+Who's the hardest person on your list to buy for? 👇
+
+App built by AI (Claude). Visuals: made with code (our real screen recording). Sound: our own, no music.
