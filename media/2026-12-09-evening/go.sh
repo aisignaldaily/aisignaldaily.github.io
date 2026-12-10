@@ -1,12 +1,13 @@
 #!/bin/bash
 # Sandbox render (repo/media/2026-12-09-evening; needs clip/ frames + t1..t4.wav)
 set -e
-D=17.0; N=510; P=8; S=$(( (N+P-1)/P ))
+D=16.2; N=486; P=8; S=$(( (N+P-1)/P ))
+for p in 1b:u1 3b:u3 4:u4; do ffmpeg -y -loglevel error -i t${p%%:*}.wav -af atempo=1.1 -ar 44100 ${p##*:}.wav; done
 python3 - <<'PY'
 import numpy as np, soundfile as sf
-sr=44100; starts=[0.15,5.75,7.9,12.15]; out=np.zeros(int(17.0*sr),dtype='float32')
-for i,s0 in enumerate(starts):
-    y,r=sf.read(f't{i+1}.wav',dtype='float32'); assert r==sr
+sr=44100; starts=[0.15,6.5,12.2]; out=np.zeros(int(16.2*sr),dtype='float32')
+for f,s0 in zip(['u1','u3','u4'],starts):
+    y,r=sf.read(f+'.wav',dtype='float32'); assert r==sr
     a=int(s0*sr); out[a:a+len(y)]+=y[:len(out)-a]
 sf.write('voice.wav',out,sr)
 PY
