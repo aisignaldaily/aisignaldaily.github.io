@@ -24,7 +24,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
 
 #q{width:900px;padding:22px 40px 30px;background:#f3f5f7;color:#0c1016;border-color:#f3f5f7}
-#q .lb{font:28px InterB;letter-spacing:3px;color:#0b4e40}
+#q .lb{font:28px InterB;letter-spacing:3px;color:#0b4e40;margin-bottom:18px}
 #q .tx{font:104px/1.15 Anton;white-space:nowrap}
 .hl{background:var(--mint);padding:0 14px;border-radius:10px}
 .stamp{position:absolute;z-index:5;font:110px Anton;border:10px solid;border-radius:22px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.92);white-space:nowrap;line-height:1.12}
@@ -112,14 +112,14 @@ window.seek=function(t){
  const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;im.style.transform=`scale(${1.04+0.05*t/5})`;
  {const eb=$('endbg');eb.style.opacity=t<CH[1]-0.4?0:(t<CH[3]?0.34:0.34+0.5*clamp((t-(END-1.2))/1.0));eb.style.transform=`scale(${1.12-0.06*clamp((t-(END-1.2))/1.0)})`;}
  // 1 news: hook card + sentence -> flyer
- show('q',-0.3,t,{y:540,rot:-1.5,from:1.08,dur:.3,out:CH[1]-0.35});
- show('note',T.NOTE,t,{x:250,y:820,rot:-4,from:1.3,out:CH[1]-0.35,dx:-120});
- show('arw',T.FLY-0.15,t,{x:455,y:970,from:1.5,out:CH[1]-0.35});
+ show('q',-0.3,t,{y:555,rot:-1.5,from:1.08,dur:.3,out:CH[1]-0.35});
+ show('note',T.NOTE,t,{x:250,y:790,rot:-4,from:1.3,out:CH[1]-0.35,dx:-120});
+ show('arw',T.FLY-0.15,t,{x:455,y:900,from:1.5,out:CH[1]-0.35});
  // flyer: stays through chapter 2, moves to centre
- {const e=$('fly');const k=ease((t-CH[1])/0.5);const x=770+(540-770)*k,y=1080+(960-1080)*k,r=3+(-1.5-3)*k,sc=1+0.18*k;
+ {const e=$('fly');const k=ease((t-CH[1])/0.5);const x=770+(540-770)*k,y=1010+(960-1010)*k,r=3+(-1.5-3)*k,sc=1+0.18*k;
   let o=clamp((t-T.FLY)/0.15);o*=1-clamp((t-(CH[2]-0.3))/0.3);const pop=t>=T.FLY?1+0.35*(1-back((t-T.FLY)/0.4)):1;
   e.style.opacity=t<T.FLY?0:o;e.style.left=(x-280)+'px';e.style.top=(y-345+Math.sin(t*2)*6)+'px';e.style.transform=`scale(${sc*pop}) rotate(${r}deg)`;}
- stamp('st1',T.ST1,t,{x:360,y:1290,rot:-8,out:CH[1]-0.35});
+ stamp('st1',T.ST1,t,{x:360,y:1190,rot:-8,out:CH[1]-0.35});
  // 2 edit: SAT -> SUN
  $('sel').className='sel'+(t>=T.SEL&&t<T.SWAP+0.6?' on':'');$('sel').textContent=t>=T.SWAP?'SUN':'SAT';
  $('cur').style.opacity=(t>=T.SEL&&t<CH[2]-0.3&&Math.floor(t*3)%2==0)?1:0;
