@@ -111,6 +111,16 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 10, 2026', tag:'The fine print', title:'The fine print No. 2: Google\'s free promo-video maker (Pomelli) has 4 catches',
+     note:"Google Labs added promo videos to Pomelli on Dec 7, 2026: a few shop photos in, a vertical video out, at no cost (English, ages 18+). Checked on Google's pages Dec 10: 1) free for now (\"currently\", several hundred image + video generations, caps can change); 2) you build a Business Profile first, and Google's own screenshot shows the Google Business Profile box ticked (untick to opt out); 3) a Google Workspace work account may need your admin; a personal Gmail account always works; 4) Google warns AI can change product colors, logos or textures, so watch every scene and label it as AI.",
+     links:[
+       {label:'Google: Pomelli can now turn your photos and video clips into short promo videos', sub:'blog.google, Dec 7, 2026', url:'https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/'},
+       {label:'Try Pomelli (Google Labs)', sub:'Official page, free experiment', url:'https://labs.google.com/pomelli/about/'},
+       {label:'Get started with Pomelli', sub:'Google Labs Help: limits, Workspace, review your images', url:'https://support.google.com/labs/answer/16715058'},
+       {label:'Create & manage Promo Videos in Pomelli', sub:'Google Labs Help', url:'https://support.google.com/labs/answer/19039819'},
+       {label:'Build your Business Profile in Pomelli', sub:'Google Labs Help (opt-out box)', url:'https://support.google.com/labs/answer/17090488'},
+       {label:'Where you can use Pomelli', sub:'Google Labs Help: countries', url:'https://support.google.com/labs/answer/16945066'}
+     ]},
     {date:'Dec 9, 2026', tag:'Built with AI', title:'Built with AI No. 2: a White Elephant game where the 3rd steal locks the gift',
      note:"Claude built this from one prompt (no edits), we recorded our real run. Type the names, a fair shuffle sets the order, each turn open a gift or steal one; a gift locks after its 3rd steal and you can't steal back the gift that was just taken from you. Works offline on one phone you pass around; the game stays on that phone. Full prompt: \"Build a White Elephant gift swap game as one HTML file I can open on my phone. Let me type everyone's names, then shuffle a fair turn order. On each turn the player either opens a new wrapped gift (I type what it was) or steals an opened gift from someone else. A gift can be stolen at most 3 times, then it's locked. You can't steal back the gift that was just taken from you. Whoever gets stolen from goes next. Always show whose turn it is and every gift with its owner and steal count. Dark theme with mint green, works offline, no sign-up.\"",
      links:[
@@ -329,13 +339,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Google Lens (check a product photo)', sub:'lens.google · free', url:'https://lens.google/'},
        {label:'Report a scam to the FTC (US)', sub:'reportfraud.ftc.gov · free', url:'https://reportfraud.ftc.gov/'},
        {label:'Holiday scams to watch (Money)', sub:'money.com · Nov 4, 2026 · pay-by-card tip from Chase', url:'https://money.com/holiday-shopping-scams-2026/'}
-     ]},
-    {date:'Nov 30, 2026', tag:'How-to', title:'Make an app No. 1: stop pricing jobs on a notepad. Claude builds the quote app',
-     note:"New Nov 24 (beta, rolling out on all plans): in the Claude desktop app for Mac or Windows you can turn an artifact into its own app with an icon and window. 1) Describe it. Copy and swap in your prices: \"Build a quote calculator for my cleaning business. Prices: $50 base, $30 per bedroom, $20 per bathroom, deep clean +40%, inside fridge +$25, inside oven +$30. Show the total and a button to copy the quote text for the client.\" (Lawn care: $ per sq ft + edging. Handyman: $ per hour + materials.) 2) Test it in the chat and fix it in plain words. 3) Share menu -> Install as app. Watch out: you must be online and signed in to open it; keep the Default permission and give full computer access only to apps you trust (Anthropic doesn't review apps); app requests to Claude count toward your plan's usage; Claude Docs, Slides and Sheets can't be installed. Example prices are made up. Next: Make an app No. 2, Mon Dec 7, 5:45 PM CT (a ship-today order tracker).",
-     links:[
-       {label:"Read Anthropic's guide: Turn artifacts into Mac and Windows apps", sub:'claude.com · Nov 24, 2026 · beta', url:'https://claude.com/resources/articles/install-as-app'},
-       {label:'Get the Claude desktop app', sub:'claude.com/download · Mac and Windows', url:'https://claude.com/download'}
-     ]},
+     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
