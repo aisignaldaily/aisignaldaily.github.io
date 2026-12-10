@@ -65,27 +65,27 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="kick" id="kick" data-nocount></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
 
-<div class="card" id="q"><div class="lb" data-nocount>CANVA'S NEW AI AGENT: CORA</div><div class="tx">1 sentence → <span class="hl">flyer</span></div></div>
-<div class="note" id="note"><div class="lb" data-nocount>YOU TYPE</div>20% off candles, Sat only</div>
+<div class="card" id="q"><div class="lb" data-nocount>CANVA'S NEW AI AGENT: CORA</div><div class="tx">1 prompt → <span class="hl">poster</span></div></div>
+<div class="note" id="note"><div class="lb" data-nocount>TRY THIS PROMPT</div>Poster: 20% off candles</div>
 <div class="arw" id="arw">→</div>
 <div id="fly"><div class="big">20% OFF</div><div class="w" style="height:30px"></div><div class="d"><span class="sel" id="sel">SAT</span><span class="cur" id="cur"></span> ONLY</div>
 <div class="cand" style="left:70px;height:110px"></div><div class="cand" style="left:180px;height:160px"></div><div class="cand" style="left:310px;height:130px"></div><div class="cand" style="left:420px;height:95px"></div>
 <div class="ex credit" style="color:#fff">OUR EXAMPLE · not Canva's output</div></div>
 <div class="stamp t" id="st1">FREE PLAN</div>
-<div class="chip m" id="ch1">Edit anything</div>
-<div id="ill" class="credit">Robot shop: illustration · Made with AI</div>
 
-<div class="card cc" id="c1"><div class="t">Rolling out <span>gradually</span></div><div class="credit">Since Dec 8, "over the coming weeks" · Canva via 9to5Mac, TechCrunch</div></div>
-<div class="card cc" id="c2"><div class="t">Limits: <span>unpublished</span></div><div class="credit">Checked Dec 9, 2026</div></div>
 
-<div class="card" id="snd"><div class="t">Send to your flyer maker</div></div>
-<div class="card nxt" id="nx"><div class="lb" data-nocount>FRIDAY · DEC 11 · 7:45 PM</div><div class="who">Next story, checked</div></div>
-<div id="lab" class="credit">Visuals: Made with AI + code · Voice: AI-generated</div>
+
+<div class="card cc" id="c1"><div class="t">Rolling out <span>gradually</span></div><div class="credit">Since Dec 8, "over the coming weeks" · free-plan limits not published · Canva via 9to5Mac, TechCrunch</div></div>
+
+
+<div class="card" id="snd"><div class="t">Send to your poster maker</div></div>
+<div class="card nxt" id="nx"><div class="lb" data-nocount>NEXT · FRIDAY DEC 11 · 7:45 PM</div><div class="who">More AI news</div></div>
+<div id="lab" class="credit">Robot shop: Made with AI · Poster: our example · Voice: AI-generated</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
 </div>
 <script>
-const T={"CH": [0, 5.4, 9.2, 15.4], "END": 19.5, "NOTE": 0.7, "FLY": 1.6, "ST1": 2.5, "SEL": 6.6, "SWAP": 7.4, "C2": 12.0, "NX": 17.0};
+const T={"CH": [0, 5.6, 7.75, 12.0], "END": 17.0, "NOTE": 0.6, "FLY": 1.5, "ST1": 2.4, "SEL": 6.2, "SWAP": 6.9, "C2": 99, "NX": 13.6};
 const CH=T.CH,END=T.END;
 const KICK=["THE NEWS","YOUR EDIT","THE CATCH","SEND"];
 const $=id=>document.getElementById(id);
@@ -109,24 +109,22 @@ window.seek=function(t){
  let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
  $('kick').textContent=String(ci+1).padStart(2,'0')+' / 04 · '+KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
  const cf=Math.min(156,Math.max(1,Math.floor(t*30)+1));const im=$('clip');const src='clip/f'+String(cf).padStart(3,'0')+'.jpg';
- const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;$('ill').style.opacity=co;im.style.transform=`scale(${1.04+0.05*t/5})`;
+ const co=1-clamp((t-(CH[1]-0.35))/0.35);im.style.opacity=co;im.style.transform=`scale(${1.04+0.05*t/5})`;
  {const eb=$('endbg');eb.style.opacity=t<CH[1]-0.4?0:(t<CH[3]?0.34:0.34+0.5*clamp((t-(END-1.2))/1.0));eb.style.transform=`scale(${1.12-0.06*clamp((t-(END-1.2))/1.0)})`;}
  // 1 news: hook card + sentence -> flyer
  show('q',-0.3,t,{y:540,rot:-1.5,from:1.08,dur:.3,out:CH[1]-0.35});
- show('note',T.NOTE,t,{x:250,y:840,rot:-4,from:1.3,out:CH[1]-0.35,dx:-120});
- show('arw',T.FLY-0.15,t,{x:455,y:1010,from:1.5,out:CH[1]-0.35});
+ show('note',T.NOTE,t,{x:250,y:820,rot:-4,from:1.3,out:CH[1]-0.35,dx:-120});
+ show('arw',T.FLY-0.15,t,{x:455,y:970,from:1.5,out:CH[1]-0.35});
  // flyer: stays through chapter 2, moves to centre
- {const e=$('fly');const k=ease((t-CH[1])/0.5);const x=770+(540-770)*k,y=1120+(1000-1120)*k,r=3+(-1.5-3)*k,sc=1+0.18*k;
+ {const e=$('fly');const k=ease((t-CH[1])/0.5);const x=770+(540-770)*k,y=1080+(960-1080)*k,r=3+(-1.5-3)*k,sc=1+0.18*k;
   let o=clamp((t-T.FLY)/0.15);o*=1-clamp((t-(CH[2]-0.3))/0.3);const pop=t>=T.FLY?1+0.35*(1-back((t-T.FLY)/0.4)):1;
   e.style.opacity=t<T.FLY?0:o;e.style.left=(x-280)+'px';e.style.top=(y-345+Math.sin(t*2)*6)+'px';e.style.transform=`scale(${sc*pop}) rotate(${r}deg)`;}
- stamp('st1',T.ST1,t,{x:360,y:1330,rot:-8,out:CH[1]-0.35});
+ stamp('st1',T.ST1,t,{x:360,y:1290,rot:-8,out:CH[1]-0.35});
  // 2 edit: SAT -> SUN
- show('ch1',CH[1]+0.1,t,{y:470,rot:-2,from:1.3,out:CH[2]-0.3});
  $('sel').className='sel'+(t>=T.SEL&&t<T.SWAP+0.6?' on':'');$('sel').textContent=t>=T.SWAP?'SUN':'SAT';
  $('cur').style.opacity=(t>=T.SEL&&t<CH[2]-0.3&&Math.floor(t*3)%2==0)?1:0;
  // 3 catch
- show('c1',CH[2]+0.05,t,{y:760,rot:-1.5,from:1.2,out:CH[3]-0.3,dx:-100});
- show('c2',T.C2,t,{y:1150,rot:1.5,from:1.25,out:CH[3]-0.3,dx:100});
+ show('c1',CH[2]+0.05,t,{y:900,rot:-1.5,from:1.2,out:CH[3]-0.3,dx:-100});
  // 4 send + next
  show('snd',CH[3],t,{y:640,rot:-1.5,from:1.3});
  show('nx',T.NX,t,{y:920,rot:1.2,from:1.4});
