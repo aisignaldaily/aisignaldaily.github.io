@@ -111,13 +111,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
-    {date:'Dec 9, 2026', tag:'AI news', title:"Canva's new AI agent Cora: one prompt -> an editable poster, free plan included",
-     note:"Canva started rolling out Cora on Dec 8, 2026, to users worldwide including the free plan, \"expanding gradually over the coming weeks\", so you may not see it yet. One chat can build posters, social posts, presentations and websites, and you can still edit every word and picture. Canva has not published free-plan limits. We have not tested Cora yet; the poster in our Reel is our own example.",
-     links:[
-       {label:'Canva: Meet Cora (announcement)', sub:'Canva Newsroom, Dec 8, 2026', url:'https://www.canva.com/newsroom/news/cora-ai-creative-partner/'},
-       {label:'9to5Mac: Canva introduces Cora', sub:'Dec 8, 2026', url:'https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/'},
-       {label:'TechCrunch: Canva launches Cora', sub:'Dec 8, 2026', url:'https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/'}
-     ]},
     {date:'Dec 9, 2026', tag:'Built with AI', title:'Built with AI No. 2: a White Elephant game where the 3rd steal locks the gift',
      note:"Claude built this from one prompt (no edits), we recorded our real run. Type the names, a fair shuffle sets the order, each turn open a gift or steal one; a gift locks after its 3rd steal and you can't steal back the gift that was just taken from you. Works offline on one phone you pass around; the game stays on that phone. Full prompt: \"Build a White Elephant gift swap game as one HTML file I can open on my phone. Let me type everyone's names, then shuffle a fair turn order. On each turn the player either opens a new wrapped gift (I type what it was) or steals an opened gift from someone else. A gift can be stolen at most 3 times, then it's locked. You can't steal back the gift that was just taken from you. Whoever gets stolen from goes next. Always show whose turn it is and every gift with its owner and steal count. Dark theme with mint green, works offline, no sign-up.\"",
      links:[
@@ -336,6 +329,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Google Lens (check a product photo)', sub:'lens.google · free', url:'https://lens.google/'},
        {label:'Report a scam to the FTC (US)', sub:'reportfraud.ftc.gov · free', url:'https://reportfraud.ftc.gov/'},
        {label:'Holiday scams to watch (Money)', sub:'money.com · Nov 4, 2026 · pay-by-card tip from Chase', url:'https://money.com/holiday-shopping-scams-2026/'}
+     ]},
+    {date:'Nov 30, 2026', tag:'How-to', title:'Make an app No. 1: stop pricing jobs on a notepad. Claude builds the quote app',
+     note:"New Nov 24 (beta, rolling out on all plans): in the Claude desktop app for Mac or Windows you can turn an artifact into its own app with an icon and window. 1) Describe it. Copy and swap in your prices: \"Build a quote calculator for my cleaning business. Prices: $50 base, $30 per bedroom, $20 per bathroom, deep clean +40%, inside fridge +$25, inside oven +$30. Show the total and a button to copy the quote text for the client.\" (Lawn care: $ per sq ft + edging. Handyman: $ per hour + materials.) 2) Test it in the chat and fix it in plain words. 3) Share menu -> Install as app. Watch out: you must be online and signed in to open it; keep the Default permission and give full computer access only to apps you trust (Anthropic doesn't review apps); app requests to Claude count toward your plan's usage; Claude Docs, Slides and Sheets can't be installed. Example prices are made up. Next: Make an app No. 2, Mon Dec 7, 5:45 PM CT (a ship-today order tracker).",
+     links:[
+       {label:"Read Anthropic's guide: Turn artifacts into Mac and Windows apps", sub:'claude.com · Nov 24, 2026 · beta', url:'https://claude.com/resources/articles/install-as-app'},
+       {label:'Get the Claude desktop app', sub:'claude.com/download · Mac and Windows', url:'https://claude.com/download'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
