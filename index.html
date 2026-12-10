@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 10, 2026', tag:'Build it', title:'Build it No. 1: your own gift budget app that turns red when you overspend',
+     note:"One prompt, no code. A fresh Claude chat built this one-page app in one go and we made no edits; we ran it ourselves (Dec 10, 2026): $500 budget, gift 6 put it $38 over and the total turned red. Steps: 1) open Claude (free plan works) and paste the prompt below, adding \"Give me one HTML file.\" 2) download the file and open it in your phone's browser (saving works there; in the chat preview it may not). 3) add your budget and each person + gift + price; tick a gift when bought. THE PROMPT: \"Build me a one-page holiday gift budget tracker I can use on my phone. I type my total budget at the top. Then I add people: name, gift idea, price. Show how much I have left in big numbers. When I go over budget, turn the total red and show how much I'm over. Let me tick a gift off when it's bought. Save my list on this device so it's still there tomorrow. No sign-up, no ads.\" Watch out: the list is saved only in that one browser on that one device; clearing site data or a private window erases it, and it does not sync. Other chatbots may build it differently.",
+     links:[
+       {label:'Use our gift budget app (free, no sign-up)', sub:'The exact app from our run, unedited', url:'https://aisignaldaily.github.io/builds/gift-budget/'},
+       {label:'Open Claude', sub:'Paste the prompt above (free plan)', url:'https://claude.ai'},
+       {label:'What are artifacts (Claude Help)', sub:'How Claude shows and lets you download what it builds', url:'https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them'}
+     ]},
     {date:'Dec 10, 2026', tag:'What happens if', title:'What happens if No. 1: ChatGPT users quit AI for 2 weeks. Loneliness dropped.',
      note:"A Stanford-led randomized test (with Oxford and Carnegie Mellon; arXiv preprint, Nov 18, 2026, not peer-reviewed): 625 active U.S. ChatGPT users, about half blocked from ChatGPT and other AI assistants for 14 days (36 AI sites), the rest for 1 day. Compared with the 1-day group: a little less lonely, still a little less lonely 2 weeks after going back to AI, more people seen in person; hours worked and overall mood did not change. Open answers: 41.5% better social contact, 42.3% little or no change, 8.8% worse. A participant: \"because I could not ask the AI, I found myself messaging my mother-in-law instead.\" Small effect; the lead author says the takeaway is to be more intentional, not to stop using AI.",
      links:[
@@ -331,12 +338,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Calendly pricing', sub:'calendly.com · Free plan', url:'https://calendly.com/pricing'},
        {label:'Cal.com pricing', sub:'cal.com · free for individuals', url:'https://cal.com/pricing'},
        {label:'Stripe pricing', sub:'stripe.com · 2.9% + 30c (US cards)', url:'https://stripe.com/pricing'}
-     ]},
-    {date:'Dec 1, 2026', tag:'Wild but true', title:'Wild but true No. 1: not an astronomer, used Claude, found a possible dwarf planet',
-     note:"Software engineer Joshua Wolk and two collaborators used Claude to write search code for early Rubin Observatory data, then tested about 50 billion possible orbits against old public telescope photos: one hit, in 13 archive photos from 2013 to 2019. About 590 km wide, now twice as far out as Pluto, a 410-year orbit. A newer Claude model caught a bug in their orbit code mid-search. Honest part: it is a CANDIDATE, not official. A Rubin astronomer checked it ('probably real'); the IAU has not recognized it and it has no name yet. Real or hype? 3 checks for the next 'AI discovered X' headline: who checked it, is it official yet, what is the source and date. Next: Wild but true No. 2, Thu Dec 3, 12:30 PM CT.",
-     links:[
-       {label:'Read Scientific American: Amateur astronomers and AI spot a potential dwarf planet', sub:'scientificamerican.com · Nov 29, 2026', url:'https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/'},
-       {label:"Read Joshua Wolk's own write-up", sub:'joshuawolk.com · Nov 11, 2026', url:'https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
