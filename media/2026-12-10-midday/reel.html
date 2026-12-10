@@ -78,7 +78,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="row" id="r1"><div class="bx"></div><div class="l">Did work suffer?</div><em>NO</em></div>
 <div class="row" id="r2"><div class="bx"></div><div class="l">Loneliness 2 wks after</div><em>STILL LOWER</em></div>
 
-<div class="card nxt" id="nx"><div class="who">NEXT: No. 2</div><div class="sd">Can AI catch AI cheaters?</div><div class="snd" id="snd">Fri Dec 18 · 7:45 PM CT</div></div>
+<div class="card nxt" id="nx"><div class="who">NEXT: No. 2</div><div class="sd">Can AI catch AI cheaters?</div><div class="snd" id="snd">Fri Dec 18 · 7:45 PM</div></div>
 <div id="lab" class="credit"><b>Small effect · preprint, not peer-reviewed</b><br>Zhao et al., Stanford · Oxford · CMU, arXiv, Nov 18, 2026<br>Photo: Made with AI</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
@@ -88,7 +88,7 @@ const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const CH=[0,4.2,9.0,13.6], END=18.0;
+const CH=[0,4.2,9.0,13.6], END=18.5;
 const KICK=["01 / 04 · THE TEST","02 / 04 · WHAT THEY DID","03 / 04 · THE DETAILS","04 / 04 · NEXT"];
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
@@ -105,7 +105,7 @@ window.seek=function(t){
  // background: cafe, slow push to the phone; dims in the middle chapters, comes back for the loop
  const z=1.0+0.12*(t/END);
  $('bgw').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*10}px,${Math.cos(t*0.4)*12}px)`;
- $('bgw').style.opacity=t<4.2?1:0.3+0.7*clamp((t-17.1)/0.8);
+ $('bgw').style.opacity=t<4.2?1:0.3+0.7*clamp((t-17.6)/0.8);
  // C0 hook
  const g0=1-clamp((t-4.0)/0.3);
  $('hk').style.opacity=g0;$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px) rotate(${-1+Math.sin(t*1.3)*0.4}deg)`;
@@ -127,7 +127,7 @@ window.seek=function(t){
    e.style.transform=`translateX(${(1-ease((t-a)/0.35))*-120}px) rotate(${k?0.6:-0.6}deg)`;
    const m=e.querySelector('em');const b=a+0.45;m.style.opacity=t<b?0:1;m.style.transform=`scale(${1+1.0*(1-back((t-b)/0.35))}) rotate(-3deg)`});
  // end: the one action + next part, then back to the cafe for the loop
- show('nx',13.8,t,{y:980+Math.sin(t*1.1)*20,rot:-1.2+Math.sin(t*1.5)*1.2,from:1.4,out:17.6});
+ show('nx',13.8,t,{y:980+Math.sin(t*1.1)*20,rot:-1.2+Math.sin(t*1.5)*1.2,from:1.4,out:18.1});
  $('snd').style.opacity=t<14.3?0:clamp((t-14.3)/0.2);$('snd').style.transform=`translateY(${(1-ease((t-14.3)/0.3))*30}px)`;
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=13.8?1.4+0.1*Math.sin(t*4):1})`;
  const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
