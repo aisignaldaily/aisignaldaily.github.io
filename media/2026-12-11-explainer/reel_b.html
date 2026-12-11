@@ -112,6 +112,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .vq .bad{color:#ffd0d0}
 .vs{font:38px InterB;margin-top:26px;color:var(--red)}
 #p3{width:620px}
+.cr em{font-style:normal;position:absolute;right:-230px;top:0;color:var(--mint);font:96px Anton}
+.cr{width:520px}
+.cr em.lo{color:var(--red)}
+.strike{position:absolute;z-index:3;left:120px;font:46px InterB;color:#8a96a3;opacity:0;white-space:nowrap;padding:6px 14px;background:#161d27;border-radius:12px;border:2px solid #263140}
+.strike::after{content:"";position:absolute;left:8px;top:50%;height:6px;width:var(--x,0%);background:var(--red);border-radius:3px}
+#rule2 .rl{font-size:100px}
 </style></head><body><div id="st">
 <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grain"></div>
 <div class="hdr" data-nocount><span class="ser" data-nocount>AI SYSTEMS · No. 1</span></div>
@@ -128,23 +134,25 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="card gimg" id="gp" data-nocount><div class="bar" data-nocount>support.google.com · Business Profile Help</div><img src="gpub.jpg"></div>
 
 <!-- S2 checks -->
-<div class="card" id="ck" style="width:880px;padding:44px 52px"><div class="q" data-nocount style="font:30px InterB;color:#8a96a3;letter-spacing:2px">NEW CHAT · DIDN'T WRITE IT</div><div class="vq" data-nocount>“Riskiest line: <b class="bad" id="bad3">I'm going over what happened with our team so pre-orders are ready…</b>”</div><div class="vs" data-nocount>Total: 6/10. Under 7 means rewrite.</div></div>
-<div id="strip"><span class="chip">Claude</span><span class="ar" data-nocount>→</span><span class="chip">new chat</span></div>
+<div class="card" id="ck" style="width:880px;padding:40px 50px"><div class="q" data-nocount style="font:30px InterB;color:#8a96a3;letter-spacing:2px">NEW CHAT SCORES THE REPLY</div><div class="cr"><i></i>Owns it?<em data-nocount>9</em></div><div class="cr"><i></i>One offer?<em class="lo" data-nocount>4</em></div><div class="cr"><i></i>Trust?<em data-nocount>7</em></div><div class="cr"><i></i>Promises?<em class="lo" data-nocount>6</em></div></div>
+
 
 <!-- S3 rewrite -->
-<div class="card post" id="rw" data-nocount><div class="who" data-nocount><i></i>AI rewrite, with the notes</div><div class="tx" data-nocount>“You're right… I'd like to refund the cake in full, and <b class="bad" id="bad2">your next cake is on me.</b>”</div></div>
-<div class="stamp r" id="s7" style="color:var(--amb);border-color:var(--amb);box-shadow:0 0 50px rgba(255,197,66,.35)">7/10</div>
+<div class="card post" id="rw" data-nocount><div class="who" data-nocount><i></i>AI rewrite 1 · 7/10</div><div class="tx" data-nocount>“…<b class="bad" id="bad2">your next cake is on me.</b>”</div></div>
+<div class="card post" id="rw2" data-nocount><div class="who" data-nocount><i></i>AI rewrite 2 · 7/10</div><div class="tx" data-nocount>“…<b class="bad" id="bad4">so there's no waiting at the counter.</b>”</div></div>
 <div class="stamp r s" id="strap">TRAP</div>
+<div class="stamp r s" id="strap2">TRAP</div>
+<div class="stamp r" id="s7" style="font-size:70px">3 TRAPS</div>
 
 <!-- S4 rule -->
-<div class="card" id="rule2"><div class="rl">Offers:</div><div class="rl"><u>private message</u></div></div>
+<div class="card" id="rule2"><div class="rl">Sorry: public</div><div class="rl" style="margin-top:18px"><u>Offers: private</u></div></div><div class="strike" id="sk1" data-nocount>your next cake is on me</div><div class="strike" id="sk2" data-nocount>no waiting at the counter</div><div class="strike" id="sk3" data-nocount>pre-orders are ready at pickup</div>
 <div id="act"><div>Send to a cafe owner</div></div>
 
 <!-- S5 end -->
 <div class="card kw" id="kw1"><span class="tg">DIY</span><span class="c">Comment</span><span class="k">BLUEPRINT</span></div>
 <div class="card kw" id="kw2"><span class="tg">We build it</span><span class="c" data-nocount>or</span><span class="k">DEMO</span></div>
 <div id="nx">Next: AI front desk</div><div id="nxd" class="credit">No. 2: Fri Dec 18, 12:30 PM CT · Voice: AI-generated</div>
-<div class="card post" id="p3" data-nocount><div class="who" data-nocount><i></i>critic prompt · full text in caption</div><div class="tx" data-nocount>“You did NOT write this reply. Quote the riskiest line.”</div></div>
+
 
 <div id="lab" class="credit"></div>
 <div id="bot"></div>
@@ -155,11 +163,11 @@ const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-let D=[5.5,4.4,5.0,5.9,4.8,6.0];let S=[];
+let D=[5.5,4.4,4.0,4.9,4.8,4.6];let S=[];
 window.setDur=function(a){D=a.slice();S=[];let s=0;D.forEach(d=>{S.push(s);s+=d});window.END=s};setDur(D);
-const KICK=["01 / 04 · OUR TEST","01 / 04 · OUR TEST","02 / 04 · THE TRICK","03 / 04 · THE TRAP","04 / 04 · THE RULE","04 / 04 · YOUR PICK"];
+const KICK=["01 / 04 · OUR TEST","01 / 04 · OUR TEST","02 / 04 · THE TRICK","03 / 04 · THE TRAPS","04 / 04 · THE RULE","04 / 04 · YOUR PICK"];
 const DOTI=[0,0,1,2,3,3];
-const LAB=["Sample review · our test Dec 11 with Claude","Google: owner replies are posted publicly (help page, checked Dec 11)","Free: replying to reviews on a verified Google Business Profile","Our test Dec 11 · a second new chat","","Full disclosure: Allyzent AI and Latis AI are our team."];
+const LAB=["Sample review · our test Dec 11 with Claude","Google: owner replies are posted publicly (help page, checked Dec 11)","Our test Dec 11 · free: replying on a verified Google profile","Our test Dec 11 · each rewrite scored by a new chat","","Full disclosure: Allyzent AI and Latis AI are our team."];
 function pix(el,col){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 ${col}`)}));sh.push(`16px 16px 0 #3DF5C8`,`40px 16px 0 #3DF5C8`);el.style.width='8px';el.style.height='8px';el.style.boxShadow=sh.join(',')}
 pix($('bot'),'#f3f5f7');
 function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null,dx=0,sc=1}={}){
@@ -186,23 +194,25 @@ window.seek=function(t){
  const z=ease((t-s1)/0.5);
  show('rp',-1,t,{x:380+z*160,y:1120-z*400,rot:1.5-z*1.5,out:s2-0.15,from:1,sc:1+z*0.22});
  $('bad1').style.setProperty('--w',(t<0.6?0:100*ease((t-0.6)/0.4))+'%');
- stamp('s6',0.5,t,840,1060-z*400,-8,s1-0.15);
+ stamp('s6',0.5,t,790,1060-z*400,-8,s1-0.15);
  stamp('spp',s1+0.5,t,560,920,-5,s2-0.15);
  show('gp',s1+1.2,t,{x:540,y:1150,rot:-1,out:s2-0.15,from:1.2,dx:-160});
  // S2 checks + tool strip
  show('ck',s2+0.05,t,{x:540,y:880,rot:-1.5,out:s3-0.15,from:1.2});
- $('bad3').style.setProperty('--w',(t<s2+0.6?0:100*ease((t-s2-0.6)/0.6))+'%');
- const st=$('strip');st.style.top='1150px';st.style.opacity=(t<s2+1.6?0:clamp((t-s2-1.6)/0.2))*(1-clamp((t-s3+0.15)/0.25));st.style.transform=`translateY(${(1-ease((t-s2-1.6)/0.35))*60}px)`;
- // S3 rewrite + trap
- show('rw',s3+0.05,t,{x:420,y:900,sc:1.1,rot:-1.5,out:s4-0.15,from:1.25,dx:160});
- stamp('s7',s3+0.5,t,850,700,7,s4-0.15);
- $('bad2').style.setProperty('--w',(t<s3+1.9?0:100*ease((t-s3-1.9)/0.4))+'%');
- stamp('strap',s3+2.3,t,800,1080,-6,s4-0.15);
+ [...document.querySelectorAll('.cr')].forEach((e,i)=>{const a=s2+0.3+i*0.55;e.style.opacity=t<a?0:clamp((t-a)/0.15);e.style.transform=`translateX(${(1-ease((t-a)/0.3))*-80}px)`;e.className='cr'+(t>=a+0.3?' on':'');const m=e.querySelector('em');m.style.transform=`scale(${1+0.8*(1-back((t-a-0.25)/0.3))})`});
+ // S3 two rewrites, two traps
+ show('rw',s3+0.05,t,{x:420,y:780,rot:-1.5,out:s4-0.15,from:1.25,dx:160});
+ $('bad2').style.setProperty('--w',(t<s3+0.6?0:100*ease((t-s3-0.6)/0.4))+'%');
+ stamp('strap',s3+1.0,t,850,690,6,s4-0.15);
+ show('rw2',s3+1.6,t,{x:440,y:1040,rot:1.5,out:s4-0.15,from:1.25,dx:-160});
+ $('bad4').style.setProperty('--w',(t<s3+2.2?0:100*ease((t-s3-2.2)/0.4))+'%');
+ stamp('strap2',s3+2.6,t,850,960,-6,s4-0.15);
+ stamp('s7',s3+3.4,t,540,1180,-3,s4-0.15);
  // S4 rule + send action
- show('rule2',s4+0.05,t,{x:540,y:860,rot:-2,out:s5-0.15,from:1.3});
- const ac=$('act');ac.style.opacity=(t<s4+2.6?0:clamp((t-s4-2.6)/0.15))*(1-clamp((t-s5+0.15)/0.25));ac.style.top='1150px';ac.style.transform=`translateX(${(1-ease((t-s4-2.6)/0.35))*-140}px) rotate(${-2+Math.sin(t*2.5)*0.8}deg) scale(1.15)`;
+ show('rule2',s4+0.05,t,{x:540,y:620,rot:-2,out:s5-0.15,from:1.3});
+ [['sk1',0.4,880,-3],['sk2',0.7,980,2],['sk3',1.0,1080,-1.5]].forEach(([id,a,y,r])=>{const e=$(id);e.style.opacity=(t<s4+a?0:clamp((t-s4-a)/0.15))*(1-clamp((t-s5+0.15)/0.25));e.style.top=(y+Math.sin(t*2+a*5)*5)+'px';e.style.transform=`rotate(${r}deg)`;e.style.setProperty('--x',(t<s4+a+0.3?0:100*ease((t-s4-a-0.3)/0.3))+'%')});
+ const ac=$('act');ac.style.opacity=(t<s4+2.6?0:clamp((t-s4-2.6)/0.15))*(1-clamp((t-s5+0.15)/0.25));ac.style.top='1190px';ac.style.transform=`translateX(${(1-ease((t-s4-2.6)/0.35))*-140}px) rotate(${-2+Math.sin(t*2.5)*0.8}deg) scale(1.15)`;
  // S5 end
- show('p3',s5+0.05,t,{x:560,y:560,rot:-3,out:E-0.3,from:1.2,dx:200});$('p3').style.zIndex=3;
  show('kw1',s5+0.05,t,{x:540,y:780,rot:-1.5,out:E-0.3,dx:-160});
  show('kw2',s5+0.3,t,{x:540,y:1010,rot:1.5,out:E-0.3,dx:160});
  fade('nx',s5+0.8,E-0.3,t);fade('nxd',s5+0.9,E-0.3,t);$('nx').style.top='1110px';$('nx').style.transform=`rotate(-2deg) scale(${1+0.04*Math.sin(t*4)})`;
