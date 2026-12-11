@@ -25,7 +25,7 @@ mark{background:linear-gradient(transparent 12%,#7CF2C4 12%,#7CF2C4 92%,transpar
 .strip span{font:30px IB;padding:12px 22px;border-radius:14px;background:#e9e1d0;color:#8a826f}
 .strip span.on{background:#1B1B1F;color:#7CF2C4}
 .hl{position:absolute;background:rgba(124,242,196,.55);border-radius:8px;mix-blend-mode:multiply}
-.big{position:absolute;left:70px;width:880px;font:64px/1.12 IB;letter-spacing:-1px}
+.big{position:absolute;left:70px;width:880px;font:56px/1.12 IB;letter-spacing:-1px}
 .credit{position:absolute;left:70px;top:1460px;font:24px IM;color:#8a826f}
 .bot{position:absolute;width:110px;height:120px}
 .end{position:absolute;left:70px;width:860px}
@@ -37,17 +37,17 @@ mark{background:linear-gradient(transparent 12%,#7CF2C4 12%,#7CF2C4 92%,transpar
 <!-- CH0 hook: real recording + real audio -->
 <div id="c0">
  <div class="hd" id="h0">Don't show the taxi driver your screen. Let it <mark>talk.</mark></div>
- <div class="card" id="shot" style="left:90px;top:640px;width:900px;height:190px"><img class="sq" src="seq/030.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/031.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/032.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/033.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/034.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/035.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/036.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/037.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/038.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/039.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/040.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/041.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/042.png" style="position:absolute;top:0;left:0;width:900px"><img class="sq" src="seq/043.png" style="position:absolute;top:0;left:0;width:900px"></div>
- <div class="ring" id="ring" style="left:120px;top:860px;width:110px;height:110px"></div>
- <div class="wave" id="wave" style="left:300px;top:1000px"></div>
- <div class="sub" id="sub0" style="top:1180px">🔊 "Please take me to this hotel."</div>
+ <div class="card" id="shot" style="left:60px;top:600px;width:960px;height:405px"><img class="sq" src="seq/030.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/031.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/032.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/033.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/034.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/035.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/036.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/037.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/038.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/039.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/040.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/041.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/042.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/043.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"></div>
+ <div class="ring" id="ring" style="left:71px;top:854px;width:110px;height:110px"></div>
+ <div class="wave" id="wave" style="left:290px;top:1050px"></div>
+ <div class="sub" id="sub0" style="top:1225px">🔊 "Please take me to this hotel."</div>
 </div>
 
 <!-- CH1-3: modes with official help-page proof -->
 <div id="cm" style="opacity:0">
  <div class="hd" id="hm"><span class="k">Translate app › live translate</span><span id="mt">Taxi, hotel desk → <mark>Conversation</mark></span></div>
  <div class="card" id="help" style="left:80px;top:700px;width:920px;height:430px"><img id="helpimg" src="help_crop.png" style="width:920px"><div class="hl" id="hl"></div></div>
- <div class="big" id="mb" style="top:1250px"></div>
+ <div class="big" id="mb" style="top:1215px"></div>
  <div class="stamp" id="stamp" style="left:640px;top:600px"></div>
 </div>
 <div class="credit" id="cred">Source: Google Translate Help, checked Dec 11 · our recording</div>
@@ -87,7 +87,7 @@ function seek(t){
  const tilt=-2.5+Math.sin(t*1.7)*0.8, sy=ease(t/0.35);
  $('shot').style.transform=`translateY(${(1-sy)*120}px) rotate(${tilt}deg) scale(${1+0.02*Math.sin(t*2)})`;
  const fi=Math.min(13,Math.floor(t*22));document.querySelectorAll('.sq').forEach((im,i)=>im.style.opacity=i===fi?1:0);
- const talk=t>0.3&&t<3.2;
+ const talk=t>0.12&&t<3.1;
  bars.forEach((b,i)=>{const h=talk?20+110*Math.abs(Math.sin(t*9+i*0.7)*Math.sin(t*3.3+i*0.31)):14;b.style.height=h+'px';});
  const rp=(t*1.6)%1;$('ring').style.transform=`scale(${1+rp*0.9})`;$('ring').style.opacity=talk?(1-rp):0;
  $('h0').style.transform=`translateX(${(1-ease(t/0.3))*-200}px)`;
