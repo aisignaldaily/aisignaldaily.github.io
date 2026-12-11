@@ -31,33 +31,32 @@ mark{background:linear-gradient(transparent 12%,#7CF2C4 12%,#7CF2C4 92%,transpar
 .end{position:absolute;left:70px;width:860px}
 </style></head><body><div id="st">
 <div class="grain"></div>
-<div class="pill" id="pill">TALK TO ANYONE · No. 2 · FINAL</div>
+<div class="pill" id="pill">TALK TO ANYONE · No. 2</div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
 <!-- CH0 hook: real recording + real audio -->
 <div id="c0">
- <div class="hd" id="h0">Don't show the taxi driver your screen. Let it <mark>talk.</mark></div>
+ <div class="hd" id="h0">Taxi? Don't show your screen. Let it <mark>talk.</mark></div>
  <div class="card" id="shot" style="left:60px;top:600px;width:960px;height:405px"><img class="sq" src="seq/030.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/031.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/032.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/033.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/034.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/035.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/036.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/037.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/038.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/039.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/040.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/041.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/042.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"><img class="sq" src="seq/043.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"></div>
  <div class="ring" id="ring" style="left:71px;top:854px;width:110px;height:110px"></div>
  <div class="wave" id="wave" style="left:290px;top:1050px"></div>
- <div class="sub" id="sub0" style="top:1225px">🔊 "Please take me to this hotel."</div>
+ <div class="sub" id="sub0" style="top:1225px">🔊 "Take me to this hotel."</div>
 </div>
 
 <!-- CH1-3: modes with official help-page proof -->
 <div id="cm" style="opacity:0">
- <div class="hd" id="hm"><span class="k">Translate app › live translate</span><span id="mt">Taxi, hotel desk → <mark>Conversation</mark></span></div>
+ <div class="hd" id="hm"><span class="k">Translate app › live translate</span><span id="mt"></span></div>
  <div class="card" id="help" style="left:80px;top:700px;width:920px;height:430px"><img id="helpimg" src="help_crop.png" style="width:920px"><div class="hl" id="hl"></div></div>
  <div class="big" id="mb" style="top:1215px"></div>
  <div class="stamp" id="stamp" style="left:640px;top:600px"></div>
 </div>
 <div class="credit" id="cred">Source: Google Translate Help, checked Dec 11 · our recording</div>
-<div class="strip" id="strip"><span>01 Taxi</span><span>02 Tour</span><span>03 Market</span></div>
+<div class="strip" id="strip"><span>01</span><span>02</span><span>03</span></div>
 
 <!-- END -->
 <div id="ce" style="opacity:0">
- <div class="end" style="top:430px;font:80px/1.08 IB;letter-spacing:-1.5px">📤 Send this to your friend flying <mark>abroad.</mark></div>
- <div class="end" id="e2" style="top:900px;font:46px/1.2 IB;color:#1B1B1F">Talk to anyone ends here.</div>
- <div class="end" id="e3" style="top:990px;font:46px/1.2 IB;color:#6d6658">Next: Build it · Mon 5:45 PM</div>
+ <div class="end" style="top:430px;font:80px/1.08 IB;letter-spacing:-1.5px">📤 Send to your friend flying <mark>abroad.</mark></div>
+  <div class="end" id="e3" style="top:820px;font:56px/1.2 IB;color:#6d6658">Next Monday: build an invoice tracker</div>
 </div>
 <svg class="bot" id="bot" viewBox="0 0 110 120" style="left:820px;top:1330px">
  <line x1="55" y1="8" x2="55" y2="26" stroke="#1B1B1F" stroke-width="5"/><circle cx="55" cy="8" r="7" fill="#7CF2C4" stroke="#1B1B1F" stroke-width="4"/>
@@ -74,27 +73,27 @@ const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 // mode chapters: [start, title html, big, stamp, highlight rect (in help crop px at 920 wide)]
 const M=[
- {s:3.4,t:'Taxi, hotel desk → <mark>Conversation</mark>',b:'It speaks out loud. Take turns.',st:'🔊',hl:[70,195,830,68]},
- {s:6.8,t:'Tour guide → <mark>Listening</mark>',b:'Headphones in. Hear it live.',st:'🎧',hl:[70,120,830,68]},
- {s:10.2,t:'Loud market → <mark>Text only</mark>',b:'Read it. No audio plays.',st:'📖',hl:[70,272,560,38]}];
+ {s:4.2,t:'Taxi, hotel → <mark>Conversation</mark>',b:'',st:'🔊',hl:[70,195,830,68]},
+ {s:7.4,t:'Tour guide → <mark>Listening</mark>',b:'',st:'🎧',hl:[70,120,830,68]},
+ {s:10.6,t:'Loud market → <mark>Text only</mark>',b:'',st:'📖',hl:[70,272,560,38]}];
 function seek(t){
  // dots / strip
- const ch=t<3.4?0:t<6.8?1:t<10.2?2:t<13.6?3:4;
+ const ch=t<4.2?0:t<7.4?1:t<10.6?2:t<13.8?3:4;
  [...$('dots').children].forEach((d,i)=>d.className=i<=ch?'on':'');
  [...$('strip').children].forEach((d,i)=>d.className=(ch===i+1)?'on':'');
  // CH0
- const o0=t<3.2?1:1-ease((t-3.2)/0.25);$('c0').style.opacity=o0;
+ const o0=t<4.0?1:1-ease((t-4.0)/0.25);$('c0').style.opacity=o0;
  const tilt=-2.5+Math.sin(t*1.7)*0.8, sy=ease(t/0.35);
  $('shot').style.transform=`translateY(${(1-sy)*120}px) rotate(${tilt}deg) scale(${1+0.02*Math.sin(t*2)})`;
  const fi=Math.min(13,Math.floor(t*22));document.querySelectorAll('.sq').forEach((im,i)=>im.style.opacity=i===fi?1:0);
- const talk=t>0.12&&t<3.1;
+ const talk=t>0.12&&t<3.05;
  bars.forEach((b,i)=>{const h=talk?20+110*Math.abs(Math.sin(t*9+i*0.7)*Math.sin(t*3.3+i*0.31)):14;b.style.height=h+'px';});
  const rp=(t*1.6)%1;$('ring').style.transform=`scale(${1+rp*0.9})`;$('ring').style.opacity=talk?(1-rp):0;
  $('h0').style.transform=`translateX(${(1-ease(t/0.3))*-200}px)`;
  $('sub0').style.transform=`translateY(${(1-ease((t-0.4)/0.3))*80}px)`;$('sub0').style.opacity=ease((t-0.4)/0.3);
  // modes
  let m=null,mi=-1;M.forEach((x,i)=>{if(t>=x.s)m=x,mi=i;});
- const inM=t>=3.4&&t<13.6;$('cm').style.opacity=inM?ease((t-3.4)/0.25)*(t>13.4?1-ease((t-13.4)/0.2):1):0;
+ const inM=t>=4.2&&t<13.8;$('cm').style.opacity=inM?ease((t-4.2)/0.25)*(t>13.6?1-ease((t-13.6)/0.2):1):0;
  if(m){const lt=t-m.s;
   $('mt').innerHTML=m.t;$('mb').textContent=m.b;$('stamp').textContent=m.st;
   $('hm').style.transform=`translateX(${(1-ease(lt/0.3))*-160}px)`;
@@ -106,10 +105,10 @@ function seek(t){
   const sp=ease((lt-0.8)/0.2);$('stamp').style.transform=`rotate(-8deg) scale(${lt<0.8?0:1.6-0.6*sp})`;
  }
  // end
- const oe=t>=13.6?ease((t-13.6)/0.3):0;$('ce').style.opacity=oe;
- $('e2').style.transform=`translateX(${(1-ease((t-14.3)/0.3))*-300}px)`;$('e2').style.opacity=ease((t-14.3)/0.3);
- $('e3').style.transform=`translateX(${(1-ease((t-14.9)/0.3))*-300}px)`;$('e3').style.opacity=ease((t-14.9)/0.3);
- $('strip').style.opacity=t>=13.6?1-oe:1;$('cred').style.opacity=t>=13.6?1-oe:1;
+ const oe=t>=13.8?ease((t-13.8)/0.3):0;$('ce').style.opacity=oe;
+ 
+ $('e3').style.transform=`translateX(${(1-ease((t-14.6)/0.3))*-300}px)`;$('e3').style.opacity=ease((t-14.6)/0.3);
+ $('strip').style.opacity=t>=13.8?1-oe:1;$('cred').style.opacity=t>=13.8?1-oe:1;
  $('bot').style.transform=`translateY(${Math.sin(t*3)*8}px) rotate(${Math.sin(t*2)*6}deg)`;
 }
 window.seek=seek;seek(0);
