@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:IM;src:url(../../tools/fonts/Inter-Medium.otf)}
+@font-face{font-family:AN;src:url(../../tools/fonts/Anton-Regular.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F5F0E6;font-family:IB,sans-serif;color:#1B1B1F}
+#st{position:absolute;inset:0;overflow:hidden}
+.grain{position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,#fffaf0 0,transparent 55%),radial-gradient(circle at 90% 90%,#ece4d4 0,transparent 60%)}
+.pill{position:absolute;left:70px;top:255px;background:#1B1B1F;color:#F5F0E6;font:30px IB;padding:12px 22px;border-radius:40px;letter-spacing:1px}
+.dots{position:absolute;right:150px;top:268px;display:flex;gap:12px}
+.dots i{width:18px;height:18px;border-radius:50%;background:#d6cdbb;display:block}
+.dots i.on{background:#1B1B1F}
+.hd{position:absolute;left:70px;top:340px;width:860px;font:76px/1.08 IB;letter-spacing:-1.5px}
+.hd .k{display:block;font:34px IM;color:#6d6658;letter-spacing:0;margin-bottom:14px}
+mark{background:linear-gradient(transparent 12%,#7CF2C4 12%,#7CF2C4 92%,transparent 92%);color:inherit;padding:0 8px}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 30px 60px rgba(40,30,10,.22),0 6px 14px rgba(40,30,10,.12);overflow:hidden}
+.card img{display:block;width:100%}
+.lbl{position:absolute;font:28px IM;color:#6d6658}
+.wave{position:absolute;display:flex;gap:10px;align-items:center;height:140px}
+.wave b{display:block;width:16px;border-radius:8px;background:#1B1B1F}
+.ring{position:absolute;border:6px solid #7CF2C4;border-radius:50%}
+.sub{position:absolute;left:110px;width:770px;background:#1B1B1F;color:#fff;font:40px/1.2 IB;padding:22px 30px;border-radius:22px}
+.stamp{position:absolute;font:AN;font-family:AN;font-size:70px;color:#1B1B1F;background:#7CF2C4;padding:6px 26px;border-radius:14px;border:5px solid #1B1B1F}
+.strip{position:absolute;left:70px;top:1395px;display:flex;gap:16px}
+.strip span{font:30px IB;padding:12px 22px;border-radius:14px;background:#e9e1d0;color:#8a826f}
+.strip span.on{background:#1B1B1F;color:#7CF2C4}
+.hl{position:absolute;background:rgba(124,242,196,.55);border-radius:8px;mix-blend-mode:multiply}
+.big{position:absolute;left:70px;width:880px;font:56px/1.12 IB;letter-spacing:-1px}
+.credit{position:absolute;left:70px;top:1460px;font:24px IM;color:#8a826f}
+.bot{position:absolute;width:110px;height:120px}
+.end{position:absolute;left:70px;width:860px}
+.scene{position:absolute;width:400px;height:400px;background:#fff;border-radius:40px;box-shadow:0 30px 60px rgba(40,30,10,.22),0 6px 14px rgba(40,30,10,.12);display:flex;align-items:center;justify-content:center;font-size:230px}
+.tag{position:absolute;font:26px IM;color:#6d6658}
+.line{position:absolute;left:60px;width:960px;background:#fff;border-radius:22px;box-shadow:0 20px 40px rgba(40,30,10,.18);overflow:hidden;padding:18px 0}
+.line img{display:block;position:relative;margin-left:10px}
+</style></head><body><div id="st">
+<div class="grain"></div>
+<div class="pill">TALK TO ANYONE · No. 2</div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="c0">
+ <div class="hd" id="h0">Taxi? Let your phone <mark>talk.</mark></div>
+ <div class="card" id="shot" style="left:60px;top:560px;width:960px;height:405px"><img src="seq/043.png" style="position:absolute;top:0;left:-960px;width:1920px;max-width:none"></div>
+ <div class="ring" id="ring" style="left:71px;top:814px;width:110px;height:110px"></div>
+ <div class="credit" id="tag0" style="top:985px;left:90px">translate.google.com read-aloud · our recording</div>
+ <div class="wave" id="wave" style="left:290px;top:1030px"></div>
+ <div class="sub" id="sub0" style="top:1200px">🔊 "Take me to this hotel."</div>
+ <div class="stamp" id="news" style="left:600px;top:470px;font-size:56px">NEW: under 2 s</div>
+</div>
+<div id="cm" style="opacity:0">
+ <div class="hd" id="hm"><span id="mt"></span></div>
+ <div class="line" id="line" style="top:600px"><img id="li0" src="lc.png" style="width:946px"><img id="li1" src="ll.png" style="display:none;width:880px"><img id="li2" src="lt.png" style="display:none;width:792px"><div class="hl" id="hl"></div></div>
+ <div class="scene" id="scene" style="top:800px"><span id="emo">🚕</span></div>
+ <div class="big" id="mb" style="top:1260px"></div>
+</div>
+<div class="credit" id="cred">Source: Google Translate Help (Android), checked Dec 11</div>
+<div class="strip" id="strip"><span>01</span><span>02</span><span>03</span></div>
+<div id="ce" style="opacity:0">
+ <div class="end" id="e1" style="top:345px;font:80px/1.08 IB;letter-spacing:-1.5px">📤 Send to your friend flying <mark>abroad.</mark></div>
+ <div class="end" id="e3" style="top:1200px;left:110px;width:820px;font:44px/1.2 IB;color:#7CF2C4;background:#1B1B1F;padding:22px 30px;border-radius:22px;box-sizing:border-box">Next Mon: invoice tracker, 1 prompt</div>
+</div>
+<svg class="bot" id="bot" viewBox="0 0 110 120" style="left:820px;top:1330px">
+ <line x1="55" y1="8" x2="55" y2="26" stroke="#1B1B1F" stroke-width="5"/><circle cx="55" cy="8" r="7" fill="#7CF2C4" stroke="#1B1B1F" stroke-width="4"/>
+ <rect x="12" y="26" width="86" height="64" rx="18" fill="#fff" stroke="#1B1B1F" stroke-width="5"/>
+ <circle cx="38" cy="56" r="8" fill="#1B1B1F"/><circle cx="72" cy="56" r="8" fill="#1B1B1F"/>
+ <rect x="30" y="94" width="50" height="20" rx="8" fill="#7CF2C4" stroke="#1B1B1F" stroke-width="4"/>
+</svg>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const W=$('wave');for(let i=0;i<26;i++){const b=document.createElement('b');W.appendChild(b);}
+const bars=[...W.children];
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const M=[{s:5.0,t:'Taxi, hotel → <mark>Conversation</mark>',b:'It speaks out loud.',e:'🚕',x:600,hl:[0,0,330,44]},
+ {s:9.0,t:'Tour guide → <mark>Listening</mark>',b:'Headphones in.',e:'🎧',x:80,hl:[0,0,230,44]},
+ {s:13.0,t:'Loud market → <mark>Text only</mark>',b:'Read it. No sound.',e:'🛒',x:600,hl:[0,0,220,44]}];
+const END=17.0;
+function seek(t){
+ const ch=t<5?0:t<9?1:t<13?2:t<END?3:4;
+ [...$('dots').children].forEach((d,i)=>d.className=i<=ch?'on':'');
+ [...$('strip').children].forEach((d,i)=>d.className=(ch===i+1)?'on':'');
+ const endp=t>=END;
+ const o0=endp?ease((t-END)/0.3):t<4.8?1:1-ease((t-4.8)/0.2);$('c0').style.opacity=o0;
+ $('h0').style.opacity=endp?0:1;$('sub0').style.opacity=endp?0:1;$('news').style.opacity=endp?0:(t<1.5?0:1);
+ $('h0').style.transform=`translateY(${Math.sin(t*2.2)*4}px)`;
+ const sy=endp?ease((t-END)/0.35):1;
+ $('shot').style.transform=`translateY(${(1-sy)*120+Math.sin(t*1.8)*8}px) rotate(${-2.5+Math.sin(t*1.7)*0.9}deg)`;
+ const talk=(t<3.05)||(t>17.3&&t<20.2);
+ bars.forEach((b,i)=>{const h=talk?24+110*Math.abs(Math.sin(t*9+i*0.7+1)*Math.sin(t*3.3+i*0.31+0.6)):14+6*Math.abs(Math.sin(t*4+i*0.5));b.style.height=h+'px';});
+ const rp=(t*1.6+0.3)%1;$('ring').style.transform=`scale(${1+rp*0.9})`;$('ring').style.opacity=talk?(1-rp):0;
+ const ns=ease((t-1.5)/0.2);$('news').style.transform=`rotate(${6+Math.sin(t*3)*3}deg) scale(${t<1.5?0:(1.5-0.5*ns)})`;
+ $('sub0').style.transform=`translateY(${Math.sin(t*2.5)*5}px)`;
+ let m=null,mi=-1;M.forEach((x,i)=>{if(t>=x.s)m=x,mi=i;});
+ const inM=t>=5&&t<END;$('cm').style.opacity=inM?ease((t-5)/0.25)*(t>END-0.2?1-ease((t-END+0.2)/0.2):1):0;
+ if(m&&inM){const lt=t-m.s;
+  $('mt').innerHTML=m.t;$('mb').textContent=m.b;$('emo').textContent=m.e;
+  [0,1,2].forEach(i=>$('li'+i).style.display=i===mi?'block':'none');
+  $('hm').style.transform=`translateX(${(1-ease(lt/0.3))*-160}px)`;
+  $('line').style.transform=`translateY(${(1-ease((lt-0.15)/0.3))*80+Math.sin(t*2)*5}px) rotate(${(mi%2?1:-1)*0.8}deg)`;$('line').style.opacity=ease((lt-0.15)/0.3);
+  const hw=m.hl[2]*ease((lt-0.5)/0.4);Object.assign($('hl').style,{left:'14px',top:'18px',width:hw+'px',height:m.hl[3]+'px'});
+  $('scene').style.left=m.x+'px';
+  const sc=ease((lt-0.3)/0.35);$('scene').style.transform=`rotate(${(mi%2?5:-5)+Math.sin(t*2.4)*3}deg) scale(${(0.6+0.4*sc)*(1+0.03*Math.sin(t*5))}) translateY(${Math.sin(t*2.1)*10}px)`;$('scene').style.opacity=sc;
+  $('mb').style.transform=`translateY(${(1-ease((lt-0.6)/0.3))*60}px)`;$('mb').style.opacity=ease((lt-0.6)/0.3);
+ }
+ const oe=endp?ease((t-END)/0.3):0;$('ce').style.opacity=oe;
+ $('e1').style.transform=`translateY(${Math.sin(t*2)*4}px)`;
+ $('e3').style.transform=`translateX(${(1-ease((t-END-0.3)/0.3))*-300}px) rotate(${-1.5+Math.sin(t*2)*1}deg)`;
+ $('strip').style.opacity=endp?1-oe:1;$('cred').style.opacity=endp?1-oe:1;$('tag0').style.opacity=endp?0:1;
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*8}px) rotate(${Math.sin(t*2)*6}deg)`;
+}
+window.seek=seek;seek(0);
+Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))).then(()=>document.fonts.ready).then(()=>{window.READY=true});
+</script></body></html>

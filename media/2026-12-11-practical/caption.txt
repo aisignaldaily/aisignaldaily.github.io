@@ -1,4 +1,4 @@
-Taxi? Don't show the driver your screen. Let your phone talk 🚕🔊
+Taxi abroad? Your phone can say it out loud for you 🚕🔊
 
 Talk to anyone No. 2, the travel version. The free Google Translate app has a "live translate" button with 3 modes. Match the mode to the moment:
 
@@ -6,20 +6,22 @@ Talk to anyone No. 2, the travel version. The free Google Translate app has a "l
 🎧 Tour guide → Listening: headphones in (or phone to your ear), hear it in your language.
 🛒 Loud market → Text only: read the translation, no audio plays.
 
-How: update the Translate app, tap "live translate" at the bottom, pick the mode and your two languages.
+How (Android, per Google's help page): update the Translate app, tap "live translate" at the bottom, pick the mode and your two languages. The iPhone app has live translate too.
 
-New this month: Google says Gemini 4 Live Translate (Dec 2) starts translating in under 2 seconds, down from 3+, in 70+ languages. It's still rolling out on Android and iPhone, so some phones get it later.
+New this month (reported Dec 3): Google's Gemini 4 Live Translate starts translating in under 2 seconds, down from 3+, in 70+ languages. It's still rolling out on Android and iPhone, so some phones get it later.
 
 What you hear in this Reel: Google Translate's own read-aloud of our typed line ("Please take me to this hotel" in Japanese), recorded by us on translate.google.com on Dec 11. The website can't do live two-way speech; the app can.
 
+No signal abroad? Per Google's help page, offline live translate works only on Pixel 9, 10 and 11, so on other phones sort out mobile data or Wi-Fi before you fly.
+
 ⚠️ Watch out: have the driver confirm the address before the ride starts. Anything medical or legal? Book a human interpreter.
 
-Source: Google Translate Help, "Hear live speech to speech translations with live translate" (checked Dec 11, 2026) + Google's Gemini 4 Live Translate announcement (Dec 2, 2026)
+Source: Google Translate Help, "Hear live speech to speech translations with live translate" (checked Dec 11, 2026) + Google's Gemini 4 Live Translate update (reported Dec 3, 2026)
 
 📌 Save it before your next trip
 📤 Send it to the friend flying abroad for the holidays
 
-That's the last Talk to anyone. Next Monday, Dec 14, 5:45 PM CT: an unpaid-invoice tracker you build with one prompt.
+That's the last Talk to anyone. Next Monday, Dec 14, 5:45 PM CT: chase unpaid invoices with a tracker you build from one prompt.
 
 Which country are you flying to next? 👇
 
