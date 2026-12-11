@@ -87,6 +87,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .paper i{position:absolute;left:20px;height:12px;border-radius:6px;background:#c9c3b6;display:block}
 #p3{width:560px}
 #p3 .tx{font-size:34px}
+#nxd{position:absolute;z-index:6;left:74px;top:1215px;opacity:0;color:#ffd77a}
 </style></head><body><div id="st">
 <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grain"></div>
 <div class="hdr" data-nocount><span class="ser" data-nocount>AI SYSTEMS · No. 1</span></div>
@@ -110,7 +111,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="bot" id="t0"><div class="ico" data-nocount>✍️</div><div class="px"></div><span class="chip">ChatGPT</span></div>
 <div class="bot" id="t1"><div class="ico" data-nocount>🔍</div><div class="px"></div><span class="chip">Critic</span></div>
 <div class="bot" id="t2"><div class="ico" data-nocount>🎨</div><div class="px"></div><span class="chip">Canva</span></div>
-<div class="bot" id="t3"><div class="ico" data-nocount>📅</div><div class="px"></div><span class="chip">Buffer</span></div>
+<div class="bot" id="t3"><div class="ico" data-nocount>⏰</div><div class="px"></div><span class="chip">Buffer</span></div>
 <div id="run">FREE</div>
 
 <!-- S4 our kills -->
@@ -134,7 +135,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="card kw" id="kw1"><span class="c">Comment</span><span class="k">BLUEPRINT</span></div>
 <div class="card kw" id="kw2"><span class="c" data-nocount>or</span><span class="k">DEMO</span></div>
 
-<div id="nx">Next: AI front desk</div><div class="card post" id="p3" data-nocount><div class="who" data-nocount><i></i>AI rewrite · 7/10</div><div class="tx" data-nocount>“6:00 AM: 72 croissants out of the oven. By 9:30 they’re usually gone.”</div></div><div class="paper" id="pp2"><i style="top:30px;width:120px"></i><i style="top:60px;width:100px"></i><i style="top:90px;width:126px"></i><i style="top:120px;width:80px"></i></div>
+<div id="nx">Next: AI front desk</div><div id="nxd" class="credit">No. 2: Fri Dec 18, 12:30 PM CT · Voice: AI-generated</div><div class="card post" id="p3" data-nocount><div class="who" data-nocount><i></i>AI rewrite · 7/10</div><div class="tx" data-nocount>“6:00 AM: 72 croissants out of the oven. By 9:30 they’re usually gone.”</div></div><div class="paper" id="pp2"><i style="top:30px;width:120px"></i><i style="top:60px;width:100px"></i><i style="top:90px;width:126px"></i><i style="top:120px;width:80px"></i></div>
 
 <div id="crit"></div><div class="strk" id="sk1"></div><div class="strk" id="sk2"></div>
 <div id="lab" class="credit"></div>
@@ -150,7 +151,7 @@ let D=[4.2,5.8,3.6,5.9,4.3,3.6,5.3];let S=[];
 window.setDur=function(a){D=a.slice();S=[];let s=0;D.forEach(d=>{S.push(s);s+=d});window.END=s};setDur(D);
 const KICK=["01 / 05 · OUR TEST","01 / 05 · OUR TEST","02 / 05 · THE TRICK","03 / 05 · THE TEAM","04 / 05 · OUR PAGE","05 / 05 · YOUR PICK","05 / 05 · YOUR PICK"];
 const DOTI=[0,0,1,2,3,4,4];
-const LAB=["Our test Dec 11: Claude wrote it, a new Claude chat scored it","Our test Dec 11: Claude wrote it, a new Claude chat scored it","Full critic prompt: in the caption · free ChatGPT or Claude","Free plans · Buffer Free: 3 channels, 10 posts each","Our own drafts, Dec 4-10 · never posted","Full disclosure: Allyzent AI and Latis AI are our team.","AI SYSTEMS No. 2 · Fri Dec 18 · 12:30 PM · Voice: AI-generated"];
+const LAB=["Our test Dec 11: Claude wrote it, a new Claude chat scored it","Our test Dec 11: Claude wrote it, a new Claude chat scored it","Full critic prompt: in the caption · free ChatGPT or Claude","Free plans · Buffer Free: 3 channels, 10 posts each","Our own drafts, Dec 4-10 · never posted","Full disclosure: Allyzent AI and Latis AI are our team.","Full disclosure: Allyzent AI and Latis AI are our team."];
 function pix(el,col){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 ${col}`)}));sh.push(`16px 16px 0 #3DF5C8`,`40px 16px 0 #3DF5C8`);el.style.width='8px';el.style.height='8px';el.style.boxShadow=sh.join(',')}
 pix($('bot'),'#f3f5f7');pix($('crit'),'#ff8a8a');document.querySelectorAll('.bot .px').forEach(e=>pix(e,'#f3f5f7'));
 function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null,dx=0}={}){
@@ -211,8 +212,8 @@ window.seek=function(t){
  show('kw1',s6+0.05,t,{x:540,y:780,rot:-1.5,out:E-0.3,dx:-160});
  show('kw2',s6+0.3,t,{x:540,y:990,rot:1.5,out:E-0.3,dx:160});
  
- show('p3',s6+0.6,t,{x:560,y:560,rot:-3,out:E-0.3,from:1.2,dx:200});$('p3').style.zIndex=3;
- fade('nx',s6+0.8,E-0.3,t);$('nx').style.top='1110px';$('nx').style.transform=`rotate(-2deg) scale(${1+0.04*Math.sin(t*4)})`;
+ show('p3',s6+0.05,t,{x:560,y:560,rot:-3,out:E-0.3,from:1.2,dx:200});$('p3').style.zIndex=3;
+ fade('nx',s6+0.8,E-0.3,t);fade('nxd',s6+0.9,E-0.3,t);$('nx').style.top='1110px';$('nx').style.transform=`rotate(-2deg) scale(${1+0.04*Math.sin(t*4)})`;
  const W=$('wipe');let wx=-700;[s2,s3,s4,s5,s6].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>{window.READY=true;seek(0)});
