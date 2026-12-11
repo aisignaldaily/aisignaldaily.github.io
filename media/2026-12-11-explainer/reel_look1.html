@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- Friday explainer Fri Dec 11, 2026: "AI SYSTEMS · No. 1: your AI content team needs a critic". Voiced (Grady), dark, FLOW v2, code-made.
+c0-c6.jpg = real frames of our 7 drafts that our AI checkers killed Dec 4-10 (rendered from their own reel.html / mp4 in media/). cpass.jpg = real frame of the posted We tested it No. 2 (Dec 10).
+Bakery cards = the real sample posts + real scores from run/critic_test.md (fresh Claude critics, Dec 11). window.seek(t) deterministic; window.setDur([...]) sets scene lengths. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--amb:#ffc542;--red:#ff5d5d}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 900px at 30% 30%,#14202c 0%,#0a0e14 60%,#06080c 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35}
+#b1{width:700px;height:700px;background:#1b6b5c;left:-200px;top:300px}
+#b2{width:600px;height:600px;background:#3a2d6b;left:600px;top:1100px}
+#grain{position:absolute;inset:0;opacity:.07;background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.hdr{position:absolute;left:70px;top:262px;z-index:6}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:346px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:640px;top:356px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+.credit{font:25px InterM;color:#b9c4cf;letter-spacing:.3px}
+.big{position:absolute;z-index:5;left:70px;font:112px/1.0 Anton;color:var(--ink);white-space:nowrap;text-shadow:0 8px 30px rgba(0,0,0,.9)}
+.big u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;color:#0c1016;padding:0 14px}
+.big u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform-origin:left;transform:scaleX(var(--s,1))}
+.img{position:absolute;z-index:3;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.65);border:4px solid #2b3747;opacity:0}
+.img img{display:block;width:100%}
+.stamp{position:absolute;z-index:7;font:96px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.92);white-space:nowrap}
+.stamp.r{color:var(--red);border-color:var(--red);box-shadow:0 0 50px rgba(255,93,93,.35)}
+.stamp.k{color:var(--mint);border-color:var(--mint);box-shadow:0 0 50px rgba(61,245,200,.35)}
+.stamp.s{font-size:58px;border-width:7px;padding:0 18px}
+.card{position:absolute;z-index:4;background:var(--card);border:2px solid var(--line);border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.6);color:var(--ink);opacity:0}
+/* chats */
+.chat{width:420px;height:470px;padding:0}
+.chat .top{height:70px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:12px;padding-left:28px}
+.chat .top i{width:16px;height:16px;border-radius:50%;background:#3a4656;display:block}
+.chat .ln{position:absolute;left:34px;height:20px;border-radius:10px;background:#2a3646}
+.wall{position:absolute;z-index:4;left:532px;top:820px;width:16px;height:520px;border-radius:8px;background:var(--amb);box-shadow:0 0 30px rgba(255,197,66,.5);opacity:0}
+.paper{position:absolute;z-index:5;width:170px;height:210px;background:#f4f1ea;border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.5);opacity:0}
+.paper i{position:absolute;left:22px;height:12px;border-radius:6px;background:#c9c3b6;display:block}
+#rule{position:absolute;z-index:6;left:70px;top:1200px;font:62px InterB;color:var(--ink);white-space:nowrap;opacity:0}
+#rule u{text-decoration:none;background:var(--mint);color:#0c1016;border-radius:12px;padding:0 14px}
+/* posts */
+.post{width:700px;padding:34px 40px 36px;background:#fbfaf7;color:#1a1f26;border:0}
+.post .who{display:flex;align-items:center;gap:16px;font:30px InterB;color:#1a1f26}
+.post .who i{width:56px;height:56px;border-radius:50%;background:#e9b872;display:block}
+.post .tx{font:44px/1.25 InterM;margin-top:20px}
+.post .tg{font:26px InterB;color:#8a8f96;margin-top:10px;letter-spacing:1px}
+/* team */
+.bot{position:absolute;z-index:5;width:220px;text-align:center;opacity:0}
+.bot .px{width:64px;height:64px;margin:0 auto 150px;position:relative;left:-58px;transform:scale(1.8);transform-origin:0 0}
+.chip{display:inline-block;font:34px InterB;padding:10px 20px;border-radius:16px;background:#1d2733;border:3px solid #33445a;color:var(--ink);white-space:nowrap}
+.bot.on .chip{border-color:var(--mint);box-shadow:0 0 26px rgba(61,245,200,.35)}
+#wire{position:absolute;z-index:4;left:160px;top:1000px;height:8px;border-radius:4px;background:var(--mint);box-shadow:0 0 20px rgba(61,245,200,.6);width:0}
+#run{position:absolute;z-index:6;left:70px;top:1170px;font:64px Anton;color:var(--mint);letter-spacing:2px;opacity:0;white-space:nowrap}
+/* split */
+.half{width:440px;height:520px;padding:40px 36px;box-sizing:border-box}
+.half .h{font:60px/1.05 Anton;letter-spacing:1px}
+.half .s{font:38px/1.25 InterB;margin-top:26px;color:#cfd8e0}
+#hb{background:var(--mint);border-color:var(--mint);color:#0c1016}
+#hb .s{color:#0b3d33}
+.or{position:absolute;z-index:6;left:500px;top:1010px;font:54px Anton;color:var(--amb);opacity:0}
+/* end */
+.kw{width:860px;padding:34px 44px;box-sizing:border-box;display:flex;align-items:center;gap:26px}
+.kw .c{font:44px InterB;color:#cfd8e0}
+.kw .k{font:84px Anton;letter-spacing:2px;color:var(--mint)}
+#kw2 .k{color:var(--amb)}
+#nx{position:absolute;z-index:6;left:70px;top:1170px;font:46px InterB;color:#0c1016;background:var(--amb);padding:12px 26px;border-radius:18px;opacity:0;white-space:nowrap}
+#act{position:absolute;z-index:7;left:70px;top:1150px;background:var(--mint);color:#0c1016;padding:16px 30px;border-radius:30px;box-shadow:0 14px 34px rgba(0,0,0,.6);opacity:0}
+#act div{font:42px/1.2 InterB;white-space:nowrap}
+#lab{position:absolute;z-index:6;left:70px;top:1328px;width:900px;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#bot{position:absolute;z-index:6;left:930px;top:255px;width:8px;height:8px}
+.wipe{position:absolute;z-index:9;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+
+#sv{position:absolute;z-index:6;left:70px;top:560px;font:44px InterB;color:#0c1016;background:var(--mint);padding:12px 26px;border-radius:18px;opacity:0;white-space:nowrap}
+.cr{position:relative;font:72px Anton;letter-spacing:1px;margin-top:22px;padding-left:96px;color:var(--ink);opacity:0}
+.cr i{position:absolute;left:0;top:10px;width:60px;height:60px;border-radius:14px;border:5px solid var(--mint);box-sizing:border-box}
+.cr.on i{background:var(--mint)}
+.cr.on i::after{content:"";position:absolute;left:14px;top:2px;width:14px;height:28px;border:solid #0c1016;border-width:0 8px 8px 0;transform:rotate(45deg)}
+#crit{position:absolute;z-index:8;width:8px;height:8px;opacity:0}
+.strk{position:absolute;z-index:6;height:12px;border-radius:6px;background:var(--red);box-shadow:0 0 16px rgba(255,93,93,.6);opacity:0;transform-origin:left}
+</style></head><body><div id="st">
+<div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grain"></div>
+<div class="hdr" data-nocount><span class="ser" data-nocount>AI SYSTEMS · No. 1</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- S0 hook: the sample post + 3/10 on frame 0 -->
+<div class="big" id="h1" style="top:400px">AI wrote this.</div>
+<div class="big" id="h2" style="top:520px">New chat: <u id="h2u">5/10</u></div>
+<div class="card post" id="p1" data-nocount><div class="who" data-nocount><i></i>AI-written bakery post</div><div class="tx" data-nocount>“Fresh out of the oven, and the whole street can smell it. 🥐”</div></div>
+<div class="card post" id="p2" data-nocount><div class="who" data-nocount><i></i>AI rewrite, with the notes</div><div class="tx" data-nocount>“6:00 AM: 72 croissants out of the oven. By 9:30 they’re usually gone.”</div></div>
+<div class="stamp r" id="s3">5/10</div>
+<div class="stamp k" id="s7">7/10</div>
+<div id="act"><div>Send to your ChatGPT&#8209;posting friend</div></div>
+
+<!-- S2 rule -->
+<div class="card" id="ck" style="width:820px;padding:40px 50px"><div class="q" data-nocount style="font:30px InterB;color:#8a96a3;letter-spacing:2px">THE CRITIC CHECKS</div><div class="cr"><i></i>Stop?</div><div class="cr"><i></i>Proof?</div><div class="cr"><i></i>Send to?</div><div class="cr"><i></i>Facts?</div></div>
+
+<!-- S3 team -->
+<div id="wire"></div>
+<div class="bot" id="t0"><div class="px"></div><span class="chip">ChatGPT</span></div>
+<div class="bot" id="t1"><div class="px"></div><span class="chip">Critic</span></div>
+<div class="bot" id="t2"><div class="px"></div><span class="chip">Canva</span></div>
+<div class="bot" id="t3"><div class="px"></div><span class="chip">Buffer</span></div>
+<div id="run">FREE</div>
+
+<!-- S4 our kills -->
+<div class="big" id="h4" style="top:400px">Stopped <u>7 of ours</u></div>
+<div class="img" id="k0" style="width:520px"><img src="c0.jpg"></div>
+<div class="img" id="k1" style="width:520px"><img src="c1.jpg"></div>
+<div class="img" id="k2" style="width:520px"><img src="c2.jpg"></div>
+<div class="img" id="k3" style="width:520px"><img src="c3.jpg"></div>
+<div class="img" id="k4" style="width:520px"><img src="c4.jpg"></div>
+<div class="img" id="k5" style="width:520px"><img src="c5.jpg"></div>
+<div class="img" id="k6" style="width:680px"><img src="c6.jpg"></div>
+<div class="stamp r" id="srej">REJECTED</div>
+<div class="stamp r s" id="scnt">0</div>
+
+<!-- S5 split -->
+<div class="card half" id="ha"><div class="h">DIY</div></div>
+<div class="card half" id="hb"><div class="h">We build it</div><div class="s">Allyzent AI<br>Latis AI</div></div>
+<div class="or" id="or" data-nocount>⇄</div>
+
+<!-- S6 end -->
+<div class="card kw" id="kw1"><span class="c">Comment</span><span class="k">BLUEPRINT</span></div>
+<div class="card kw" id="kw2"><span class="c" data-nocount>or</span><span class="k">DEMO</span></div>
+
+<div id="nx">Next: AI front desk</div>
+
+<div id="crit"></div><div class="strk" id="sk1"></div><div class="strk" id="sk2"></div>
+<div id="lab" class="credit"></div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let D=[4.6,5.8,3.6,5.9,4.3,2.6,5.3];let S=[];
+window.setDur=function(a){D=a.slice();S=[];let s=0;D.forEach(d=>{S.push(s);s+=d});window.END=s};setDur(D);
+const KICK=["01 / 05 · OUR TEST","01 / 05 · OUR TEST","02 / 05 · THE TRICK","03 / 05 · THE TEAM","04 / 05 · OUR PAGE","05 / 05 · YOUR PICK","05 / 05 · YOUR PICK"];
+const DOTI=[0,0,1,2,3,4,4];
+const LAB=["Our test Dec 11: Claude wrote it, a new Claude chat scored it","Our test Dec 11: Claude wrote it, a new Claude chat scored it","Full critic prompt: in the caption · free ChatGPT or Claude","Free plans · Buffer Free: 3 channels, 10 posts each","Our own drafts, Dec 4-10 · never posted","Full disclosure: Allyzent AI and Latis AI are our team.","AI SYSTEMS No. 2 · Fri Dec 18 · 12:30 PM · Voice: AI-generated"];
+function pix(el,col){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 ${col}`)}));sh.push(`16px 16px 0 #3DF5C8`,`40px 16px 0 #3DF5C8`);el.style.width='8px';el.style.height='8px';el.style.boxShadow=sh.join(',')}
+pix($('bot'),'#f3f5f7');pix($('crit'),'#ff8a8a');document.querySelectorAll('.bot .px').forEach(e=>pix(e,'#f3f5f7'));
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null,dx=0}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ let ox=dx*(1-ease((t-t0)/0.4));
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2+ox)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out!=null?1-clamp((t-out)/0.25):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+function fade(el,a,b,t){const e=$(el);e.style.opacity=(t<a?0:clamp((t-a)/0.2))*(1-clamp((t-b)/0.25))}
+window.seek=function(t){
+ let ci=0;S.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=DOTI[ci]?'on':'');
+ $('lab').textContent=LAB[ci];
+ $('b1').style.transform=`translate(${Math.sin(t*.4)*120}px,${Math.cos(t*.3)*90}px)`;$('b2').style.transform=`translate(${Math.cos(t*.35)*110}px,${Math.sin(t*.45)*80}px)`;
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;
+ const [s0,s1,s2,s3,s4,s5,s6]=S;const E=window.END;
+ // S0+S1: sample post 3/10 on frame 0, then the rewrite 7/10 + send action
+ ['h1','h2'].forEach((id,k)=>{const e=$(id);e.style.opacity=1-clamp((t-s2+0.15)/0.25);e.style.transform=`translateY(${Math.sin(t*2+k)*5}px) rotate(${-1+Math.sin(t*1.3)*0.4}deg)`});
+ $('h2u').style.transform=`scale(${1+0.05*Math.max(0,Math.sin(t*3))})`;
+ const up=ease((t-s1)/0.5);
+ show('p1',-1,t,{x:440,y:900-up*120,rot:-2,out:s2-0.15,from:1});
+ $('p1').style.filter=`brightness(${1-0.35*clamp((t-s1)/0.3)})`;
+ stamp('s3',-0.4,t,905,880-up*120,-9,s2-0.15);
+ if(t>=s1+0.4){const k=clamp((t-s1-0.4)/0.3);$('h2u').textContent=k>0.5?'7/10':'5/10'}else $('h2u').textContent='5/10';
+ show('p2',s1+0.05,t,{x:420,y:1060,rot:1.5,out:s2-0.15,from:1.3,dx:160});
+ stamp('s7',s1+0.5,t,950,1100,7,s2-0.15);
+ const ac=$('act');ac.style.opacity=(t<s1+1.4?0:clamp((t-s1-1.4)/0.15))*(1-clamp((t-s2+0.15)/0.25));ac.style.top='1196px';ac.style.transform=`translateX(${(1-ease((t-s1-1.4)/0.35))*-140}px) rotate(${-2+Math.sin(t*2.5)*0.8}deg)`;
+ // hook events: the critic robot drops in + strikes the generic line
+ const ce=$('crit');ce.style.opacity=(t<0.5?0:clamp((t-0.5)/0.1))*(1-clamp((t-s1)/0.25));ce.style.left='850px';ce.style.top=(1070+(1-back((t-0.5)/0.4))*500+Math.sin(t*3)*6)+'px';ce.style.transform=`scale(2.6) rotate(${Math.sin(t*4)*6}deg)`;
+ [['sk1',0.9,90,'925px',640],['sk2',1.2,90,'978px',520]].forEach(([id,a,x,y,w])=>{const e=$(id);e.style.left=x+'px';e.style.top=y;e.style.width=w+'px';e.style.opacity=(t<a?0:1)*(1-clamp((t-s1)/0.25));e.style.transform=`scaleX(${ease((t-a)/0.3)}) rotate(-1.5deg)`});
+ // S2 the critic's 4 questions (checklist ticks)
+ show('ck',s2+0.05,t,{x:540,y:900,rot:-1.5,out:s3-0.15,from:1.2});
+ [...document.querySelectorAll('.cr')].forEach((e,i)=>{const a=s2+0.35+i*0.55;e.style.opacity=t<a?0:clamp((t-a)/0.15);e.style.transform=`translateX(${(1-ease((t-a)/0.3))*-80}px)`;e.className='cr'+(t>=a+0.3?' on':'')});
+ // S3 team
+ const tx=[190,420,660,890];
+ for(let i=0;i<4;i++){const a=s3+0.15+i*0.7;const e=$('t'+i);e.style.left=(tx[i]-110)+'px';e.style.top=(760+Math.sin(t*2.4+i)*8)+'px';
+  e.style.opacity=(t<a?0:clamp((t-a)/0.15))*(1-clamp((t-s4+0.1)/0.25));e.style.transform=`scale(${1+0.5*(1-back((t-a)/0.35))})`;e.className='bot'+(t>=a+0.2?' on':'')}
+ $('wire').style.width=(t<s3+0.3?0:Math.min(760,760*ease((t-s3-0.3)/2.4)))+'px';$('wire').style.top='1020px';$('wire').style.opacity=1-clamp((t-s4+0.1)/0.25);
+ fade('run',s3+2.4,s4-0.1,t);$('run').style.top='1100px';$('run').style.fontSize='96px';$('run').style.transform=`scale(${1+0.4*(1-back((t-s3-2.4)/0.35))})`;
+ // S4 our kills: hero killed draft + fan + counter 1..7
+ fade('h4',s4+0.05,s5-0.1,t);
+ show('k6',s4+0.05,t,{x:540+Math.sin(t*.7)*10,y:930,rot:-3,out:s5-0.1,from:1.2});
+ const fan=[[230,760,-12],[850,780,10],[200,1010,-8],[880,1030,9],[300,860,-15],[790,900,13]];
+ for(let i=0;i<6;i++){const [x,y,r]=fan[i];const a=s4+0.3+i*0.22;const e=$('k'+i);show('k'+i,a,t,{x,y,rot:r,out:s5-0.1,from:1.5});e.style.zIndex=2;e.style.filter='brightness(.6)'}
+ stamp('srej',s4+0.35,t,540,880,-8,s5-0.1);
+ const n=t<s4+0.3?1:Math.min(7,1+Math.floor((t-s4-0.3)/0.22));$('scnt').textContent=n+'/7';
+ stamp('scnt',s4+0.3,t,870,1130,6,s5-0.1);
+ // S5 split
+ show('ha',s5+0.05,t,{x:300,y:960,rot:-2,out:s6-0.1,dx:-180});
+ show('hb',s5+0.35,t,{x:785,y:960,rot:2,out:s6-0.1,dx:180});
+ fade('or',s5+0.3,s6-0.1,t);$('or').style.top='930px';
+ // S6 end
+ show('kw1',s6+0.05,t,{x:540,y:780,rot:-1.5,out:E-0.3,dx:-160});
+ show('kw2',s6+0.3,t,{x:540,y:990,rot:1.5,out:E-0.3,dx:160});
+ 
+ fade('nx',s6+0.8,E-0.3,t);$('nx').style.top='1150px';$('nx').style.transform=`rotate(-2deg) scale(${1+0.04*Math.sin(t*4)})`;
+ const W=$('wipe');let wx=-700;[s2,s3,s4,s5,s6].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
