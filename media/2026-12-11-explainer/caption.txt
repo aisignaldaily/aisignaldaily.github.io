@@ -1,29 +1,30 @@
 AI wrote this bakery post. A fresh AI chat gave it 5/10. One AI rewrite with its notes: 7/10 👇
 
-Comment "BLUEPRINT" and we'll DM you our free blueprint (the critic prompt is inside). The prompt is also below: save this for your next post.
+Comment "BLUEPRINT" and we'll DM you our free blueprint (the critic prompt is inside). The prompt is also below: save it for your next post.
 
-The system: AI SYSTEMS No. 1, your AI content team
+AI SYSTEMS No. 1: your AI content team
 ✍️ Writer: free ChatGPT or Claude drafts the post
-🧐 Critic: a NEW chat that never saw the draft scores it 1-10
+🧐 Critic: a NEW chat that didn't write it scores it 1-10
 🎨 Designer: Canva Free
 🗓️ Scheduler: Buffer Free (up to 3 channels, 10 scheduled posts per channel)
+That's 4 helpers across 3 tools, all on free plans.
 
 Our test (Dec 11): we asked Claude "Write an Instagram post for my bakery." A new Claude chat scored it 5/10: "no specific, provable detail." Claude rewrote it with those notes ("6:00 AM: 72 croissants out of the oven. By 9:30 they're usually gone.") and a second new chat scored it 7/10. The numbers are the critic's examples: use your real ones.
 
 The critic prompt (paste it into a NEW chat with your draft):
 "You are a strict critic. You did NOT write this post. Score it 1-10 on: 1) Would a stranger stop scrolling? 2) Is there one concrete detail or proof? 3) Who exactly would I send it to? 4) Any typo, false claim or price you can't check? Give the total score out of 10, the weakest part in 5 words or fewer, and one better first line. Be harsh. Under 7 means rewrite."
 
-Honest limit: the critic can be wrong. You still check facts and prices yourself. Our page runs 4 separate AI checkers before every post; from Dec 4-10 they stopped 7 drafts, and 22 posts went out.
+Honest limit: the critic can be wrong, so you still check facts and prices. Our page runs 4 AI checkers before every post; Dec 4-10 they stopped 7 of our drafts.
 
 Pick one:
-📘 Do it yourself: comment "BLUEPRINT" and we'll DM you the free blueprint (AI marketing team + the critic prompt) 👇
+📘 Do it yourself: comment "BLUEPRINT" 👇
 🛠️ Have it built: comment "DEMO"
 
 Full disclosure: Allyzent AI and Latis AI are our team.
-Sources: Buffer pricing page (checked Dec 11, 2026); our own review log, Dec 4-10.
+Sources: Buffer pricing page (checked Dec 11, 2026); our own review log.
 
 📤 Send this to your friend who writes their shop's posts with ChatGPT.
-Which part of your posts would the critic hit first: the hook or the proof?
+Which would the critic hit first in your posts: the hook or the proof?
 
 Next: AI SYSTEMS No. 2, the AI front desk that answers DMs at 11 PM. Fri, Dec 18, 12:30 PM CT.
 
