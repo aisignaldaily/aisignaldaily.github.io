@@ -118,6 +118,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .strike{position:absolute;z-index:3;left:120px;font:46px InterB;color:#8a96a3;opacity:0;white-space:nowrap;padding:6px 14px;background:#161d27;border-radius:12px;border:2px solid #263140}
 .strike::after{content:"";position:absolute;left:8px;top:50%;height:6px;width:var(--x,0%);background:var(--red);border-radius:3px}
 #rule2 .rl{font-size:100px}
+.cr.x.on i{background:var(--red);border-color:var(--red)}
+.cr.x.on i::after{content:"✕";border:0;transform:none;left:12px;top:-6px;width:auto;height:auto;font:52px InterB;color:#0c1016}
 </style></head><body><div id="st">
 <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grain"></div>
 <div class="hdr" data-nocount><span class="ser" data-nocount>AI SYSTEMS · No. 1</span></div>
@@ -134,7 +136,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="card gimg" id="gp" data-nocount><div class="bar" data-nocount>support.google.com · Business Profile Help</div><img src="gpub.jpg"></div>
 
 <!-- S2 checks -->
-<div class="card" id="ck" style="width:880px;padding:40px 50px"><div class="q" data-nocount style="font:30px InterB;color:#8a96a3;letter-spacing:2px">NEW CHAT SCORES THE REPLY</div><div class="cr"><i></i>Owns it?<em data-nocount>9</em></div><div class="cr"><i></i>One offer?<em class="lo" data-nocount>4</em></div><div class="cr"><i></i>Trust?<em data-nocount>7</em></div><div class="cr"><i></i>Promises?<em class="lo" data-nocount>6</em></div></div>
+<div class="card" id="ck" style="width:880px;padding:40px 50px"><div class="q" data-nocount style="font:30px InterB;color:#8a96a3;letter-spacing:2px">NEW CHAT SCORES THE REPLY</div><div class="cr"><i></i>Owns it?<em data-nocount>9</em></div><div class="cr x"><i></i>One offer?<em class="lo" data-nocount>4</em></div><div class="cr"><i></i>Trust?<em data-nocount>7</em></div><div class="cr x"><i></i>Promises?<em class="lo" data-nocount>6</em></div></div>
 
 
 <!-- S3 rewrite -->
@@ -142,7 +144,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="card post" id="rw2" data-nocount><div class="who" data-nocount><i></i>AI rewrite 2 · 7/10</div><div class="tx" data-nocount>“…<b class="bad" id="bad4">so there's no waiting at the counter.</b>”</div></div>
 <div class="stamp r s" id="strap">TRAP</div>
 <div class="stamp r s" id="strap2">TRAP</div>
-<div class="stamp r" id="s7" style="font-size:70px">3 TRAPS</div>
+<div class="stamp r" id="s7" style="font-size:70px">+2 NEW TRAPS</div>
 
 <!-- S4 rule -->
 <div class="card" id="rule2"><div class="rl">Sorry: public</div><div class="rl" style="margin-top:18px"><u>Offers: private</u></div></div><div class="strike" id="sk1" data-nocount>your next cake is on me</div><div class="strike" id="sk2" data-nocount>no waiting at the counter</div><div class="strike" id="sk3" data-nocount>pre-orders are ready at pickup</div>
@@ -199,7 +201,7 @@ window.seek=function(t){
  show('gp',s1+1.2,t,{x:540,y:1150,rot:-1,out:s2-0.15,from:1.2,dx:-160});
  // S2 checks + tool strip
  show('ck',s2+0.05,t,{x:540,y:880,rot:-1.5,out:s3-0.15,from:1.2});
- [...document.querySelectorAll('.cr')].forEach((e,i)=>{const a=s2+0.3+i*0.55;e.style.opacity=t<a?0:clamp((t-a)/0.15);e.style.transform=`translateX(${(1-ease((t-a)/0.3))*-80}px)`;e.className='cr'+(t>=a+0.3?' on':'');const m=e.querySelector('em');m.style.transform=`scale(${1+0.8*(1-back((t-a-0.25)/0.3))})`});
+ [...document.querySelectorAll('.cr')].forEach((e,i)=>{if(e.classList.contains('x'))e.dataset.x=1;const a=s2+0.3+i*0.55;e.style.opacity=t<a?0:clamp((t-a)/0.15);e.style.transform=`translateX(${(1-ease((t-a)/0.3))*-80}px)`;e.className='cr'+(e.dataset.x?' x':'')+(t>=a+0.3?' on':'');const m=e.querySelector('em');m.style.transform=`scale(${1+0.8*(1-back((t-a-0.25)/0.3))})`});
  // S3 two rewrites, two traps
  show('rw',s3+0.05,t,{x:420,y:780,rot:-1.5,out:s4-0.15,from:1.25,dx:160});
  $('bad2').style.setProperty('--w',(t<s3+0.6?0:100*ease((t-s3-0.6)/0.4))+'%');

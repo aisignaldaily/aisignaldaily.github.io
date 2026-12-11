@@ -1,14 +1,15 @@
-AI replied to a 1-star review. A second AI chat gave it 6/10 and caught the line that could bite you 👇
+AI wrote my reply to a 1-star review. A new chat gave it 6/10, and each AI rewrite added a new promise you can't keep 👇
 
 Comment "BLUEPRINT" and we'll DM you our free blueprint (the critic prompt is inside). Prompt also below: save it.
 
 Our test (Dec 11, sample review): "Waited 40 minutes for a birthday cake I ordered two days ago. Nobody said sorry. Never again."
-1️⃣ Claude wrote the owner's reply. It sounded great but promised, in public, that "pre-orders are ready at the pickup time." A new chat scored it 6/10: the next late cake turns that line into proof you broke your word.
-2️⃣ Claude rewrote it with the notes: 7/10. But the critic caught a new trap: "your next cake is on me," an open offer in public that anyone can try to claim.
-3️⃣ The rule: apologize in public, make offers in a private message.
+1️⃣ Claude's reply promised, in public, that "pre-orders are ready at the pickup time." New chat: 6/10 (owns it 9, offer 4, trust 7, promises 6).
+2️⃣ Rewrite 1: 7/10, but "your next cake is on me": an open public offer anyone can try to claim.
+3️⃣ Rewrite 2: 7/10, but "no waiting at the counter": a guarantee the next busy Saturday breaks.
+The rule: sorry in public, offers in a private message. Never tie an offer to changing the review.
 
 AI SYSTEMS No. 1: your AI review desk
-⭐ Google Business Profile: replying is free once your business is verified
+⭐ Google Business Profile: free replies once verified
 ✍️ Writer: free ChatGPT or Claude drafts the reply
 🧐 Critic: a NEW chat that didn't write it checks it
 All free plans.
@@ -26,7 +27,7 @@ Full disclosure: Allyzent AI and Latis AI are our team.
 Sources: Google Business Profile Help "Read & reply to reviews" (checked Dec 11, 2026); our test.
 
 📤 Send this to a cafe owner who dreads Google reviews.
-Would you post reply 1 or reply 2?
+Has a review reply ever backfired on you?
 
 Next: AI SYSTEMS No. 2, the AI front desk that answers DMs at 11 PM. Fri Dec 18, 12:30 PM CT.
 
