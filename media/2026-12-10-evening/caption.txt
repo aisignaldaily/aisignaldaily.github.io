@@ -1,0 +1,16 @@
+Floor plan in, 3D walk-through out: we typed our floor plan into Claude and it built this in 3 min 48 s 🏠🤖
+Follow + comment "AI" and we'll DM you the exact prompt + our free AI toolkit 👇
+
+We tested it No. 2: we drew our own small 2-bed apartment (10 x 7 m, about 750 sq ft) and typed it as plain measurements: rooms, 4 doors, 6 windows, furniture. One prompt to Claude (Opus 5.5) asked for a 3D walk-through that opens in a web browser, made with Three.js, a free 3D code library.
+Result: 3 min 48 s, one file, it worked the first time, 0 edits from us. All 4 doors and 6 windows sit where we typed them. You get a top-down dollhouse, a flat-plan-to-3D view and a guided walk from the front door through the kitchen to bedroom 2 at sunset (a set path, not free roaming).
+The catch: block furniture. It looks like a video game, not a photo. Many glossy versions online add paid video AI on top. We used $0 of video AI.
+What we didn't test: a photo or PDF of a plan. We typed the numbers.
+Save this, the prompt in short: "Here is the floor plan of a [2-bed apartment, W x D m]. Turn it into a 3D walk-through I can open in a browser: one HTML file with Three.js, built to scale. Rooms: [each room with its measurements]. Doors: [where]. Windows: [where]. Furniture: [simple shapes]. I want a top-down dollhouse view and a walk at eye height with warm sunset light." Our full prompt is in the DM.
+Our verdict: great for picturing a layout before you sign a lease, move or renovate. Not a listing photo.
+
+Tested by us on Dec 10, 2026, with our own floor plan. Source: our own run. Tools: Claude by Anthropic + Three.js (free, MIT licence).
+📤 Send this to your friend who's apartment hunting.
+Follow + comment "AI" and we'll DM you the exact prompt + our free AI toolkit 👇
+Would you use it before your next move?
+We tested it No. 3: can it read a hand-drawn sketch? Thu, Dec 17, 7:45 PM CT.
+Made with AI: Claude wrote the 3D code; screen recording by us.

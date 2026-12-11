@@ -1,0 +1,17 @@
+Here is the floor plan of a small 2-bedroom apartment (10 m wide, 7 m deep, about 750 sq ft). Turn it into a 3D walkthrough I can open in a browser: one HTML file with Three.js, built to scale from these measurements.
+
+Coordinates in metres: x goes left to right (0 to 10), y goes from the front wall (0) to the back wall (7). Walls 0.15 m thick, ceilings 2.6 m high.
+- Living room: x 0-6, y 0-4. Front door in the front wall at x 2.6-3.5.
+- Kitchen: x 6-10, y 0-4, open to the living room (no wall between them, just a kitchen island at x 6.6-8.4, y 1.6-2.4). Counter along the right wall (x 9.4-10, y 0.4-3.6).
+- Bedroom 1: x 0-4, y 4-7. Door from the living room in the wall at y 4, x 1.4-2.3.
+- Bathroom: x 4-6, y 4-7. Door from the living room at y 4, x 4.6-5.4. Bathtub along the back wall, toilet, sink.
+- Bedroom 2: x 6-10, y 4-7. Door from the kitchen at y 4, x 7.0-7.9.
+- Windows: living room front wall x 0.8-2.2 and x 4.2-5.6; kitchen front wall x 7.4-9.0; bedroom 1 back wall x 1.0-3.0; bedroom 2 back wall x 7.5-9.5; bathroom back wall x 4.6-5.4 (small, high).
+- Furniture, simple shapes are fine: sofa + coffee table + rug in the living room, a double bed + nightstands in each bedroom, the island with 3 stools, the counter with a sink.
+
+I want:
+1. A top-down "dollhouse" view (no ceiling, you see into every room) and a first-person walk at eye height (1.6 m) that walks in the front door, through the living room, into the kitchen and ends looking into bedroom 2. Warm sunset light coming in the windows. Calm, clean look: light wood floor, off-white walls.
+2. For screen recording, make it controllable from the browser console: window.setView('plan' | 'dollhouse' | 'walk'), window.tourAt(t) that puts the camera at time t (0 to 1) of the walk without animation, and window.morphAt(t) that animates from a flat 2D plan (t=0, walls at almost zero height, seen from straight above) to the full-height dollhouse (t=1). Render only when these are called (no requestAnimationFrame loop needed), and preserveDrawingBuffer: true.
+3. Import Three.js from "./three.module.min.js" (it sits next to the file, version r170). No other libraries, no textures to download, works offline.
+
+Write the whole file in one go.

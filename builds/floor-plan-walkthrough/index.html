@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-bedroom apartment walkthrough</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #efe6dc; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from './three.module.min.js';
+
+// ---------- constants (metres) ----------
+const W = 10, D = 7, H = 2.6, T = 0.15, HT = T / 2;
+const EYE = 1.6;
+const DOOR_TOP = 2.1, SILL = 0.9, WIN_TOP = 2.1;
+
+// plan (x, y) -> world (x, height, -y). Front wall y=0 sits at z=0, back wall y=7 at z=-7.
+const CENTER = new THREE.Vector3(W / 2, 0, -D / 2);
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#efe6dc');
+
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.05, 200);
+
+// ---------- procedural textures (no downloads) ----------
+function woodTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  const rows = 8, rh = c.height / rows;
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let r = 0; r < rows; r++) {
+    let x = -rnd() * 300;
+    while (x < c.width) {
+      const len = 220 + rnd() * 200;
+      const l = 74 + rnd() * 8;
+      g.fillStyle = `hsl(${30 + rnd() * 6}, ${38 + rnd() * 10}%, ${l}%)`;
+      g.fillRect(x, r * rh, len, rh);
+      // grain
+      g.strokeStyle = 'rgba(120, 80, 45, 0.10)';
+      g.lineWidth = 1;
+      for (let k = 0; k < 6; k++) {
+        const yy = r * rh + 4 + rnd() * (rh - 8);
+        g.beginPath();
+        g.moveTo(x, yy);
+        g.bezierCurveTo(x + len * 0.3, yy + (rnd() - 0.5) * 6, x + len * 0.7, yy + (rnd() - 0.5) * 6, x + len, yy);
+        g.stroke();
+      }
+      // plank end seam
+      g.fillStyle = 'rgba(90, 60, 35, 0.25)';
+      g.fillRect(x, r * rh, 1.5, rh);
+      x += len;
+    }
+    g.fillStyle = 'rgba(90, 60, 35, 0.30)';
+    g.fillRect(0, r * rh, c.width, 1.5);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function tileTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#e9e7e2';
+  g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#cfccc6';
+  for (let i = 0; i <= 4; i++) {
+    g.fillRect(i * 64 - 1, 0, 2, 256);
+    g.fillRect(0, i * 64 - 1, 256, 2);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+// ---------- materials ----------
+const M = (color, rough = 0.85, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, ...extra });
+const mat = {
+  wall: M('#f3efe8', 0.95),
+  wallTop: M('#4a4540', 0.9),
+  ceiling: M('#f6f3ee', 0.95),
+  ground: M('#d9cfc2', 1),
+  sill: M('#fbfaf7', 0.6),
+  glass: new THREE.MeshPhysicalMaterial({ color: '#dfeef5', roughness: 0.05, transmission: 0, transparent: true, opacity: 0.18, depthWrite: false }),
+  sofa: M('#8f9d8f', 0.95),
+  cushion: M('#a7b3a5', 0.95),
+  woodDark: M('#8e6a48', 0.7),
+  woodMid: M('#b08a62', 0.7),
+  rug: M('#d8c1a2', 1),
+  linen: M('#f7f4ee', 0.95),
+  pillow: M('#ffffff', 0.95),
+  throw1: M('#c98b6b', 0.95),
+  throw2: M('#9fb0c0', 0.95),
+  cabinet: M('#e8e2d8', 0.8),
+  stone: M('#fafaf7', 0.35),
+  steel: new THREE.MeshStandardMaterial({ color: '#b9bec3', roughness: 0.3, metalness: 0.8 }),
+  porcelain: M('#fdfdfc', 0.25),
+  stool: M('#6b5a4a', 0.7),
+  black: M('#2f2c29', 0.6),
+  plant: M('#6f8b63', 0.9),
+};
+const wallMats = [mat.wall, mat.wall, mat.wallTop, mat.wall, mat.wall, mat.wall];
+
+// ---------- groups ----------
+const flat = new THREE.Group();      // floors, rugs: never scaled
+const verticals = new THREE.Group(); // walls, windows, furniture: scaled in Y by morphAt
+const ceilingGroup = new THREE.Group();
+scene.add(flat, verticals, ceilingGroup);
+
+// box from plan extents: x0..x1, y0..y1, height h0..h1
+function box(x0, x1, y0, y1, h0, h1, material, parent = verticals, shadow = true) {
+  const geo = new THREE.BoxGeometry(x1 - x0, h1 - h0, y1 - y0);
+  const m = new THREE.Mesh(geo, material);
+  m.position.set((x0 + x1) / 2, (h0 + h1) / 2, -(y0 + y1) / 2);
+  m.castShadow = shadow;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+function cyl(x, y, rTop, rBot, h0, h1, material, parent = verticals, seg = 20) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h1 - h0, seg), material);
+  m.position.set(x, (h0 + h1) / 2, -y);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+// ---------- ground + floors ----------
+const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), mat.ground);
+groundMesh.rotation.x = -Math.PI / 2;
+groundMesh.position.set(W / 2, -0.03, -D / 2);
+groundMesh.receiveShadow = true;
+flat.add(groundMesh);
+
+const wood = woodTexture();
+wood.repeat.set(W / 1.44, D / 1.44);
+const floorMat = new THREE.MeshStandardMaterial({ map: wood, roughness: 0.6 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.set(W / 2, 0, -D / 2);
+floor.receiveShadow = true;
+flat.add(floor);
+
+const tiles = tileTexture();
+tiles.repeat.set(2 / 1.2, 3 / 1.2);
+const bathFloor = new THREE.Mesh(new THREE.PlaneGeometry(2, 3), new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.5 }));
+bathFloor.rotation.x = -Math.PI / 2;
+bathFloor.position.set(5, 0.003, -5.5);
+bathFloor.receiveShadow = true;
+flat.add(bathFloor);
+
+// ---------- walls with openings ----------
+// openings: [a, b, bottom, top]
+function wallAlongX(y, s0, s1, openings = []) {
+  const ops = [...openings].sort((p, q) => p[0] - q[0]);
+  let cur = s0;
+  for (const [a, b, bot, top] of ops) {
+    if (a > cur) box(cur, a, y - HT, y + HT, 0, H, wallMats);
+    if (bot > 0) box(a, b, y - HT, y + HT, 0, bot, wallMats);
+    if (top < H) box(a, b, y - HT, y + HT, top, H, wallMats);
+    if (bot > 0) {
+      // window: glass + sills
+      const g = box(a, b, y - 0.01, y + 0.01, bot, top, mat.glass, verticals, false);
+      g.receiveShadow = false;
+      box(a - 0.04, b + 0.04, y - HT - 0.04, y + HT + 0.04, bot - 0.03, bot, mat.sill);
+      // thin frame
+      box(a, b, y - 0.03, y + 0.03, top - 0.04, top, mat.sill);
+      box(a, a + 0.04, y - 0.03, y + 0.03, bot, top, mat.sill);
+      box(b - 0.04, b, y - 0.03, y + 0.03, bot, top, mat.sill);
+      if (b - a > 1.2) box((a + b) / 2 - 0.02, (a + b) / 2 + 0.02, y - 0.03, y + 0.03, bot, top, mat.sill);
+    }
+    cur = b;
+  }
+  if (cur < s1) box(cur, s1, y - HT, y + HT, 0, H, wallMats);
+}
+function wallAlongY(x, s0, s1) {
+  box(x - HT, x + HT, s0, s1, 0, H, wallMats);
+}
+
+// exterior
+wallAlongX(0, -HT, W + HT, [
+  [0.8, 2.2, SILL, WIN_TOP],
+  [2.6, 3.5, 0, DOOR_TOP],          // front door
+  [4.2, 5.6, SILL, WIN_TOP],
+  [7.4, 9.0, SILL, WIN_TOP],
+]);
+wallAlongX(D, -HT, W + HT, [
+  [1.0, 3.0, SILL, WIN_TOP],
+  [4.6, 5.4, 1.6, WIN_TOP],         // small high bathroom window
+  [7.5, 9.5, SILL, WIN_TOP],
+]);
+wallAlongY(0, HT, D - HT);
+wallAlongY(W, HT, D - HT);
+// interior
+wallAlongX(4, HT, W - HT, [
+  [1.4, 2.3, 0, DOOR_TOP],          // bedroom 1
+  [4.6, 5.4, 0, DOOR_TOP],          // bathroom
+  [7.0, 7.9, 0, DOOR_TOP],          // bedroom 2
+]);
+wallAlongY(4, 4 + HT, D - HT);
+wallAlongY(6, 4 + HT, D - HT);
+
+// door frames (casing) for a finished look
+function doorCasing(a, b, y) {
+  box(a - 0.05, a, y - HT - 0.01, y + HT + 0.01, 0, DOOR_TOP + 0.05, mat.sill);
+  box(b, b + 0.05, y - HT - 0.01, y + HT + 0.01, 0, DOOR_TOP + 0.05, mat.sill);
+  box(a - 0.05, b + 0.05, y - HT - 0.01, y + HT + 0.01, DOOR_TOP, DOOR_TOP + 0.05, mat.sill);
+}
+doorCasing(2.6, 3.5, 0);
+doorCasing(1.4, 2.3, 4);
+doorCasing(4.6, 5.4, 4);
+doorCasing(7.0, 7.9, 4);
+
+// front door leaf, swung open inward against the wall
+(() => {
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.88, 2.08, 0.04), mat.woodMid);
+  leaf.castShadow = leaf.receiveShadow = true;
+  const pivot = new THREE.Group();
+  pivot.position.set(2.62, 0, -HT);
+  leaf.position.set(0.44, 1.04, -0.02);
+  pivot.add(leaf);
+  pivot.rotation.y = Math.PI / 2 * 0.92;
+  verticals.add(pivot);
+})();
+
+// ---------- living room ----------
+box(0.9, 4.2, 0.9, 3.3, 0, 0.012, mat.rug, flat, false);
+// sofa against the left wall, facing right
+box(0.12, 1.05, 1.0, 3.2, 0.12, 0.45, mat.sofa);          // seat base
+box(0.12, 0.35, 1.0, 3.2, 0.45, 0.85, mat.sofa);          // back
+box(0.12, 1.05, 0.85, 1.0, 0.12, 0.62, mat.sofa);         // arm
+box(0.12, 1.05, 3.2, 3.35, 0.12, 0.62, mat.sofa);         // arm
+box(0.35, 1.02, 1.03, 2.08, 0.45, 0.56, mat.cushion);
+box(0.35, 1.02, 2.12, 3.17, 0.45, 0.56, mat.cushion);
+for (const [x, y] of [[0.2, 0.9], [0.95, 0.9], [0.2, 3.3], [0.95, 3.3]]) box(x - 0.03, x + 0.03, y - 0.03, y + 0.03, 0, 0.12, mat.black);
+// coffee table
+box(1.65, 2.55, 1.65, 2.55, 0.36, 0.42, mat.woodMid);
+for (const [x, y] of [[1.72, 1.72], [2.48, 1.72], [1.72, 2.48], [2.48, 2.48]]) box(x - 0.025, x + 0.025, y - 0.025, y + 0.025, 0, 0.36, mat.woodDark);
+// low media console on the opposite side
+box(4.4, 4.8, 1.3, 2.9, 0, 0.45, mat.woodMid);
+// plant
+cyl(5.6, 3.6, 0.17, 0.13, 0, 0.36, mat.cabinet);
+cyl(5.6, 3.6, 0.0, 0.32, 0.36, 1.25, mat.plant, verticals, 10);
+
+// ---------- kitchen ----------
+// island
+box(6.6, 8.4, 1.6, 2.4, 0, 0.86, mat.cabinet);
+box(6.55, 8.45, 1.45, 2.45, 0.86, 0.9, mat.stone);   // top overhangs on the stool side
+// 3 stools on the front side of the island
+for (const x of [7.0, 7.5, 8.0]) {
+  cyl(x, 1.15, 0.18, 0.18, 0.62, 0.67, mat.stool);
+  cyl(x, 1.15, 0.025, 0.025, 0, 0.62, mat.black, verticals, 8);
+  cyl(x, 1.15, 0.16, 0.16, 0, 0.02, mat.black);
+}
+// counter along the right wall with a sink
+box(9.4, W - HT, 0.4, 3.6, 0, 0.86, mat.cabinet);
+box(9.37, W - HT, 0.4, 3.6, 0.86, 0.9, mat.stone);
+box(9.5, 9.85, 1.7, 2.3, 0.75, 0.905, mat.steel);     // sink basin
+box(9.82, 9.86, 1.97, 2.03, 0.9, 1.22, mat.steel);    // faucet stem
+box(9.66, 9.86, 1.97, 2.03, 1.18, 1.22, mat.steel);   // spout
+// pendant lights over the island
+for (const x of [7.05, 7.95]) {
+  cyl(x, 2.0, 0.005, 0.005, 1.75, H, mat.black, verticals, 6);
+  cyl(x, 2.0, 0.06, 0.16, 1.6, 1.75, mat.black);
+}
+
+// ---------- bedrooms ----------
+function bedroom(cx) {
+  // double bed 1.6 x 2.0, headboard on the back wall
+  const x0 = cx - 0.8, x1 = cx + 0.8, yb = D - HT;
+  box(x0, x1, yb - 2.05, yb, 0.1, 0.32, mat.woodMid);            // frame
+  box(x0 + 0.03, x1 - 0.03, yb - 2.02, yb - 0.05, 0.32, 0.55, mat.linen); // mattress + duvet
+  box(x0 + 0.02, x1 - 0.02, yb - 2.04, yb - 1.45, 0.55, 0.58, mat.throw1 === undefined ? mat.linen : (cx < 5 ? mat.throw1 : mat.throw2));
+  box(x0 + 0.1, cx - 0.05, yb - 0.5, yb - 0.1, 0.55, 0.68, mat.pillow);
+  box(cx + 0.05, x1 - 0.1, yb - 0.5, yb - 0.1, 0.55, 0.68, mat.pillow);
+  box(x0 - 0.02, x1 + 0.02, yb - 0.06, yb, 0.1, 0.88, mat.woodDark); // headboard (below the window sill)
+  for (const [x, y] of [[x0 + 0.05, yb - 2.0], [x1 - 0.05, yb - 2.0]]) box(x - 0.03, x + 0.03, y - 0.03, y + 0.03, 0, 0.1, mat.woodDark);
+  // nightstands
+  for (const nx of [x0 - 0.5, x1 + 0.05]) {
+    box(nx, nx + 0.45, yb - 0.42, yb - 0.02, 0, 0.5, mat.woodMid);
+    cyl(nx + 0.22, yb - 0.22, 0.06, 0.08, 0.5, 0.62, mat.cabinet);  // lamp base
+    cyl(nx + 0.22, yb - 0.22, 0.09, 0.13, 0.62, 0.82, mat.linen);   // shade
+  }
+}
+bedroom(2.0);   // bedroom 1: x 0-4
+bedroom(8.5);   // bedroom 2: x 6-10
+// wardrobes
+box(3.35, 4 - HT, 4 + HT, 5.6, 0, 2.0, mat.cabinet);
+box(W - HT - 0.6, W - HT, 4 + HT, 5.4, 0, 2.0, mat.cabinet);
+// bedroom rugs
+box(1.0, 3.0, 4.35, 5.1, 0, 0.01, mat.rug, flat, false);
+box(7.5, 9.5, 4.35, 5.1, 0, 0.01, mat.rug, flat, false);
+
+// ---------- bathroom ----------
+// bathtub along the back wall
+box(4 + HT, 6 - HT, D - HT - 0.75, D - HT, 0, 0.55, mat.porcelain);
+box(4 + HT + 0.08, 6 - HT - 0.08, D - HT - 0.67, D - HT - 0.08, 0.2, 0.555, new THREE.MeshStandardMaterial({ color: '#e7edf0', roughness: 0.2 }));
+// toilet against the right wall
+box(6 - HT - 0.2, 6 - HT, 4.85, 5.35, 0.4, 0.8, mat.porcelain);       // tank
+cyl(5.5, 5.1, 0.2, 0.16, 0, 0.42, mat.porcelain);                     // bowl
+cyl(5.5, 5.1, 0.21, 0.21, 0.42, 0.45, mat.porcelain);                 // seat
+// sink vanity against the left wall
+box(4 + HT, 4.6, 4.7, 5.4, 0, 0.82, mat.woodMid);
+box(4 + HT, 4.62, 4.68, 5.42, 0.82, 0.86, mat.stone);
+cyl(4.38, 5.05, 0.17, 0.12, 0.8, 0.865, mat.porcelain);
+box(4 + HT, 4 + HT + 0.02, 4.75, 5.35, 1.1, 1.8, new THREE.MeshStandardMaterial({ color: '#cfdde3', roughness: 0.05, metalness: 0.6 })); // mirror
+
+// ---------- ceiling (walk view only) ----------
+box(-HT, W + HT, -HT, D + HT, H, H + 0.1, mat.ceiling, ceilingGroup);
+ceilingGroup.visible = false;
+
+// ---------- lighting: warm sunset ----------
+const hemi = new THREE.HemisphereLight('#fff1e0', '#c8b49e', 1.25);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight('#ffad70', 3.4);
+sun.position.copy(CENTER).add(new THREE.Vector3(-7, 6.5, 15));
+sun.target.position.copy(CENTER);
+scene.add(sun, sun.target);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 50 });
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.02;
+
+// soft warm glow just inside the sunlit windows
+for (const x of [1.5, 4.9, 8.2]) {
+  const p = new THREE.PointLight('#ffb27f', 2.2, 5, 2);
+  p.position.set(x, 1.5, -0.6);
+  scene.add(p);
+}
+// cooler bounce from the back windows
+for (const x of [2.0, 8.5]) {
+  const p = new THREE.PointLight('#e8eef8', 0.9, 4, 2);
+  p.position.set(x, 1.7, -6.4);
+  scene.add(p);
+}
+
+// ---------- camera framing ----------
+const clamp01 = (t) => Math.min(1, Math.max(0, Number(t) || 0));
+const ease = (t) => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function fitDistance(fovDeg, aspect, w, h) {
+  const tanH = Math.tan(THREE.MathUtils.degToRad(fovDeg / 2));
+  return Math.max(h, w / aspect) / (2 * tanH);
+}
+function planPose() {
+  const fov = 32;
+  const d = fitDistance(fov, camera.aspect, W + 1.2, D + 1.2);
+  return { fov, pos: CENTER.clone().add(new THREE.Vector3(0, d, 0)), target: CENTER.clone() };
+}
+function dollhousePose() {
+  const fov = 38;
+  const d = fitDistance(fov, camera.aspect, W + 1.0, D + 1.6) * 1.08;
+  const dir = new THREE.Vector3(-0.22, 1.0, 0.78).normalize();
+  return { fov, pos: CENTER.clone().add(new THREE.Vector3(0, 0.6, 0)).addScaledVector(dir, d), target: CENTER.clone().add(new THREE.Vector3(0, 0.2, 0.3)) };
+}
+
+// walk path: outside the front door -> living room -> kitchen -> looking into bedroom 2
+const P = (x, y, h = EYE) => new THREE.Vector3(x, h, -y);
+const walkPath = new THREE.CatmullRomCurve3([
+  P(3.05, -1.0), P(3.05, 0.3), P(3.3, 1.6), P(4.6, 2.8), P(6.2, 3.15), P(7.1, 3.2), P(7.45, 3.3),
+], false, 'centripetal');
+const lookPath = new THREE.CatmullRomCurve3([
+  P(3.05, 3.0, 1.35), P(3.3, 3.6, 1.35), P(7.2, 2.2, 1.2), P(9.2, 2.6, 1.25), P(8.2, 5.0, 1.3), P(7.45, 6.6, 1.25),
+], false, 'centripetal');
+
+// ---------- state + render ----------
+let current = { view: 'dollhouse', t: 1 };
+
+function applyHeights(h) {
+  verticals.scale.y = h;
+}
+function render() {
+  renderer.render(scene, camera);
+}
+function setPose(pos, target, fov, up) {
+  camera.up.copy(up);
+  camera.fov = fov;
+  camera.position.copy(pos);
+  camera.lookAt(target);
+  camera.updateProjectionMatrix();
+}
+const UP_PLAN = new THREE.Vector3(0, 0, -1); // back wall at the top of the screen
+const UP_WORLD = new THREE.Vector3(0, 1, 0);
+
+function morphAt(t) {
+  t = clamp01(t);
+  current = { view: 'morph', t };
+  ceilingGroup.visible = false;
+  const e = ease(t);
+  applyHeights(lerp(0.02, 1, e));
+  const a = planPose(), b = dollhousePose();
+  setPose(a.pos.clone().lerp(b.pos, e), a.target.clone().lerp(b.target, e), lerp(a.fov, b.fov, e), UP_PLAN);
+  render();
+}
+
+function tourAt(t) {
+  t = clamp01(t);
+  current = { view: 'walk', t };
+  ceilingGroup.visible = true;
+  applyHeights(1);
+  setPose(walkPath.getPointAt(t), lookPath.getPoint(t), 68, UP_WORLD);
+  render();
+}
+
+function setView(v) {
+  if (v === 'plan') { morphAt(0); current.view = 'plan'; }
+  else if (v === 'dollhouse') { morphAt(1); current.view = 'dollhouse'; }
+  else if (v === 'walk') tourAt(current.view === 'walk' ? current.t : 0);
+  else throw new Error("setView expects 'plan' | 'dollhouse' | 'walk'");
+}
+
+function rerender() {
+  if (current.view === 'walk') tourAt(current.t);
+  else if (current.view === 'plan') setView('plan');
+  else if (current.view === 'dollhouse') setView('dollhouse');
+  else morphAt(current.t);
+}
+
+window.addEventListener('resize', () => {
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  camera.aspect = window.innerWidth / window.innerHeight;
+  rerender();
+});
+
+// optional keyboard helpers: 1 plan, 2 dollhouse, 3 walk, W play the walk, M play the morph
+let playing = null;
+function play(fn, seconds) {
+  if (playing) cancelAnimationFrame(playing);
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / (seconds * 1000));
+    fn(t);
+    playing = t < 1 ? requestAnimationFrame(step) : null;
+  };
+  playing = requestAnimationFrame(step);
+}
+window.addEventListener('keydown', (e) => {
+  if (e.key === '1') setView('plan');
+  if (e.key === '2') setView('dollhouse');
+  if (e.key === '3') setView('walk');
+  if (e.key === 'w' || e.key === 'W') play(tourAt, 14);
+  if (e.key === 'm' || e.key === 'M') play(morphAt, 4);
+});
+
+window.setView = setView;
+window.tourAt = tourAt;
+window.morphAt = morphAt;
+window.THREE_SCENE = { scene, camera, renderer };
+
+setView('dollhouse');
+window.walkthroughReady = true;
+</script>
+</body>
+</html>
