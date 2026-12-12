@@ -70,6 +70,7 @@ DONE Nov 29: deep scans of @growithalex, @viashaan, @justyn.ai, @kaye.creatives 
 Open Chrome to-do (5): watch @shanepduggan's "Steal my $10,000/month Instagram content agent" Reel (handle not found on Nov 28; Raheel said skip until he sends the link); compare his agent steps with our pipeline, adopt only missing steps, never the income hook.
 
 ## Comment keywords (ManyChat, live)
+- PLAN: ManyChat FREE from Dec 11 (25 active contacts/month, max 4 live triggers, "Powered by Manychat" on first DM). Max 4 keywords; details tools/MANYCHAT.txt.
 - **AI**: today's tools + the toolkit (default CTA). The toolkit is FOLLOW-GATED: never link aisignaldaily.github.io/toolkit/ directly in captions, slides, Stories, the bio or the links page; say "Follow + comment AI". Blueprint pages are not gated. Details: STYLE.md "FOLLOW-GATE".
 - **BLUEPRINT**: the blueprint page + "Book a demo".
 - **DEMO**: Allyzent AI booking flow.

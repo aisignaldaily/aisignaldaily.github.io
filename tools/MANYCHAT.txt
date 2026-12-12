@@ -1,3 +1,5 @@
+PLAN (Dec 11, 2026, Raheel): back on the FREE plan (did not keep Essential at $17/mo). Free = 25 active contacts a month, up to 4 live triggers, "Powered by Manychat" on the first message, no Manychat AI. Our 3 keywords (AI, BLUEPRINT, DEMO) fit the 4-trigger limit. 0 keyword comments Nov 27-Dec 11, so 25 contacts is plenty for now. Revisit when keyword comments pass ~20 a month. If a new keyword is added, retire one first. Follow-gate on Free not yet re-tested after the downgrade.
+
 AI: live
 DEMO: live
 BLUEPRINT: live
