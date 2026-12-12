@@ -1,0 +1,16 @@
+Claude's maker just said one of its own AI risks is no longer "low" 🤖
+📤 Send this to whoever saw the scary headline today.
+
+What changed (Anthropic, Dec 10): the risk from AI building better AI went from "low" to "uncertain". In their words, they can no longer confidently call it low, but "medium" or "high" would be an overstatement.
+Why: no incident. Their newest internal model ("Model 7") is much more capable, and in "some cases" an improvement the AI made on its own was good enough to be used directly in production.
+Their other rating, misalignment, stays "low", but they say it has gone up since August.
+What they're doing: pretraining (the first training run) of their next big model waits until January (same Dec 10 update), and 100+ more staff are moving to safety and security work (Dario Amodei's essay, Dec 1).
+For you: nothing changes in the Claude you use today. Model 7 isn't released.
+
+Source: Anthropic, "Updating the alignment and AI R&D risk assessments from our August Risk Report", Dec 10, 2026 (anthropic.com/news/risk-report-updates). Amodei, "We must pace the frontier, part 2", Dec 1, 2026.
+
+AI news, checked. Next: Viral claim checked, Mon Dec 14 at 7:45 PM CT. Follow so you catch it.
+Had you heard about this before today?
+Visuals: made with code
+
+#ai #anthropic #ainews
