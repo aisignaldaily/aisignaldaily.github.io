@@ -1,0 +1,22 @@
+Send this to the friend with 4,000 unread emails 📬🤖
+
+Claude now works while you sleep. Anthropic's Claude Duet left its test phase on Dec 10, and the waitlist is gone in 150+ countries.
+
+What it does, in Anthropic's own words:
+🖥️ It has "its own computer and browser in the cloud, so it can keep working while you're away."
+☀️ "Every morning, it sends you a short brief": priorities, overnight updates, prep for the day's meetings.
+📅 Through the day it checks connected tools like your email and calendar and picks up tasks without being asked.
+
+The catch, checked:
+✋ It's "still designed to ask for your approval before higher-risk actions like payments and deletions."
+💳 Paid plans only: Pro, Max, Ultra and Team. Not in the EU (EEA), UK or Switzerland yet.
+📱 iPhone, Android, Mac and the web.
+We haven't tested it ourselves yet: this is from the official announcement.
+
+Source: Anthropic, "Work has a new rhythm with Claude Duet", claude.com, Dec 10, 2026
+
+Would you let an AI read your inbox overnight? Yes or no.
+
+Follow for Wild but true No. 4: Tue, Dec 15, 12:30 PM CT, the AI that spots bone loss on routine chest X-rays.
+
+Visuals: Made with AI (robot scene) + official page screenshots, highlights ours

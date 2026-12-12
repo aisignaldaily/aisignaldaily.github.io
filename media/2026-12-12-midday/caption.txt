@@ -1,0 +1,24 @@
+Claude now keeps working while you sleep. It's built to ask before it pays or deletes anything 🌙🤖
+
+Claude Duet left its test phase on Dec 10: no waitlist any more, in 150+ countries.
+
+What it does, in Anthropic's own words:
+🖥️ It has "its own computer and browser in the cloud, so it can keep working while you're away."
+☀️ "Every morning, it sends you a short brief": your priorities, overnight updates, prep for the day's meetings.
+📅 Through the day it checks connected tools like your email and calendar and picks up tasks without being asked.
+
+The catch, checked:
+✋ It's "still designed to ask for your approval before higher-risk actions like payments and deletions."
+💳 Paid plans only: Pro, Max, Ultra and Team. Not in the EEA, UK or Switzerland yet.
+📱 iPhone, Android, Mac and the web.
+We haven't tested it ourselves: this is from the official announcement.
+
+Source: Anthropic, "Work has a new rhythm with Claude Duet", claude.com, Dec 10, 2026
+
+📤 Send this to the friend with 4,000 unread emails.
+
+Would you let an AI work through your inbox overnight? Yes or no.
+
+Follow for Wild but true No. 4, our next story: Tue, Dec 15, 12:30 PM CT, the AI that spots bone loss on routine chest X-rays.
+
+Visuals: Made with AI (robot scene) + official page screenshots, highlights ours
