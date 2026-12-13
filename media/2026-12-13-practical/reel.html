@@ -19,10 +19,14 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .hl u::before{content:"";position:absolute;inset:16px -2px 4px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
 .card{position:absolute;z-index:3;background:#fff;border-radius:18px;box-shadow:0 30px 60px rgba(16,19,24,.20),0 4px 12px rgba(16,19,24,.08);overflow:hidden;opacity:0}
 .card img{display:block;width:100%}
-.mk{position:absolute;background:rgba(61,245,200,.45);border-radius:6px;transform-origin:left}
+.mk{position:absolute;border:4px solid var(--red);border-radius:8px;transform-origin:left;box-sizing:border-box}
+.mini{position:absolute;z-index:4;width:320px;height:190px;border-radius:22px;background:linear-gradient(135deg,#101318,#2a3038);box-shadow:0 20px 40px rgba(16,19,24,.25);opacity:0}
+.mini .chip{position:absolute;left:30px;top:40px;width:60px;height:46px;border-radius:10px;background:var(--mint)}
+.mini .dis{position:absolute;left:40px;top:100px;background:var(--red);color:#fff;font:40px InterB;padding:6px 16px;border-radius:10px;transform:rotate(-8deg);opacity:0}
+#mn{background:linear-gradient(135deg,#007a63,#0c3b33)}
 .ring{position:absolute;border:5px solid var(--red);border-radius:50%;}
 .credit{position:absolute;z-index:8;font:24px InterM;color:var(--mut);opacity:0}
-.stamp{position:absolute;z-index:9;left:560px;top:1290px;background:var(--red);color:#fff;font:84px InterB;letter-spacing:-2px;padding:10px 30px;border-radius:14px;opacity:0;box-shadow:0 18px 36px rgba(224,72,62,.35)}
+.stamp{position:absolute;z-index:9;left:300px;top:1030px;background:var(--red);color:#fff;font:84px InterB;letter-spacing:-2px;padding:10px 30px;border-radius:14px;opacity:0;box-shadow:0 18px 36px rgba(224,72,62,.35)}
 #kc{position:absolute;z-index:4;left:150px;top:820px;width:560px;height:340px;border-radius:30px;background:linear-gradient(135deg,#101318,#2a3038);box-shadow:0 30px 60px rgba(16,19,24,.3);opacity:0}
 #kc .chip{position:absolute;left:44px;top:60px;width:84px;height:64px;border-radius:12px;background:var(--mint)}
 #kc .lab{position:absolute;left:44px;top:170px;font:30px InterB;color:#fff;letter-spacing:1px}
@@ -39,37 +43,38 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #strip{position:absolute;z-index:8;left:70px;top:470px;font:30px InterB;color:var(--mut);letter-spacing:3px;opacity:0}
 #strip i{font-style:normal;padding:0 8px}
 #strip i.on{color:var(--acc)}
-.send{position:absolute;z-index:9;left:110px;top:1090px;width:860px;box-sizing:border-box;background:var(--mint);border-radius:28px;padding:34px 40px;font:54px/1.15 InterB;color:var(--ink);opacity:0;box-shadow:0 22px 44px rgba(0,122,99,.25)}
+.send{position:absolute;z-index:9;left:110px;top:700px;width:860px;box-sizing:border-box;background:var(--mint);border-radius:28px;padding:34px 40px;font:54px/1.15 InterB;color:var(--ink);opacity:0;box-shadow:0 22px 44px rgba(0,122,99,.25)}
 #bot{position:absolute;z-index:9;left:880px;top:1440px;width:8px;height:8px;transform:scale(1.4);transform-origin:0 0}
-#ghost{position:absolute;z-index:9;left:560px;top:1290px;background:var(--red);color:#fff;font:84px InterB;letter-spacing:-2px;padding:10px 30px;border-radius:14px;opacity:0}
+#ghost{position:absolute;z-index:9;left:300px;top:1030px;background:var(--red);color:#fff;font:84px InterB;letter-spacing:-2px;padding:10px 30px;border-radius:14px;opacity:0}
 </style></head><body><div id="st"><div id="grid"></div>
 <div class="ser">WHAT IS X · No. 2</div>
 <div class="dots"><i id="d0"></i><i id="d1"></i><i id="d2"></i><i id="d3"></i></div>
 
-<div class="hl" id="h0"><u>1.27M</u> AI keys leaked publicly</div>
+<div class="hl" id="h0"><u>1.2M+</u> AI keys leaked. You pay.</div>
 <div class="hl" id="h1">API key = AI <u>key card</u></div>
-<div class="hl" id="h2">Google: leak = <u>surprise bill</u></div>
-<div class="hl" id="h3">Google's <u>3 rules</u></div>
-<div class="hl" id="h4">Next Sunday: why AI bills <u>per word</u></div>
+<div class="hl" id="h2">Leak = <u>surprise bill</u></div>
+<div class="hl" id="h3"><u>3 rules</u> from Google</div>
+<div class="hl" id="h4">No. 3 · Dec 20: AI's <u>per-word</u> bill</div>
 <div id="strip" data-nocount><i id="s0">01</i>|<i id="s1">02</i>|<i id="s2">03</i></div>
 
-<div class="card" id="gg" style="left:80px;top:610px;width:920px"><img src="gg_crop.png"><div class="mk" id="ggm" style="left:355px;top:405px;width:480px;height:42px"></div></div>
-<div class="credit" id="c0" style="left:90px;top:1230px">Source: GitGuardian, State of Secrets Sprawl 2026 (Mar 17, 2026)</div>
+<div class="card" id="gg" style="left:90px;top:620px;width:900px"><img src="gn.png"><div class="mk" id="ggm" style="left:732px;top:85px;width:146px;height:42px"></div><div class="mk" id="ggm2" style="left:21px;top:137px;width:380px;height:42px"></div><div class="mk" id="ggm3" style="left:450px;top:137px;width:278px;height:42px"></div></div>
+<div class="credit" id="c0" style="left:90px;top:960px">Source: GitGuardian, State of Secrets Sprawl 2026 (Mar 17, 2026)</div>
 <div class="stamp" id="stamp">1,275,105</div>
 
-<div id="kc"><div class="chip"></div><div class="lab">API KEY</div><div class="num">sk-•••• dummy</div></div>
+<div id="kc"><div class="chip"></div><div class="num">sk-•••• dummy</div></div>
 <div id="slot"><div class="gap"></div><div class="led" id="led"></div><div class="meter"><div class="fill" id="fill"></div></div></div>
-<div class="pill" id="p1">Holder spends. You pay.</div>
 
-<div class="card" id="gk" style="left:-10px;top:620px;width:1160px"><img src="gk_crop.png"><div class="mk" id="gkm1" style="left:972px;top:66px;width:76px;height:32px"></div><div class="mk" id="gkm2" style="left:20px;top:97px;width:320px;height:34px"></div></div>
-<div class="credit" id="c1" style="left:90px;top:900px">Source: Google AI for Developers, Gemini API key docs (Dec 13, 2026)</div>
+
+<div class="card" id="gk" style="left:90px;top:620px;width:900px"><img src="gq.png"><div class="mk" id="gkm1" style="left:372px;top:144px;width:385px;height:40px"></div></div>
+<div class="credit" id="c1" style="left:90px;top:920px">Source: Google AI for Developers, Gemini API key docs (Dec 13, 2026)</div>
 
 <div class="rule" id="r0" style="top:620px"><b>01</b><span>Treat it like a password</span></div>
-<div class="rule" id="r1" style="top:830px"><b>02</b><span>Never put it in Git</span></div>
+<div class="rule" id="r1" style="top:830px"><b>02</b><span>Never share it in code</span></div>
 <div class="rule" id="r2" style="top:1040px"><b>03</b><span>Leaked? Replace it</span></div>
+<div class="mini" id="mo" style="left:150px;top:1290px"><div class="chip"></div><div class="dis">DISABLED</div></div><div class="mini" id="mn" style="left:600px;top:1290px"><div class="chip"></div></div>
 <div class="credit" id="c2" style="left:90px;top:1250px">Source: Google AI for Developers, Gemini API key docs</div>
 
-<div class="send" id="send">📤 Send to your AI-app-building friend</div>
+<div class="send" id="send">📤 Send to whoever built your AI app</div>
 <div class="credit" id="c3" style="left:90px;top:1600px">Visuals: made with code + real web pages</div>
 <div id="ghost" data-nocount>1,275,105</div>
 <div id="bot"></div>
@@ -81,7 +86,7 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #101318`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
-const B=[0,2.9,7.6,11.6,17.6], END=22.8;
+const B=[0,2.9,7.6,11.6,17.2], END=21.4;
 function win(t,a,b,f=0.25){return clamp((t-a)/f)*(1-clamp((t-(b-f))/f))}
 function hl(id,a,b,t){const e=$(id);const o=win(t,a,b,0.2);e.style.opacity=o;e.style.transform=`translateX(${(1-ease((t-a)/0.35))*-120}px)`;const u=e.querySelector('u');if(u)u.style.setProperty('--s',ease((t-a-0.25)/0.4));}
 function cardIn(id,a,b,t,rot,dx){const e=$(id);e.style.opacity=win(t,a,b,0.25);const k=ease((t-a)/0.45);e.style.transform=`translateX(${(1-k)*dx}px) rotate(${rot+Math.sin(t*1.3)*0.6}deg) scale(${0.96+0.04*k+Math.sin(t*0.9)*0.006})`;}
@@ -91,7 +96,7 @@ window.seek=function(t){
  // B1 hook: real GitGuardian page
  { const e=$('gg');e.style.opacity=win(t,-0.3,B[1],0.25);const k=ease((t+0.3)/0.5);
    e.style.transform=`translateY(${(1-k)*80 - t*14}px) rotate(${-1.6+Math.sin(t*1.4)*0.5}deg) scale(${1+t*0.015})`;
-   $('ggm').style.transform=`scaleX(${ease((t-0.4)/0.5)})`;
+   $('ggm').style.transform=`scaleX(${ease((t-0.4)/0.3)})`;$('ggm2').style.transform=`scaleX(${ease((t-0.6)/0.3)})`;$('ggm3').style.transform=`scaleX(${ease((t-1.0)/0.3)})`;
    $('c0').style.opacity=win(t,0.2,B[1],0.2);
    const s=$('stamp');const sk=back((t-0.9)/0.3);s.style.opacity=win(t,0.9,B[1],0.12);s.style.transform=`rotate(${-6+Math.sin(t*2)*1}deg) scale(${t<0.9?2:2-sk})`; }
  // B2 key card + bill meter
@@ -100,24 +105,27 @@ window.seek=function(t){
    $('slot').style.opacity=win(t,a,B[3],0.2);const mv=ease((t-b)/0.5);$('slot').style.transform=`translate(${-mv*300}px,${mv*300+Math.sin(t*1.8)*6}px) rotate(${mv*-4}deg)`;
    const on=t>a+1.1;$('led').style.background=on?(Math.floor(t*6)%2?'#e0483e':'#3DF5C8'):'#d9d5ca';
    $('fill').style.height=(clamp((t-a-1.2)/(b-a-0.6))*100)+'%';
-   const p=$('p1');p.style.opacity=win(t,a+1.3,b,0.2);p.style.transform=`translateY(${(1-back((t-a-1.3)/0.4))*60}px) rotate(${-1.5+Math.sin(t*1.6)*0.6}deg)`; }
+    }
  // B3 Google docs page
  { const a=B[2],b=B[3];cardIn('gk',a,b,t,1.4,600);
    $('gk').style.top=(640 - (t-a)*8)+'px';
-   $('gkm1').style.transform=`scaleX(${ease((t-a-0.7)/0.5)})`;$('gkm2').style.transform=`scaleX(${ease((t-a-1.1)/0.5)})`;
+   $('gkm1').style.transform=`scaleX(${ease((t-a-0.7)/0.5)})`;
    $('c1').style.opacity=win(t,a+0.3,b,0.2); }
  // B4 rules
  { const a=B[3],b=B[4];$('strip').style.opacity=win(t,a,b,0.2);
    [0,1,2].forEach(i=>{const s=a+0.5+i*1.4;const e=$('r'+i);e.style.opacity=win(t,s,b,0.2);e.style.transform=`translateX(${(1-back((t-s)/0.45))*-900}px) translateY(${Math.sin(t*3.2+i*1.7)*14}px) rotate(${(i%2?1:-1)*(0.8+Math.sin(t*2.4+i)*1.2)}deg) scale(${1+(Math.floor((t-a-4.4)/0.6)%3==i&&t>a+4.4?0.05:0)})`;$('s'+i).className=t>=s?'on':''});
-   $('c2').style.opacity=win(t,a+0.6,b,0.2); }
+   $('c2').style.opacity=win(t,a+0.6,b,0.2);
+   const mo=$('mo');mo.style.opacity=win(t,a+0.5,b,0.2)*(1-clamp((t-a-4.0)/0.6)*0.6);mo.style.transform=`translateY(${Math.sin(t*3)*10+clamp((t-a-4.0)/0.6)*40}px) rotate(${-6+Math.sin(t*2)*2+clamp((t-a-3.8)/0.3)*-8}deg)`;
+   const ds=mo.querySelector('.dis');ds.style.opacity=clamp((t-a-3.4)/0.1);ds.style.transform=`rotate(-8deg) scale(${t<a+3.4?2:2-back((t-a-3.4)/0.25)})`;
+   const mn=$('mn');mn.style.opacity=win(t,a+3.8,b,0.2);mn.style.transform=`translateX(${(1-back((t-a-3.8)/0.45))*500}px) translateY(${Math.sin(t*3+1)*10}px) rotate(${5+Math.sin(t*2.3)*2}deg)`; }
  // B5 send + next + loop ghost
  { const a=B[4];const s=$('send');s.style.opacity=win(t,a+0.3,END+1,0.2);s.style.transform=`translateY(${(1-back((t-a-0.3)/0.45))*120+Math.sin(t*3)*16}px) rotate(${-1.2+Math.sin(t*2.2)*2.2}deg) scale(${1+Math.sin(t*4)*0.03})`;
    $('c3').style.opacity=win(t,a+0.4,END+1,0.2);
    const g=$('ghost');g.style.opacity=clamp((t-(END-0.9))/0.6)*0.9;g.style.transform=`rotate(-6deg) scale(${1+clamp((END-t)/0.9)*0.4})`; }
  // mascot
  $('bot').style.transform=`scale(1.4) translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
- {const sh=$('sheen');sh.style.opacity=t>B[3]+0.4?0.9:0;const ph=((t-B[3])%1.6)/1.6;sh.style.left=(-280+ph*1400)+'px';sh.style.top=(t<B[4]?1235:1440)+'px';}
- $('bot').style.left=(t>B[4]?880-Math.sin((t-B[4])*1.5)*500:880)+'px';
+ {const sh=$('sheen');sh.style.opacity=t>B[4]+0.4?0.9:0;const ph=((t-B[3])%1.6)/1.6;sh.style.left=(-280+ph*1400)+'px';sh.style.top=(t<B[4]?1235:1440)+'px';}
+ 
  $('grid').style.transform=`translate(${(t*9)%44}px,${(t*5)%44}px)`;
 };
 window.READY=false;Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r))).then(()=>document.fonts.ready).then(()=>{seek(0);window.READY=true});
