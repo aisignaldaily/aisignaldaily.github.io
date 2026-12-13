@@ -1,0 +1,4 @@
+All CC0 (no attribution required), Poly Haven, downloaded Dec 13, 2026, resized to 512 px:
+- laminate_floor_02, painted_plaster_wall (normal/rough only), fabric_pattern_07, hessian_230 (see ../floor-plan-walkthrough-textured/assets.txt)
+The HDRI is no longer used here: this version builds its own soft room light in code.
+Built Dec 13 by a fresh Claude agent from the textured copy, given one lighting prompt (late-afternoon sun, soft shadows, light bounce, slight floor reflections, a plain view outside, calm colours); see media/samples/free-assets/.
