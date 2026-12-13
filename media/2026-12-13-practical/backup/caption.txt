@@ -1,12 +1,13 @@
-Send this to the friend who thinks AI reads words like we do 🍓
+Send this to a friend who uses AI in Hindi: the same "good morning" takes 2x the tokens 🗣️
 
-We ran OpenAI's open tokenizer (o200k, the one GPT-4o uses) on "strawberry". It came back as 3 pieces: st | raw | berry. Those pieces are tokens.
+We ran OpenAI's open tokenizer (o200k, the one GPT-4o uses) on the same greeting:
+"Good morning, how are you?" = 7 tokens in English
+"सुप्रभात, आप कैसे हैं?" = 14 tokens in Hindi
+Hindi letters get split mid-sound: "सुप्रभात" alone became 5 pieces.
 
 What is a token? The chunk of text an AI model actually reads and writes. A short, common word is often 1 token; longer or rarer words get split.
 
-Same greeting, same tokenizer:
-"Good morning, how are you?" = 7 tokens in English
-The same sentence in Hindi = 14 tokens
+Even "strawberry" typed on its own comes back as 3 pieces: st | raw | berry. (Inside a sentence, with its space, it's 1 token.)
 
 Why it matters: AI services count and bill in tokens. Google's Gemini API pricing page says "Every token the model processes is counted and billed" and lists prices per 1M tokens. How much an AI can read at once is counted in tokens too.
 
@@ -17,9 +18,9 @@ Sources: our own test with OpenAI's o200k_base tokenizer (open-source gpt-tokeni
 What is X No. 2, our Sunday beginner series. The API key episode we promised for today moves to next week: Sunday, Dec 20, What is X No. 3: the secret key you should never share.
 
 📌 Save this for the next time AI "miscounts"
-📤 Send it to your AI-curious friend
+📤 Send it to a friend who uses AI in Hindi
 
 Guess: how many tokens is your name?
 
 Visuals: made with code + a real web page (Google)
-#aitips #chatgpt
+#aitips #chatgpt #hindi
