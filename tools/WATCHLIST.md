@@ -49,6 +49,12 @@ Rules: learn the pattern, never copy (CLAUDE.md). Judge each account by its MEDI
 ## Followed from @aisignaldaily.news: Nov 28, 2026 (all 27 in the tables above, via Chrome; @mitsloan was already followed)
 
 ## CHROME-ON SCAN LOG (newest first; Raheel Nov 28: "do this almost every day or every other day when my computer is on")
+### Dec 13, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 1 (view-only, scheduled)
+- Gmail: no PAUSE in 30 days. Claim claims/2026-12-13-scan.txt created.
+- Read: 0 accounts. Method (a): Higgsfield sandbox Playwright loads instagram.com/<handle>/ but logged-out visitors are redirected to the login page (tested evolving.ai, airesearches, chatgptricks; same wall expected for all, so no more tries). Method (b): 3 WebSearch queries returned no post-level numbers for any watchlist account (only generic AI-Instagram articles and third-party mirror listings). One mirror fetch (imginn.com) was blocked by the permission classifier and not retried.
+- Signals: none verifiable. Queued 0, proposed 0. No email (first failed day).
+- If this repeats Dec 14 it is a 2-day failure: email Raheel. Fix options for him: the live logged-in Chrome scan when his computer is on ("my computer is on"), or a news-side proxy (WebSearch on launches covered by press) instead of Instagram counts.
+
 How: for each account open /reels/, read the 12 newest view counts, open the top one, read its caption and date. Note what is NEW (last ~4 weeks) and why it worked. Proposals go to STYLE.md "WATCHLIST IDEAS", never live rules without the critic check.
 ### Dec 3, 2026, 8:35-8:50 AM: ROUTINE SCAN (Raheel: "check your daily stuff on viral news worth taking"; view-only, no follows; 22 accounts' Reels counts read via the grid; viashaan, growithalex, claudetipsandtricks grids did not render numbers, other 6 not reached; likes / comments / views)
 - BREAKING (the only real news item): @evolving.ai posted Dec 3 (127 views at the time) on the NSA advisory + 8 companies' joint warning (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) urging post-quantum encryption after undisclosed AI discoveries; Cloudflare's CEO wrote "assume anything that uses RSA or Elliptic Curve" is affected. Axios Dec 3 + Cybernews confirm; Cybernews quotes a researcher saying it does NOT prove current systems are broken. Their hook uses an HBO series clip (TV content: never for us). Proposal 1 in STYLE.md WATCHLIST IDEAS Dec 3.
