@@ -73,7 +73,7 @@ window.seek=function(t){
  // B1: English 7 vs Hindi 14 on frame 1; token colours sweep in, counts hit
  { const b=B[1];
    [['rE','nE'],['rH','nH']].forEach(([id,n],j)=>{const e=$(id);e.style.opacity=Math.max(win(t,-0.5,b,0.2),lp);
-     e.style.transform=`translateX(${(j?1:-1)*(Math.sin(t*1.7+j)*10)}px) translateY(${Math.sin(t*2.8+j*2)*12}px) rotate(${(j?1:-1)*(1.2+Math.sin(t*2+j)*0.8)}deg)`;
+     e.style.transform=`translateX(${(j?1:-1)*(Math.sin(t*1.7+j)*10+(1-ease((t-0.05-j*0.15)/0.45))*320*(lp>0?0:1))}px) translateY(${Math.sin(t*2.8+j*2)*12}px) rotate(${(j?1:-1)*(1.2+Math.sin(t*2+j)*0.8)}deg)`;
      const sp=[...e.querySelectorAll('.toks span')];sp.forEach((x,k)=>{const on=t>0.1+k*(j?0.04:0.07)||lp>0;x.style.background=on?'':'transparent'});
      const st=j?0.75:0.6;$(n).style.transform=`scale(${t<st?0:back((t-st)/0.3)+Math.sin(t*5)*0.05})`;});
    $('c0').style.opacity=Math.max(win(t,-0.5,b,0.2),lp); }
