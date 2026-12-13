@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- Practical Reel Sun Dec 13, 2026 BACKUP: What is X No. 2: what is a token? Silent, PAPER theme, FLOW v2, code-made (0 credits).
+Real proof: our own run of OpenAI's o200k_base tokenizer (GPT-4o encoding) via the open-source gpt-tokenizer package, Dec 13, 2026:
+"strawberry" -> st|raw|berry (3); "Good morning, how are you?" -> 7; Hindi "सुप्रभात, आप कैसे हैं?" -> 14.
+Google AI for Developers Gemini API pricing page screenshot (Dec 13, 2026). window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:InterB;src:url(../../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../../tools/fonts/Inter-Medium.otf)}
+@font-face{font-family:Mono;src:url(../../../tools/fonts/DejaVuSansMono.ttf)}
+:root{--bg:#f6f4ef;--ink:#101318;--mut:#6f757e;--mint:#3DF5C8;--acc:#007a63;--red:#e0483e}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;background-image:radial-gradient(rgba(16,19,24,.10) 2px,transparent 2.5px);background-size:44px 44px}
+.ser{position:absolute;z-index:8;left:70px;top:250px;background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.dots{position:absolute;z-index:8;left:460px;top:268px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d5ca;display:block}
+.dots i.on{background:var(--acc)}
+.hl{position:absolute;z-index:8;left:70px;top:350px;font:60px/1.08 InterB;color:var(--ink);letter-spacing:-2px;width:880px;opacity:0}
+.hl u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 10px}
+.hl u::before{content:"";position:absolute;inset:16px -2px 4px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+.credit{position:absolute;z-index:8;font:24px InterM;color:var(--mut);opacity:0}
+.chip{position:absolute;z-index:5;font:120px Mono;color:var(--ink);padding:18px 26px;border-radius:22px;box-shadow:0 20px 40px rgba(16,19,24,.18);opacity:0}
+.c0{background:#ffd9a8}.c1{background:#bfe8ff}.c2{background:#c9f7dd}
+.cnt{position:absolute;z-index:6;background:var(--ink);color:#fff;font:56px InterB;padding:14px 30px;border-radius:40px;opacity:0}
+.row{position:absolute;z-index:5;left:80px;width:920px;background:#fff;border-radius:22px;box-shadow:0 24px 50px rgba(16,19,24,.16);padding:26px 30px 30px;box-sizing:border-box;opacity:0}
+.row .lang{font:26px InterB;color:var(--mut);letter-spacing:2px;margin-bottom:16px}
+.row .toks{display:flex;flex-wrap:wrap;gap:8px}
+.row .toks span{font:38px Mono;padding:6px 10px;border-radius:10px;color:var(--ink)}
+.row .n{position:absolute;right:26px;top:18px;font:64px InterB;color:var(--red)}
+.card{position:absolute;z-index:3;background:#fff;border-radius:18px;box-shadow:0 30px 60px rgba(16,19,24,.20);overflow:hidden;opacity:0}
+.card img{display:block;width:100%}
+.mk{position:absolute;border:4px solid var(--red);border-radius:8px;transform-origin:left;box-sizing:border-box}
+.send{position:absolute;z-index:9;left:110px;top:680px;width:860px;box-sizing:border-box;background:var(--mint);border-radius:28px;padding:34px 40px;font:54px/1.15 InterB;color:var(--ink);opacity:0;box-shadow:0 22px 44px rgba(0,122,99,.25)}
+#bot{position:absolute;z-index:9;left:880px;top:1440px;width:8px;height:8px}
+</style></head><body><div id="st"><div id="grid"></div>
+<div class="ser">WHAT IS X · No. 2</div>
+<div class="dots"><i id="d0"></i><i id="d1"></i><i id="d2"></i><i id="d3"></i></div>
+
+<div class="hl" id="h0">AI reads <u>strawberry</u> as 3 pieces</div>
+<div class="hl" id="h1">Each piece = 1 <u>token</u></div>
+<div class="hl" id="h2">Same hello, <u>2x</u> the tokens</div>
+<div class="hl" id="h3">AI prices count <u>tokens</u></div>
+<div class="hl" id="h4">Next Sun: the key you never share</div>
+
+<div class="chip c0" id="k0">st</div><div class="chip c1" id="k1">raw</div><div class="chip c2" id="k2">berry</div>
+<div class="cnt" id="cnt">3 tokens</div>
+<div class="credit" id="c0" style="left:90px;top:1250px">Our test: OpenAI's o200k tokenizer (GPT-4o), Dec 13, 2026</div>
+
+<div class="row" id="rE" style="top:600px"><div class="lang">ENGLISH</div><div class="n">7</div><div class="toks">
+<span class="c0">Good</span><span class="c1"> morning</span><span class="c2">,</span><span class="c0"> how</span><span class="c1"> are</span><span class="c2"> you</span><span class="c0">?</span></div></div>
+<div class="row" id="rH" style="top:900px"><div class="lang">HINDI</div><div class="n">14</div><div class="toks">
+<span class="c0">स</span><span class="c1">ुप</span><span class="c2">्र</span><span class="c0">भ</span><span class="c1">ात</span><span class="c2">,</span><span class="c0"> आप</span><span class="c1"> क</span><span class="c2">ै</span><span class="c0">स</span><span class="c1">े</span><span class="c2"> ह</span><span class="c0">ैं</span><span class="c1">?</span></div></div>
+<div class="credit" id="c1" style="left:90px;top:1210px">Our test, same tokenizer. Same meaning: "Good morning, how are you?"</div>
+
+<div class="card" id="pr" style="left:90px;top:560px;width:900px"><img src="pr.png"><div class="mk" id="m1" style="left:600px;top:24px;width:180px;height:38px"></div><div class="mk" id="m2" style="left:86px;top:61px;width:438px;height:38px"></div><div class="mk" id="m3" style="left:378px;top:353px;width:470px;height:38px"></div></div>
+<div class="credit" id="c2" style="left:90px;top:1000px">Source: Google AI for Developers, Gemini API pricing (Dec 13, 2026)</div>
+
+<div class="send" id="send">📤 Send to your AI-curious friend</div>
+<div class="credit" id="c3" style="left:90px;top:1600px">Visuals: made with code + a real web page</div>
+<div id="bot"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #101318`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+const B=[0,3.0,7.0,11.8,15.8], END=21.0;
+function win(t,a,b,f=0.25){return clamp((t-a)/f)*(1-clamp((t-(b-f))/f))}
+function hl(id,a,b,t){const e=$(id);e.style.opacity=win(t,a,b,0.2);e.style.transform=`translateX(${(1-ease((t-a)/0.35))*-120}px)`;const u=e.querySelector('u');if(u)u.style.setProperty('--s',ease((t-a-0.2)/0.4));}
+// chip home positions: joined word (t<split) vs split apart
+const W=[[150,820,300,820],[300,820,430,1010],[460,820,560,820]];
+window.seek=function(t){
+ for(let i=0;i<4;i++){const on=(i<3?(t>=B[i]&&t<B[i+1]):(t>=B[3]));$('d'+i).className=on?'on':''}
+ hl('h0',-0.3,B[1],t);hl('h1',B[1],B[2],t);hl('h2',B[2],B[3],t);hl('h3',B[3],B[4],t);hl('h4',B[4],END+1,t);
+ // B1+B2: strawberry splits (0.3-0.9), then chips bounce into a counter
+ { const sp=back((t-0.3)/0.5);
+   const X=[[200,250],[330,370],[490,500]], Y=[[760,700],[760,880],[760,1060]];
+   for(let i=0;i<3;i++){const e=$('k'+i);e.style.opacity=win(t,-0.3,B[2],0.25);
+     let x=X[i][0]+(X[i][1]-X[i][0])*sp, y=Y[i][0]+(Y[i][1]-Y[i][0])*sp;
+     const g=ease((t-B[1]-0.4)/0.6); x=x+(140+i*190-x)*g; y=y+(780-y)*g;
+     e.style.left=x+'px';e.style.top=(y+Math.sin(t*3+i*1.3)*12)+'px';
+     e.style.transform=`rotate(${(i-1)*6*sp*(1-g)+Math.sin(t*2.2+i)*3}deg) scale(${1-0.35*g})`;}
+   const c=$('cnt');c.style.opacity=win(t,B[1]+0.9,B[2],0.2);c.style.left='330px';c.style.top=(1000+Math.sin(t*3)*8)+'px';c.style.transform=`scale(${back((t-B[1]-0.9)/0.35)})`;
+   $('c0').style.opacity=win(t,-0.3,B[2],0.2); }
+ // B3: English 7 vs Hindi 14
+ { const a=B[2],b=B[3];
+   [['rE',a+0.2],['rH',a+1.0]].forEach(([id,s],j)=>{const e=$(id);e.style.opacity=win(t,s,b,0.2);e.style.transform=`translateX(${(1-back((t-s)/0.45))*(j?900:-900)}px) translateY(${Math.sin(t*2.8+j*2)*12}px) rotate(${(j?1:-1)*(1+Math.sin(t*2+j)*0.8)}deg)`;
+     const sp=[...e.querySelectorAll('.toks span')];sp.forEach((x,k)=>{const on=t>s+0.3+k*0.07;x.style.opacity=on?1:0.15;x.style.transform=`translateY(${on?Math.sin(t*4+k)*3:0}px)`});
+     const n=e.querySelector('.n');n.style.transform=`scale(${t>s+0.3+sp.length*0.07?back((t-s-0.3-sp.length*0.07)/0.3)+Math.sin(t*5)*0.04:0})`;});
+   $('c1').style.opacity=win(t,a+0.4,b,0.2); }
+ // B4: real pricing page
+ { const a=B[3],b=B[4];const e=$('pr');e.style.opacity=win(t,a,b,0.25);const k=ease((t-a)/0.45);
+   e.style.transform=`translateX(${(1-k)*600}px) translateY(${Math.sin(t*2.6)*12}px) rotate(${1.4+Math.sin(t*1.9)*1.2}deg) scale(${0.97+0.03*k})`;
+   ['m1','m2','m3'].forEach((m,i)=>$(m).style.transform=`scaleX(${ease((t-a-0.6-i*0.5)/0.35)})`);
+   $('c2').style.opacity=win(t,a+0.3,b,0.2); }
+ // B5: send + next, loop back to strawberry chips
+ { const a=B[4];const s=$('send');s.style.opacity=win(t,a+0.3,END+1,0.2);s.style.transform=`translateY(${(1-back((t-a-0.3)/0.45))*120+Math.sin(t*3)*16}px) rotate(${-1.2+Math.sin(t*2.2)*2.2}deg) scale(${1+Math.sin(t*4)*0.03})`;
+   $('c3').style.opacity=win(t,a+0.4,END+1,0.2);
+   if(t>END-1.0){const g=clamp((t-(END-1.0))/0.6);for(let i=0;i<3;i++){const e=$('k'+i);e.style.opacity=g;e.style.left=(200+[0,130,290][i])+'px';e.style.top=(1100+Math.sin(t*3+i)*10)+'px';e.style.transform=`scale(${0.6+0.4*g})`;}} }
+ $('bot').style.transform=`scale(1.4) translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
+ $('grid').style.transform=`translate(${(t*9)%44}px,${(t*5)%44}px)`;
+};
+window.READY=false;Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r))).then(()=>document.fonts.ready).then(()=>{seek(0);window.READY=true});
+</script></body></html>

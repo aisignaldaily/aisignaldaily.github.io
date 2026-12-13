@@ -1,0 +1,25 @@
+Send this to the friend who thinks AI reads words like we do 🍓
+
+We ran OpenAI's open tokenizer (o200k, the one GPT-4o uses) on "strawberry". It came back as 3 pieces: st | raw | berry. Those pieces are tokens.
+
+What is a token? The chunk of text an AI model actually reads and writes. A short, common word is often 1 token; longer or rarer words get split.
+
+Same greeting, same tokenizer:
+"Good morning, how are you?" = 7 tokens in English
+The same sentence in Hindi = 14 tokens
+
+Why it matters: AI services count and bill in tokens. Google's Gemini API pricing page says "Every token the model processes is counted and billed" and lists prices per 1M tokens. How much an AI can read at once is counted in tokens too.
+
+⚠️ Watch out: every AI model splits text a bit differently. Free chat apps don't bill you per token, but the apps and tools built on AI APIs do.
+
+Sources: our own test with OpenAI's o200k_base tokenizer (open-source gpt-tokenizer package), Dec 13, 2026; Google AI for Developers, Gemini API pricing (checked Dec 13, 2026).
+
+What is X No. 2, our Sunday beginner series. The API key episode we promised for today moves to next week: Sunday, Dec 20, What is X No. 3: the secret key you should never share.
+
+📌 Save this for the next time AI "miscounts"
+📤 Send it to your AI-curious friend
+
+Guess: how many tokens is your name?
+
+Visuals: made with code + a real web page (Google)
+#aitips #chatgpt
