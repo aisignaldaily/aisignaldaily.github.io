@@ -41,6 +41,9 @@ This file is the short brief. The full playbook is `tools/STYLE.md` (read it ful
   - The Higgsfield sandbox has internet access. The local shell can't reach github.io or cloudfront.
 - Commit as "AI Signal Daily" <aisignaldaily.news@gmail.com>. Push with `git -c push.negotiate=true push origin HEAD:main`.
 
+## Model choice (Raheel, Dec 13, 2026: "I give that decision to you")
+Claude picks the model per task to balance quality and usage, and may switch scheduled tasks' models without asking again (tell Raheel in one line when it changes one). Current defaults: Haiku 5.5 = watchdog + breaking-news detection (simple checks); Sonnet 5.5 = daily watchlist scan + breaking BUILD; Opus 5.5 = posting runs, weekly report, deep research, strategy and anything Raheel discusses in chat. Use Fable only when Raheel asks or for a one-off deep research job he approves. Downgrade a task if it keeps hitting usage limits without quality loss; upgrade it if its output quality drops (e.g. the scan queues weak ideas).
+
 ## Where things live
 | Path | What |
 |---|---|
