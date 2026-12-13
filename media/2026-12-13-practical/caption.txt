@@ -1,0 +1,26 @@
+Send this to the friend who just pasted their API key into a group chat 🔑
+
+1,275,105 AI-service keys were left in public GitHub code in 2025, up 81% in one year (GitGuardian). "Left in public" means people posted their own keys in code anyone can read, not that hackers broke in.
+
+What is an API key? A key card to your AI account. Apps use it to call ChatGPT, Claude or Gemini for you, and every call is billed to the account the key belongs to. Whoever holds the card can spend from it.
+
+Google's own docs say it plainly: "If compromised, others can consume your project's quota, incur unexpected billing charges, and access private resources."
+
+Google's 3 rules:
+01 Treat it like a password
+02 Never check it into Git (or any code you share)
+03 Leaked? Make a new key, update your app, then disable the old one
+
+⚠️ Watch out: set billing alerts on your AI account, as Google recommends, so a leak shows up fast.
+
+Sources: GitGuardian, "The State of Secrets Sprawl 2026" (Mar 17, 2026); Google AI for Developers, Gemini API key docs (checked Dec 13, 2026).
+
+What is X No. 2, our Sunday beginner series. Follow: next Sunday, Dec 20, What is X No. 3: why AI bills you per word (tokens).
+
+📌 Save this before you make your first key
+📤 Send it to your friend who builds with AI
+
+Have you ever made an API key: yes or not yet?
+
+Visuals: made with code + real web pages (GitGuardian, Google)
+#apikey #aitips
