@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- Evening Reel Sat Dec 12, 2026: Free tool, verified No. 2 (promised Dec 8; last episode, series retired by SCHEDULE v3). TRY 2 after full review r1.
+"The 1-minute brain dump": our real 145-word rambling memo (memo.txt) pasted into Claude with one prompt -> its real answer
+(claude_output.md): 9 to-dos, 5 dated, "scratch that" item dropped, ambiguous "Saturday" flagged, invoice amount not invented.
+Card labels are shortened by us (footer says so). Silent, PAPER theme, FLOW v2, code-made (0 credits). window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#f6f4ef;--ink:#101318;--mut:#6f757e;--card:#ffffff;--mint:#3DF5C8;--acc:#007a63;--red:#e0483e;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;background-image:radial-gradient(rgba(16,19,24,.10) 2px,transparent 2.5px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:328px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:560px;top:336px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d5ca;display:block}
+.dots i.on{background:var(--acc)}
+.hl{position:absolute;z-index:6;left:70px;top:384px;font:57px/1.05 InterB;color:var(--ink);letter-spacing:-2px;width:880px;white-space:nowrap}
+.hl u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 10px}
+.hl u::before{content:"";position:absolute;inset:14px -2px 4px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+#h2{font-size:56px;top:388px}
+#cam{position:absolute;inset:0;transform-origin:540px 1000px}
+#memo{position:absolute;z-index:2;left:64px;top:520px;width:420px;height:860px;box-sizing:border-box;padding:76px 26px 16px 30px;background:#fff7c9;border-radius:6px;box-shadow:0 26px 50px rgba(16,19,24,.18),0 4px 10px rgba(16,19,24,.06);font:22px/1.32 InterM;color:#a9adb2;overflow:hidden}
+#memo .mh{position:absolute;left:30px;top:22px;font:26px InterB;color:var(--ink);letter-spacing:1px}
+#memo .tape{position:absolute;left:150px;top:-18px;width:130px;height:40px;background:rgba(61,245,200,.55);transform:rotate(-3deg)}
+#memo span.k{border-radius:5px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#wave{position:absolute;left:230px;top:22px;display:flex;gap:5px;align-items:center;height:34px}
+#wave i{display:block;width:6px;border-radius:3px;background:var(--acc)}
+.td{position:absolute;z-index:3;left:515px;width:440px;height:68px;box-sizing:border-box;background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:0 12px 24px rgba(16,19,24,.13);display:flex;align-items:center;padding:0 14px 0 14px;gap:12px;font:32px InterB;color:var(--ink);white-space:nowrap}
+.td .bx{width:28px;height:28px;border:3px solid var(--ink);border-radius:8px;flex:none}
+.td .lb{flex:1;position:relative}
+.td .lb s{position:absolute;left:-4px;top:50%;height:6px;background:var(--red);border-radius:3px;width:0}
+.td .ch{font:26px InterB;padding:4px 12px;border-radius:12px;background:var(--mint);color:var(--ink);opacity:0}
+.td .ch.q{background:var(--amb)}
+.td.dr{border:3px dashed #9aa0a8;background:rgba(255,255,255,.6);box-shadow:none;color:#6f757e;font-size:28px}
+.fly{position:absolute;z-index:4;font:28px InterB;background:var(--mint);color:var(--ink);padding:4px 12px;border-radius:12px;opacity:0;white-space:nowrap}
+.stamp{position:absolute;z-index:7;font:72px Anton;border:8px solid var(--red);color:var(--red);border-radius:18px;padding:0 22px;opacity:0;letter-spacing:3px;background:rgba(246,244,239,.94);white-space:nowrap}
+.call{position:absolute;z-index:7;left:70px;width:900px;box-sizing:border-box;border-radius:26px;background:var(--ink);color:#fff;font:52px/1.15 InterB;padding:22px 34px;opacity:0;white-space:nowrap;box-shadow:0 22px 44px rgba(16,19,24,.22)}
+.call b{color:var(--mint);font-weight:normal}
+#pr{position:absolute;z-index:8;left:70px;top:980px;width:900px;box-sizing:border-box;border-radius:28px;background:#fff;border:5px solid var(--ink);box-shadow:0 30px 60px rgba(16,19,24,.25);padding:30px 40px 34px;opacity:0}
+#pr .pk{display:inline-block;font:30px InterB;background:var(--mint);padding:4px 16px;border-radius:12px;margin-bottom:18px}
+#pr .pl{font:52px/1.2 InterB;color:var(--ink);white-space:nowrap}
+#pr .pl i{font-style:normal;color:var(--acc)}
+.pill{position:absolute;z-index:8;border-radius:40px;padding:14px 30px;font:44px InterB;opacity:0;white-space:nowrap}
+#nx{background:var(--ink);color:#fff}
+#nx b{color:var(--mint);font-weight:normal}
+.credit{font:23px InterM;color:#4a5058;letter-spacing:.2px}
+#lab{position:absolute;z-index:6;left:70px;top:1436px;width:900px;line-height:1.35}
+#ends{position:absolute;z-index:8;left:70px;top:1418px;opacity:0;font:40px InterB;color:var(--ink);width:900px;white-space:nowrap}
+#band{position:absolute;z-index:1;left:60px;top:1560px;width:960px;height:120px;display:flex;gap:8px;align-items:center;opacity:.55}
+#band i{display:block;width:16px;border-radius:8px;background:var(--acc)}
+#bot{position:absolute;z-index:6;left:880px;top:252px;width:8px;height:8px}
+.wipe{position:absolute;z-index:9;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div id="grid"></div>
+<div class="hdr"><span class="ser">FREE TOOL, VERIFIED · No. 2</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i></div>
+<div class="hl" id="h1">1 messy memo. AI made <u id="h1u">9 to-dos</u></div>
+<div class="hl" id="h2">Send to a busy <u id="h2u">shop owner</u></div>
+
+<div id="cam">
+<div id="memo" data-nocount><div class="tape"></div><div class="mh">MY MEMO</div><div id="wave"></div>
+Okay, um, quick brain dump before I forget. So the <span class="k" id="k4">Miller cake order</span>, <span class="k" id="kS">that's for Saturday</span>, I need to call them about the flavor, chocolate or vanilla, they never said. Oh and <span class="k" id="k5">buy more cake boxes</span>, the big ones, we're almost out. Uh, what else. The <span class="k" id="k1">oven guy is coming Tuesday</span> morning, so someone has to be here at like eight. <span class="k" id="k2">Pay the flour invoice</span>, it's due Friday, I think it's <span class="k" id="kA">three hundred and something</span>. I was gonna <span class="k" id="k9">print new flyers but actually scratch that</span>, we'll just post on Instagram instead. <span class="k" id="k3">Post the holiday hours</span>, we close at two on Christmas Eve. <span class="k" id="k0">Remind Sam</span> he's on Sunday. And I really need to <span class="k" id="k7">fix the card reader</span>, it keeps dropping, maybe call Square? And, um, <span class="k" id="k6">order the Christmas cookie cutters</span> before they sell out. Okay that's it. Oh wait, and <span class="k" id="k8">text my sister back</span> about dinner.</div>
+<div id="tds"></div>
+<div class="stamp" id="sc" data-nocount>DROPPED</div>
+</div>
+<div class="call" id="c1">“Scratch that” → <b>dropped.</b></div>
+<div class="call" id="c2">“Saturday?” <b>Flagged.</b></div>
+<div class="call" id="c3">Amount? <b>Not invented.</b></div>
+<div id="pr"><div class="pk">Copy this prompt</div><div class="pl">“Turn this voice memo</div><div class="pl">into a to-do list.</div><div class="pl"><i id="dl">Today is [day, date].”</i></div></div>
+<div class="pill" id="nx">Next: <b>We tested it</b> · Sun 7:45 PM</div>
+<div id="ends">Tomorrow: can AI write honest shop posts?</div>
+<div id="lab" class="credit">Claude's real answer, labels shortened by us · we pasted the memo text; phone dictation not tested · Dec 12, 2026 · Made with code</div>
+<div id="band" data-nocount></div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const TD=[["Remind Sam","Sun"],["Oven repair","Tue 8 AM"],["Flour invoice","Fri"],["Holiday hours","Dec 24"],["Miller cake","Sat?"],["Cake boxes",""],["Cookie cutters",""],["Card reader",""],["Text sister",""],["Print flyers",""]];
+const LAND=i=>-0.5+i*0.2;
+const CHIP=[2.2,2.45,2.7,2.95,3.2];
+const SCR=1.8, SAT=4.7, AMT=7.3, PR=10.2, ENDC=17.1, END=22.0;
+const CH=[0,SAT,PR,ENDC]; const KICK=["01 / 04 · OUR REAL TEST","02 / 04 · NO GUESSING","03 / 04 · SAVE THIS","04 / 04 · SEND THIS"];
+const Y0=530, DY=76;
+TD.forEach((d,i)=>{const e=document.createElement('div');e.className='td'+(i==9?' dr':'');e.id='t'+i;e.innerHTML=(i<9?`<span class="bx" data-nocount></span>`:'')+`<span class="lb">${d[0]}<s data-nocount></s></span>`+(d[1]?`<span class="ch${d[1]=='Sat?'?' q':''}">${d[1]}</span>`:'');$('tds').appendChild(e);
+ const f=document.createElement('div');f.className='fly';f.id='f'+i;f.setAttribute('data-nocount','');f.textContent=d[0].replace('Dropped: ','');$('cam').appendChild(f);});
+for(let k=0;k<16;k++){const b=document.createElement('i');$('wave').appendChild(b)}
+for(let k=0;k<40;k++){const b=document.createElement('i');$('band').appendChild(b)}
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #101318`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+let SRC=null;
+function srcPos(){if(SRC)return SRC;SRC=[];for(let i=0;i<10;i++){const r=$('k'+i).getBoundingClientRect();SRC.push([r.left+20,r.top-4])}return SRC}
+function pill(el,t0,t,x,y){const e=$(el);e.style.opacity=t<t0?0:clamp((t-t0)/0.2);e.style.left=x+'px';e.style.top=(y+Math.sin(t*2.4+t0)*4)+'px';e.style.transform=`translateX(${(1-ease((t-t0)/0.35))*-90}px) rotate(${-1.2+Math.sin(t*1.3+t0)*0.5}deg)`}
+function call(el,a,b,t,y){const e=$(el);const o=clamp((t-a)/0.2)*(1-clamp((t-b+0.2)/0.2));e.style.opacity=o;e.style.top=(y+Math.sin(t*2.2)*4)+'px';e.style.transform=`translateX(${(1-ease((t-a)/0.35))*-120}px) rotate(${-1+Math.sin(t*1.4)*0.4}deg)`}
+window.seek=function(t){
+ $('memo').style.transform='none';const S=srcPos();
+ $('grid').style.transform=`translate(${Math.sin(t*0.4)*20}px,${-t*6}px)`;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ const g1=1-clamp((t-ENDC+0.25)/0.25);
+ $('h1').style.opacity=g1;$('h1').style.transform=`translate(${(1-ease((t+0.45)/0.5))*-60}px,${Math.sin(t*2)*4}px)`;
+ $('h1u').style.setProperty('--s',ease((t-0.9)/0.5));
+ const g2=clamp((t-ENDC)/0.25);$('h2').style.opacity=g2;$('h2').style.transform=`translate(${(1-ease((t-ENDC)/0.4))*-80}px,${Math.sin(t*2)*4}px)`;
+ $('h2u').style.setProperty('--s',ease((t-ENDC-0.2)/0.4));
+ $('memo').style.transform=`rotate(${-2+Math.sin(t*1.2)*0.4}deg) translateY(${Math.sin(t*1.8)*4}px)`;
+ [...$('wave').children].forEach((b,k)=>{const act=t<1.6?1:0.25;b.style.height=(8+act*24*Math.abs(Math.sin(t*9+k*0.9)*Math.cos(t*3.3+k)))+'px'});
+ for(let i=0;i<10;i++){const k=$('k'+i);const a=LAND(i)-0.3;const on=t>=a;let bg='transparent',col='';
+  if(on){bg=t<a+0.5?'#3DF5C8':'rgba(61,245,200,.35)';col='#101318'}
+  if(i==9&&t>=SCR){bg='rgba(224,72,62,.22)';col='#101318'}
+  k.style.background=bg;k.style.color=col;k.style.textDecoration=(i==9&&t>=SCR+0.2)?'line-through':'none';}
+ $('kS').style.background=t>=SAT?'#ffc542':'transparent';$('kS').style.color=t>=SAT?'#101318':'';
+ $('kA').style.background=t>=AMT?'#ffc542':'transparent';$('kA').style.color=t>=AMT?'#101318':'';
+ [...$('band').children].forEach((b,k)=>{const act=t<1.6?1:0.45;b.style.height=(14+act*100*Math.abs(Math.sin(t*5+k*0.55)*Math.cos(t*2.1+k*0.3)))+'px'});
+ const dim=t>=PR&&t<ENDC?1-0.45*ease((t-PR)/0.3):1;
+ TD.forEach((d,i)=>{const e=$('t'+i),f=$('f'+i);const L=LAND(i);const q=back((t-L)/0.4);
+  const ty=Y0+i*DY;const cur=(i==9&&t>=SCR&&t<SAT)||(i==4&&t>=SAT&&t<AMT)||(i==2&&t>=AMT&&t<PR);
+  e.style.opacity=clamp((t-L)/0.12)*dim;e.style.top=(ty+Math.sin(t*2.1+i)*3)+'px';
+  e.style.transform=`translateX(${(1-ease((t-L)/0.35))*70}px) rotate(${(i%2?1:-1)*0.8+Math.sin(t*1.5+i)*0.4}deg) scale(${(0.85+0.15*q)*(cur?1.07:1)})`;
+  if(i<9){e.style.borderColor=cur?'#c98a00':'#101318';}e.style.zIndex=cur?5:3;
+  const sx=S[i][0],sy=S[i][1];const fa=L-0.3,fq=clamp((t-fa)/0.3);const fx=sx+(520-sx)*ease(fq),fy=sy+((ty+14)-sy)*ease(fq)-Math.sin(fq*Math.PI)*50;
+  f.style.left=fx+'px';f.style.top=fy+'px';f.style.opacity=(t>=fa&&t<L+0.05)?Math.min(1,fq*4):0;f.style.transform=`scale(${0.8+0.2*fq}) rotate(${(1-fq)*-6}deg)`;
+  const ch=e.querySelector('.ch');if(ch){const a=CHIP[i];ch.style.opacity=clamp((t-a)/0.12);ch.style.transform=`scale(${t<a?0.4:1+0.35*(1-back((t-a)/0.3))})`;}
+  if(i==9){const s=e.querySelector('s');s.style.width=(ease((t-SCR)/0.3)*250)+'px';e.style.borderColor=t>=SCR?'#e0483e':'#9aa0a8';}
+  const bx=e.querySelector('.bx');if(bx){const a=PR+0.9+i*0.55;bx.style.background=t>=a?'#3DF5C8':'transparent';bx.style.transform=`scale(${t>=a?1+0.4*(1-back((t-a)/0.3)):1})`;}
+ });
+ {const e=$('sc'),a=SCR+0.25;e.style.opacity=t<a?0:clamp((t-a)/0.1)*(1-clamp((t-SAT)/0.25));e.style.left='640px';e.style.top=(Y0+9*DY-14)+'px';e.style.transform=`rotate(-7deg) scale(${0.62*(1+0.9*(1-back((t-a)/0.35)))})`;}
+ call('c1',SCR+0.1,SAT,t,1300);
+ call('c2',SAT+0.1,AMT,t,1300);
+ call('c3',AMT+0.1,PR,t,1300);
+ {const e=$('pr'),a=PR+0.1;e.style.opacity=clamp((t-a)/0.2)*(1-clamp((t-ENDC+0.2)/0.2));e.style.transform=`translateY(${(1-back((t-a)/0.45))*200+Math.sin(t*2)*4}px) rotate(${-1+Math.sin(t*1.3)*0.4}deg)`;
+  [...e.querySelectorAll('.pl')].forEach((l,k)=>{const b=a+0.3+k*0.15;l.style.opacity=clamp((t-b)/0.2);l.style.transform=`translateX(${(1-ease((t-b)/0.35))*-50}px)`});}
+ {const d=$('dl');const a=PR+2.4;const q=ease((t-a)/0.5);d.style.background=t>=a?`linear-gradient(90deg,#3DF5C8 ${q*100}%,transparent ${q*100}%)`:'transparent';d.style.borderRadius='8px';d.style.padding='0 8px';d.style.display='inline-block';d.style.transform=`scale(${t>=a+0.6&&t<ENDC?1+0.03*Math.sin((t-a)*4):1})`;}
+ {let cs=1.0,ox=540,oy=1000;const p1=ease((t-SCR)/0.4)*(1-ease((t-(SAT-0.4))/0.4)),p2=ease((t-SAT)/0.4)*(1-ease((t-(PR-0.4))/0.4));
+  const p3=ease((t-AMT)/0.4)*(1-ease((t-(PR-0.4))/0.4));const p2b=ease((t-SAT)/0.4)*(1-ease((t-(AMT-0.4))/0.4));if(t>=SCR&&t<SAT){cs=1+0.08*p1;ox=735;oy=Y0+9*DY+34;}else if(t>=SAT&&t<AMT){cs=1+0.08*p2b;ox=735;oy=Y0+4*DY+34;}else if(t>=AMT&&t<PR){cs=1+0.08*p3;ox=735;oy=Y0+2*DY+34;}else if(t>=PR&&t<ENDC){cs=1+0.02*ease((t-PR)/0.6)*(1-ease((t-ENDC+0.5)/0.5));}
+  $('cam').style.transformOrigin=ox+'px '+oy+'px';$('cam').style.transform=`scale(${cs})`;}
+ pill('nx',ENDC+0.3,t,70,1300);
+ $('ends').style.opacity=clamp((t-ENDC-0.6)/0.3);$('ends').style.transform=`translateX(${(1-ease((t-ENDC-0.6)/0.35))*-60}px)`;
+ $('lab').style.opacity=t>=ENDC+0.5?0:1;
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6-((t>=PR+0.2&&t<PR+0.7)?40*Math.sin((t-PR-0.2)/0.5*Math.PI):0)}px)`;
+ const W=$('wipe');let wx=-700;[ENDC].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>

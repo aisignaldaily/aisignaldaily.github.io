@@ -1,0 +1,23 @@
+1 messy memo → 9 to-dos, and AI dropped the task we cancelled 📝
+📤 Send this to the busy shop owner whose to-do list lives in their head.
+
+We wrote a 145-word memo the way people really talk (about 1 minute out loud: "um", "scratch that", "three hundred and something") and pasted it into Claude with one line. Its answer, unedited:
+
+✅ 9 to-dos, 5 with dates (Sun, Tue 8 AM, Fri Dec 18, Dec 24, plus the cake order)
+✅ "Scratch that" worked: the flyer task we cancelled was dropped, not listed
+✅ "Saturday" said on a Saturday? It guessed Dec 19 but flagged it: "please confirm"
+✅ Amount not invented: "three hundred and something" stayed "check the exact amount"
+
+The exact prompt: "Turn this voice memo into a to-do list. Today is [day, date]."
+
+Limit: we pasted the text and ran it through Claude Sonnet in our own test setup; the free claude.ai app may answer a little differently. We did not test phone dictation, which can mangle names and numbers, and results vary by model. Read the list once before you trust it.
+
+One-tap option, not tested by us: Todoist Ramble turns speech straight into tasks. Its free plan gives 10 sessions a month. Unlimited is Todoist Pro at $5 a month billed yearly ($7 month to month).
+
+Tested by us on Dec 12, 2026. Verified Dec 12, 2026: claude.com/pricing (Free plan $0), todoist.com/pricing, Todoist help "Dictate to add tasks with Ramble" (updated Dec 9, 2026).
+
+What's on your list right now that only lives in your head?
+
+Free tool, verified No. 2, and this series ends here. Next: We tested it, Sun, Dec 13, 7:45 PM CT: can AI write your shop posts without inventing facts?
+
+Visuals: made with code

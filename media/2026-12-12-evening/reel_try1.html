@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- Evening Reel Sat Dec 12, 2026: Free tool, verified No. 2 (promised Dec 8; last episode, series retired by SCHEDULE v3).
+"The 1-minute brain dump": our real 145-word rambling memo (memo.txt) pasted into Claude with one prompt -> its real unedited answer
+(claude_output.md): 9 to-dos, 5 dated, "scratch that" item dropped, ambiguous "Saturday" flagged, invoice amount not invented.
+Silent, PAPER theme, FLOW v2, code-made (0 credits), sound via tools/sound.py. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#f6f4ef;--ink:#101318;--mut:#6f757e;--card:#ffffff;--mint:#3DF5C8;--acc:#007a63;--red:#e0483e;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;background-image:radial-gradient(rgba(16,19,24,.10) 2px,transparent 2.5px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:328px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:560px;top:336px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d5ca;display:block}
+.dots i.on{background:var(--acc)}
+.hl{position:absolute;z-index:6;left:70px;top:384px;font:74px/1.05 InterB;color:var(--ink);letter-spacing:-2px;width:880px;white-space:nowrap}
+.hl u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 10px}
+.hl u::before{content:"";position:absolute;inset:14px -2px 4px;background:var(--mint);z-index:-1;border-radius:8px;transform-origin:left;transform:scaleX(var(--s,1))}
+#h2{font-size:62px;top:396px}
+#cam{position:absolute;inset:0;transform-origin:540px 1000px}
+#memo{position:absolute;z-index:2;left:64px;top:540px;width:420px;height:800px;box-sizing:border-box;padding:84px 30px 20px 34px;background:#fff7c9;border-radius:6px;box-shadow:0 26px 50px rgba(16,19,24,.18),0 4px 10px rgba(16,19,24,.06);font:27px/1.42 InterM;color:#555a60;overflow:hidden}
+#memo .mh{position:absolute;left:34px;top:24px;font:26px InterB;color:var(--ink);letter-spacing:1px}
+#memo .tape{position:absolute;left:150px;top:-18px;width:130px;height:40px;background:rgba(61,245,200,.55);transform:rotate(-3deg)}
+#memo span.k{border-radius:6px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#wave{position:absolute;left:250px;top:26px;display:flex;gap:5px;align-items:center;height:34px}
+#wave i{display:block;width:6px;border-radius:3px;background:var(--acc)}
+.td{position:absolute;z-index:3;left:515px;width:440px;height:72px;box-sizing:border-box;background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:0 12px 24px rgba(16,19,24,.13);display:flex;align-items:center;padding:0 16px 0 14px;gap:14px;font:34px InterB;color:var(--ink);white-space:nowrap}
+.td .bx{width:30px;height:30px;border:3px solid var(--ink);border-radius:8px;flex:none}
+.td .lb{flex:1;position:relative}
+.td .lb s{position:absolute;left:-4px;top:50%;height:6px;background:var(--red);border-radius:3px;width:0}
+.td .ch{font:28px InterB;padding:4px 14px;border-radius:12px;background:var(--mint);color:var(--ink);opacity:0}
+.td .ch.q{background:var(--amb)}
+.fly{position:absolute;z-index:4;font:30px InterB;background:var(--mint);color:var(--ink);padding:4px 14px;border-radius:12px;opacity:0;white-space:nowrap}
+.stamp{position:absolute;z-index:7;font:72px Anton;border:8px solid var(--red);color:var(--red);border-radius:18px;padding:0 22px;opacity:0;letter-spacing:3px;background:rgba(246,244,239,.94);white-space:nowrap}
+.call{position:absolute;z-index:7;left:70px;width:900px;box-sizing:border-box;border-radius:26px;background:var(--ink);color:#fff;font:52px/1.15 InterB;padding:22px 34px;opacity:0;white-space:nowrap;box-shadow:0 22px 44px rgba(16,19,24,.22)}
+.call b{color:var(--mint);font-weight:normal}
+#badge{position:absolute;z-index:8;left:560px;top:1120px;font:82px Anton;border:9px solid var(--ink);color:var(--ink);background:var(--mint);border-radius:22px;padding:2px 30px;letter-spacing:2px;opacity:0;white-space:nowrap}
+.pill{position:absolute;z-index:8;border-radius:40px;padding:14px 30px;font:44px InterB;opacity:0;white-space:nowrap}
+#nx{background:var(--ink);color:#fff}
+#nx b{color:var(--mint);font-weight:normal}
+.credit{font:23px InterM;color:#4a5058;letter-spacing:.2px}
+#lab{position:absolute;z-index:6;left:70px;top:1436px;width:900px;line-height:1.35}
+#ends{position:absolute;z-index:8;left:70px;top:620px;opacity:0;font-size:28px;color:var(--mut)}
+#bot{position:absolute;z-index:6;left:880px;top:252px;width:8px;height:8px}
+.wipe{position:absolute;z-index:9;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<div id="grid"></div>
+<div class="hdr"><span class="ser">FREE TOOL, VERIFIED · No. 2</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i></div>
+<div class="hl" id="h1">1 messy memo → <u id="h1u">9 to-dos</u></div>
+<div class="hl" id="h2">Send to the <u id="h2u">sticky-note</u> friend</div>
+
+<div id="cam">
+<div id="memo" data-nocount><div class="tape"></div><div class="mh">MY MEMO</div><div id="wave"></div>
+Okay, um, quick brain dump before I forget. So the Miller cake order, <span class="k" id="m4">that's for Saturday</span>, I need to call them about the flavor, chocolate or vanilla. Oh and buy more cake boxes, the big ones. Uh, what else. The oven guy is coming Tuesday morning, so someone has to be here at like eight. Pay the flour invoice, it's due Friday, I think it's three hundred and something. I was gonna print new flyers but <span class="k" id="m9">actually scratch that</span>, we'll just post on Instagram instead. Post the holiday hours, we close at two on Christmas Eve. Remind Sam he's on Sunday. And I really need to fix the card reader...</div>
+<div id="tds"></div>
+<div class="stamp" id="sc" data-nocount>SCRATCHED</div>
+<div id="badge">0 MADE UP</div>
+</div>
+<div class="call" id="c1">“Scratch that” → <b>gone.</b></div>
+<div class="call" id="c2">“Saturday?” <b>It asked.</b></div>
+<div class="pill" id="nx">Next: <b>We tested it</b> · Sun 7:45 PM</div>
+<div id="ends" class="credit">Free tool, verified ends here. Tomorrow: can AI write shop posts without inventing facts?</div>
+<div id="lab" class="credit">Claude's real answer · list text unedited · we pasted the memo text (145 words, ~1 min of talking); phone dictation not tested · Dec 12, 2026 · Made with code</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// 9 real to-dos from Claude's answer + the scratched one (index 9). chip = date Claude attached.
+const TD=[["Remind Sam","Sun"],["Oven repair","Tue 8 AM"],["Flour bill","Fri"],["Holiday hours","Dec 24"],["Miller cake","Sat?"],["Cake boxes",""],["Cookie cutters",""],["Card reader",""],["Text sister",""],["Print flyers",""]];
+const MY=[0.80,0.42,0.52,0.68,0.12,0.22,0.86,0.86,0.95,0.60]; // where in the memo each item comes from (fraction of height)
+const LAND=i=>0.15+i*0.24;            // all 10 cards landed by ~2.5 s (payoff by 3 s)
+const CHIP=[3.0,3.25,3.5,3.75,4.0];   // date chips
+const SCR=4.6, SAT=7.6, BAD=10.3, ENDC=12.8, END=17.0;
+const CH=[0,SCR,ENDC]; const KICK=["01 / 03 · OUR REAL TEST","02 / 03 · WHAT IT CAUGHT","03 / 03 · SEND THIS"];
+const Y0=540, DY=76;
+TD.forEach((d,i)=>{const e=document.createElement('div');e.className='td';e.id='t'+i;e.innerHTML=`<span class="bx" data-nocount></span><span class="lb">${d[0]}<s data-nocount></s></span>`+(d[1]?`<span class="ch${d[1]=='Sat?'?' q':''}">${d[1]}</span>`:'');$('tds').appendChild(e);
+ const f=document.createElement('div');f.className='fly';f.id='f'+i;f.setAttribute('data-nocount','');f.textContent=d[0];$('cam').appendChild(f);});
+for(let k=0;k<16;k++){const b=document.createElement('i');$('wave').appendChild(b)}
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #101318`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function pill(el,t0,t,x,y){const e=$(el);e.style.opacity=t<t0?0:clamp((t-t0)/0.2);e.style.left=x+'px';e.style.top=(y+Math.sin(t*2.4+t0)*4)+'px';e.style.transform=`translateX(${(1-ease((t-t0)/0.35))*-90}px) rotate(${-1.2+Math.sin(t*1.3+t0)*0.5}deg)`}
+function call(el,a,b,t,y){const e=$(el);const o=clamp((t-a)/0.2)*(1-clamp((t-b+0.2)/0.2));e.style.opacity=o;e.style.top=(y+Math.sin(t*2.2)*4)+'px';e.style.transform=`translateX(${(1-ease((t-a)/0.35))*-120}px) rotate(${-1+Math.sin(t*1.4)*0.4}deg)`}
+window.seek=function(t){
+ $('grid').style.transform=`translate(${Math.sin(t*0.4)*20}px,${-t*6}px)`;
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // headlines
+ const g1=1-clamp((t-ENDC+0.25)/0.25);
+ $('h1').style.opacity=g1;$('h1').style.transform=`translate(${(1-ease((t+0.45)/0.5))*-60}px,${Math.sin(t*2)*4}px)`;
+ $('h1u').style.setProperty('--s',ease((t-1.0)/0.5)+0.0);
+ const g2=clamp((t-ENDC)/0.25);$('h2').style.opacity=g2;$('h2').style.transform=`translate(${(1-ease((t-ENDC)/0.4))*-80}px,${Math.sin(t*2)*4}px)`;
+ $('h2u').style.setProperty('--s',ease((t-ENDC-0.2)/0.4));
+ // memo: tilted note with idle drift + live waveform while words fly out
+ $('memo').style.transform=`rotate(${-2.2+Math.sin(t*1.2)*0.5}deg) translateY(${Math.sin(t*1.8)*5}px)`;
+ [...$('wave').children].forEach((b,k)=>{const act=t<2.7?1:0.25;b.style.height=(8+act*24*Math.abs(Math.sin(t*9+k*0.9)*Math.cos(t*3.3+k)))+'px'});
+ // highlights in memo
+ $('m9').style.background=t>=SCR?'#3DF5C8':'transparent';$('m9').style.color=t>=SCR?'#101318':'';
+ $('m4').style.background=t>=SAT?'#ffc542':'transparent';$('m4').style.color=t>=SAT?'#101318':'';
+ // cards
+ TD.forEach((d,i)=>{const e=$('t'+i),f=$('f'+i);const L=LAND(i);const q=back((t-L)/0.4);
+  const ty=Y0+i*DY;const cur=(i==9&&t>=SCR&&t<SAT)||(i==4&&t>=SAT&&t<BAD);
+  e.style.opacity=clamp((t-L)/0.12);e.style.top=(ty+Math.sin(t*2.1+i)*3)+'px';
+  e.style.transform=`translateX(${(1-ease((t-L)/0.35))*70}px) rotate(${(i%2?1:-1)*0.8+Math.sin(t*1.5+i)*0.4}deg) scale(${(0.85+0.15*q)*(cur?1.07:1)})`;
+  e.style.borderColor=cur?(i==9?'#e0483e':'#c98a00'):'#101318';e.style.zIndex=cur?5:3;
+  // flying word from memo to card
+  const fa=L-0.32,fq=clamp((t-fa)/0.32);const fx=150+(520-150)*ease(fq),fy=(540+MY[i]*760)+((ty+14)-(540+MY[i]*760))*ease(fq)-Math.sin(fq*Math.PI)*60;
+  f.style.left=fx+'px';f.style.top=fy+'px';f.style.opacity=(t>=fa&&t<L+0.05)?Math.min(1,fq*4):0;f.style.transform=`scale(${0.8+0.2*fq}) rotate(${(1-fq)*-6}deg)`;
+  const ch=e.querySelector('.ch');if(ch){const a=CHIP[i];ch.style.opacity=clamp((t-a)/0.12);ch.style.transform=`scale(${t<a?0.4:1+0.35*(1-back((t-a)/0.3))})`;}
+  if(i==9){const s=e.querySelector('s');s.style.width=(ease((t-SCR-0.15)/0.3)*230)+'px';e.style.color=t>=SCR+0.3?'#9aa0a8':'#101318';e.querySelector('.bx').style.borderColor=t>=SCR+0.3?'#e0483e':'#101318';}
+  const bx=e.querySelector('.bx');if(i<9){const a=BAD+0.1+i*0.07;bx.style.background=t>=a?'#3DF5C8':'transparent';bx.style.transform=`scale(${t>=a?1+0.4*(1-back((t-a)/0.3)):1})`;}
+ });
+ {const e=$('sc'),a=SCR+0.35;e.style.opacity=t<a?0:clamp((t-a)/0.1)*(1-clamp((t-BAD)/0.25));e.style.left='600px';e.style.top=(Y0+9*DY-8)+'px';e.style.transform=`rotate(-7deg) scale(${0.62*(1+0.9*(1-back((t-a)/0.35)))})`;}
+ call("c1",SCR+0.3,SAT,t,1312);
+ call("c2",SAT+0.4,BAD,t,1312);
+ {const e=$('badge'),a=BAD+0.3;e.style.opacity=t<a?0:clamp((t-a)/0.1);e.style.top=(1230+Math.sin(t*2)*4)+'px';e.style.left='520px';e.style.transform=`rotate(-6deg) scale(${(1+1.0*(1-back((t-a)/0.35)))*(t>=ENDC?0.8:1)})`;e.style.opacity=t<a?0:clamp((t-a)/0.1)*(1-clamp((t-ENDC)/0.25));}
+ // camera: gentle push on each surprise
+ {let cs=1.0;if(t>=SCR)cs+=0.02*ease((t-SCR)/0.5)*(1-ease((t-SAT+0.3)/0.5));if(t>=SAT)cs+=0.02*ease((t-SAT)/0.5)*(1-ease((t-BAD+0.3)/0.5));if(t>=BAD)cs+=0.03*ease((t-BAD)/0.6)*(1-ease((t-ENDC)/0.5));$('cam').style.transform=`scale(${cs})`;}
+ pill("nx",ENDC+0.5,t,70,1312);
+ {const e=$('ends');e.style.opacity=clamp((t-ENDC-1.0)/0.3);e.style.top="1430px";}
+ $('lab').style.opacity=t>=ENDC+0.6?0:1;
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6-((t>=BAD+0.3&&t<BAD+0.8)?40*Math.sin((t-BAD-0.3)/0.5*Math.PI):0)}px)`;
+ const W=$('wipe');let wx=-700;[ENDC].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
