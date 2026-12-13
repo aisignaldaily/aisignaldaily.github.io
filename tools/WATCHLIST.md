@@ -49,6 +49,15 @@ Rules: learn the pattern, never copy (CLAUDE.md). Judge each account by its MEDI
 ## Followed from @aisignaldaily.news: Nov 28, 2026 (all 27 in the tables above, via Chrome; @mitsloan was already followed)
 
 ## CHROME-ON SCAN LOG (newest first; Raheel Nov 28: "do this almost every day or every other day when my computer is on")
+### Dec 13, 2026, ~11 AM CT: LIVE CHROME SCAN (logged in as @allyzent, view-only)
+- Read (grid views + decoded post dates): evolving.ai, airesearches, chatgptricks, getintoai, canwebuildthis, cookin.code, sabrina_ramonov, aisenseii, ohneis652, itsflxkzy, theo_the_editor, engineerbeatsai, kallawaymarketing, rpn. NOT read: godofprompt (grid did not render), the rest of the list. Post pages opened: 8 (one, sabrina, loaded on the /p/ URL on try 2).
+- SHARED TREND (3 accounts in 12 h): the "pause it and the dog disappears" illusion credited to "GPT-6.3 Astra" (via @Elizaveta_ai on X): @evolving.ai Dec 13 5 AM 2.3M views / 33.3K likes / 553 comments; @airesearches Dec 13 6 AM 371K / 4,964 likes; @chatgptricks Dec 13 9 AM 345K / 5,003 likes. The "Astra" claim is unverified; queue item 47 (Tue 7:45 We tested it) already covers it, build our own code version, never their clip.
+- @sabrina_ramonov Dec 11 5 PM: "BEST AI tools in Dec 2026 by job" list, 242K views (median ~20K), 4.3K likes, 4,953 comments (keyword GREAT), 160 shares. Mechanism: one tool per named job + keyword + save line; promotes her own product (skip as source).
+- @rpn Dec 12 10 AM: WEF "Future of Jobs 2027" summary, 494K views (his other recent: 92.5K), 17.1K likes, 965 shares, 13.1K saves. Mechanism: big-institution report + how to prepare. Queued as Viral claim checked (item 48).
+- @aisenseii Dec 11 2 AM: "50+ animation styles" Reel 66.6K views (median ~4K), 1,161 likes, 615 saves: saved-collection promise. Skipped (asset-collection bait, no proof possible for us).
+- @airesearches Dec 10 11 PM: emotional-reaction news clip, 565K (a food-recipe audio is mislabeled); skip (third-party clip, not our format).
+- Medians: canwebuildthis ~15K, cookin.code ~6K (last 3 under 7K), ohneis652 ~32K (no outlier last 72 h), kallawaymarketing ~25K, getintoai ~50K (GTA post 91.9K skip), itsflxkzy ~5K, theo_the_editor dormant since Nov 18.
+- Queued: STYLE.md Planned queue item 48 (Wed Dec 16 7:45 PM). Backup bank: sabrina by-job list.
 ### Dec 13, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 1 (view-only, scheduled)
 - Gmail: no PAUSE in 30 days. Claim claims/2026-12-13-scan.txt created.
 - Read: 0 accounts. Method (a): Higgsfield sandbox Playwright loads instagram.com/<handle>/ but logged-out visitors are redirected to the login page (tested evolving.ai, airesearches, chatgptricks; same wall expected for all, so no more tries). Method (b): 3 WebSearch queries returned no post-level numbers for any watchlist account (only generic AI-Instagram articles and third-party mirror listings). One mirror fetch (imginn.com) was blocked by the permission classifier and not retried.
