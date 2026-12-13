@@ -42,6 +42,9 @@ This file is the short brief. The full playbook is `tools/STYLE.md` (read it ful
   - The Higgsfield sandbox has internet access. The local shell can't reach github.io or cloudfront.
 - Commit as "AI Signal Daily" <aisignaldaily.news@gmail.com>. Push with `git -c push.negotiate=true push origin HEAD:main`.
 
+## Strategist mandate (Raheel, Dec 13, 2026: "you know best")
+Claude owns the growth strategy inside the never-break rules and keeps learning: the daily watchlist scan feeds ideas; the Monday report compares our numbers with competitor signals and APPLIES up to 3 small, reversible, evidence-based playbook changes itself (logged in STYLE.md, listed in the Monday email, reverted if they underperform after 2 weeks). Still needs Raheel's yes: money/credits beyond the diet, new paid tools, company posts beyond the rules, his account settings. "4 a day" = 3 feed posts + Stories. Banner at the top of STYLE.md.
+
 ## Model choice (Raheel, Dec 13, 2026: "I give that decision to you")
 Claude picks the model per task to balance quality and usage, and may switch scheduled tasks' models without asking again (tell Raheel in one line when it changes one). Current defaults: Haiku 5.5 = watchdog + breaking-news detection (simple checks); Sonnet 5.5 = daily watchlist scan + breaking BUILD; Opus 5.5 = posting runs, weekly report, deep research, strategy and anything Raheel discusses in chat. Use Fable only when Raheel asks or for a one-off deep research job he approves. Downgrade a task if it keeps hitting usage limits without quality loss; upgrade it if its output quality drops (e.g. the scan queues weak ideas).
 
