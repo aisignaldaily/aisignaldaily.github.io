@@ -1,0 +1,32 @@
+Send this to a friend and tell them to pause it. The robot disappears 🤖
+
+Hold your finger on the screen to pause. Moving: a robot head. Paused: just dashes.
+
+How: the dashes inside the robot drift right, the ones outside drift left. Your brain groups things that move together (psychologists call it "common fate"), so it draws an edge that isn't in any single frame.
+
+We tested it: we gave Claude one prompt and recorded the code it wrote, unedited.
+
+The prompt 👇
+
+> Write one self-contained HTML file (no libraries, no external files) with a 1080x1080 canvas that shows a motion illusion.
+
+> Fill the canvas with about 2500 short, thick coloured dashes on a dark navy background (#06090F), in mint, white and soft blue. Hidden inside the field is a simple friendly robot head (a rounded square head, two round eyes, a small antenna with a ball on top), about 600 px wide, centred. Use it only as an invisible mask.
+
+> The trick: every dash OUTSIDE the robot drifts slowly to the left; every dash INSIDE the robot drifts at the same speed to the right. When a dash crosses the mask edge it takes on the motion of the region it is in, and dashes wrap around the canvas so the density stays even. While it moves, the robot pops out. When paused, the robot must be completely invisible: inside and outside dashes must look the same (same density, colours, lengths and angles, no outline, no gap at the edge).
+
+(+ one technical line so we could record it frame by frame; full prompt on our links page)
+
+Follow-up: "Same file, but swap the hidden robot for the words JOE'S BAKERY in big bold letters."
+
+Honest limit: this is a classic illusion. Claude wrote our version of it; it didn't invent it. Thin letters read weaker than a big bold shape.
+
+📌 Save the prompt and put your own name in.
+
+Follow: Tuesday at 12:30 PM, Wild but true No. 4.
+
+Science source: Hanover College ISLE, "Common Fate". Video: our real recording of Claude's code.
+Made with AI (code written by Claude).
+
+Did the robot vanish for you? Yes or no?
+
+#opticalillusion #claudeai

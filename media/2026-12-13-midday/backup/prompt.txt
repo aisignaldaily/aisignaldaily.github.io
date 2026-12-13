@@ -1,0 +1,7 @@
+Write one self-contained HTML file (no libraries, no external files) with a 1080x1080 canvas that shows a motion illusion.
+
+Fill the canvas with about 2500 short, thick coloured dashes on a dark navy background (#06090F), in mint, white and soft blue. Hidden inside the field is a simple friendly robot head (a rounded square head, two round eyes, a small antenna with a ball on top), about 600 px wide, centred. Use it only as an invisible mask.
+
+The trick: every dash OUTSIDE the robot drifts slowly to the left; every dash INSIDE the robot drifts at the same speed to the right. When a dash crosses the mask edge it takes on the motion of the region it is in, and dashes wrap around the canvas so the density stays even. While it moves, the robot pops out. When paused, the robot must be completely invisible: inside and outside dashes must look the same (same density, colours, lengths and angles, no outline, no gap at the edge).
+
+Press space to pause and play. Also expose window.step(t), which draws the exact frame for time t in seconds (deterministic: use a seeded random generator, no Math.random), and set window.READY = true when ready, so frames can be recorded one by one.

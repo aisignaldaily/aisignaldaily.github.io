@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden robot illusion</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #06090F; }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh); height: min(100vw, 100vh); background: #06090F; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1080"></canvas>
+<script>
+(function () {
+  "use strict";
+  var W = 1080, H = 1080;
+  var N = 2500;          // dashes per field (about 2500 visible at any moment)
+  var SPEED = 60;        // px per second, same for both regions
+  var LEN = 20;          // dash length
+  var THICK = 6;         // dash thickness
+  var MARGIN = 24;       // wrap margin so dashes slide off/on smoothly
+  var SPAN = W + 2 * MARGIN;
+  var COLORS = ["#5EF2C0", "#EEF3F8", "#7FA8FF"];
+  var WEIGHTS = [0.40, 0.30, 0.30];
+
+  var canvas = document.getElementById("c");
+  var ctx = canvas.getContext("2d");
+
+  // Seeded generator (mulberry32), no Math.random
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ---- Invisible mask: friendly robot head (~600 px wide, centred) ----
+  var mask = new Uint8Array(W * H);
+  (function buildMask() {
+    var off = document.createElement("canvas");
+    off.width = W; off.height = H;
+    var m = off.getContext("2d");
+    m.fillStyle = "#fff";
+    var hw = 600, hh = 470, r = 110;
+    var hx = (W - hw) / 2, hy = 395;
+    // rounded-square head
+    m.beginPath();
+    m.moveTo(hx + r, hy);
+    m.lineTo(hx + hw - r, hy);
+    m.quadraticCurveTo(hx + hw, hy, hx + hw, hy + r);
+    m.lineTo(hx + hw, hy + hh - r);
+    m.quadraticCurveTo(hx + hw, hy + hh, hx + hw - r, hy + hh);
+    m.lineTo(hx + r, hy + hh);
+    m.quadraticCurveTo(hx, hy + hh, hx, hy + hh - r);
+    m.lineTo(hx, hy + r);
+    m.quadraticCurveTo(hx, hy, hx + r, hy);
+    m.closePath();
+    m.fill();
+    // antenna stem + ball
+    m.fillRect(W / 2 - 15, 265, 30, hy - 265 + 10);
+    m.beginPath(); m.arc(W / 2, 228, 50, 0, Math.PI * 2); m.fill();
+    // eyes are holes (they move with the background)
+    m.globalCompositeOperation = "destination-out";
+    m.beginPath(); m.arc(W / 2 - 145, 600, 78, 0, Math.PI * 2); m.fill();
+    m.beginPath(); m.arc(W / 2 + 145, 600, 78, 0, Math.PI * 2); m.fill();
+    var data = m.getImageData(0, 0, W, H).data;
+    for (var i = 0; i < W * H; i++) mask[i] = data[i * 4 + 3] > 127 ? 1 : 0;
+  })();
+
+  function inside(x, y) {
+    var ix = x | 0, iy = y | 0;
+    if (ix < 0 || iy < 0 || ix >= W || iy >= H) return false;
+    return mask[iy * W + ix] === 1;
+  }
+
+  // ---- One set of dash properties, shared by both motion fields ----
+  // Both fields use the same seed, so at t = 0 they coincide exactly and at
+  // every t each field is an even, identical-looking random field. A dash is
+  // drawn from the left-moving field when its centre is outside the mask and
+  // from the right-moving field when its centre is inside, so density,
+  // colours, lengths and angles are identical on both sides: no edge when paused.
+  var rand = mulberry32(20261213);
+  var x0 = new Float32Array(N), y0 = new Float32Array(N);
+  var dx = new Float32Array(N), dy = new Float32Array(N);
+  var col = new Uint8Array(N);
+  for (var i = 0; i < N; i++) {
+    x0[i] = rand() * SPAN - MARGIN;
+    y0[i] = rand() * (H + 2 * MARGIN) - MARGIN;
+    var a = rand() * Math.PI;
+    dx[i] = Math.cos(a) * LEN / 2;
+    dy[i] = Math.sin(a) * LEN / 2;
+    var p = rand(), c = 0, acc = WEIGHTS[0];
+    while (p > acc && c < COLORS.length - 1) { c++; acc += WEIGHTS[c]; }
+    col[i] = c;
+  }
+
+  function wrap(x) {
+    var v = (x + MARGIN) % SPAN;
+    if (v < 0) v += SPAN;
+    return v - MARGIN;
+  }
+
+  function draw(t) {
+    ctx.fillStyle = "#06090F";
+    ctx.fillRect(0, 0, W, H);
+    ctx.lineWidth = THICK;
+    ctx.lineCap = "round";
+    var shift = SPEED * t;
+    var paths = [];
+    for (var k = 0; k < COLORS.length; k++) paths.push(new Path2D());
+    for (var i = 0; i < N; i++) {
+      var y = y0[i];
+      // outside field: drifts left
+      var xa = wrap(x0[i] - shift);
+      if (!inside(xa, y)) {
+        paths[col[i]].moveTo(xa - dx[i], y - dy[i]);
+        paths[col[i]].lineTo(xa + dx[i], y + dy[i]);
+      }
+      // inside field: drifts right at the same speed
+      var xb = wrap(x0[i] + shift);
+      if (inside(xb, y)) {
+        paths[col[i]].moveTo(xb - dx[i], y - dy[i]);
+        paths[col[i]].lineTo(xb + dx[i], y + dy[i]);
+      }
+    }
+    for (var k2 = 0; k2 < COLORS.length; k2++) {
+      ctx.strokeStyle = COLORS[k2];
+      ctx.stroke(paths[k2]);
+    }
+  }
+
+  // ---- Playback ----
+  var T = 0, playing = true, last = null;
+  function loop(now) {
+    if (playing) {
+      if (last !== null) T += (now - last) / 1000;
+      last = now;
+      draw(T);
+    } else {
+      last = null;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("keydown", function (e) {
+    if (e.code === "Space" || e.key === " ") {
+      e.preventDefault();
+      playing = !playing;
+      if (!playing) draw(T);
+    }
+  });
+
+  // Deterministic frame for recording: draws exactly time t (seconds).
+  window.step = function (t) {
+    playing = false;
+    T = +t || 0;
+    draw(T);
+  };
+
+  draw(0);
+  requestAnimationFrame(loop);
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

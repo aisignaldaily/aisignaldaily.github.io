@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- AI Signal Daily · Wild but true (Sunday extra) · Sun Dec 13, 2026 midday.
+     The dash field is OUR recording of the HTML Claude wrote from prompt.txt (illusion_robot.html / illusion_bakery.html, unedited; frames via window.step(t)).
+     Text, cards and layout are ours. seek(t) is deterministic and async (waits for the frame image). -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#06090F;--ink:#eef3f6;--mut:#8b97a3;--mint:#3DF5C8;--red:#ff4d4d}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:#06090F}
+.hdr{position:absolute;left:70px;top:262px;z-index:6}
+.ser{background:var(--mint);color:#06090F;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.dots{position:absolute;z-index:6;left:640px;top:278px;display:flex;gap:10px}
+.dots i{width:40px;height:8px;border-radius:4px;background:#26323d;display:block}
+.dots i.on{background:var(--mint)}
+.hl{position:absolute;z-index:4;left:70px;top:350px;font:84px/1.14 InterB;white-space:nowrap;color:var(--ink);letter-spacing:-1.5px;opacity:0}
+.hl u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 12px;color:#06090F}
+.hl u::before{content:"";position:absolute;inset:8px -2px 0;background:var(--mint);z-index:-1;border-radius:8px;transform:rotate(-1.2deg)}
+.sub{position:absolute;z-index:4;left:74px;top:556px;font:34px InterM;color:var(--mint);opacity:0}
+#fw{position:absolute;left:0;top:600px;width:1080px;height:1080px;overflow:hidden;z-index:1}
+#fw img{position:absolute;left:0;top:0;width:1080px;height:1080px}
+#fz{clip-path:inset(0 0 0 540px);opacity:0}
+#div{position:absolute;z-index:3;left:536px;top:600px;width:8px;height:1080px;background:var(--mint);opacity:0;box-shadow:0 0 24px rgba(61,245,200,.7)}
+.fade{position:absolute;left:0;width:1080px;height:140px;z-index:2}
+#ft{top:600px;background:linear-gradient(#06090F,rgba(6,9,15,0))}
+#fb{top:1540px;background:linear-gradient(rgba(6,9,15,0),#06090F)}
+.lab{position:absolute;z-index:5;font:34px Anton;letter-spacing:2px;padding:6px 20px;border-radius:14px;opacity:0;white-space:nowrap}
+#lm{left:150px;top:640px;color:#06090F;background:var(--mint)}
+.stamp{position:absolute;z-index:6;left:640px;top:1180px;font:96px Anton;border:10px solid var(--red);color:var(--red);border-radius:22px;padding:0 30px;letter-spacing:6px;background:rgba(6,9,15,.9);opacity:0;white-space:nowrap}
+#pc{position:absolute;z-index:6;left:110px;top:1020px;width:780px;padding:30px 40px;background:#0f1a24;border:4px solid var(--mint);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.6);opacity:0}
+#pc .lb{font:26px InterB;letter-spacing:2px;color:var(--mint)}
+#pc .q{font:36px/1.3 InterM;color:var(--ink);margin-top:10px}
+#dim{position:absolute;left:0;top:600px;width:1080px;height:1080px;z-index:3;background:rgba(6,9,15,0)}
+.card{position:absolute;z-index:7;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55);opacity:0;left:100px;width:800px;padding:38px 44px;top:860px}
+.act{background:var(--mint);color:#06090F}.act .who{font:104px/1.08 Anton;letter-spacing:1px}
+.nxt{background:#0f1a24;border:4px solid var(--mint);color:var(--ink)}.nxt .who{font:96px/1.1 Anton;letter-spacing:1px}.nxt .who u{text-decoration:none;color:var(--mint)}
+.credit{position:absolute;z-index:6;left:60px;top:1482px;font:26px InterM;color:#b9c4cd;white-space:nowrap;background:#06090F;padding:8px 16px;border-radius:10px;border:1px solid #26323d}
+.bar{position:absolute;z-index:8;left:-1200px;top:330px;width:1000px;height:240px;background:var(--mint);transform:skewX(-14deg)}
+</style></head><body><div id="st">
+<div id="fw"><img id="fm"><img id="fz"></div>
+<div class="fade" id="ft"></div><div class="fade" id="fb"></div>
+<div id="div"></div><svg id="ol" width="1080" height="1080" style="position:absolute;left:0;top:600px;z-index:4;opacity:0"><path id="op" fill="none" stroke="#3DF5C8" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M350 395 L730 395 Q840 395 840 505 L840 755 Q840 865 730 865 L350 865 Q240 865 240 755 L240 505 Q240 395 350 395 Z M525 395 L525 270 M555 395 L555 270 M590 228 A50 50 0 1 1 490 228 A50 50 0 1 1 590 228 Z M473 600 A78 78 0 1 1 317 600 A78 78 0 1 1 473 600 Z M763 600 A78 78 0 1 1 607 600 A78 78 0 1 1 763 600 Z"/></svg><div id="dim"></div>
+<div class="hdr"><span class="ser">WILD BUT TRUE · EXTRA</span></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="hl" id="h0">Pause this. The<br><u>robot</u> disappears.</div>
+<div class="sub" id="s0" data-nocount>(hold your finger on the screen)</div>
+<div class="hl" id="h1">Paused side:<br><u>gone</u>.</div>
+<div class="hl" id="h2">Your brain <u>groups</u><br>what moves together</div>
+<div class="hl" id="h3">Claude wrote it<br>from <u>one prompt</u></div>
+<div class="hl" id="h4">Swap in <u>your</u><br>shop name</div>
+
+<div class="lab" id="lm" data-nocount>MOVING</div>
+<div class="lab" id="lk" style="left:300px;top:1400px;color:#06090F;background:var(--mint)" data-nocount>HIDDEN: JOE'S BAKERY</div>
+<div class="stamp" id="sp">PAUSED</div>
+<div id="pc"><div class="lb" data-nocount>OUR PROMPT (EXCERPT)</div><div class="q" data-nocount>"Every dash inside the robot drifts right; outside, left."</div></div>
+<div class="credit">Real recording of Claude's code · Made with AI</div>
+
+<div class="card act" id="ac"><div class="who">Send it. Tell them: pause it.</div></div>
+<div class="card nxt" id="nx"><div class="who">Tue 12:30 PM: <u>Wild but true</u> No. 4</div></div>
+<div class="bar" id="bar"></div>
+</div>
+<script>
+const T=[0,3.2,6.8,10.2,13.6,17.0,20.4,24.2];const DUR=24.2;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),e3=x=>1-Math.pow(1-cl(x),3),eb=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const fn=(p,i)=>`rec/${p}${String(i).padStart(4,'0')}.jpg`;
+function setImg(el,src){if(el.getAttribute('src')===src)return Promise.resolve();el.src=src;return el.decode().catch(()=>0)}
+window.seek=async function(t){
+ const k=T.findIndex((v,i)=>t>=v&&t<T[i+1]);const b=k<0?6:k;const lt=t-T[b];
+ document.querySelectorAll('#dots i').forEach((d,i)=>d.className=i<=Math.min(b,5)?'on':'');
+ for(let i=0;i<5;i++){const h=$('h'+i);if(i===b){const p=b===0?1:e3(lt/.4);h.style.opacity=p;h.style.transform=`translateX(${(1-p)*-160}px)`}else h.style.opacity=0}
+ $('s0').style.opacity=b===0?1:0;
+ // headline bar sweep (only over the headline area, never over the illusion)
+ let wp=-1;for(let i=1;i<T.length-1;i++){const d=t-T[i]+.2;if(d>=0&&d<.4)wp=d/.4}$('bar').style.left=wp<0?'-1200px':(-1200+wp*2600)+'px';
+ // illusion frames
+ const fi=Math.min(Math.round(t*30),725);
+ const jobs=[];
+ if(b===4){jobs.push(setImg($('fm'),fn('k',Math.min(15+Math.round(lt*30),104))))}else jobs.push(setImg($('fm'),fn('r',fi)));
+ const fz=$('fz');
+ if(b===1){jobs.push(setImg(fz,fn('r',96)));fz.style.opacity=1}else fz.style.opacity=0;
+ await Promise.all(jobs);
+ $('lk').style.opacity=b===4?e3((lt-.8)/.4):0; $('div').style.opacity=b===1?1:0;const ol=$('ol');if(b===2){const q=e3((lt-.4)/1.4);ol.style.opacity=1;$('op').setAttribute('stroke-dashoffset',(1-q).toFixed(3))}else ol.style.opacity=0;$('lm').style.opacity=b===1?e3(lt/.3):0;
+ const sp=$('sp');if(b===1){const q=cl((lt-.25)/.3);sp.style.opacity=q>0?1:0;sp.style.transform=`rotate(-7deg) scale(${1.6-.6*eb(q)})`}else sp.style.opacity=0;
+ const pc=$('pc');if(b===3){const q=e3((lt-.3)/.45);pc.style.opacity=q;pc.style.transform=`translateY(${(1-q)*220}px) rotate(${-2+Math.sin(t*1.3)*.7}deg)`}else pc.style.opacity=0;
+ $('dim').style.background=(b===3||b>=5)?'rgba(6,9,15,.45)':'rgba(6,9,15,0)';
+ const ac=$('ac'),nx=$('nx');ac.style.opacity=0;nx.style.opacity=0;
+ if(b===5){const p=e3(lt/.4);ac.style.opacity=p;ac.style.transform=`translateY(${(1-p)*260}px) rotate(${-2+Math.sin(t*1.5)}deg)`}
+ if(b===6){const p=e3(lt/.4);nx.style.opacity=p;nx.style.transform=`translateX(${(1-p)*900}px) rotate(${1.5+Math.sin(t*1.4)*.8}deg)`}
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
