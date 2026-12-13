@@ -1,0 +1,7 @@
+All CC0 (no attribution required), Poly Haven, downloaded Dec 13, 2026, resized to 512 px (HDRI 1024x512):
+- laminate_floor_02 (diff, nor_gl, rough) https://polyhaven.com/a/laminate_floor_02
+- painted_plaster_wall (nor_gl, rough only) https://polyhaven.com/a/painted_plaster_wall
+- fabric_pattern_07 (nor_gl, rough) https://polyhaven.com/a/fabric_pattern_07
+- hessian_230 (diff, nor_gl, rough) https://polyhaven.com/a/hessian_230
+- HDRI kiara_1_dawn (tonemapped JPG) https://polyhaven.com/a/kiara_1_dawn
+Base build: builds/floor-plan-walkthrough (Claude's unedited build, Dec 10). This copy adds the textures above; edits are ours.
