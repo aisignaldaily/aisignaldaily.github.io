@@ -101,7 +101,7 @@ window.seek=function(t){
    const s=$('stamp');const sk=back((t-0.9)/0.3);s.style.opacity=win(t,-0.3,B[1],0.12);s.style.transform=`rotate(${-6+Math.sin(t*2)*1.5}deg) scale(${1+Math.sin(t*5)*0.03})`; }
  // B2 key card + bill meter
  { const a=B[1],b=B[2];const kc=$('kc');kc.style.opacity=win(t,-0.3,b,0.2);
-   const sw=ease((t-0.5)/0.35);kc.style.transform=`translateX(${-140+sw*260}px) translateY(${(1-sw)*60}px) rotate(${-12+sw*12+Math.sin(t*2)*0.8}deg)`;
+   const sw=ease((t-0.5)/0.35);kc.style.transform=`translateX(${-140+sw*260}px) translateY(${(1-sw)*60+Math.sin(t*3.4)*16}px) rotate(${-12+sw*12+Math.sin(t*2.2)*2.5}deg) scale(${1+Math.sin(t*2.7)*0.025})`;
    $('slot').style.opacity=win(t,-0.3,B[3],0.2);const mv=ease((t-b)/0.5);$('slot').style.transform=`translate(${-mv*300}px,${mv*300+Math.sin(t*1.8)*6}px) rotate(${mv*-4}deg)`;
    const on=t>0.2;$('led').style.background=on?(Math.floor(t*6)%2?'#e0483e':'#3DF5C8'):'#d9d5ca';
    $('fill').style.height=(clamp((t+0.3)/(b-0.6))*100)+'%';
