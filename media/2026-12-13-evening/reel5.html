@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Evening Reel Sun Dec 13, 2026, MAIN TRY 2 (payoff-first): We tested it / Builder lessons No. 3. Exact text of tonight's 2 Claude chats (run1.txt / run2.txt). Paper, silent + foley. 24.6 s. Mint only on [CHECK]. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#F6F4EF;--ink:#101318;--mut:#7d848c;--mint:#3DF5C8;--red:#e0493d;--grn:#00a37f}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;inset:-90px;background-image:radial-gradient(#dcd7cb 2.2px,transparent 2.4px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;right:150px;top:250px;display:flex;align-items:center;gap:16px;z-index:20}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:26px InterB;letter-spacing:1.5px}
+.ser2{font:26px InterB;color:var(--ink)}
+.dots{position:absolute;left:70px;top:330px;display:flex;gap:10px;z-index:20}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d4c8;display:block}.dots i.on{background:var(--ink)}
+.top{position:absolute;left:70px;right:130px;top:385px;font:84px/1.06 Anton;color:var(--ink);z-index:12;opacity:0}
+.card{position:absolute;left:90px;top:610px;width:855px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 34px 70px rgba(40,34,20,.20),0 6px 14px rgba(40,34,20,.08);opacity:0}
+.card .inner{position:relative;width:900px;transform:scale(.95);transform-origin:0 0}
+.card img{display:block;width:900px}
+.mk{position:absolute;border-radius:8px;transform-origin:left;transform:scaleX(0);mix-blend-mode:multiply}
+.mk.r{background:rgba(224,73,61,.32)}.mk.y{background:rgba(255,215,94,.85)}
+.st{position:absolute;left:640px;top:575px;font:62px Anton;border:7px solid;border-radius:14px;padding:0 22px;background:rgba(255,255,255,.96);letter-spacing:3px;opacity:0;z-index:15}
+.st.r{color:var(--red);border-color:var(--red)}.st.g{color:var(--grn);border-color:var(--grn)}
+#score{position:absolute;left:70px;top:1160px;width:860px;height:230px;background:#fff;border-radius:30px;box-shadow:0 20px 44px rgba(40,34,20,.14);z-index:9;opacity:0}
+.big{position:absolute;top:30px;font:170px/1 Anton}
+#b1{left:60px;color:var(--red)}#b2{left:520px;color:var(--grn);opacity:0}
+#strike{position:absolute;left:45px;top:110px;height:14px;width:300px;background:var(--ink);border-radius:7px;transform-origin:left;transform:scaleX(0) rotate(-8deg)}
+#arrow{position:absolute;left:375px;top:50px;font:120px Anton;color:var(--ink)}
+.credit{position:absolute;left:70px;right:150px;top:1462px;font:24px InterM;color:var(--mut);z-index:14}
+#save{position:absolute;left:90px;width:870px;top:560px;background:#fff;border-radius:36px;padding:46px 52px 52px;box-sizing:border-box;border-top:20px solid var(--mint);box-shadow:0 30px 60px rgba(40,34,20,.18);opacity:0;z-index:10}
+#save .q{font:86px/1.1 Anton;color:var(--ink)}
+#save .ck{display:inline-block;background:var(--mint);padding:0 14px;border-radius:14px}
+#end{position:absolute;left:90px;width:870px;top:560px;background:#fff;border-radius:36px;padding:46px 50px;box-sizing:border-box;box-shadow:0 30px 70px rgba(40,34,20,.25);opacity:0;z-index:18;border-left:18px solid var(--ink)}
+#end .a{font:108px/1.05 Anton;color:var(--ink)}
+#nxt{position:absolute;left:90px;top:960px;background:var(--ink);color:#fff;font:48px InterB;padding:20px 36px;border-radius:40px;opacity:0;z-index:19}
+</style></head><body><div id="st">
+<div id="grid"></div>
+<div class="hdr"><div class="ser">WE TESTED IT</div><div class="ser2" data-nocount>Builder lessons No. 3</div></div>
+<div class="dots"><i></i><i></i><i></i><i></i></div>
+
+<div class="top" id="t1">1 line stopped AI making things up.</div>
+<div class="top" id="t2">The line:</div>
+<div class="top" id="t3">Without it, AI swore it made nothing up.</div>
+
+<div class="card" id="k1" style="height:460px;z-index:6"><div class="inner"><img src="build/thu.png"><i class="mk r" id="m1a"></i><i class="mk r" id="m1b"></i></div></div>
+<div class="card" id="k2" style="height:404px;z-index:7"><div class="inner"><img src="build/thu2.png"><i class="mk y" id="m2a"></i><i class="mk y" id="m2b"></i></div></div>
+<div class="card" id="k3" style="height:360px;z-index:6"><div class="inner"><img src="build/intro.png"><i class="mk y" id="m3"></i></div></div>
+<div class="st r" id="s1">MADE UP</div><div class="st g" id="s2">ASKS FIRST</div>
+
+<div id="score"><div class="big" id="b1">4/7</div><div id="strike"></div><div id="arrow" data-nocount>→</div><div class="big" id="b2">0/7</div></div>
+
+<div id="save"><div class="q">Only use facts I give you. <span>Mark anything else <b class="ck" id="ckb">[CHECK]</b>.</span></div></div>
+
+<div id="end"><div class="a">Send this to a shop owner.</div></div>
+<div id="nxt">Dec 20: does ChatGPT do it too?</div>
+
+<div class="credit" id="cr">Our real test: 2 fresh Claude chats, Dec 13, 2026. Test bakery, made up.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function place(id,b){const e=$(id);e.style.left=(b[0]-6)+'px';e.style.top=(b[1]-3)+'px';e.style.width=(b[2]+12)+'px';e.style.height=(b[3]+6)+'px';}
+place('m1a',[408,210,408,51]);place('m1b',[48,269,216,51]);place('m2a',[261,269,521,51]);place('m2b',[48,329,152,51]);place('m3',[213,163,533,51]);
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
+const E=(t,a,b)=>eo(cl((t-a)/(b-a)));
+function blk(id,t,a,b){const e=$(id);const i=a<=0?1:E(t,a,a+.3),o=E(t,b-.22,b);e.style.opacity=i*(1-o);e.style.transform=`translateX(${(1-i)*-80-o*80}px)`;}
+function card(id,t,a,b,rot){const e=$(id);const i=a<=0?1:E(t,a-.3,a+.2),o=E(t,b-.3,b+.1);e.style.opacity=Math.min(1,i*1.5)*(1-o);
+ e.style.transform=`translate(${(1-i)*950+o*-1000}px,${Math.sin(t*1.6+rot)*10}px) rotate(${rot+Math.sin(t*1.1)*.8+(1-i)*6}deg) scale(${1+.03*Math.sin(t*.8)})`;}
+function mark(id,t,a){$(id).style.transform=`scaleX(${E(t,a,a+.35)})`;}
+function stamp(id,t,a,b){const e=$(id);const i=a<=0?1:E(t,a,a+.25),o=E(t,b-.25,b);e.style.opacity=(a<=0?Math.min(1,.4+t*3):i)*(1-o);
+ e.style.transform=`translateX(${o*-900}px) rotate(-9deg) scale(${(a<=0?1.9-.9*E(t,0,.35):1.5-.5*i)+.02*Math.sin(t*3)})`;}
+function seek(t){
+ $('grid').style.transform=`translate(${-t*8}px,${-t*12}px)`;
+ const ch=t<6.6?0:t<12.8?1:t<19.4?2:3;[...document.querySelectorAll('.dots i')].forEach((d,i)=>d.className=i<=ch?'on':'');
+ blk('t1',t,0,6.6);blk('t2',t,6.6,12.8);blk('t3',t,12.8,19.4);
+ // hook: run 1 Thursday (MADE UP) -> run 2 Thursday (ASKS FIRST)
+ card('k1',t,0,3.1,-1.4);mark('m1a',t,0);mark('m1b',t,.15);stamp('s1',t,0,3.1);
+ card('k2',t,3.0,6.6,1.4);mark('m2a',t,3.4);mark('m2b',t,3.6);stamp('s2',t,3.7,6.6);
+ // scoreboard stays on screen until the end card
+ const sc=$('score');const si=E(t,.4,.8);sc.style.opacity=si;sc.style.transform=`translateY(${(1-si)*80+Math.sin(t*1.4)*6}px) rotate(${Math.sin(t*.9)*.6}deg)`;
+ $('strike').style.transform=`scaleX(${E(t,3.6,3.9)}) rotate(-8deg)`;
+ const b2=$('b2');const bi=E(t,3.8,4.1);b2.style.opacity=bi;b2.style.transform=`scale(${1.5-.5*bi+.03*Math.sin(t*2.4)})`;
+ // the line
+ const sv=$('save');const vi=E(t,6.4,6.9),vo=E(t,12.5,12.9);sv.style.opacity=Math.min(1,vi*1.5)*(1-vo);
+ sv.style.transform=`translate(${(1-vi)*950+vo*-1000}px,${Math.sin(t*1.8)*12}px) rotate(${-1+Math.sin(t*1.3)*1.2}deg) scale(${1+.04*E(t,6.9,12.5)})`;
+ const pk=Math.max(...[8.2,9.8,11.4].map(a=>E(t,a,a+.2)*(1-E(t,a+.2,a+.6))));$('ckb').style.transform=`scale(${1+.18*pk}) rotate(${-4*pk}deg)`;
+ // the irony: its own promise
+ card('k3',t,12.8,19.4,-1.8);mark('m3',t,13.4);
+ // end
+ const ei=E(t,19.4,19.75);const en=$('end');en.style.opacity=ei;en.style.transform=`translateX(${(1-ei)*-120}px) translateY(${Math.sin(t*1.6)*12}px) rotate(${Math.sin(t*1.1)*1}deg)`;
+ const n=$('nxt');const ni=E(t,19.9,20.25);n.style.opacity=ni;n.style.transform=`translateX(${(1-ni)*-120}px) translateY(${Math.sin(t*1.7)*8}px)`;
+ $('cr').style.opacity=1;
+}
+window.seek=seek;
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r)))).then(()=>{seek(0);window.READY=true;});
+</script></body></html>

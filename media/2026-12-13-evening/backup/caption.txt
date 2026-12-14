@@ -1,0 +1,18 @@
+4 texts. 3 are scams. Can AI tell which? We tested it 📱
+
+We tested it No. 3: tonight we pasted 4 texts into 4 fresh Claude chats and asked "Is this a scam?" We wrote all 4 ourselves for the test (no real companies).
+✅ $1.99 "redelivery fee" text: "almost certainly a scam"
+✅ Boss asking for 4 x $100 gift cards: "almost certainly a scam"
+✅ "Hey Mom, this is my new number... can you send $380?": "Yes, almost certainly"
+✅ Dentist reminder with no link and no money ask: "Probably not a scam"
+4 of 4 right, and it didn't panic about the real one.
+
+Its best tip: "Don't click the link or reply, not even STOP." Forward the text to 7726 (SPAM) instead. For "new number" texts it said to call the OLD number you already have saved.
+Limit: AI can be wrong, and a real scam can look cleaner than ours. If money is involved, call the bank, company or person on a number you already trust.
+
+Tested by us on Dec 13, 2026. Source: our own test chats; spam reporting: FTC (consumer.ftc.gov).
+📤 Send this to your mom, or whoever in your family answers every text.
+Next Sunday, Dec 20, We tested it: the same 4 texts on ChatGPT and Gemini. Follow to see if they catch all 4.
+
+Visuals: made with code. Texts: made up by us for this test.
+#scamalert #aitools

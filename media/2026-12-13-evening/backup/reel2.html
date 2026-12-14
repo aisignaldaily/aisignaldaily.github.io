@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- Evening Reel Sun Dec 13, 2026 BACKUP: We tested it No. 3 "Is this text a scam? We asked AI." 4 made-up texts (3 scams + 1 real-style reminder) sent to 4 fresh Claude chats; exact answers in test.md. Paper theme, silent + foley, code-made. 27 s. Mint only on STOP. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#F6F4EF;--ink:#101318;--mut:#7d848c;--mint:#3DF5C8;--red:#e0493d;--grn:#00a37f}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;inset:-90px;background-image:radial-gradient(#dcd7cb 2.2px,transparent 2.4px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;right:150px;top:250px;display:flex;align-items:center;gap:16px;z-index:20}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:26px InterB;letter-spacing:1.5px}
+.ser2{font:26px InterB;color:var(--ink)}
+.dots{position:absolute;left:70px;top:330px;display:flex;gap:10px;z-index:20}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d4c8;display:block}.dots i.on{background:var(--ink)}
+.top{position:absolute;left:70px;right:130px;top:385px;font:84px/1.06 Anton;color:var(--ink);z-index:12;opacity:0}
+.card{position:absolute;left:90px;top:620px;width:855px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 34px 70px rgba(40,34,20,.20),0 6px 14px rgba(40,34,20,.08);opacity:0;z-index:6}
+.card .inner{position:relative;width:900px;transform:scale(.95);transform-origin:0 0}
+.card img{display:block;width:900px}
+.mk{position:absolute;border-radius:8px;background:rgba(224,73,61,.30);transform-origin:left;transform:scaleX(0);mix-blend-mode:multiply}
+.mk.g{background:rgba(0,163,127,.25)}
+.st{position:absolute;font:66px Anton;border:7px solid;border-radius:14px;padding:0 22px;background:rgba(255,255,255,.95);letter-spacing:4px;opacity:0;z-index:15}
+.st.r{color:var(--red);border-color:var(--red)}.st.g{color:var(--grn);border-color:var(--grn)}
+.ans{position:absolute;left:150px;top:1075px;background:var(--ink);color:#fff;border-radius:28px;padding:24px 34px;font:52px/1.2 InterB;opacity:0;z-index:9;box-shadow:0 20px 40px rgba(0,0,0,.22);border-left:14px solid #fff}
+#tally{position:absolute;left:70px;top:1250px;display:flex;gap:18px;z-index:14;opacity:0;align-items:center}
+#tally i{width:92px;height:92px;border-radius:20px;background:#fff;border:5px solid #d9d4c8;box-sizing:border-box;display:block;position:relative;box-shadow:0 8px 18px rgba(40,34,20,.10)}
+#tally i.on{background:var(--grn);border-color:var(--grn)}
+#tally i.on::after{content:"";position:absolute;left:26px;top:22px;width:34px;height:18px;border-left:9px solid #fff;border-bottom:9px solid #fff;transform:rotate(-45deg)}
+#four{font:110px/1 Anton;color:var(--grn);margin-left:26px;opacity:0}
+.credit{position:absolute;left:70px;right:150px;top:1462px;font:24px InterM;color:var(--mut);z-index:14}
+#tip{position:absolute;left:90px;width:870px;top:600px;background:#fff;border-radius:36px;padding:46px 52px 52px;box-sizing:border-box;border-top:20px solid var(--ink);box-shadow:0 30px 60px rgba(40,34,20,.18);opacity:0;z-index:10}
+#tip .q{font:118px/1.08 Anton;color:var(--ink)}
+#tip .ck{display:inline-block;background:var(--mint);padding:0 14px;border-radius:14px}
+#tip .s{font:56px/1.2 InterB;color:var(--ink);margin-top:26px}
+#veil{position:absolute;inset:0;background:rgba(246,244,239,.0);opacity:0;z-index:17}
+#end{position:absolute;left:90px;width:870px;top:600px;background:#fff;border-radius:36px;padding:46px 50px;box-sizing:border-box;box-shadow:0 30px 70px rgba(40,34,20,.25);opacity:0;z-index:18;border-left:18px solid var(--ink)}
+#end .a{font:112px/1.05 Anton;color:var(--ink)}
+#nxt{position:absolute;left:90px;top:1080px;background:var(--ink);color:#fff;font:48px InterB;padding:20px 36px;border-radius:40px;opacity:0;z-index:19}
+</style></head><body><div id="st">
+<div id="grid"></div>
+<div class="hdr"><div class="ser">WE TESTED IT</div><div class="ser2" data-nocount>No. 3</div></div>
+<div class="dots"><i></i><i></i><i></i><i></i></div>
+
+<div class="top" id="t1">4 texts. 3 are scams. Can AI tell?</div>
+<div class="top" id="t3">Its best tip:</div>
+
+<div class="card" id="k1"><div class="inner"><img src="p1.png"><i class="mk" id="h1"></i></div></div>
+<div class="card" id="k2"><div class="inner"><img src="p2.png"><i class="mk" id="h2"></i><i class="mk" id="h2b"></i></div></div>
+<div class="card" id="k3"><div class="inner"><img src="p3.png"><i class="mk" id="h3"></i><i class="mk" id="h3b"></i></div></div>
+<div class="card" id="k4"><div class="inner"><img src="p4.png"><i class="mk g" id="h4a"></i></div></div>
+<div class="st r" id="s1">SCAM</div><div class="st r" id="s2">SCAM</div><div class="st r" id="s3">SCAM</div><div class="st g" id="s4">REAL</div>
+<div class="ans" id="a3">Claude: “Yes, almost certainly.”</div><div class="ans" id="a4">Claude: “Probably not a scam.”</div>
+
+<div id="tally"><i></i><i></i><i></i><i></i><span id="four">4/4</span></div>
+
+<div id="tip"><div class="q">Don't reply. Not even <span class="ck">STOP</span>.</div><div class="s">Forward it to 7726 instead.</div></div>
+
+<div id="veil"></div>
+<div id="end"><div class="a">Send this to your mom.</div></div>
+<div id="nxt">Next: ChatGPT + Gemini, Dec 20.</div>
+
+<div class="credit" id="cr">Our test, Dec 13, 2026: 4 made-up texts, 4 fresh Claude chats.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const HB={"p1":[[321,165,427,49]],"p2":[[680,165,59,49],[74,220,285,49]],"p3":[[615,274,94,49],[74,329,123,49]],"p4":[[74,220,354,49]]};
+function place(id,b){const e=$(id);e.style.left=(b[0]-6)+'px';e.style.top=(b[1]-3)+'px';e.style.width=(b[2]+12)+'px';e.style.height=(b[3]+6)+'px';}
+place('h1',HB.p1[0]);place('h2',HB.p2[0]);place('h2b',HB.p2[1]);place('h3',HB.p3[0]);place('h3b',HB.p3[1]);place('h4a',HB.p4[0]);
+const H={k1:395,k2:449,k3:449,k4:395};for(const k in H)$(k).style.height=Math.round(H[k]*.95)+'px';
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
+const E=(t,a,b)=>eo(cl((t-a)/(b-a)));
+function blk(id,t,a,b){const e=$(id);const i=a<=0?1:E(t,a,a+.3),o=E(t,b-.22,b);e.style.opacity=i*(1-o);e.style.transform=`translateX(${(1-i)*-80-o*80}px)`;}
+function card(id,t,a,b,rot){const e=$(id);const i=a<=0?1:E(t,a-.3,a+.2),o=E(t,b-.3,b+.1);e.style.opacity=Math.min(1,i*1.5)*(1-o);
+ e.style.transform=`translate(${(1-i)*950+o*-1000}px,${Math.sin(t*1.6+rot)*10}px) rotate(${rot+Math.sin(t*1.1)*.8+(1-i)*6}deg) scale(${1+.03*Math.sin(t*.8)})`;}
+function mark(id,t,a){$(id).style.transform=`scaleX(${E(t,a,a+.35)})`;}
+function pop(id,t,a,b,rot,y){const e=$(id);const i=E(t,a,a+.25),o=b?E(t,b-.25,b):0;e.style.opacity=i*(1-o);e.style.transform=`translate(${o*-900}px,${(1-i)*40+(y||0)}px) rotate(${rot||0}deg) scale(${1.5-.5*i+.02*Math.sin(t*3)})`;}
+// beats: card order Mom(k3), Mark(k2), Parcel(k1), Dentist(k4): [card,start,end,mark,stamp]
+const B=[['k3',0,5.6,.2,0.0],['k2',5.6,9.2,5.9,6.2],['k1',9.2,12.4,9.5,9.8],['k4',12.4,16.4,12.7,13.0]];
+const ST={k1:'s1',k2:'s2',k3:'s3',k4:'s4'},MK={k1:['h1'],k2:['h2','h2b'],k3:['h3','h3b'],k4:['h4a']};
+function seek(t){
+ $('grid').style.transform=`translate(${-t*8}px,${-t*12}px)`;
+ const ch=t<5.6?0:t<16.4?1:t<22.2?2:3;[...document.querySelectorAll('.dots i')].forEach((d,i)=>d.className=i<=ch?'on':'');
+ blk('t1',t,0,16.4);blk('t3',t,16.4,22.2);
+ B.forEach(([k,a,b,m,s],i)=>{card(k,t,a,b,i%2?1.6:-1.4);MK[k].forEach((id,j)=>mark(id,t,m+j*.2));
+   const S=$(ST[k]);S.style.left='690px';S.style.top='572px';
+   const e=S;const si=a<=0?1:E(t,s,s+.25),so=E(t,b-.25,b);e.style.opacity=(a<=0?Math.min(1,.4+t*3):si)*(1-so);e.style.transform=`translateX(${so*-900}px) rotate(-10deg) scale(${(a<=0?1.9-.9*E(t,0,.35):1.5-.5*si)+.02*Math.sin(t*3)})`;});
+ pop('a3',t,1.0,5.6,0,Math.sin(t*1.5)*6);pop('a4',t,13.4,16.4,0,Math.sin(t*1.5)*6);
+ const tl=$('tally');tl.style.opacity=1;tl.style.transform=`translateY(${Math.sin(t*1.4)*6}px)`;
+ const on=[0.5,6.4,10.0,13.2];[...tl.querySelectorAll('i')].forEach((e,i)=>{const lit=t>=on[i];e.className=lit?'on':'';e.style.transform=`scale(${lit?1.35-.35*E(t,on[i],on[i]+.3):1}) rotate(${lit?Math.sin(t*2+i)*4:0}deg)`;});
+ const f=$('four');const fi=E(t,13.6,13.9);f.style.opacity=fi;f.style.transform=`scale(${1.6-.6*fi+.04*Math.sin(t*2.4)})`;
+ const tp=$('tip');const pi=E(t,16.1,16.6),po=E(t,21.9,22.2);tp.style.opacity=Math.min(1,pi*1.5)*(1-po);
+ tp.style.transform=`translate(${(1-pi)*950+po*-1000}px,${Math.sin(t*1.8)*14}px) rotate(${-1+Math.sin(t*1.3)*1.2}deg) scale(${1+.05*E(t,16.6,22)})`;
+ const ei=E(t,22.2,22.55);const en=$('end');en.style.opacity=ei;en.style.transform=`translateX(${(1-ei)*-120}px) translateY(${Math.sin(t*1.6)*12}px) rotate(${Math.sin(t*1.1)*1}deg)`;
+ const n=$('nxt');const ni=E(t,22.6,22.95);n.style.opacity=ni;n.style.transform=`translateX(${(1-ni)*-120}px) translateY(${Math.sin(t*1.7)*8}px)`;
+ $('cr').style.opacity=1;
+}
+window.seek=seek;
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r)))).then(()=>{seek(0);window.READY=true;});
+</script></body></html>

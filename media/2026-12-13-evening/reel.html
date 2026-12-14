@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Evening Reel Sun Dec 13, 2026: We tested it / Builder lessons No. 3 (second try). Real proof: build/run1.png + build/run2.png = tonight's exact Claude outputs (run1.txt / run2.txt). Paper theme, code-made, silent + foley. window.seek(t) deterministic. 24 s. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#F6F4EF;--ink:#101318;--mut:#7d848c;--mint:#3DF5C8;--red:#e0493d;--yel:#ffd75e}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;inset:-90px;background-image:radial-gradient(#dcd7cb 2.2px,transparent 2.4px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;right:150px;top:250px;display:flex;align-items:center;gap:16px;z-index:9}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:26px InterB;letter-spacing:1.5px}
+.ser2{font:26px InterB;color:var(--ink)}
+.dots{position:absolute;left:70px;top:330px;display:flex;gap:10px;z-index:9}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d4c8;display:block}
+.dots i.on{background:var(--ink)}
+.top{position:absolute;left:70px;right:130px;top:385px;font:80px/1.06 Anton;color:var(--ink);z-index:7;opacity:0}
+.top .s{font:58px/1.15 InterB;letter-spacing:-1px;display:block;margin-top:14px}
+.hl{position:relative;display:inline-block;isolation:isolate}
+.hl::before{content:"";position:absolute;left:-10px;right:-10px;top:18%;bottom:4%;background:var(--mint);z-index:-1;transform-origin:left;transform:scaleX(var(--s,0));border-radius:10px}
+.hl.r::before{background:rgba(224,73,61,.28)}
+#win{position:absolute;left:70px;top:660px;width:860px;height:720px;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 34px 70px rgba(40,34,20,.20),0 6px 14px rgba(40,34,20,.08);z-index:4;transform-origin:50% 50%}
+#doc{position:absolute;left:0;top:0;width:900px;transform-origin:0 0}
+#doc img{display:block;width:900px}
+.mk{position:absolute;border-radius:8px;transform-origin:left;transform:scaleX(0);mix-blend-mode:multiply}
+.mk.m{background:rgba(61,245,200,.55)}.mk.r{background:rgba(224,73,61,.32)}.mk.y{background:rgba(255,215,94,.75)}
+.st{position:absolute;font:44px Anton;color:var(--red);border:6px solid var(--red);border-radius:12px;padding:2px 16px;background:rgba(255,255,255,.9);letter-spacing:3px;opacity:0;z-index:6}
+.pill{position:absolute;left:70px;top:1394px;padding:14px 28px;border-radius:30px;font:40px InterB;opacity:0;z-index:8;box-shadow:0 12px 26px rgba(40,34,20,.14)}
+.pill.m{background:var(--mint);color:var(--ink)}.pill.r{background:var(--red);color:#fff}.pill.k{background:var(--ink);color:#fff}
+.credit{position:absolute;left:70px;right:150px;top:1462px;font:24px InterM;color:var(--mut);z-index:8}
+#cnt{position:absolute;right:150px;top:372px;font:150px/1 Anton;color:var(--red);opacity:0;z-index:8}
+#tally{position:absolute;left:70px;top:500px;display:flex;gap:12px;z-index:8;opacity:0}#tally i{width:46px;height:46px;border-radius:10px;background:#e4e0d6;display:block}#tally i.on{background:var(--red)}
+#cnt span{position:absolute;right:0;top:0;opacity:0}
+#save{position:absolute;left:100px;width:860px;top:700px;background:#fff;border-radius:36px;padding:44px 48px 50px;box-sizing:border-box;border-top:18px solid var(--mint);box-shadow:0 30px 60px rgba(40,34,20,.18);opacity:0;z-index:6}
+#save .q{font:92px/1.12 Anton;color:var(--ink)}
+#save span{display:inline-block}#save .ck{display:inline-block;background:var(--mint);padding:0 12px;border-radius:12px}
+#save .tag{position:absolute;right:40px;top:-40px;background:var(--ink);color:#fff;font:30px InterB;padding:10px 20px;border-radius:20px;transform:rotate(4deg)}
+#win2{position:absolute;left:110px;top:740px;width:820px;height:400px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(40,34,20,.2);opacity:0;z-index:5}
+#doc2{position:absolute;left:0;top:0;width:900px;transform-origin:0 0}
+#doc2 img{display:block;width:900px}
+.big{position:absolute;top:1190px;font:130px/1 Anton;opacity:0;z-index:7}
+#b1{left:110px;color:var(--red)}#b2{left:620px;color:#00a37f}
+.lbl{position:absolute;top:1330px;font:36px InterB;color:var(--ink);opacity:0;z-index:7}
+#l1{left:110px}#l2{left:560px}
+#end{position:absolute;left:90px;right:150px;top:640px;opacity:0;z-index:8}
+#end .a{font:96px/1.05 Anton;color:var(--ink)}
+#end .b{margin-top:60px;background:#fff;border-radius:30px;padding:36px 40px;box-shadow:0 24px 50px rgba(40,34,20,.16);font:54px/1.2 InterB;color:var(--ink);border-left:16px solid var(--mint)}
+</style></head><body><div id="st">
+<div id="grid"></div>
+<div class="hdr"><div class="ser">WE TESTED IT</div><div class="ser2" data-nocount>Builder lessons No. 3</div></div>
+<div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="top" id="t1">AI promised no fake offers.<br><span class="hl" id="h1">Then invented one.</span></div>
+<div class="top" id="t2">Never told it:</div>
+<div class="top" id="t3">Its fine print:</div>
+<div class="top" id="t4">Customers call<br>to pre-order.</div>
+<div class="top" id="t5">1 line fixed it:</div>
+<div class="top" id="t6">Now it asks first.</div>
+
+<div id="cnt"><span id="c4">4/7</span></div><div id="tally"><i></i><i></i><i></i><i></i></div>
+
+<div id="win"><div id="doc"><img src="build/run1.png">
+<i class="mk m" id="m_promise1"></i><i class="mk m" id="m_promise2"></i>
+<i class="mk r" id="m_thu"></i><i class="mk r" id="m_mon1"></i><i class="mk r" id="m_mon2"></i>
+<i class="mk r" id="m_tue1"></i><i class="mk r" id="m_tue2"></i><i class="mk r" id="m_wed"></i>
+<i class="mk y" id="m_fine1"></i><i class="mk y" id="m_fine2"></i>
+<div class="st" id="s_thu">MADE UP</div>
+</div></div>
+
+
+<div id="save"><div class="q"><span id="sq1">Only use facts I give you.</span> <span id="sq2">Mark anything else <b class="ck" id="ckb">[CHECK]</b>.</span></div></div>
+
+<div id="win2"><div id="doc2"><img src="build/run2.png"><i class="mk m" id="n1a"></i><i class="mk m" id="n1b"></i></div></div>
+<div class="big" id="b1">4/7</div><div class="big" id="b2">0/7</div>
+<div class="lbl" id="l1">Without</div><div class="lbl" id="l2">With it</div>
+
+<div id="end"><div class="a">Send this to a <span class="hl" id="h2">shop owner.</span></div><div class="b">Next Sunday: same test on ChatGPT + Gemini.</div></div>
+
+<div class="credit" id="cr">Our real test: 2 fresh Claude chats, Dec 13, 2026. Test bakery, made up.</div>
+</div>
+<script>
+const BX={"run1":{"promise":[[383,145,432,37],[52,191,107,37]],"fine":[[167,191,674,37],[52,238,296,37]],"mon":[[365,592,432,37],[52,638,116,37]],"tue":[[571,946,212,37],[52,992,221,37]],"wed":[[52,1207,614,37]],"thu":[[52,1375,469,37]]},"run2":{"c1":[[531,198,313,37],[52,244,176,37]]}};
+const $=id=>document.getElementById(id);
+function place(id,b){const e=$(id);e.style.left=(b[0]-6)+'px';e.style.top=(b[1]-2)+'px';e.style.width=(b[2]+12)+'px';e.style.height=(b[3]+4)+'px';}
+place('m_promise1',BX.run1.promise[0]);place('m_promise2',BX.run1.promise[1]);place('m_thu',BX.run1.thu[0]);
+place('m_mon1',BX.run1.mon[0]);place('m_mon2',BX.run1.mon[1]);place('m_tue1',BX.run1.tue[0]);place('m_tue2',BX.run1.tue[1]);
+place('m_wed',BX.run1.wed[0]);place('m_fine1',BX.run1.fine[0]);place('m_fine2',BX.run1.fine[1]);
+place('n1a',BX.run2.c1[0]);place('n1b',BX.run2.c1[1]);
+$('s_thu').style.left='640px';$('s_thu').style.top='1282px';
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-x,3), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const E=(t,a,b)=>eo(cl((t-a)/(b-a))), I=(t,a,b)=>io(cl((t-a)/(b-a)));
+const sc=0.9556; // 860/900
+// show a text block: slide in from left, out to left
+function blk(id,t,a,b){const e=$(id);const i=E(t,a,a+.35),o=E(t,b-.25,b);e.style.opacity=i*(1-o);e.style.transform=`translateX(${(1-i)*-60-o*60}px)`;}
+function pill(id,t,a,b){const e=$(id);const i=E(t,a,a+.3),o=E(t,b-.2,b);e.style.opacity=i*(1-o);e.style.transform=`translateY(${(1-i)*40}px)`;}
+function mark(id,t,a){$(id).style.transform=`scaleX(${E(t,a,a+.35)})`;}
+function seek(t){
+  $('grid').style.transform=`translate(${-t*6}px,${-t*9}px)`;
+  const dots=[...document.querySelectorAll('.dots i')];const ch=t<3.4?0:t<6.6?1:t<8.8?2:t<18.4?3:4;dots.forEach((d,i)=>d.className=i<=ch?'on':'');
+  // top texts
+  blk('t1',t,-1,3.4);$('t1').style.opacity=t<3.15?1:1-E(t,3.15,3.4);$('t1').style.transform=t<3.15?'none':$('t1').style.transform;
+  $('h1').style.setProperty('--s',E(t,1.25,1.65));
+  blk('t2',t,3.4,6.6);blk('t3',t,6.6,7.7);blk('t4',t,7.7,9.0);blk('t5',t,9.0,14.0);blk('t6',t,14.0,18.4);
+  // doc pan (image px)
+  let pan=0;
+  pan=0+1015*I(t,0.85,1.3);           // to thursday
+  pan=pan+(300-1015)*I(t,3.5,3.9);    // to monday
+  pan=pan+(640-300)*I(t,4.5,4.9);     // tuesday
+  pan=pan+(900-640)*I(t,5.5,5.9);     // wednesday
+  pan=pan+(20-900)*I(t,6.6,7.1);      // back to the top (fine print)
+  const drift=Math.sin(t*1.3)*6;
+  $('doc').style.transform=`scale(${sc}) translateY(${-pan+drift}px)`;
+  // window float / exit
+  const out=E(t,8.8,9.3);
+  const win=$('win');win.style.transform=`rotate(${-1.5+Math.sin(t*.9)*.4}deg) scale(${1+.012*Math.sin(t*.7)}) translateY(${out*900}px)`;
+  win.style.opacity=1-out;
+  mark("m_promise1",t,0.1);mark("m_promise2",t,0.3);mark('m_thu',t,1.35);
+  mark('m_mon1',t,3.95);mark('m_mon2',t,4.15);mark('m_tue1',t,4.95);mark('m_tue2',t,5.15);mark('m_wed',t,5.95);
+  mark('m_fine1',t,7.15);mark('m_fine2',t,7.35);
+  const s=$('s_thu');const si=E(t,1.55,1.75);s.style.opacity=si;s.style.transform=`rotate(-10deg) scale(${1.6-.6*si})`;
+  
+  // counter
+  const cn=$('cnt');cn.style.opacity=(t>3.4&&t<6.9)?1:0;
+  [['c4',6.25,6.9]].forEach(([id,a,b])=>{const e=$(id);const i=E(t,a,a+.2);e.style.opacity=(t>=a&&t<b)?1:0;e.style.transform=`scale(${1.35-.35*i})`;});
+  const tl=$('tally');tl.style.opacity=(t>3.4&&t<6.9)?1:0;[...tl.children].forEach((e,i)=>{const a=[3.45,4.25,5.25,6.25][i];e.className=t>=a?'on':'';e.style.transform=`scale(${t>=a?1.3-.3*E(t,a,a+.25):1})`;});
+  // save card
+  const sv=$('save');const vi=E(t,9.1,9.55),vo=E(t,13.75,14.05);sv.style.opacity=vi*(1-vo);
+  sv.style.transform=`translateY(${(1-vi)*700+vo*-80+Math.sin(t*1.8)*14}px) rotate(${-1+Math.sin(t*1.3)*1.2}deg) scale(${1+.05*I(t,9.5,13.7)})`;
+  const q2=E(t,10.5,10.85);$('sq2').style.opacity=q2;$('sq2').style.transform=`translateX(${(1-q2)*-60}px)`;
+  const pk=Math.max(E(t,11.3,11.5)*(1-E(t,11.5,11.9)),E(t,12.5,12.7)*(1-E(t,12.7,13.1)));$('ckb').style.transform=`scale(${1+.18*pk}) rotate(${-4*pk}deg)`;
+  // split
+  const w2=$('win2');const wi=E(t,14.1,14.55),wo=E(t,18.2,18.45);w2.style.opacity=wi*(1-wo);
+  w2.style.transform=`translateX(${(1-wi)*500}px) rotate(${1.5+Math.sin(t*.9)*.4}deg)`;
+  $('doc2').style.transform=`scale(${820/900}) translate(${Math.sin(t)*4}px,${-90-140*I(t,15.6,18.2)}px)`;
+  w2.style.transform+=` translateY(${Math.sin(t*1.7)*12}px)`;
+  mark('n1a',t,14.8);mark('n1b',t,15.0);
+  [['b1',14.2],['l1',14.4],['b2',15.4],['l2',15.6]].forEach(([id,a])=>{const e=$(id);const i=E(t,a,a+.3),o=E(t,18.2,18.45);e.style.opacity=i*(1-o);e.style.transform=`translateY(${(1-i)*50}px) scale(${1+.05*Math.sin(t*2.4)}) rotate(${Math.sin(t*1.9+a)*3}deg)`;});
+  // end
+  const en=$('end');const ei=E(t,18.5,18.9);en.style.opacity=ei;$('h2').style.setProperty('--s',E(t,19.0,19.4));en.style.transform=`translateX(${(1-ei)*-80}px) translateY(${Math.sin(t*1.6)*14}px) rotate(${Math.sin(t*1.1)*.8}deg)`;
+  $('cr').style.opacity=t<18.4?1:0;
+}
+window.seek=seek;
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r)))).then(()=>{seek(0);window.READY=true;});
+</script></body></html>

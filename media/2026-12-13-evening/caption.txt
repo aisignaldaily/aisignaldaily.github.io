@@ -1,0 +1,14 @@
+1 line stopped AI from making things up in our test bakery's posts: 4 of 7 → 0 of 7 🥐🤖
+
+We tested it (Builder lessons No. 3, a week later than we promised): tonight we asked 2 fresh Claude chats for 7 Google Business Profile posts. All we told it: the bakery's name and that it makes sourdough, croissants and cinnamon rolls.
+
+❌ Chat 1: 4 of 7 posts had details we never gave. "They do sell out." "Available daily." "Topped with icing while they're still warm." "We're taking holiday pre-orders." No fake prices or hours. Its note did say: "If you don't run something I mention, like pre-orders, cut that line." Easy to skim past.
+✅ Chat 2, same request plus one line: "Only use facts I give you. Mark anything else [CHECK]." 0 of 7 posts with made-up details, 23 [CHECK] marks across the 7 post texts.
+Our Dec 6 run: 4 of 7, then 1 of 7 with the line. It helps a lot. You still read every post before it goes live.
+
+Tested by us on Dec 13, 2026: 2 fresh chats, no edits. The bakery is made up, not a client. Source: our own test runs.
+📤 Send this to the friend who runs a shop and lets AI write the posts.
+That was the last Builder lessons. Next Sunday, Dec 20, We tested it: does ChatGPT make things up too? Same request, same line, and Gemini as well. Follow to see.
+
+Visuals: made with code. Chat text: copied exactly from our test chats.
+#smallbusiness #aitools

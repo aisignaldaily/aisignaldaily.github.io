@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Evening Reel Sun Dec 13, 2026, v2 (after look check FAIL + review MEDIUM): We tested it / Builder lessons No. 3. Real proof = exact text of tonight's 2 Claude chats (run1.txt / run2.txt) set in our own card style. Paper theme, silent + foley. window.seek(t). 28.6 s. Mint highlighter ONLY on [CHECK]. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#F6F4EF;--ink:#101318;--mut:#7d848c;--mint:#3DF5C8;--red:#e0493d;--grn:#00a37f}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+#grid{position:absolute;inset:-90px;background-image:radial-gradient(#dcd7cb 2.2px,transparent 2.4px);background-size:44px 44px}
+.hdr{position:absolute;left:70px;right:150px;top:250px;display:flex;align-items:center;gap:16px;z-index:20}
+.ser{background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font:26px InterB;letter-spacing:1.5px}
+.ser2{font:26px InterB;color:var(--ink)}
+.dots{position:absolute;left:70px;top:330px;display:flex;gap:10px;z-index:20}
+.dots i{width:34px;height:8px;border-radius:4px;background:#d9d4c8;display:block}.dots i.on{background:var(--ink)}
+.top{position:absolute;left:70px;right:130px;top:385px;font:84px/1.06 Anton;color:var(--ink);z-index:12;opacity:0}
+.ul{background:linear-gradient(var(--red),var(--red)) no-repeat 0 92%/var(--w,0%) 10px;padding-bottom:4px}
+.card{position:absolute;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 34px 70px rgba(40,34,20,.20),0 6px 14px rgba(40,34,20,.08);opacity:0}
+.card img{display:block;width:900px}
+.inner{position:absolute;left:0;top:0;width:900px;transform-origin:0 0}
+.mk{position:absolute;border-radius:8px;transform-origin:left;transform:scaleX(0);mix-blend-mode:multiply}
+.mk.r{background:rgba(224,73,61,.32)}.mk.y{background:rgba(255,215,94,.8)}
+.st{position:absolute;font:60px Anton;color:var(--red);border:7px solid var(--red);border-radius:14px;padding:2px 22px;background:rgba(255,255,255,.95);letter-spacing:4px;opacity:0;z-index:15;box-shadow:0 10px 24px rgba(224,73,61,.25)}
+#tally{position:absolute;left:70px;top:1340px;display:flex;gap:16px;z-index:14;opacity:0}
+#tally i{width:84px;height:84px;border-radius:18px;background:#fff;border:5px solid #d9d4c8;box-sizing:border-box;display:block;box-shadow:0 8px 18px rgba(40,34,20,.10)}
+#tally i.on{background:var(--red);border-color:var(--red)}
+.credit{position:absolute;left:70px;right:150px;top:1462px;font:24px InterM;color:var(--mut);z-index:14}
+#save{position:absolute;left:90px;width:870px;top:560px;background:#fff;border-radius:36px;padding:50px 52px 58px;box-sizing:border-box;border-top:20px solid var(--mint);box-shadow:0 30px 60px rgba(40,34,20,.18);opacity:0;z-index:10}
+#save .q{font:112px/1.1 Anton;color:var(--ink)}
+#save span{display:inline-block}
+#save .ck{display:inline-block;background:var(--mint);padding:0 14px;border-radius:14px}
+.big{position:absolute;top:1170px;font:150px/1 Anton;opacity:0;z-index:11}
+#b1{left:120px;color:var(--red)}#b2{left:610px;color:var(--grn)}
+#strike{position:absolute;left:105px;top:1238px;height:12px;width:250px;background:var(--ink);border-radius:6px;transform-origin:left;transform:scaleX(0) rotate(-8deg);z-index:12}
+.lbl{position:absolute;top:1330px;font:40px InterB;color:var(--ink);opacity:0;z-index:11}
+#l1{left:120px}#l2{left:610px}
+#arrow{position:absolute;left:430px;top:1190px;font:110px Anton;color:var(--ink);opacity:0;z-index:11}
+#cD::after,#cE::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#fff,rgba(255,255,255,0) 60px,rgba(255,255,255,0) calc(100% - 60px),#fff)}
+#send{position:absolute;left:90px;top:1070px;background:var(--ink);color:#fff;font:44px InterB;padding:18px 34px;border-radius:40px;opacity:0;z-index:13;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+#end{position:absolute;left:90px;width:870px;top:560px;background:#fff;border-radius:36px;padding:46px 50px;box-sizing:border-box;box-shadow:0 30px 70px rgba(40,34,20,.25);opacity:0;z-index:18;border-left:18px solid var(--ink)}
+#send{z-index:19}
+#end .a{font:112px/1.05 Anton;color:var(--ink)}
+#veil{position:absolute;inset:0;background:rgba(246,244,239,.55);opacity:0;z-index:17}
+</style></head><body><div id="st">
+<div id="grid"></div>
+<div class="hdr"><div class="ser">WE TESTED IT</div><div class="ser2" data-nocount>Builder lessons No. 3</div></div>
+<div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="top" id="t1">AI offered pre-orders <span class="ul" id="u1">you never mentioned.</span></div>
+<div class="top" id="t2">4 of 7 posts had made-up details.</div>
+<div class="top" id="t3">And it swore it made nothing up.</div>
+<div class="top" id="t5">Now it asks first.</div>
+
+<!-- card A: its intro note (big type) -->
+<div class="card" id="cA" style="left:95px;top:640px;width:855px;height:404px;z-index:5"><div class="inner" id="iA"><img src="build/intro.png">
+<i class="mk y" id="mA1"></i></div></div>
+<!-- card B: Thursday post (big type) -->
+<div class="card" id="cB" style="left:85px;top:760px;width:855px;height:460px;z-index:7"><div class="inner" id="iB"><img src="build/thu.png">
+<i class="mk r" id="mB1"></i><i class="mk r" id="mB2"></i></div></div>
+<div class="st" id="stB">MADE UP</div>
+<!-- card D: full run 1 output, panned -->
+<div class="card" id="cD" style="left:85px;top:640px;width:855px;height:660px;z-index:6"><div class="inner" id="iD"><img src="build/run1.png">
+<i class="mk r" id="mD_thu"></i><i class="mk r" id="mD_mon"></i><i class="mk r" id="mD_tue"></i><i class="mk r" id="mD_wed"></i></div></div>
+
+<div id="tally"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div id="save"><div class="q"><span id="sq1">Only use facts I give you.</span> <span id="sq2">Mark anything else <b class="ck" id="ckb">[CHECK]</b>.</span></div></div>
+
+<!-- card E: run 2 Thursday -->
+<div class="card" id="cE" style="left:110px;top:640px;width:820px;height:480px;z-index:6"><div class="inner" id="iE"><img src="build/run2.png"><i class="mk y" id="mE1"></i><i class="mk y" id="mE2"></i></div></div>
+<div class="big" id="b1">4/7</div><div id="strike"></div><div id="arrow" data-nocount>→</div><div class="big" id="b2">0/7</div>
+<div class="lbl" id="l1">Before</div><div class="lbl" id="l2">After</div>
+<div id="send">Send this to a shop owner.</div>
+
+<div id="veil"></div>
+<div id="end"><div class="a">Follow: Dec 20, ChatGPT vs Gemini.</div></div>
+
+<div class="credit" id="cr">Our real test: 2 fresh Claude chats, Dec 13, 2026. Test bakery, made up.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const R1={"mons":[[52,638,107,37]],"tues":[[571,946,212,37]],"weds":[[236,1207,71,37]],"thu":[[52,1375,469,37]]};
+const R2={"c1":[[531,198,313,37],[52,244,176,37]]};
+const BIG={"thu":[[408,210,408,51],[48,269,216,51]],"p6":[[213,210,533,51]]};
+function place(id,b){const e=$(id);e.style.left=(b[0]-6)+'px';e.style.top=(b[1]-2)+'px';e.style.width=(b[2]+12)+'px';e.style.height=(b[3]+4)+'px';}
+place('mB1',BIG.thu[0]);place('mB2',BIG.thu[1]);place('mA1',BIG.p6[0]);
+place('mD_thu',R1.thu[0]);place('mD_mon',R1.mons[0]);place('mD_tue',R1.tues[0]);place('mD_wed',R1.weds[0]);
+place('mE1',R2.c1[0]);place('mE2',R2.c1[1]);
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const E=(t,a,b)=>eo(cl((t-a)/(b-a))),I=(t,a,b)=>io(cl((t-a)/(b-a)));
+const SC=855/900;
+const T={h:0,c:5.8,s:11.6,f:17.8,p:23.2,e:29.8,end:34.8};
+function blk(id,t,a,b){const e=$(id);const i=a<=0?1:E(t,a,a+.3),o=E(t,b-.22,b);e.style.opacity=i*(1-o);e.style.transform=`translateX(${(1-i)*-80-o*80}px)`;}
+function mark(id,t,a){$(id).style.transform=`scaleX(${E(t,a,a+.35)})`;}
+function card(id,t,a,b,rot){const e=$(id);const i=a<=0?1:E(t,a-.3,a+.2),o=E(t,b-.3,b+.1);e.style.opacity=Math.min(1,i*1.5)*(1-o);
+ e.style.transform=`translate(${(1-i)*950+o*-1000}px,${Math.sin(t*1.6+rot)*10}px) rotate(${rot+Math.sin(t*1.1)*.8+(1-i)*6}deg) scale(${1+.03*Math.sin(t*.8)})`;}
+function seek(t){
+ $('grid').style.transform=`translate(${-t*8}px,${-t*12}px)`;
+ const ch=t<T.c?0:t<T.s?1:t<T.f?2:t<T.p?3:4;[...document.querySelectorAll('.dots i')].forEach((d,i)=>d.className=i<=ch?'on':'');
+ blk('t1',t,0,T.c);$('u1').style.setProperty('--w',(100*E(t,.6,1.1))+'%');
+ blk('t2',t,T.c,T.s);blk('t3',t,T.s,T.f);blk('t5',t,T.p,T.e+.3);
+ card('cB',t,0,T.c,2);$('iB').style.transform=`scale(${SC})`;mark('mB1',t,.1);mark('mB2',t,.3);
+ const sb=$('stB');const si=E(t,.45,.7),so=E(t,T.c-.3,T.c);sb.style.opacity=si*(1-so);sb.style.left='600px';sb.style.top='735px';
+ sb.style.transform=`translateX(${so*-900}px) rotate(-9deg) scale(${1.7-.7*si+.03*Math.sin(t*3)})`;
+ card('cD',t,T.c,T.s,-1.2);
+ let pan=1100+(300-1100)*I(t,6.1,6.5);pan+=(640-300)*I(t,7.3,7.7);pan+=(900-640)*I(t,8.5,8.9);
+ $('iD').style.transform=`scale(${SC}) translateY(${-pan+Math.sin(t*1.3)*6}px)`;
+ $('mD_thu').style.transform='scaleX(1)';mark('mD_mon',t,6.55);mark('mD_tue',t,7.75);mark('mD_wed',t,8.95);
+ const tl=$('tally');const ti=E(t,.8,1.2),to=E(t,T.s-.2,T.s+.1);tl.style.opacity=ti*(1-to);tl.style.transform=`translateY(${(1-ti)*60}px) translateX(${to*-900}px)`;
+ const on=[[3,1.0],[0,6.75],[1,7.95],[2,9.15]];[...tl.children].forEach((e,i)=>{const f=on.find(x=>x[0]==i);const lit=f&&t>=f[1];e.className=lit?'on':'';e.style.transform=`scale(${lit?1.35-.35*E(t,f[1],f[1]+.3):1}) rotate(${lit?Math.sin(t*2+i)*4:0}deg)`;});
+ card('cA',t,T.s,T.f,-2);$('iA').style.transform=`scale(${SC})`;mark('mA1',t,T.s+.5);
+ const sv=$('save');const vi=E(t,T.f-.3,T.f+.2),vo=E(t,T.p-.3,T.p+.1);sv.style.opacity=Math.min(1,vi*1.5)*(1-vo);
+ sv.style.transform=`translate(${(1-vi)*950+vo*-1000}px,${Math.sin(t*1.8)*14}px) rotate(${-1+Math.sin(t*1.3)*1.2}deg) scale(${1+.05*I(t,T.f,T.p)})`;
+ const q2=E(t,T.f+.9,T.f+1.25);$('sq2').style.opacity=q2;$('sq2').style.transform=`translateX(${(1-q2)*-60}px)`;
+ const pk=Math.max(...[19.8,21.2,22.5].map(a=>E(t,a,a+.2)*(1-E(t,a+.2,a+.6))));$('ckb').style.transform=`scale(${1+.18*pk}) rotate(${-4*pk}deg)`;
+ card('cE',t,T.p,99,1.5);$('iE').style.transform=`scale(${820/900}) translateY(${-90-120*I(t,25,29)}px)`;
+ mark('mE1',t,T.p+.6);mark('mE2',t,T.p+.8);
+ [['b1',T.p+.2],['l1',T.p+.4],['arrow',T.p+1.1],['b2',T.p+1.4],['l2',T.p+1.6]].forEach(([id,a])=>{const e=$(id);const i=E(t,a,a+.3);e.style.opacity=i;e.style.transform=`translateY(${(1-i)*50+Math.sin(t*1.7+a)*6}px) scale(${1+.04*Math.sin(t*2.2+a)})`;});
+ $('strike').style.transform=`scaleX(${E(t,T.p+.9,T.p+1.2)}) rotate(-8deg)`;
+ const ei=E(t,T.e,T.e+.35);$('veil').style.opacity=ei;const en=$('end');en.style.opacity=ei;en.style.transform=`translateX(${(1-ei)*-120}px) translateY(${Math.sin(t*1.6)*12}px) rotate(${Math.sin(t*1.1)*1}deg)`;
+ const sn=$('send');const ni=E(t,T.e+.6,T.e+.95);sn.style.opacity=ni;sn.style.transform=`translateX(${(1-ni)*-120}px) translateY(${Math.sin(t*1.7)*8}px)`;
+ $('cr').style.opacity=1-E(t,T.e-.3,T.e);
+}
+window.seek=seek;
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r)))).then(()=>{seek(0);window.READY=true;});
+</script></body></html>
