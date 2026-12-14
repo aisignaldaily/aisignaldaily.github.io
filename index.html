@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 13, 2026', tag:'Normal → AI', title:'The fridge prompt: Normal → AI No. 2',
+     note:"How we made the fridge Reel (Dec 13, 2026): 1) Film a real phone clip and pick its steadiest frame. 2) In Higgsfield pick MAGI-2 (image to video), use that frame as the START frame, 5 s, 9:16, sound off. 3) The exact prompt: Real handheld smartphone video, one continuous take, looking into an open refrigerator. Nothing in the scene changes except two things. The camera stays almost still with only natural hand micro-jitter; fixed exposure, cool white fridge light, normal speed. First, the large gallon milk jug with the red cap slowly flexes: its plastic side walls pull inward a few millimetres and relax back out, twice, like slow breathing, the milk level rising and falling slightly, a faint fog of condensation forming on the upper plastic. Then the small amber food container on the middle shelf, right side, jerks and slides forward toward the camera with friction, stops at the shelf edge, and its lid lifts a crack. The camera flinches backward slightly with a small shake. All other items stay still and unchanged. 4) Put your real clip first and the AI clip right after it, starting on the same frame. We kept only the first 4 s. Cost: 12.5 credits. Label it Made with AI.",
+     links:[
+       {label:'Higgsfield (MAGI-2)', sub:'Image to video; 12.5 credits for 5 s on our plan', url:'https://higgsfield.ai'},
+       {label:'Watch the Reel', sub:'@aisignaldaily.news', url:'https://www.instagram.com/reel/Dg6ZQ9_hTeI/'}
+     ]},
     {date:'Dec 12, 2026', tag:'The List', title:'The List No. 3: 10 free helpers for holiday orders',
      note:"Our test (Dec 12, 2026, sample DMs): 4 messy order DMs pasted into Claude became one order list with ASK wherever it was unsure (it caught that \"Sat the 23rd\" is a Wednesday). The prompt: Turn these order messages into a table: name, item, quantity, pickup date. Use ONLY what is written. If anything is missing or unclear, write ASK. Never guess. Messages: [paste]. Free plans checked Dec 12; 2 of the 10 are AI chatbots. Read every order yourself before you confirm it.",
      links:[
@@ -329,13 +335,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:"Read the experts' assessment (CIRG)", sub:'cirg.org · Nov 30, 2026', url:'https://cirg.org/statements/1/'},
        {label:"Anthropic's papers + Lean proofs", sub:'github.com/anthropics · Nov 30, 2026', url:'https://github.com/anthropics/formal-math/tree/main/lattices'}
-     ]},
-    {date:'Dec 2, 2026', tag:'How-to', title:'Hand it off No. 1: set it once, and Gemini does 3 chores every week',
-     note:"Tasks in Gemini (Google's background AI agent) is free in 190 countries from Dec 2, 2026, rolling out (US since Nov 17; not in Europe; 18+). In Gemini, switch from Chat to Task, connect Gmail/Calendar if you want, then paste one of these. MON 9 AM (Google's own example): \"Every Monday at 9:00 AM, scan my inbox and review my emails from the past week. Give me a quick recap of the most important updates and provide a suggested, prioritized to-do list for this week.\" FRI 4 PM (our prompt): \"Every Friday at 4 PM, look at my calendar for next week. List every meeting, what I need to prepare for each one, and any clashes.\" SUN 6 PM (our prompt): \"Every Sunday at 6 PM, check my Gmail for bills, renewals and deadlines due in the next 14 days. List them by date, with the amount if the email shows it.\" Watch out: check the results, it reads only what you connect, Google says some features need a paid plan or extra setup, and it asks for your OK before big actions like sending or booking. Next: Hand it off No. 2, a weekly meal plan + grocery list, Wed Dec 9, 5:45 PM CT.",
-     links:[
-       {label:'Try Tasks in Gemini', sub:'gemini.google · free of charge, 18+', url:'https://gemini.google/us/overview/agent/spark/'},
-       {label:'Gemini release notes (Nov 17, 2026)', sub:'gemini.google · official', url:'https://gemini.google/release-notes/'},
-       {label:'Free in 190 countries (Dec 2)', sub:'9to5google.com', url:'https://9to5google.com/2026/12/02/gemini-tasks-free-world/'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
