@@ -145,7 +145,7 @@ window.seek=function(t){
  $('f0').style.width=(58*ease((t-7.7)/0.6))+'%';$('p0').style.opacity=t<8.0?0:1;
  $('f1').style.width=(62*ease((t-9.6)/0.6))+'%';$('p1').style.opacity=t<10.3?0:1;
  // C2 we asked Claude -> hang up, call back (FTC agrees)
- show('chat',11.15,t,{y:820,rot:-1.2,out:15.6});
+ show('chat',11.15,t,{x:505,y:820,rot:-1.2,out:15.6});
  $('ico').style.transform=`rotate(${Math.sin(t*3)*6}deg)`;
  const a=$('ans');a.style.opacity=t<11.9?0:clamp((t-11.9)/0.15);a.style.transform=`scale(${1+0.3*(1-back((t-11.9)/0.3))})`;
  $('ftcl').style.opacity=t<12.6?0:clamp((t-12.6)/0.2);
