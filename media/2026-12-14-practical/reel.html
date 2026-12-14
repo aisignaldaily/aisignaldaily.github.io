@@ -26,7 +26,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #hk .r{color:var(--red)}
 #hk u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 12px}
 #hk u::before{content:"";position:absolute;inset:10px -2px 2px;background:var(--mint);z-index:-1;border-radius:8px;transform:rotate(-1deg)}
-.pop{position:absolute;z-index:5;border-radius:28px;border:6px solid var(--red);box-shadow:0 34px 70px rgba(60,20,10,.35);overflow:hidden;opacity:0;background:#fff;width:640px;height:250px}
+.pop{position:absolute;z-index:5;border-radius:28px;border:6px solid var(--red);box-shadow:0 34px 70px rgba(60,20,10,.35);overflow:hidden;opacity:0;background:#fff;width:700px;height:250px}
 .pop canvas{width:100%;height:100%;display:block}
 .stamp{position:absolute;z-index:6;font:80px Anton;border:9px solid;border-radius:20px;padding:0 28px;opacity:0;letter-spacing:4px;background:rgba(255,253,248,.96);white-space:nowrap;box-shadow:0 18px 36px rgba(40,30,10,.25)}
 .stamp.k{color:var(--mintd);border-color:var(--mintd)}.stamp.r{color:var(--red);border-color:var(--red)}
@@ -56,7 +56,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 
 <div id="ph"><div class="notch"></div><canvas id="cv" width="780" height="1688"></canvas></div>
 <div id="tap"></div>
-<div class="pop" id="popA"><canvas id="cvA" width="640" height="250"></canvas></div>
+<div class="pop" id="popA"><canvas id="cvA" width="700" height="250"></canvas></div>
 
 <div class="card pc" id="pc"><div class="lb" data-nocount>THE PROMPT ASKED FOR</div><div class="chips"><b id="c1">Who</b><b id="c2">How much</b><b id="c3">Due date</b></div></div>
 <div class="stamp k" id="s1">$1,850 PAID</div>
@@ -111,14 +111,14 @@ window.seek=function(t){
  $('hk').style.transform=`translateY(${Math.sin(t*2)*4}px) translateX(${-30*(1-ease(t/0.35))}px)`;
  // pop-out = live crop of the real top box (total + overdue)
  const pA=$('popA');const onA=(t<3.3)||(t>=15.3);
- if(im&&im.complete&&onA){$('cvA').getContext('2d').drawImage(im,20,50,640,250,0,0,640,250)}
+ if(im&&im.complete&&onA){$('cvA').getContext('2d').drawImage(im,20,50,700,250,0,0,700,250)}
  const red=true;pA.style.borderColor=red?'#d93a3a':'#1f9e6e';
  let oA=0;if(t<3.3)oA=1-clamp((t-3.1)/0.2);else if(t>=15.3)oA=1;
  pA.style.opacity=oA;pA.style.left='60px';const pTop=800;pA.style.top=(pTop+Math.sin(t*2.1)*6)+'px';
  const hit=Math.max(Math.exp(-Math.pow((t-7.2)/0.12,2)),Math.exp(-Math.pow((t-9.45)/0.12,2)));
  pA.style.transform=`rotate(-3deg) scale(${1+0.03*Math.sin(t*3)+0.08*hit})`;
  // tap ripples on "Add invoice" (reel ~0.45) and on "Paid" (reel ~6.85)
- const T=$('tap');let tq=(t-6.8)/0.5,tx=744,ty=1452;
+ const T=$('tap');let tq=(t-6.55)/0.5,tx=744,ty=1452;
  T.style.opacity=tq>0&&tq<1?1-tq:0;T.style.left=(tx-60)+'px';T.style.top=(ty-60)+'px';T.style.transform=`scale(${0.5+1.2*clamp(tq)})`;
  show('pc',3.4,t,{x:540,y:520,rot:-1.5,from:1.15,out:6.45});
  ['c1','c2','c3'].forEach((c,k)=>{const q=clamp((t-(3.75+k*0.55))/0.25);$(c).style.opacity=q;$(c).style.transform=`translateY(${(1-ease(q))*30}px)`});
