@@ -54,7 +54,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 
 <div id="hk"><span class="r">$1,850 overdue.</span><br><u>One prompt</u> built this.</div>
 
-<div id="ph"><div class="notch"></div><canvas id="cv" width="780" height="1688"></canvas><svg id="ring" width="536" height="1188" style="position:absolute;left:0;top:0;z-index:3;pointer-events:none"><ellipse cx="150" cy="680" rx="128" ry="40" fill="none" stroke="#d93a3a" stroke-width="7" stroke-linecap="round" transform="rotate(-4 150 680)" pathLength="100" stroke-dasharray="100" id="ell"/></svg></div>
+<div id="ph"><div class="notch"></div><canvas id="cv" width="780" height="1688"></canvas></div>
 <div id="tap"></div>
 <div class="pop" id="popA"><canvas id="cvA" width="700" height="250"></canvas></div>
 
@@ -76,11 +76,11 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const lerp=(a,b,k)=>a+(b-a)*k;
-const CH=[0,3.3,6.6,8.8,11.7,15.8], END=16.1;
+const CH=[0,3.3,6.6,8.8,11.7,15.3], END=15.6;
 const KICK=["01 / 05 · LIVE TEST","02 / 05 · THE PROMPT","03 / 05 · TAP PAID","04 / 05 · A WEEK LATER","05 / 05 · PASS IT ON","01 / 05 · LIVE TEST"];
 const KI=[0,1,2,3,4,0];
 // reel time -> recording time (s) of our real run (marks.json: tap 4.913, red 5.017, paidtap 7.22, week 9.821, end 12.325)
-const SEG=[[0,3.3,5.06,6.9],[3.3,6.75,6.9,7.1],[6.75,7.0,7.1,7.3],[7.0,8.8,7.3,9.3],[8.8,9.0,9.32,9.4],[9.0,11.7,9.9,12.2],[11.7,15.8,12.2,12.25],[15.8,16.5,5.06,5.1]];
+const SEG=[[0,3.3,5.06,6.9],[3.3,6.75,6.9,7.1],[6.75,7.0,7.1,7.3],[7.0,8.8,7.3,9.3],[8.8,9.0,9.32,9.4],[9.0,11.7,9.9,12.2],[11.7,15.3,12.2,12.25],[15.3,16.0,5.06,5.1]];
 function recT(t){for(const [a,b,r0,r1] of SEG){if(t>=a&&t<b)return r0+(r1-r0)*(t-a)/(b-a)}return 5.06}
 function frameAt(rt){let lo=0,hi=FJ.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(FJ[m][0]<=rt)lo=m;else hi=m-1}return FR[lo]}
 for(let i=0;i<22;i++){const s=document.createElement('i');s.className='bill';s.id='bl'+i;$('bills').appendChild(s)}
@@ -99,40 +99,39 @@ window.seek=function(t){
  let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
  $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=KI[ci]?'on':'');
  const im=frameAt(recT(t));
- const cx=$('cv').getContext('2d');if(t>=4.9&&t<6.55&&CODE.complete){const y=ease((t-4.9)/1.65)*(CODE.height-1688);cx.fillStyle='#16191d';cx.fillRect(0,0,780,1688);cx.drawImage(CODE,0,y,780,1688,0,0,780,1688)}else if(im&&im.complete){cx.fillStyle='#f4f2ec';cx.fillRect(0,0,780,44);cx.drawImage(im,0,0,780,1644,0,44,780,1644)}
+ const cx=$('cv').getContext('2d');if(im&&im.complete){cx.fillStyle='#f4f2ec';cx.fillRect(0,0,780,44);cx.drawImage(im,0,0,780,1644,0,44,780,1644)}
  // phone: lower-right during hook, centred later
- const kc=ease((t-3.1)/0.5)*(1-ease((t-15.65)/0.2));
+ const kc=ease((t-3.1)/0.5)*(1-ease((t-15.15)/0.2));
  const px=lerp(600,540,kc), py=lerp(1300,1282,kc), ps=lerp(0.92,1.0,kc);
  const ch0=CH.filter(c=>c<=t).pop();const push=1+0.025*clamp((t-ch0)/3);
  const op=(t>=6.95&&t<7.4)?1+0.06*(1-back((t-6.95)/0.4)):1;const P=$('ph');P.style.left=(px-280)+'px';P.style.top=(py-606+Math.sin(t*1.9)*7)+'px';
  P.style.transform=`scale(${ps*push*op}) rotate(${lerp(3,-2,kc)+Math.sin(t*1.3)*0.6}deg)`;
  // hook text 0-3.3 and back for the loop
- const hk=(1-clamp((t-3.2)/0.2))+clamp((t-15.8)/0.1);$('hk').style.opacity=clamp(hk);
+ const hk=(1-clamp((t-3.2)/0.2))+clamp((t-15.3)/0.1);$('hk').style.opacity=clamp(hk);
  $('hk').style.transform=`translateY(${Math.sin(t*2)*4}px) translateX(${-30*(1-ease(t/0.35))}px)`;
  // pop-out = live crop of the real top box (total + overdue)
- const pA=$('popA');const onA=(t<3.3)||(t>=15.8);
+ const pA=$('popA');const onA=(t<3.3)||(t>=15.3);
  if(im&&im.complete&&onA){$('cvA').getContext('2d').drawImage(im,20,50,700,250,0,0,700,250)}
  const red=true;pA.style.borderColor=red?'#d93a3a':'#1f9e6e';
- let oA=0;if(t<3.3)oA=1-clamp((t-3.1)/0.2);else if(t>=15.8)oA=1;
+ let oA=0;if(t<3.3)oA=1-clamp((t-3.1)/0.2);else if(t>=15.3)oA=1;
  pA.style.opacity=oA;pA.style.left='60px';const pTop=800;pA.style.top=(pTop+Math.sin(t*2.1)*6)+'px';
  const hit=Math.max(Math.exp(-Math.pow((t-7.2)/0.12,2)),Math.exp(-Math.pow((t-9.45)/0.12,2)));
  pA.style.transform=`rotate(-3deg) scale(${1+0.03*Math.sin(t*3)+0.08*hit})`;
  // tap ripples on "Add invoice" (reel ~0.45) and on "Paid" (reel ~6.85)
  const T=$('tap');let tq=(t-6.55)/0.5,tx=744,ty=1452;
  T.style.opacity=tq>0&&tq<1?1-tq:0;T.style.left=(tx-60)+'px';T.style.top=(ty-60)+'px';T.style.transform=`scale(${0.5+1.2*clamp(tq)})`;
- show('pc',3.4,t,{x:540,y:520,rot:-1.5,from:1.15,out:6.3});
+ show('pc',3.4,t,{x:540,y:520,rot:-1.5,from:1.15,out:6.45});
  ['c1','c2','c3'].forEach((c,k)=>{const q=clamp((t-(3.75+k*0.55))/0.25);$(c).style.opacity=q;$(c).style.transform=`translateY(${(1-ease(q))*30}px)`});
  stamp('s1',7.25,t,540,470,-3,8.6);
  stamp('s2',8.85,t,540,430,2,11.5);
- $('dim').style.background=`rgba(244,239,228,${0.55*clamp((t-11.7)/0.4)*(1-clamp((t-15.65)/0.2))})`;
+ $('dim').style.background=`rgba(244,239,228,${0.55*clamp((t-11.7)/0.4)*(1-clamp((t-15.15)/0.2))})`;
  show('ac',11.8,t,{x:540,y:620,rot:-1.5,from:1.3,out:13.4});
- show('nx',13.5,t,{x:540,y:900+Math.sin(t*1.1)*12,rot:1.5,from:1.3,out:15.55});
- $('lab').style.opacity=t<3.2||t>=15.8?1:0;
- {const q=clamp((t-1.5)/0.45);const on=(t>=1.5&&t<3.3)||(t>=15.8);$('ell').style.strokeDashoffset=t>=15.8?0:100*(1-ease(q));$('ring').style.opacity=on?1:0;}
+ show('nx',13.5,t,{x:540,y:900+Math.sin(t*1.1)*12,rot:1.5,from:1.3,out:15.05});
+ $('lab').style.opacity=t<3.2||t>=15.3?1:0;
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;
- const W=$('wipe');let wx=-700;[3.3,6.6,8.8,11.7,15.8].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+ const W=$('wipe');let wx=-700;[3.3,6.6,8.8,11.7,15.3].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
-let FJ=[],FR=[];const CODE=new Image();CODE.src='code.png';
+let FJ=[],FR=[];
 Promise.resolve(window.FRAMES).then(j=>{FJ=j;FR=j.map(([t,f])=>{const im=new Image();im.src=f;return im});
- return Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>Promise.all([CODE,...FR].map(im=>im.decode().catch(()=>0))))}).then(()=>{window.READY=true;seek(0)});
+ return Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>Promise.all(FR.map(im=>im.decode().catch(()=>0))))}).then(()=>{window.READY=true;seek(0)});
 </script></body></html>
