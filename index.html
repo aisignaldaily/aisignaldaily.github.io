@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 14, 2026', tag:'How-to', title:'Make an app No. 3: an unpaid-invoice tracker from one prompt',
+     note:"Our test (Dec 14, 2026): a fresh Claude session built this from one prompt, no edits. It shows the total you're still owed, the overdue part in red, the most overdue client first, and a Paid button; the list is saved in that one browser on that one device (no sync, no reminders, no payments). The prompt: \"Build me a one-page unpaid invoice tracker I can use on my phone. I add who owes me, the amount, and the due date. Show the total I'm still owed in big numbers at the top, and how much of it is overdue in red. List the most overdue first and show how many days late each one is. Let me tap 'Paid' when the money comes in. Save my list on this device so it's still there tomorrow. No sign-up, no ads. Give me one HTML file.\" Open the downloaded HTML file in your phone's browser; saving may not work inside the chat preview. Last episode of Make an app; next: Build it No. 2 (chore chart), Tue Dec 15.",
+     links:[
+       {label:'Use our invoice tracker (free, no sign-up)', sub:'The exact app from our run, unedited', url:'https://aisignaldaily.github.io/builds/invoice-tracker/'},
+       {label:'Claude', sub:'Paste the prompt, ask for one HTML file', url:'https://claude.ai'}
+     ]},
     {date:'Dec 14, 2026', tag:'We asked AI', title:'We asked AI No. 3: can you hear an AI voice scam?',
      note:"Our exact prompt to Claude (Dec 14, 2026): How can a normal person tell if a phone call is an AI voice clone scam? Checked: pressure and gift-card/crypto/wire requests = real red flags (FTC); an unknown number = clue only (caller ID can be faked); 'the voice sounds off' = don't count on it (PLOS One, Sept 24, 2025: AI clones judged human 58% of the time, real voices 62%). What works: hang up, call back on a number you already have, and set a family safe word (FBI). Limit: the study used short lab clips, not live calls.",
      links:[
@@ -328,15 +334,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:"Read Google DeepMind's announcement", sub:'blog.google · Dec 1, 2026', url:'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/'},
        {label:'CellGemma technical report (PDF)', sub:'Google DeepMind', url:'https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf'},
        {label:'Interesting Engineering report', sub:'interestingengineering.com · Dec 1, 2026', url:'https://interestingengineering.com/ai-robotics/google-cellgemma-cancer-drug-discovery'}
-     ]},
-    {date:'Dec 3, 2026', tag:'The fine print', title:'The fine print No. 1: Amazon\'s "free" AI (Ergo) comes with a bill. 4 catches',
-     note:"Amazon released Ergo on Dec 1, 2026, an open-weights AI model built for coding and AI agents. Headlines call it free. The fine print, checked on Amazon's own pages: 1) Free = the download (free licence, commercial use OK under Amazon's acceptable use policy). Using it on Amazon Bedrock costs $1 per million tokens in, $3 out ($0.03 cached); 1M tokens is roughly 750,000 words. 2) It's not a chat app: it plugs into Amazon Bedrock, SageMaker and coding tools (Claude Code, Codex, OpenCode, Kiro). 3) The smallest download is 626 GB, so running it yourself means your own servers. 4) Cheaper, but it scored lower: 65.4 vs 85.3 for Claude Opus 5.5 on Amazon's own internal coding test. Example job, 1M tokens in + 1M out: Ergo $4, Claude Sonnet 5.5 $12, Claude Opus 5.5 $24 (API list prices, checked Dec 3, 2026). Bonus: companies that sell AI model access and make over $20M a year need a separate deal with Amazon. Just chatting? Nothing changes: keep your free Claude, ChatGPT or Gemini plan. Not sponsored. Next: The fine print No. 2, Thu Dec 10, 9:15 AM CT.",
-     links:[
-       {label:'Read Amazon\'s announcement', sub:'aboutamazon.com · Dec 1, 2026', url:'https://www.aboutamazon.com/amazon-ergo'},
-       {label:'Ergo model card + licence', sub:'huggingface.co · Amazon-FMR', url:'https://huggingface.co/Amazon-FMR/Ergo'},
-       {label:'Claude API prices (Opus 5.5, Sonnet 5.5)', sub:'platform.claude.com · official', url:'https://platform.claude.com/docs/en/about-claude/pricing'},
-       {label:'CNBC report', sub:'cnbc.com · Dec 1, 2026', url:'https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html'}
-     ]},
+     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `

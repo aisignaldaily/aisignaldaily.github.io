@@ -1,0 +1,1 @@
+One prompt built this app. It shows who still owes you money. My prompt: who owes me, how much, and when it's due. Tap Paid, and the red total drops. A week later, it flags the next late payers on its own. Send this to the friend chasing late invoices.

@@ -1,0 +1,28 @@
+Send this to the friend chasing late invoices 📤
+
+One prompt to Claude built this unpaid-invoice tracker. The money you're still owed sits at the top, the overdue part turns red, and the most overdue client is listed first.
+
+Make an app No. 3: your own invoice chaser, in one prompt
+1. Open Claude (claude.ai) and paste the prompt below.
+2. Download the HTML file and open it in your phone's browser (saving may not work inside the chat preview).
+3. Add who owes you, the amount and the due date.
+4. Tap "Paid" when the money lands. As due dates pass, those invoices turn red on their own.
+
+The prompt:
+"Build me a one-page unpaid invoice tracker I can use on my phone. I add who owes me, the amount, and the due date. Show the total I'm still owed in big numbers at the top, and how much of it is overdue in red. List the most overdue first and show how many days late each one is. Let me tap "Paid" when the money comes in. Save my list on this device so it's still there tomorrow. No sign-up, no ads. Give me one HTML file."
+
+Skip the setup: the exact app from our run is free on our links page (link in bio). No sign-up.
+
+⚠️ Watch out: the list lives in one browser on one device. Clearing site data or using a private window erases it, and it doesn't sync to your laptop. It tracks invoices only: it doesn't send reminders or collect payments. Other chatbots may build it differently.
+
+Our test (Dec 14, 2026): a fresh Claude session built it in one go, we made no edits, then we ran it ourselves. For the "+1 week" part we set the test browser's date to Dec 21. Client names and amounts are made up.
+Source: Claude (claude.ai) + our own test run.
+
+📌 Save the prompt for your next slow-paying client.
+
+This is the last Make an app episode. Next: Build it No. 2, a chore chart your kids can tick off, Tue, Dec 15, 5:45 PM CT.
+
+How do you keep track of who owes you right now: sticky notes, a spreadsheet or memory? 👇
+
+Made with AI: app built by Claude, voice AI-generated. Visuals: made with code (our real screen recording). Sound: our own, no music.
+#smallbusiness #freelancer
