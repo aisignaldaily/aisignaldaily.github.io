@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 14, 2026', tag:'We asked AI', title:'We asked AI No. 3: can you hear an AI voice scam?',
+     note:"Our exact prompt to Claude (Dec 14, 2026): How can a normal person tell if a phone call is an AI voice clone scam? Checked: pressure and gift-card/crypto/wire requests = real red flags (FTC); an unknown number = clue only (caller ID can be faked); 'the voice sounds off' = don't count on it (PLOS One, Sept 24, 2025: AI clones judged human 58% of the time, real voices 62%). What works: hang up, call back on a number you already have, and set a family safe word (FBI). Limit: the study used short lab clips, not live calls.",
+     links:[
+       {label:'PLOS One study (Sept 24, 2025)', sub:'Voice clones sound realistic but not (yet) hyperrealistic', url:'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0332692'},
+       {label:'FTC consumer alert (Mar 20, 2023)', sub:'Scammers use AI to enhance their family emergency schemes', url:'https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes'},
+       {label:'FBI PSA I-120324 (Dec 3, 2024)', sub:'Create a secret word or phrase with your family', url:'https://www.ic3.gov/PSA/2024/PSA241203'}
+     ]},
     {date:'Dec 13, 2026', tag:'Normal → AI', title:'The fridge prompt: Normal → AI No. 2',
      note:"How we made the fridge Reel (Dec 13, 2026): 1) Film a real phone clip and pick its steadiest frame. 2) In Higgsfield pick MAGI-2 (image to video), use that frame as the START frame, 5 s, 9:16, sound off. 3) The exact prompt: Real handheld smartphone video, one continuous take, looking into an open refrigerator. Nothing in the scene changes except two things. The camera stays almost still with only natural hand micro-jitter; fixed exposure, cool white fridge light, normal speed. First, the large gallon milk jug with the red cap slowly flexes: its plastic side walls pull inward a few millimetres and relax back out, twice, like slow breathing, the milk level rising and falling slightly, a faint fog of condensation forming on the upper plastic. Then the small amber food container on the middle shelf, right side, jerks and slides forward toward the camera with friction, stops at the shelf edge, and its lid lifts a crack. The camera flinches backward slightly with a small shake. All other items stay still and unchanged. 4) Put your real clip first and the AI clip right after it, starting on the same frame. We kept only the first 4 s. Cost: 12.5 credits. Label it Made with AI.",
      links:[
@@ -329,12 +336,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Ergo model card + licence', sub:'huggingface.co · Amazon-FMR', url:'https://huggingface.co/Amazon-FMR/Ergo'},
        {label:'Claude API prices (Opus 5.5, Sonnet 5.5)', sub:'platform.claude.com · official', url:'https://platform.claude.com/docs/en/about-claude/pricing'},
        {label:'CNBC report', sub:'cnbc.com · Dec 1, 2026', url:'https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html'}
-     ]},
-    {date:'Dec 2, 2026', tag:'Fact-check', title:'Viral claim, checked No. 2: no, AI did not crack the encryption on your bank app',
-     note:"A viral post says AI \"cracked\" the encryption that protects the internet. Not true. On Nov 30, 2026, Anthropic published theoretical papers (with machine-checked proofs) describing a new QUANTUM attack on some of the math behind the new post-quantum standards ML-KEM and ML-DSA, found with help from its AI. The same day, the 21-member Cryptography Incident Review Group said the attack \"falls far short of compromising the current NIST standards\": even 2^1000 quantum operations (a 302-digit number) would be far below its cost for the smallest versions, while the atoms in the universe are about an 81-digit number. Anthropic found no improvement in normal (non-quantum) attacks. Honest limit: the experts expect the attack to be improved, so the advice is to keep upgrading. What to do: keep your phone, browser and apps updated. Before you panic at any hacking headline, ask: 1) Does it work in real life today? 2) Are real systems hit? 3) Do outside experts call it a threat? Next: Viral claim, checked No. 3, Mon Dec 7, 7:45 PM CT.",
-     links:[
-       {label:"Read the experts' assessment (CIRG)", sub:'cirg.org · Nov 30, 2026', url:'https://cirg.org/statements/1/'},
-       {label:"Anthropic's papers + Lean proofs", sub:'github.com/anthropics · Nov 30, 2026', url:'https://github.com/anthropics/formal-math/tree/main/lattices'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

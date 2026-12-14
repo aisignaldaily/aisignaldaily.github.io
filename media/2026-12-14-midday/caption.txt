@@ -2,22 +2,22 @@ Send this to the parent who'd pick up if "you" called crying 📞
 
 You just heard it: the voice in this Reel is AI. We asked Claude "How can a normal person tell if a phone call is an AI voice clone scam?" Then we checked every sign it gave:
 
-✅ Pressure ("don't tell anyone, send it now"): TRUE. A real red flag.
+✅ Pressure ("don't tell anyone, send it now"): TRUE. The FTC: a real loved one won't pressure you to wire money or buy gift cards. A scammer might.
 ✅ Gift cards, crypto, wire transfers: TRUE. The FTC calls these signs of a scam.
-🟡 An unknown or "new" number: CLUE ONLY. Caller ID can be faked.
+🟡 An unknown or "new" number: CLUE ONLY. Caller ID can be faked (FCC), so even a familiar number proves nothing.
 ❌ "The voice sounds a bit off": DON'T COUNT ON IT. In a PLOS One study (Sept 24, 2025), listeners labelled AI voice clones "human" 58% of the time. Real human voices: 62%. The FBI still says to listen to tone and word choice, just never make it your only check.
 ✅ Claude's fix, "hang up and call back on the number you already have": TRUE. The FTC's own words: "Don't trust the voice."
 
-📌 Do this today: pick a family safe word. Anyone who calls asking for money has to say it. (FBI PSA, Dec 3, 2024)
+📌 Save this for the next "emergency" call: 1) hang up, 2) call back on a number you already have, 3) ask for the family safe word. Pick that word today. Anyone who calls asking for money has to say it. (FBI PSA, Dec 3, 2024)
 
 Limit: the study used short recorded clips in a lab, not live phone calls.
 
 This is the last episode of We asked AI. It goes on as Viral claim checked: tonight at 7:45 PM CT, No. 4, is Instagram hiding AI posts?
 
-Source: PLOS One, Lavan et al., "Voice clones sound realistic but not (yet) hyperrealistic" (Sept 24, 2025) · FTC consumer alert "Scammers use AI to enhance their family emergency schemes" (Mar 20, 2023) · FBI IC3 PSA I-120324-PSA (Dec 3, 2024)
+Source: PLOS One, Lavan et al., "Voice clones sound realistic but not (yet) hyperrealistic" (Sept 24, 2025) · FTC consumer alert "Scammers use AI to enhance their family emergency schemes" (Mar 20, 2023) · FBI IC3 PSA I-120324-PSA (Dec 3, 2024) · FTC "Family emergency scams" · FCC consumer guide "Caller ID Spoofing"
 
 📤 Send this to the person in your family who always picks up.
 Does your family have a safe word yet? Yes or no
 
-Made with AI: Voice: AI-generated · Stock clip: Mixkit
+Made with AI (voice only). Voice: AI-generated · Stock clip: Mixkit
 #voicecloning #scamalert
