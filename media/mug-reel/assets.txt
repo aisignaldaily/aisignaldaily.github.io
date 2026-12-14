@@ -1,0 +1,7 @@
+Mixkit sound effects (Mixkit Sound Effects Free License; no music), fetched Dec 13 2026, one request at a time:
+- sfx/rough_sea_1194.mp3  = Mixkit SFX 1194 "Rough sea waves loop"
+- sfx/wooden_ship_1187.mp3 = Mixkit SFX 1187 "Wooden ship on the sea"
+- sfx/windy_sea_1200.mp3  = Mixkit SFX 1200 "Windy sea loop"
+Caption credit: "Sea sounds: Mixkit"
+Real clip real_clean.mp4 = Raheel's hand-only mug clip (uploads d4f81ff2), Cuisinart logo removed frame by frame (morphological opening on the dark machine body), 1080x1920.
+AI clip = Higgsfield MAGI-2 job 08b3fbe5 (start frame = start_frame.png, 12.5 credits).
