@@ -1,6 +1,6 @@
 # Normal -> AI No. 3: "Look inside my mug." (Raheel chose idea 1 Dec 13, 8:56 PM: "make it look extremely realistic")
-Draft v1 (15.24 s, 1080x1920, -14.9 LUFS, isAiGenerated true): https://d2ol7oe51mr4n9.cloudfront.net/user_3MbUidJFDKMQU4i1XB1MVHYKxMH/f92d3bb6-9b92-4145-a7ff-c8f52147e1a2.mp4 (Higgsfield media f92d3bb6)
-Structure: 0-5.2 s AI (hook text "Look inside my mug." then "Storm in a mug.", tag MADE WITH AI) -> 5.2-10.4 s Raheel's real clip (tag REAL FOOTAGE, "Real mug. Empty.", then "Want the prompt? Link in our bio.") + 1.2 s hold -> 3.6 s end card ("NORMAL -> AI No. 3 / Follow for No. 4: my mug goes shop-ready.").
+Draft v2 (15.24 s, 1080x1920, -14.9 LUFS, isAiGenerated true): https://d2ol7oe51mr4n9.cloudfront.net/user_3MbUidJFDKMQU4i1XB1MVHYKxMH/74257371-205c-4b77-b30a-b5a09e2fb57e.mp4 (Higgsfield media 74257371 (v1 f92d3bb6 superseded: hook was "Look inside my mug."))
+Structure: 0-5.2 s AI (hook text "There's a storm inside my mug." then "Look closer.", tag MADE WITH AI) -> 5.2-10.4 s Raheel's real clip (tag REAL FOOTAGE, "Real mug. Empty.", then "Want the prompt? Link in our bio.") + 1.2 s hold -> 3.6 s end card ("NORMAL -> AI No. 3 / Follow for No. 4: my mug goes shop-ready.").
 Credits: 12.5 (MAGI-2, one try, job 08b3fbe5). Start frame: start_frame.png (real frame 0.3 s from uploads d4f81ff2, Cuisinart logo removed).
 Logo handling: real clip de-logoed frame by frame (real_clean.mp4); AI clip's background has no readable logo.
 Sound: Mixkit rough sea 1194 + windy sea 1200 + wooden ship 1187 fade in at ~1 s (no music), real clip audio from 5.2 s, brown-noise room tone under all. Caption credit "Sea sounds: Mixkit".
