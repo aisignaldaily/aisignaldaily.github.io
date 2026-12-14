@@ -153,22 +153,22 @@ window.seek=function(t){
  for(let i=0;i<4;i++){const r=$('t'+i);r.style.opacity=t<TT[i]?0.25:1;r.style.color=(t>=TT[i]&&(i==3||t<TT[i+1]))?'#3DF5C8':'#f3f5f7';
   const g=$('g'+i);g.style.opacity=t<GT[i]?0:clamp((t-GT[i])/0.12);g.style.transform=`scale(${1+0.6*(1-back((t-GT[i])/0.3))})`;if(i==3)g.textContent=t>=14.2?'✗':'?'}
  $('trc').style.opacity=t<11.7?0:clamp((t-11.7)/0.2)*(1-clamp((t-15.0)/0.3));
- stamp('s3',14.2,t,540,1180,-7,15.0);
+ stamp('s3',14.2,t,860,450,-7,15.0);
  // C3 the study: real PLOS One page + bars
- show('paper',15.0,t,{y:760,rot:1.5,from:1.15,out:21.15});
+ show('paper',15.0,t,{y:690,rot:1.5,from:1.15,out:21.15});
  const ph=$('phl');ph.style.left='0px';ph.style.top='0px';
  // highlight "58% of Voice Clones trials" on the paragraph crop (line 1 of plos_para)
  { const img=$('paper').querySelectorAll('img'); const h0=img[0].offsetHeight; const sc=img[1].offsetWidth/840;
    ph.style.left=(sc*606)+'px';ph.style.top=(h0+sc*4)+'px';ph.style.width=(sc*232)+'px';ph.style.height=(sc*36)+'px';ph.style.transform=`scaleX(${ease((t-16.6)/0.5)})`;ph.style.opacity=t<16.6?0:1;}
- show('bars',17.55,t,{y:1240,rot:-1.5,from:1.2,out:21.15});
+ show('bars',17.55,t,{y:1110,rot:-1.5,from:1.2,out:21.15});
  $('f0').style.width=(58*ease((t-17.9)/0.6))+'%';$('p0').style.opacity=t<18.05?0:1;
  $('f1').style.width=(62*ease((t-19.75)/0.6))+'%';$('p1').style.opacity=t<19.8?0:1;
  // C4 FBI fix: family safe word
  const so=t<21.4?0:clamp((t-21.4)/0.2)*(1-clamp((t-24.75)/0.3));$('sw').style.opacity=so;$('sw').style.transform=`translateX(${(1-ease((t-21.4)/0.4))*-140}px) translateY(${Math.sin(t*2)*5}px)`;
- show('fbi',21.6,t,{y:930,rot:-1.5,from:1.2,out:24.75});
- { const fh=$('fhl');const img=$('fbi').querySelectorAll('img');const h0=img[0].offsetHeight;const sc=img[1].offsetWidth/1240;
+ show('fbi',21.6,t,{y:860,rot:-1.5,from:1.2,out:24.75});
+ { const fh=$('fhl');const img=$('fbi').querySelectorAll('img');const h0=img[0].offsetHeight;const sc=img[1].offsetWidth/1090;
    fh.style.left=(sc*112)+'px';fh.style.top=(h0+sc*56)+'px';fh.style.width=(sc*900)+'px';fh.style.height=(sc*38)+'px';fh.style.transform=`scaleX(${ease((t-22.4)/0.6)})`;fh.style.opacity=t<22.4?0:1;}
- stamp('s4',22.95,t,800,1150,-7,24.75);
+ stamp('s4',22.95,t,860,1140,-7,24.75);
  // C5 send + next
  show('send',24.95,t,{y:700,rot:-1.5,from:1.35});
  show('nx',26.15,t,{y:1100,rot:1.2,from:1.25});
