@@ -9,16 +9,16 @@ for i,(w,s) in enumerate(W):
     cur.append(i)
     if len(cur)==3 or re.search(r"[.!?:]$",w): ch.append(cur);cur=[]
 if cur: ch.append(cur)
-F=ImageFont.truetype([l for l in os.popen("fc-list : file | grep -i 'montserrat/Montserrat\\[wght\\]'").read().split(':')][0].strip(),84)
+F=ImageFont.truetype([l for l in os.popen("fc-list : file | grep -i 'montserrat/Montserrat\\[wght\\]'").read().split(':')][0].strip(),70)
 F.set_variation_by_name('Bold')
 def draw(img,t):
     for c in ch:
         if W[c[0]][1]<=t<ends[c[-1]]:
             act=[i for i in c if W[i][1]<=t<ends[i]]
             words=[W[i][0].upper() for i in c]
-            d=ImageDraw.Draw(img);txt=" ".join(words);tw=d.textlength(txt,font=F);x=(1080-tw)/2;y=1460-84
+            d=ImageDraw.Draw(img);txt=" ".join(words);tw=d.textlength(txt,font=F);x=(1080-tw)/2;y=1330-70
             for i,wd in zip(c,words):
-                col=(168,245,144) if i in act else (255,255,255)
+                col=(61,245,200) if i in act else (255,255,255)
                 d.text((x,y),wd,font=F,fill=col,stroke_width=7,stroke_fill=(0,0,0));x+=d.textlength(wd+" ",font=F)
     return img
 os.makedirs('rv',exist_ok=True)
