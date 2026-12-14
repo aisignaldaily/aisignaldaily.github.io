@@ -10,7 +10,7 @@ Voiced Grady (text2speech_v2 seed_speech), word captions burned by tools/caption
 :root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--red:#ff5a4f;--amb:#ffc542}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
 #st{position:absolute;inset:0;overflow:hidden}
-#bgd{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 45%,#16202c 0%,var(--bg) 70%);opacity:0}
+#bgd{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 45%,rgba(22,32,44,.78) 0%,rgba(12,16,22,.9) 70%);opacity:0}
 .grid{position:absolute;inset:-60px;background-image:radial-gradient(#1f2a37 2.2px,transparent 2.4px);background-size:44px 44px}
 #shade{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(8,11,16,.92) 0%,rgba(8,11,16,.75) 55%,rgba(8,11,16,0) 100%)}
 .hdr{position:absolute;z-index:4;left:70px;top:250px}
@@ -21,11 +21,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .dots i.on{background:var(--mint)}
 .credit{font:26px InterM;color:var(--mut);letter-spacing:.3px}
 .card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.45);color:var(--ink);opacity:0}
-#hk{position:absolute;z-index:4;left:70px;top:400px;font:118px/1.05 InterB;color:var(--ink);letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+#hk{position:absolute;z-index:4;left:70px;top:400px;font:104px/1.08 InterB;color:var(--ink);letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 #hk u{text-decoration:none;position:relative;isolation:isolate;color:#0c1016;padding:0 10px}
 #hk u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform-origin:left;transform:scaleX(var(--s,1))}
 #stake{position:absolute;z-index:4;left:70px;top:560px;font:54px InterB;color:#0c1016;background:var(--amb);padding:14px 30px;border-radius:44px;opacity:0;white-space:nowrap}
-#vlab{position:absolute;z-index:4;left:70px;top:680px;font:30px InterM;color:#dfe5ea;opacity:0}
+#vlab{position:absolute;z-index:4;left:70px;top:700px;font:30px InterM;color:#dfe5ea;opacity:0}
 .ringp{position:absolute;z-index:3;width:160px;height:160px;border-radius:50%;border:6px solid var(--mint);opacity:0}
 #chat{width:920px;padding:40px 44px}
 #chat .row{display:flex;align-items:center;gap:26px}
@@ -50,7 +50,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .bar .lb{width:150px;font:44px InterB}
 .bar .tk{flex:1;height:96px;border-radius:20px;background:#0c1016;position:relative;overflow:hidden}
 .bar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:20px}
-.bar .pc{position:absolute;right:22px;top:6px;font:78px/84px Anton;color:var(--ink)}
+.bar .pc{position:absolute;right:30px;top:6px;font:78px/84px Anton;color:var(--ink)}
 #fbi{width:900px;padding:0;overflow:hidden;background:#fff;border:10px solid #f3f5f7;border-radius:20px}
 #fbi img{display:block;width:100%}
 #fbi .hl{position:absolute;background:rgba(61,245,200,.55);mix-blend-mode:multiply;border-radius:6px;transform-origin:left}
@@ -65,9 +65,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 #nx{width:880px;padding:36px 46px}
 #nx .lb{font:32px InterB;letter-spacing:2px;color:var(--mint)}
 #nx .who{font:66px/1.1 InterB;margin-top:10px}
-#lab{position:absolute;z-index:4;left:0;right:0;text-align:center;top:1488px;font-size:28px;color:#9aa6b2;opacity:0}
+#lab{position:absolute;z-index:4;left:0;right:0;text-align:center;top:1462px;font-size:28px;color:#9aa6b2;opacity:0}
 #bot{position:absolute;z-index:6;left:900px;top:252px;width:8px;height:8px}
 .wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+#sv{width:860px;padding:40px 48px}#sv .lb{font:32px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:8px}#sv .sr{font:76px/1.3 InterB;display:flex;align-items:center}#sv .sr b{font:70px Anton;color:var(--mint);margin-right:28px;font-weight:normal;width:80px}
+#nx .who{font:72px/1.08 InterB}
 </style></head><body><div id="st">
 <div id="bgd"><div class="grid" id="grid"></div></div>
 <div id="shade"></div>
@@ -75,24 +77,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 <div class="kick" id="kick"></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
-<div id="hk">This voice is <u id="hku">AI</u></div>
-<div id="stake">Scams want money</div>
+<div id="hk">This voice is <u id="hku">AI</u>.<br>Would your mom know?</div>
 <div id="vlab" class="credit">Voice: AI-generated · Stock clip: Mixkit</div>
 <div class="ringp" id="rp0"></div><div class="ringp" id="rp1"></div><div class="ringp" id="rp2"></div>
-
-<div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="bub">Spot a voice scam?</div></div>
-<div class="q credit">Our exact prompt: “How can a normal person tell if a phone call is an AI voice clone scam?” · Claude, Dec 14, 2026</div>
-<div id="ans">HANG UP. CALL BACK.</div><div class="credit" id="ftcl" style="margin:16px 0 0 110px;font-size:27px;opacity:0">FTC: “Don’t trust the voice.” · consumer alert, Mar 20, 2023</div></div>
-<div class="stamp k" id="s1">TRUE</div>
-
-<div class="card" id="trk">
-<div class="tr" id="t0"><b>•</b>Pressure<span class="tag k" id="g0">✓</span></div>
-<div class="tr" id="t1"><b>•</b>Gift cards<span class="tag k" id="g1">✓</span></div>
-<div class="tr" id="t2"><b>•</b>Strange number<span class="tag a" id="g2">?</span></div>
-<div class="tr" id="t3"><b>•</b>Voice sounds off<span class="tag x" id="g3">?</span></div>
-</div>
-<div class="credit" id="trc" style="position:absolute;z-index:3;left:90px;top:1238px;opacity:0;font-size:26px">✓ real red flag · ? clue only: caller ID can be faked (FCC) · ✗ unreliable</div>
-<div class="stamp x" id="s3">✗</div>
 
 <div class="card" id="paper"><img src="plos_title.png"><img src="plos_para.png"><div class="hl" id="phl"></div></div>
 <div class="card" id="bars">
@@ -100,13 +87,25 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 <div class="bar"><div class="lb">Real</div><div class="tk"><div class="fl" id="f1" style="background:var(--mint)"></div><div class="pc" id="p1">62%</div></div></div>
 <div class="credit" style="margin-top:14px;font-size:26px">AI clones vs real voices, judged “human” · PLOS One, Sept 24, 2025</div></div>
 
-<div id="sw"><u>Safe word</u></div>
+<div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="q credit" style="margin:0;font-size:30px;color:#c3ccd5">We asked Claude: “How can a normal person tell if a phone call is an AI voice clone scam?” · Dec 14, 2026</div></div>
+<div id="ans">HANG UP. CALL BACK.</div><div class="credit" id="ftcl" style="margin:16px 0 0 110px;font-size:27px;opacity:0">FTC: “Don’t trust the voice. … Use a phone number you know is theirs.” · Mar 20, 2023</div></div>
+<div class="stamp k" id="s1">✓</div>
+
+<div class="card" id="trk">
+<div class="tr" id="t0"><b>•</b>Pressure<span class="tag k" id="g0">✓</span></div>
+<div class="tr" id="t1"><b>•</b>Gift cards<span class="tag k" id="g1">✓</span></div>
+<div class="tr" id="t2"><b>•</b>Voice sounds off<span class="tag x" id="g2">?</span></div>
+</div>
+<div class="credit" id="trc" style="position:absolute;z-index:3;left:90px;top:1150px;opacity:0;font-size:26px">Claude’s signs, checked · FTC + PLOS One</div>
+<div class="stamp x" id="s3">✗</div>
+
 <div class="card" id="fbi"><img src="fbi_head.png"><img src="fbi_tips.png"><div class="hl" id="fhl"></div></div>
 <div class="stamp k" id="s4">✓</div>
 
+<div class="card" id="sv"><div class="lb credit" style="color:#3DF5C8;font:32px InterB;letter-spacing:2px">SAVE THIS · FBI + FTC</div><div class="sr" id="r1"><b>✓</b>Hang up</div><div class="sr" id="r2"><b>✓</b>Call back</div><div class="sr" id="r3"><b>✓</b>Safe word</div></div>
 <div class="card" id="send"><div class="lb">SEND TO</div><div class="who">YOUR PARENTS</div></div>
-<div class="card" id="nx"><div class="lb">TONIGHT 7:45</div><div class="who">Instagram hiding AI posts?</div><div class="credit" style="margin-top:12px;font-size:26px">We asked AI ends here · next: Viral claim checked No. 4</div></div>
-<div id="lab" class="credit">Voice: AI-generated</div>
+<div class="card" id="nx"><div class="lb">TONIGHT 7:45 PM</div><div class="who">Is Instagram hiding AI posts?</div><div class="credit" style="margin-top:12px;font-size:26px">Viral claim checked No. 4</div></div>
+<div id="lab" class="credit">Voice: AI-generated · Stock clip: Mixkit</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
 </div>
@@ -115,9 +114,9 @@ const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-// voice line starts (s): L1 0.00, L2 4.00, L3 8.28, L4 13.26, L5 21.42, L6 24.96; voice ends 29.1
-const CH=[0,4.0,8.2,13.2,21.3,24.9], END=30.0;
-const KICK=["INCOMING CALL","WE ASKED CLAUDE","CLAUDE'S 4 SIGNS","THE STUDY","WHAT WORKS","SEND IT"];
+// voice (voice2.wav): L1 0.00-3.6, study 4.02-10.5, Claude 11.28-15.3, signs 15.96-19.8, FBI 20.52-23.6, save/send/next 24.0-28.6
+const CH=[0,4.0,11.1,15.8,20.4,23.85], END=30.0;
+const KICK=["INCOMING CALL","THE STUDY","WE ASKED CLAUDE","CLAUDE'S SIGNS","WHAT WORKS","SAVE + SEND"];
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
  const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
@@ -127,53 +126,48 @@ function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
  const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7, dx=(1-ease((t-t0)/0.4))*140;
  e.style.opacity=o;e.style.left=(x-w/2+dx)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
 function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
-function pill(el,t0,t,out,x,y){const e=$(el);const o=t<t0?0:clamp((t-t0)/0.15)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=o;e.style.left=(x+(1-ease((t-t0)/0.35))*-120)+'px';e.style.top=(y+Math.sin(t*2.3)*4)+'px'}
 window.seek=function(t){
- // stage: transparent over the real phone footage until 4.0 s, then our dark stage (the wipe covers the switch)
  const dark=t>=4.0?1:0;$('bgd').style.opacity=dark;$('shade').style.opacity=1-dark;
  $('grid').style.transform=`translate(${(t*8)%44}px,${(t*-5)%44}px)`;
  let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
  $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=Math.min(ci,4)?'on':'');
- // C0 hook over the ringing phone
+ // C0 hook over the ringing phone (real stock footage under the page)
  const g0=1-clamp((t-3.8)/0.25);
  $('hk').style.opacity=g0;$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px) scale(${1+0.02*Math.sin(t*3)})`;
  $('hku').style.setProperty('--s',1);
- pill('stake',1.3,t,3.8,70,580);$('stake').style.transform=`rotate(-2deg) scale(${1+0.5*(1-back((t-1.3)/0.3))})`;
- $('vlab').style.opacity=g0*clamp((t-0.2)/0.2);$('vlab').style.top='700px';
+ $('vlab').style.opacity=g0;
  for(let i=0;i<3;i++){const p=$('rp'+i);const ph=((t*1.1+i/3)%1);const on=t<3.9?1:0;p.style.opacity=on*(1-ph)*0.9;p.style.left=(560-80)+'px';p.style.top=(1380-80)+'px';p.style.transform=`scale(${1+ph*2.4})`}
- // C1 we asked Claude -> hang up, call back -> FTC quote TRUE
- show('chat',4.05,t,{y:820,rot:-1.2,out:8.0});
+ // C1 the study first (real PLOS One page + bars)
+ show('paper',4.15,t,{y:690,rot:1.5,from:1.15,out:10.95});
+ { const ph=$('phl');const img=$('paper').querySelectorAll('img'); const h0=img[0].offsetHeight; const sc=img[1].offsetWidth/840;
+   ph.style.left=(sc*606)+'px';ph.style.top=(h0+sc*4)+'px';ph.style.width=(sc*232)+'px';ph.style.height=(sc*36)+'px';ph.style.transform=`scaleX(${ease((t-7.6)/0.5)})`;ph.style.opacity=t<7.6?0:1;}
+ show('bars',6.3,t,{y:1110,rot:-1.5,from:1.2,out:10.95});
+ $('f0').style.width=(58*ease((t-7.7)/0.6))+'%';$('p0').style.opacity=t<8.0?0:1;
+ $('f1').style.width=(62*ease((t-9.6)/0.6))+'%';$('p1').style.opacity=t<10.3?0:1;
+ // C2 we asked Claude -> hang up, call back (FTC agrees)
+ show('chat',11.15,t,{y:820,rot:-1.2,out:15.6});
  $('ico').style.transform=`rotate(${Math.sin(t*3)*6}deg)`;
- const a=$('ans');a.style.opacity=t<6.1?0:clamp((t-6.1)/0.15);a.style.transform=`scale(${1+0.3*(1-back((t-6.1)/0.3))})`;
- $('ftcl').style.opacity=t<6.7?0:clamp((t-6.7)/0.2);
- stamp('s1',7.1,t,800,1150,-8,8.0);
- // C2 tracker of Claude's 4 signs
- show('trk',8.2,t,{y:880,rot:-1,from:1.2,out:15.0});
- const TT=[8.3,9.55,11.7,13.3],GT=[8.9,10.55,12.45,14.2];
- for(let i=0;i<4;i++){const r=$('t'+i);r.style.opacity=t<TT[i]?0.25:1;r.style.color=(t>=TT[i]&&(i==3||t<TT[i+1]))?'#3DF5C8':'#f3f5f7';
-  const g=$('g'+i);g.style.opacity=t<GT[i]?0:clamp((t-GT[i])/0.12);g.style.transform=`scale(${1+0.6*(1-back((t-GT[i])/0.3))})`;if(i==3)g.textContent=t>=14.2?'✗':'?'}
- $('trc').style.opacity=t<11.7?0:clamp((t-11.7)/0.2)*(1-clamp((t-15.0)/0.3));
- stamp('s3',14.2,t,860,450,-7,15.0);
- // C3 the study: real PLOS One page + bars
- show('paper',15.0,t,{y:690,rot:1.5,from:1.15,out:21.15});
- const ph=$('phl');ph.style.left='0px';ph.style.top='0px';
- // highlight "58% of Voice Clones trials" on the paragraph crop (line 1 of plos_para)
- { const img=$('paper').querySelectorAll('img'); const h0=img[0].offsetHeight; const sc=img[1].offsetWidth/840;
-   ph.style.left=(sc*606)+'px';ph.style.top=(h0+sc*4)+'px';ph.style.width=(sc*232)+'px';ph.style.height=(sc*36)+'px';ph.style.transform=`scaleX(${ease((t-16.6)/0.5)})`;ph.style.opacity=t<16.6?0:1;}
- show('bars',17.55,t,{y:1110,rot:-1.5,from:1.2,out:21.15});
- $('f0').style.width=(58*ease((t-17.9)/0.6))+'%';$('p0').style.opacity=t<18.05?0:1;
- $('f1').style.width=(62*ease((t-19.75)/0.6))+'%';$('p1').style.opacity=t<19.8?0:1;
+ const a=$('ans');a.style.opacity=t<13.7?0:clamp((t-13.7)/0.15);a.style.transform=`scale(${1+0.3*(1-back((t-13.7)/0.3))})`;
+ $('ftcl').style.opacity=t<14.3?0:clamp((t-14.3)/0.2);
+ stamp('s1',14.5,t,880,1080,-8,15.6);
+ // C3 Claude's signs, checked
+ show('trk',15.75,t,{y:840,rot:-1,from:1.2,out:20.3});
+ const TT=[15.96,16.52,18.62],GT=[17.62,17.75,19.68];
+ for(let i=0;i<3;i++){const r=$('t'+i);r.style.opacity=t<TT[i]?0.25:1;r.style.color=(t>=TT[i]&&(i==2||t<TT[i+1]))?'#3DF5C8':'#f3f5f7';
+  const g=$('g'+i);g.style.opacity=t<GT[i]-(i==2?0.9:0)?0:1;g.style.transform=`scale(${1+0.6*(1-back((t-GT[i])/0.3))})`;if(i==2)g.textContent=t>=19.68?'✗':'?'}
+ $('trc').style.opacity=t<16.0?0:clamp((t-16.0)/0.2)*(1-clamp((t-20.3)/0.3));
+ stamp('s3',19.7,t,860,470,-7,20.3);
  // C4 FBI fix: family safe word
- const so=t<21.4?0:clamp((t-21.4)/0.2)*(1-clamp((t-24.75)/0.3));$('sw').style.opacity=so;$('sw').style.transform=`translateX(${(1-ease((t-21.4)/0.4))*-140}px) translateY(${Math.sin(t*2)*5}px)`;
- show('fbi',21.6,t,{y:860,rot:-1.5,from:1.2,out:24.75});
+ show('fbi',20.45,t,{y:820,rot:-1.5,from:1.2,out:23.75});
  { const fh=$('fhl');const img=$('fbi').querySelectorAll('img');const h0=img[0].offsetHeight;const sc=img[1].offsetWidth/1090;
-   fh.style.left=(sc*112)+'px';fh.style.top=(h0+sc*56)+'px';fh.style.width=(sc*900)+'px';fh.style.height=(sc*38)+'px';fh.style.transform=`scaleX(${ease((t-22.4)/0.6)})`;fh.style.opacity=t<22.4?0:1;}
- stamp('s4',22.95,t,860,1140,-7,24.75);
- // C5 send + next
- show('send',24.95,t,{y:700,rot:-1.5,from:1.35});
- show('nx',26.15,t,{y:1100,rot:1.2,from:1.25});
+   fh.style.left=(sc*112)+'px';fh.style.top=(h0+sc*56)+'px';fh.style.width=(sc*900)+'px';fh.style.height=(sc*38)+'px';fh.style.transform=`scaleX(${ease((t-21.5)/0.6)})`;fh.style.opacity=t<21.5?0:1;}
+ stamp('s4',22.0,t,860,1080,-7,23.75);
+ // C5 save card, then send + next
+ show('sv',23.9,t,{y:830,rot:-1.2,from:1.3,out:25.4});[1,2,3].forEach((k,j)=>{const v=24.05+j*0.35;const r=$('r'+k);r.style.opacity=t<v?0.25:1;r.style.transform=`scale(${t>=v?1+0.08*(1-ease((t-v)/0.4)):1})`});
+ show('send',25.45,t,{y:640,rot:-1.5,from:1.35});
+ show('nx',25.7,t,{y:1020,rot:1.2,from:1.25});
  $('lab').style.opacity=t<4.0?0:1;
- $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=24.95?1.4:1})`;
+ $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px) scale(${t>=25.45?1.4:1})`;
  const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
