@@ -25,3 +25,21 @@ Week 1 verdict (Nov 30): ranking is INVERSE on 3 posts (Spearman -1). Not predic
 | Nov 30-Dec 6 | 14 carousels (Free swaps 3-6, Make an app 1, scams, blueprints x2, Hand it off, fine print, Talk to anyone, The List 2, parents, What is X 1) | 6.6-7.4 (6 medium-high) | 1-6 each (median 2.5) | n/a | 4 total (1 each on 4 posts) | 0 | no relation between score and reach |
 
 Week 2 verdict (Dec 7): Reels, Spearman between final score and reach is about -0.5 (the two lowest-scored Reels are the top two). Carousels: all 1-6 reach whatever the score. Two weeks in a row the checker does not predict reach; format and topic stake explain far more. One more week (Dec 14) before the keep-as-gate / stop-redoing-for-decimals call, but the rule change is already in STYLE.md Weekly report rules Dec 7, item 3. Credits used on this step: 0 (Higgsfield predictor removed).
+
+## Week Dec 7-13 (logged Dec 14; Buffer metrics as of Dec 14, 3:16 AM CT; Higgsfield predictor not run, 0 credits)
+
+| Week | Post | Our virality score (final avg; band) | Real reach | Avg watch | Saves | Sends | Notes |
+|---|---|---|---|---|---|---|---|
+| Dec 7-13 | Viral claim No. 3, AI toys knives (Reel, Mon 7:48 PM, voiced, magi_2 clip) | 7.25 medium-high (try 2) | 116 | 8.2 s | 0 | 0 | top score = top reach |
+| Dec 7-13 | Normal -> AI No. 1, door (Reel, Mon 3:48 PM, silent, Seedance clips) | 7.1 medium-high | 111 | 6.4 s | 0 | 0 | |
+| Dec 7-13 | Wild but true No. 3, chest X-ray (Reel, Tue 12:31 PM, silent) | 7.13 flex/medium | 108 | 5.1 s | 0 | 0 | |
+| Dec 7-13 | We tested it No. 2, floor plan 3D (Reel, Thu 7:48 PM, silent) | 6.63 flex | 44 | 4.8 s | 0 | 0 | 1 like |
+| Dec 7-13 | Free tool, verified No. 1, notetakers (Reel, Tue 7:45 PM, silent) | 6.9 flex | 12 | 7.0 s | 0 | 0 | |
+| Dec 7-13 | We asked AI No. 2, Real or AI (Reel, Mon 12:32 PM, voiced) | 6.6 flex | 11 | 10.5 s | 0 | 0 | |
+| Dec 7-13 | Built with AI No. 2, White Elephant (Reel, Wed 12:31 PM, voiced) | 6.6 flex | 10 | 5.7 s | 0 | 0 | |
+| Dec 7-13 | AI Systems No. 1, 1-star reply (Reel, Fri 12:31 PM, voiced) | 6.8 flex | 7 | 10.9 s | 0 | 0 | |
+| Dec 7-13 | What happens if No. 1, quit ChatGPT (Reel, Thu 12:32 PM, silent) | 6.75 flex | 4 | 10.3 s | 0 | 0 | |
+| Dec 7-13 | Build it, gift budget app (Reel, Thu 5:45 PM, silent) | 6.63 flex | 2 | 6.0 s | 0 | 0 | |
+| Dec 7-13 | 6 carousels (Free swaps 7-8, Make an app 2, tax checkup, Fine print 2, The List 3) | 6.9-7.25 | 4-8 each | n/a | 0 | 0 | no relation |
+
+Week 3 verdict (Dec 14): Reels Spearman +0.65 (p 0.04, n=10): the three 7.1-7.25 scores were the three stranger-tested Reels, all broad stories. Weeks 1-2 were -1.0 and about -0.5. FINAL CALL after 3 weeks: the checker is NOT a reliable reach predictor (sign flips week to week, n tiny, topic stake confounds it); KEEP it as the quality gate, never chase decimals. Re-check at the Dec 28 report only if 10+ Reels pass 50 views.
