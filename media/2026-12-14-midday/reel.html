@@ -40,14 +40,14 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .tr{display:flex;align-items:center;gap:26px;height:132px;border-bottom:2px solid var(--line);font:58px InterB;opacity:.25}
 .tr:last-child{border-bottom:0}
 .tr b{width:86px;height:86px;border-radius:22px;background:#0c1016;border:3px solid var(--line);font:52px/80px InterB;text-align:center;flex:none;font-weight:normal}
-.tr span.tag{margin-left:auto;font:34px InterB;padding:10px 20px;border-radius:30px;opacity:0;white-space:nowrap}
+.tr span.tag{margin-left:auto;font:44px InterB;padding:6px 22px;border-radius:30px;opacity:0;white-space:nowrap}
 .tag.k{background:var(--mint);color:#0c1016}.tag.a{background:var(--amb);color:#0c1016}.tag.x{background:var(--red);color:#fff}
 #paper{width:900px;padding:0;overflow:hidden;background:#fff;border:10px solid #f3f5f7;border-radius:20px}
 #paper img{display:block;width:100%}
 #paper .hl{position:absolute;background:rgba(61,245,200,.55);mix-blend-mode:multiply;border-radius:6px;transform-origin:left}
 #bars{width:900px;padding:40px 46px}
 .bar{display:flex;align-items:center;gap:22px;margin:16px 0}
-.bar .lb{width:280px;font:44px InterB}
+.bar .lb{width:150px;font:44px InterB}
 .bar .tk{flex:1;height:96px;border-radius:20px;background:#0c1016;position:relative;overflow:hidden}
 .bar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:20px}
 .bar .pc{position:absolute;right:22px;top:6px;font:78px/84px Anton;color:var(--ink)}
@@ -76,37 +76,36 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
 <div id="hk">This voice is <u id="hku">AI</u></div>
-<div id="stake">Scam calls ask for money</div>
+<div id="stake">Scams want money</div>
 <div id="vlab" class="credit">Voice: AI-generated · Stock clip: Mixkit</div>
 <div class="ringp" id="rp0"></div><div class="ringp" id="rp1"></div><div class="ringp" id="rp2"></div>
 
-<div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="bub">Spot an AI voice scam?</div></div>
+<div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="bub">Spot a voice scam?</div></div>
 <div class="q credit">Our exact prompt: “How can a normal person tell if a phone call is an AI voice clone scam?” · Claude, Dec 14, 2026</div>
-<div id="ans">HANG UP. CALL BACK.</div></div>
-<div class="card" id="ftc"><div class="qq">“Don’t trust the voice.”</div><div class="src credit">FTC consumer alert · Mar 20, 2023 (quote)</div></div>
+<div id="ans">HANG UP. CALL BACK.</div><div class="credit" id="ftcl" style="margin:16px 0 0 110px;font-size:27px;opacity:0">FTC: “Don’t trust the voice.” · consumer alert, Mar 20, 2023</div></div>
 <div class="stamp k" id="s1">TRUE</div>
 
 <div class="card" id="trk">
-<div class="tr" id="t0"><b>1</b>Pressure<span class="tag k" id="g0">TRUE</span></div>
-<div class="tr" id="t1"><b>2</b>Gift cards<span class="tag k" id="g1">TRUE</span></div>
-<div class="tr" id="t2"><b>3</b>Strange number<span class="tag a" id="g2">CLUE</span></div>
-<div class="tr" id="t3"><b>4</b>Voice sounds off<span class="tag x" id="g3">?</span></div>
+<div class="tr" id="t0"><b>•</b>Pressure<span class="tag k" id="g0">✓</span></div>
+<div class="tr" id="t1"><b>•</b>Gift cards<span class="tag k" id="g1">✓</span></div>
+<div class="tr" id="t2"><b>•</b>Strange number<span class="tag a" id="g2">?</span></div>
+<div class="tr" id="t3"><b>•</b>Voice sounds off<span class="tag x" id="g3">?</span></div>
 </div>
-<div class="credit" id="trc" style="position:absolute;z-index:3;left:90px;top:1238px;opacity:0;font-size:26px">Claude’s 4 signs · caller ID can be faked (FCC)</div>
-<div class="stamp x" id="s3">UNRELIABLE</div>
+<div class="credit" id="trc" style="position:absolute;z-index:3;left:90px;top:1238px;opacity:0;font-size:26px">✓ real red flag · ? clue only: caller ID can be faked (FCC) · ✗ unreliable</div>
+<div class="stamp x" id="s3">✗</div>
 
 <div class="card" id="paper"><img src="plos_title.png"><img src="plos_para.png"><div class="hl" id="phl"></div></div>
 <div class="card" id="bars">
-<div class="bar"><div class="lb">AI clone</div><div class="tk"><div class="fl" id="f0" style="background:var(--amb)"></div><div class="pc" id="p0">58%</div></div></div>
-<div class="bar"><div class="lb">Real voice</div><div class="tk"><div class="fl" id="f1" style="background:var(--mint)"></div><div class="pc" id="p1">62%</div></div></div>
-<div class="credit" style="margin-top:14px;font-size:26px">judged “human” · PLOS One, Sept 24, 2025</div></div>
+<div class="bar"><div class="lb">AI</div><div class="tk"><div class="fl" id="f0" style="background:var(--amb)"></div><div class="pc" id="p0">58%</div></div></div>
+<div class="bar"><div class="lb">Real</div><div class="tk"><div class="fl" id="f1" style="background:var(--mint)"></div><div class="pc" id="p1">62%</div></div></div>
+<div class="credit" style="margin-top:14px;font-size:26px">AI clones vs real voices, judged “human” · PLOS One, Sept 24, 2025</div></div>
 
-<div id="sw">Family <u>safe word</u></div>
+<div id="sw"><u>Safe word</u></div>
 <div class="card" id="fbi"><img src="fbi_head.png"><img src="fbi_tips.png"><div class="hl" id="fhl"></div></div>
-<div class="stamp k" id="s4">TRUE</div>
+<div class="stamp k" id="s4">✓</div>
 
-<div class="card" id="send"><div class="lb">SEND THIS TO</div><div class="who">YOUR PARENTS</div></div>
-<div class="card" id="nx"><div class="lb">TONIGHT · 7:45 PM CT</div><div class="who">Is Instagram hiding AI posts?</div><div class="credit" style="margin-top:12px;font-size:26px">We asked AI ends here · next: Viral claim checked No. 4</div></div>
+<div class="card" id="send"><div class="lb">SEND TO</div><div class="who">YOUR PARENTS</div></div>
+<div class="card" id="nx"><div class="lb">TONIGHT 7:45</div><div class="who">Instagram hiding AI posts?</div><div class="credit" style="margin-top:12px;font-size:26px">We asked AI ends here · next: Viral claim checked No. 4</div></div>
 <div id="lab" class="credit">Voice: AI-generated</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
@@ -138,7 +137,7 @@ window.seek=function(t){
  // C0 hook over the ringing phone
  const g0=1-clamp((t-3.8)/0.25);
  $('hk').style.opacity=g0;$('hk').style.transform=`translateY(${Math.sin(t*2)*5}px) scale(${1+0.02*Math.sin(t*3)})`;
- $('hku').style.setProperty('--s',ease((t-0.15)/0.35));
+ $('hku').style.setProperty('--s',1);
  pill('stake',1.3,t,3.8,70,580);$('stake').style.transform=`rotate(-2deg) scale(${1+0.5*(1-back((t-1.3)/0.3))})`;
  $('vlab').style.opacity=g0*clamp((t-0.2)/0.2);$('vlab').style.top='700px';
  for(let i=0;i<3;i++){const p=$('rp'+i);const ph=((t*1.1+i/3)%1);const on=t<3.9?1:0;p.style.opacity=on*(1-ph)*0.9;p.style.left=(560-80)+'px';p.style.top=(1380-80)+'px';p.style.transform=`scale(${1+ph*2.4})`}
@@ -146,13 +145,13 @@ window.seek=function(t){
  show('chat',4.05,t,{y:820,rot:-1.2,out:8.0});
  $('ico').style.transform=`rotate(${Math.sin(t*3)*6}deg)`;
  const a=$('ans');a.style.opacity=t<6.1?0:clamp((t-6.1)/0.15);a.style.transform=`scale(${1+0.3*(1-back((t-6.1)/0.3))})`;
- show('ftc',6.75,t,{x:560,y:1210,rot:2.5,from:1.35,out:8.0});
- stamp('s1',7.1,t,820,1080,-8,8.0);
+ $('ftcl').style.opacity=t<6.7?0:clamp((t-6.7)/0.2);
+ stamp('s1',7.1,t,800,1150,-8,8.0);
  // C2 tracker of Claude's 4 signs
  show('trk',8.2,t,{y:880,rot:-1,from:1.2,out:15.0});
  const TT=[8.3,9.55,11.7,13.3],GT=[8.9,10.55,12.45,14.2];
  for(let i=0;i<4;i++){const r=$('t'+i);r.style.opacity=t<TT[i]?0.25:1;r.style.color=(t>=TT[i]&&(i==3||t<TT[i+1]))?'#3DF5C8':'#f3f5f7';
-  const g=$('g'+i);g.style.opacity=t<GT[i]?0:clamp((t-GT[i])/0.12);g.style.transform=`scale(${1+0.6*(1-back((t-GT[i])/0.3))})`;if(i==3)g.textContent=t>=14.2?'NO':'?'}
+  const g=$('g'+i);g.style.opacity=t<GT[i]?0:clamp((t-GT[i])/0.12);g.style.transform=`scale(${1+0.6*(1-back((t-GT[i])/0.3))})`;if(i==3)g.textContent=t>=14.2?'✗':'?'}
  $('trc').style.opacity=t<11.7?0:clamp((t-11.7)/0.2)*(1-clamp((t-15.0)/0.3));
  stamp('s3',14.2,t,540,1180,-7,15.0);
  // C3 the study: real PLOS One page + bars
