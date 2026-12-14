@@ -21,7 +21,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .dots i.on{background:var(--mint)}
 .credit{font:26px InterM;color:var(--mut);letter-spacing:.3px}
 .card{position:absolute;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.45);color:var(--ink);opacity:0}
-#hk{position:absolute;z-index:4;left:70px;top:400px;font:86px/1.12 InterB;color:var(--ink);letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+#hk{position:absolute;z-index:4;left:70px;top:400px;font:80px/1.14 InterB;color:var(--ink);letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 #hk u{text-decoration:none;position:relative;isolation:isolate;color:#0c1016;padding:0 10px}
 #hk u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform-origin:left;transform:scaleX(var(--s,1))}
 #stake{position:absolute;z-index:4;left:70px;top:560px;font:54px InterB;color:#0c1016;background:var(--amb);padding:14px 30px;border-radius:44px;opacity:0;white-space:nowrap}
@@ -77,7 +77,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 <div class="kick" id="kick"></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
-<div id="hk">This voice is <u id="hku">AI</u>.<br>Would your mom know?</div>
+<div id="hk">This voice is <u id="hku">AI</u>.<br>Mom might believe it.</div>
 <div id="vlab" class="credit">Voice: AI-generated · Stock clip: Mixkit</div>
 <div class="ringp" id="rp0"></div><div class="ringp" id="rp1"></div><div class="ringp" id="rp2"></div>
 
@@ -87,7 +87,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 <div class="bar"><div class="lb">Real</div><div class="tk"><div class="fl" id="f1" style="background:var(--mint)"></div><div class="pc" id="p1">62%</div></div></div>
 <div class="credit" style="margin-top:14px;font-size:26px">AI clones vs real voices, judged “human” · PLOS One, Sept 24, 2025</div></div>
 
-<div class="card" id="chat"><div class="row"><div class="ico" id="ico"></div><div class="q credit" style="margin:0;font-size:30px;color:#c3ccd5">We asked Claude: “How can a normal person tell if a phone call is an AI voice clone scam?” · Dec 14, 2026</div></div>
+<div class="card" id="chat"><div class="row"><div class="ico" id="ico" style="font:64px/96px Anton;color:#0c1016;text-align:center">?</div><div class="q credit" style="margin:0;font-size:30px;color:#c3ccd5">We asked Claude: “How can a normal person tell if a phone call is an AI voice clone scam?” · Dec 14, 2026</div></div>
 <div id="ans">HANG UP. CALL BACK.</div><div class="credit" id="ftcl" style="margin:16px 0 0 110px;font-size:27px;opacity:0">FTC: “Don’t trust the voice. … Use a phone number you know is theirs.” · Mar 20, 2023</div></div>
 <div class="stamp k" id="s1">✓</div>
 
@@ -104,7 +104,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 
 <div class="card" id="sv"><div class="lb credit" style="color:#3DF5C8;font:32px InterB;letter-spacing:2px">SAVE THIS · FBI + FTC</div><div class="sr" id="r1"><b>✓</b>Hang up</div><div class="sr" id="r2"><b>✓</b>Call back</div><div class="sr" id="r3"><b>✓</b>Safe word</div></div>
 <div class="card" id="send"><div class="lb">SEND TO</div><div class="who">YOUR PARENTS</div></div>
-<div class="card" id="nx"><div class="lb">TONIGHT 7:45 PM</div><div class="who">Is Instagram hiding AI posts?</div><div class="credit" style="margin-top:12px;font-size:26px">Viral claim checked No. 4</div></div>
+<div class="card" id="nx"><div class="lb">TONIGHT 7:45 PM</div><div class="who">Is Instagram hiding AI posts?</div><div class="credit" style="margin-top:12px;font-size:28px">Viral claim checked No. 4 · follow so you don’t miss it</div></div>
 <div id="lab" class="credit">Voice: AI-generated · Stock clip: Mixkit</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
@@ -147,9 +147,9 @@ window.seek=function(t){
  // C2 we asked Claude -> hang up, call back (FTC agrees)
  show('chat',11.15,t,{y:820,rot:-1.2,out:15.6});
  $('ico').style.transform=`rotate(${Math.sin(t*3)*6}deg)`;
- const a=$('ans');a.style.opacity=t<13.7?0:clamp((t-13.7)/0.15);a.style.transform=`scale(${1+0.3*(1-back((t-13.7)/0.3))})`;
- $('ftcl').style.opacity=t<14.3?0:clamp((t-14.3)/0.2);
- stamp('s1',14.5,t,880,1080,-8,15.6);
+ const a=$('ans');a.style.opacity=t<11.9?0:clamp((t-11.9)/0.15);a.style.transform=`scale(${1+0.3*(1-back((t-11.9)/0.3))})`;
+ $('ftcl').style.opacity=t<12.6?0:clamp((t-12.6)/0.2);
+ stamp('s1',13.75,t,880,1080,-8,15.6);
  // C3 Claude's signs, checked
  show('trk',15.75,t,{y:840,rot:-1,from:1.2,out:20.3});
  const TT=[15.96,16.52,18.62],GT=[17.62,17.75,19.68];
