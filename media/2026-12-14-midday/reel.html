@@ -34,7 +34,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 #chat .q{margin-top:18px;font-size:27px;line-height:1.35}
 #ans{margin:26px 0 0 110px;background:var(--mint);color:#0c1016;border-radius:28px 28px 8px 28px;padding:24px 32px;font:72px/1.05 Anton;letter-spacing:1px;opacity:0}
 #ftc{width:820px;padding:36px 44px;background:#f4f1ea;color:#14181d;border-color:#f4f1ea}
-#ftc .qq{font:74px/1.08 InterB;letter-spacing:-1px}
+#ftc .qq{font:68px/1.08 InterB;letter-spacing:-1px;white-space:nowrap}
 #ftc .src{font:28px InterM;color:#5b636c;margin-top:16px}
 #trk{width:900px;padding:34px 40px}
 .tr{display:flex;align-items:center;gap:26px;height:132px;border-bottom:2px solid var(--line);font:58px InterB;opacity:.25}
@@ -50,7 +50,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .bar .lb{width:280px;font:44px InterB}
 .bar .tk{flex:1;height:96px;border-radius:20px;background:#0c1016;position:relative;overflow:hidden}
 .bar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:20px}
-.bar .pc{position:absolute;right:22px;top:6px;font:78px/84px Anton;color:#0c1016}
+.bar .pc{position:absolute;right:22px;top:6px;font:78px/84px Anton;color:var(--ink)}
 #fbi{width:900px;padding:0;overflow:hidden;background:#fff;border:10px solid #f3f5f7;border-radius:20px}
 #fbi img{display:block;width:100%}
 #fbi .hl{position:absolute;background:rgba(61,245,200,.55);mix-blend-mode:multiply;border-radius:6px;transform-origin:left}
@@ -160,7 +160,7 @@ window.seek=function(t){
  const ph=$('phl');ph.style.left='0px';ph.style.top='0px';
  // highlight "58% of Voice Clones trials" on the paragraph crop (line 1 of plos_para)
  { const img=$('paper').querySelectorAll('img'); const h0=img[0].offsetHeight; const sc=img[1].offsetWidth/840;
-   ph.style.left=(sc*558)+'px';ph.style.top=(h0+sc*4)+'px';ph.style.width=(sc*278)+'px';ph.style.height=(sc*36)+'px';ph.style.transform=`scaleX(${ease((t-16.6)/0.5)})`;ph.style.opacity=t<16.6?0:1;}
+   ph.style.left=(sc*606)+'px';ph.style.top=(h0+sc*4)+'px';ph.style.width=(sc*232)+'px';ph.style.height=(sc*36)+'px';ph.style.transform=`scaleX(${ease((t-16.6)/0.5)})`;ph.style.opacity=t<16.6?0:1;}
  show('bars',17.55,t,{y:1240,rot:-1.5,from:1.2,out:21.15});
  $('f0').style.width=(58*ease((t-17.9)/0.6))+'%';$('p0').style.opacity=t<18.05?0:1;
  $('f1').style.width=(62*ease((t-19.75)/0.6))+'%';$('p1').style.opacity=t<19.8?0:1;
