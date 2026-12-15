@@ -21,7 +21,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f
 .abs{position:absolute;z-index:4;opacity:0;white-space:nowrap}
 .an{text-shadow:0 6px 30px rgba(0,0,0,.55);font-family:Anton;letter-spacing:0}
 .card{position:absolute;z-index:4;opacity:0;border-radius:30px;box-shadow:0 34px 70px rgba(0,0,0,.65)}
-.credit{font:28px/1.35 InterM;color:#b9c4cf}
+.credit{font:29px/1.35 InterM;color:#e6ebf0;text-shadow:0 2px 10px #000}
 #lab{position:absolute;z-index:6;left:70px;top:1466px;width:860px}
 .paper{background:#fff;padding:26px 24px;overflow:hidden}
 .paper img{display:block;width:850px}
@@ -32,6 +32,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f
 .stamp{position:absolute;z-index:5;font:120px/1.2 Anton;border:12px solid;border-radius:24px;padding:0 34px;opacity:0;letter-spacing:4px;background:rgba(8,12,18,.92);white-space:nowrap}
 .wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
 #cap{position:absolute;z-index:7;left:0;width:1000px;top:1352px;text-align:center;font:70px/1.1 InterB;letter-spacing:-.5px;color:#fff;-webkit-text-stroke:14px #05080d;paint-order:stroke fill;text-transform:uppercase;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:#3DF5C8}
+#sd{width:860px;background:#fff;padding:38px 46px 52px}#sd .t{font-size:112px;line-height:1.15;color:#0c1016;text-shadow:none}.rw{display:flex;align-items:center;font:62px InterB;letter-spacing:-1.5px;color:#0c1016;margin-top:36px;white-space:nowrap}.rw b{flex:none;width:72px;height:72px;border-radius:20px;background:#3DF5C8;margin-right:26px;position:relative}.rw b:after{content:'';position:absolute;left:25px;top:10px;width:16px;height:34px;border:solid #0c1016;border-width:0 10px 10px 0;transform:rotate(42deg)}
 #pic{width:620px;height:800px;border:14px solid #fff;overflow:hidden;border-radius:20px;background:#000}
 #pic img{position:absolute;left:-190px;top:-60px;width:1050px}
 #alarm{position:absolute;z-index:3;left:540px;top:800px;width:0;height:0}
@@ -54,25 +55,21 @@ canvas{position:absolute;left:0;top:0;z-index:2}
 <div class="abs an" id="h3" style="font-size:262px;line-height:1.1;color:#3DF5C8">87%</div>
 <div class="abs" id="h4" style="font:58px InterB;color:#f3f5f7">of osteoporosis</div>
 
-<div class="card paper" id="p1"><img src="qh.png" style="width:760px"><div class="hl" style="left:26px;top:108px;width:654px;height:66px"></div></div>
+<div class="stamp" id="cat" style="color:#ffc542;border-color:#ffc542;font-size:130px">BUT…</div>
 
 <div id="grid"></div>
 <div class="abs an" id="g1" style="font-size:150px;line-height:1.15;color:#f3f5f7">6 IN 10</div>
 <div class="stamp" id="g2" style="color:#ff5a4f;border-color:#ff5a4f">WRONG</div>
 
-<div class="card" id="pic"><img src="xr.jpg"></div>
-<div class="stamp" id="ok" style="color:#3DF5C8;border-color:#3DF5C8">ALL CLEAR</div>
-<div class="abs an" id="n92" style="font-size:215px;line-height:1.1;color:#3DF5C8">92%</div>
-<div class="abs" id="n92b" style="font:62px InterB;color:#f3f5f7;background:#080c13;padding:6px 22px;border-radius:16px">right</div>
 
 <div id="alarm"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div id="disc"><b></b><div id="led"></div></div></div>
-<div class="card mc" id="q"><div class="s">Ask the doctor:</div><div class="an" style="font-size:104px;line-height:1.16;margin-top:6px">Bone density scan?</div></div>
+<div class="card mc" id="q"><div class="an" style="font-size:124px;line-height:1.16">Bone density scan</div></div>
 
-<div class="card mc" id="sd"><div class="s">Send to</div><div class="an" style="font-size:150px;line-height:1.14;margin-top:6px">MOM, IF 65+</div></div>
+<div class="card" id="sd"><div class="t an">SCREENING:</div><div class="rw" id="w1"><b></b>Women 65+</div><div class="rw" id="w2"><b></b>At&#8209;risk after menopause</div></div>
+<div class="card mc" id="sm"><div class="an" style="font-size:110px;line-height:1.15">SEND TO MOM</div></div>
 
 <div class="abs an" id="nx1" style="font-size:118px;line-height:1.15;color:#f3f5f7">1,473 PEOPLE VS AI</div>
-<div class="card mc" id="nx2"><div class="s">No. 5 · Mon Dec 21</div></div>
-<div class="stamp" id="rec" style="font-size:84px;color:#3DF5C8;border-color:#3DF5C8">SCREENING ADVISED</div>
+<div class="card mc" id="nx2"><div class="s">No. 5 · Dec 21</div></div>
 <div id="cap"></div>
 <div id="lab" class="credit"></div>
 <div class="wipe" id="wipe"></div>
@@ -83,8 +80,8 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 // chapter starts, from the voice lines
-const T=window.T||[0,5.9,9.7,13.2,17.75,23.1],END=28.0;
-const W={n87:3.2,wrong:7.65,n92:11.35,scan:15.6};
+const T=window.T||[0,4.85,8.66,8.66,13.2,19.1],END=24.6;
+const W={n87:.64,cat:2.9,wrong:6.6,scan:11.15};
 window.TT={T,END,W};
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 // vertebra boxes in #x coords (image scaled 1.25)
@@ -106,38 +103,33 @@ function pose(el,t0,out,t,{x,y,rot=0,from=1.3,dur=.4,c=true}={}){const e=$(el);c
  if(out!=null){const k=clamp((t-out)/.22);o*=1-k}
  e.style.opacity=o;const L=c?x-w/2:x,U=c?y-hh/2:y;
  e.style.left=L+'px';e.style.top=(U+Math.sin(t*2.2+t0)*6)+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.6+t0*3)*.6}deg)`}
-const stamp2=(id,a,o,t)=>pose(id,a,o,t,{x:500,y:1140,rot:3,from:2});
-const hlA=(el,k,t0,t,d=.45)=>{const a=$(el).querySelectorAll('.hl')[k];a.style.transform=`scaleX(${ease((t-t0)/d)})`};
-const CAP=`0:AI .3:can .58:spot|.84:weak 1.04:bones|1.38:on 1.58:an 1.7:ordinary|2.02:chest 2.34:X-ray.|3.0:It 3.1:caught 3.34:87%|4.26:of 4.46:osteoporosis|5.18:cases.|6:But 6.1:when 6.26:it|6.36:raised 6.66:the 6.82:alarm,|7.42:it 7.56:was 7.7:wrong|7.92:about 8.18:six 8.46:times|8.86:out 9.04:of 9.14:ten.|9.8:When 9.92:it 10.06:said 10.26:no,|10.9:it 11.02:was 11.14:right|11.42:92% 12.36:of 12.54:the 12.64:time.|13.35:So 13.44:it's 13.62:a|13.74:smoke 13.92:alarm,|14.38:not 14.46:a 14.64:diagnosis.|15.6:Ask 15.74:a 15.88:doctor|16.06:about 16.36:a 16.52:bone|16.7:density 17.08:scan.|17.94:Send 18.08:this 18.28:to|18.44:a 18.54:mom 18.7:who's|19.02:65 19.32:or 19.76:older.|20.4:U.S. 20.75:guidelines|21.04:recommend|21.54:bone 21.88:screening|22.16:at 22.4:her 22.58:age.|23.23:Next 23.48:Monday,|24.24:people 24.42:versus 24.9:AI.|25.48:Who 25.54:tells|25.76:better 26:stories?`.split('|').map(c=>c.split(' ').map(w=>{const i=w.indexOf(':');return [+w.slice(0,i),w.slice(i+1)]}));
+const CAP=`0:AI .34:caught .64:87%|1.64:of 1.82:osteoporosis|2.58:cases,|3:on 3.42:ordinary|3.78:chest 4.08:X-rays.|4.93:But 5.04:when 5.2:it|5.3:raised 5.62:the 5.78:alarm,|6.12:it 6.5:was 6.64:wrong|6.88:about 7.14:six 7.42:times|7.78:out 8:of 8.1:ten.|8.8:So 8.9:it's 9.08:a|9.2:smoke 9.4:alarm,|9.82:not 9.92:a 10.1:diagnosis.|11.1:Ask 11.2:a 11.36:doctor|11.5:about 11.82:a 11.98:bone|12.16:density 12.54:scan.|13.32:Who 13.4:should 13.56:get|13.7:screened?|14.45:Women 14.75:65 15:and 15.34:up,|15.64:and 15.76:younger 16:women|16.2:at 16.4:higher 16.64:risk|16.96:after 17.18:menopause.|18.12:Send 18.2:this 18.38:to|18.5:your 18.62:mom.|19.28:Next 19.44:Monday,|20.16:people 20.36:versus 20.9:AI.|21.38:Who 21.48:tells|21.7:better 21.94:stories?`.split('|').map(c=>c.split(' ').map(w=>{const i=w.indexOf(':');return [+w.slice(0,i),w.slice(i+1)]}));
 window.seek=function(t){
  const [t0,t1,t2,t3,t4,t5]=T;let c=0;T.forEach((v,i)=>{if(t>=v)c=i});
  // X-ray stage
  const z=1.0+.022*Math.min(t,6);$('x').style.transform=`translate(${Math.sin(t*.8)*8}px,${-60-t*9}px) scale(${z})`;
- const dm=t<t1?0:(c==4?.5:.76);$('dim').style.opacity=dm;$('shade').style.opacity=c==0?1:.0;
- const sp=((t*.36)+.12)%1;$('scan').style.top=(60+sp*1560)+'px';$('scan').style.opacity=c==0||c==4?1:0;
- vbs.forEach((e,i)=>{const on=c==0?clamp((t+.75-i*.28)/.15):(c==4?1:0);const near=Math.max(0,1-Math.abs((60+sp*1560)-VB[i][1])/170);e.style.opacity=on*(.55+.45*Math.max(near,.5+.5*Math.sin(t*5-i*.8)));e.style.transform=`scale(${1+.07*near})`});
+ const dm=t<t1?0:.76;$('dim').style.opacity=c==4?.5:dm;$('shade').style.opacity=c==0?1:.0;
+ const sp=((t*.36)+.12)%1;$('scan').style.top=(60+sp*1560)+'px';$('scan').style.opacity=c==0?1:0;
+ vbs.forEach((e,i)=>{const on=c==0?clamp((t+.75-i*.28)/.15):0;const near=Math.max(0,1-Math.abs((60+sp*1560)-VB[i][1])/170);e.style.opacity=on*(.55+.45*Math.max(near,.5+.5*Math.sin(t*5-i*.8)));e.style.transform=`scale(${1+.07*near})`});
  // C0
  pose('h1',-1,t1-.1,t,{x:70,y:372,c:false,rot:-1});pose('h2',-1,t1-.1,t,{x:76,y:664,c:false});
  pose('h4',-1,t1-.1,t,{x:76,y:1022,c:false});pose('h3',-1,t1-.1,t,{x:66,y:738,c:false,rot:-1});
  {const k=t<W.n87?0:1-back((t-W.n87)/.4);$('h3').style.transform+=` scale(${1+.5*k+.02*Math.sin(t*4)})`;$('h3').style.transformOrigin='left center'}
- pose('p1',W.n87-.35,t1-.1,t,{x:490,y:1212,rot:-1.2});hlA('p1',0,W.n87+.8,t);
+ pose('cat',W.cat,t1-.1,t,{x:240,y:1215,rot:-4,from:2});
  // C1 grid
  $('grid').style.opacity=c==1?1:0;
  if(c==1){tl.forEach((e,i)=>{const a=t1+.05+(i%10)*.03+Math.floor(i/10)*.05;const s=back((t-a)/.3);const fl=W.wrong-1.1+rank[i]*.022;const red=rank[i]<61&&t>=fl;const pop=red?1+.45*(1-ease((t-fl)/.3)):1;
    e.style.transform=`scale(${Math.max(0,s)*pop}) rotate(${Math.sin(t*9+i)*(red?3:7)}deg)`;e.style.background=red?'#ff5a4f':(t>=W.wrong+.3?'#3DF5C8':'#ffc542');e.style.color='#0c1016';})}
  pose('g1',W.wrong-.25,t2-.1,t,{x:300,y:500,rot:-2});pose('g2',W.wrong,t2-.1,t,{x:735,y:500,rot:4,from:2});
- // C2 all clear
- pose('pic',t2+.05,t3-.1,t,{x:400,y:860,rot:-3,from:1.2});$('pic').querySelector('img').style.top=(-60-(t-t2)*28)+'px';
- pose('ok',t2+.55,t3-.1,t,{x:400,y:1150,rot:-5,from:2});
- pose('n92',W.n92,t3-.1,t,{x:745,y:640,rot:2,from:1.6});pose('n92b',W.n92+.15,t3-.1,t,{x:770,y:790});
  // C3 smoke alarm
  $('alarm').style.opacity=c==3?1:0;if(c==3){const up=ease((t-W.scan)/.45);const sh=(1-up)*Math.sin(t*38)*5;$('alarm').style.transform=`translate(${sh}px,${-40*up-(1-back((t-t3)/.4))*260}px) scale(${1.12-.34*up})`;
   [...document.querySelectorAll('.ring')].forEach((r,i)=>{const p=(t*1.1+i/3)%1;r.style.opacity=(1-p)*.9;r.style.transform=`scale(${1+p*1.25})`});$('led').style.opacity=Math.sin(t*16)>0?1:.25;
   }
- pose('q',W.scan,t4-.1,t,{x:512,y:1170,rot:-1.5});
+ pose('q',W.scan,t4-.1,t,{x:495,y:1170,rot:-1.5});
  // C4 send
- pose('sd',t4+.05,t5-.1,t,{x:500,y:900,rot:-2,from:1.4});
- stamp2('rec',20.95,t5-.1,t);
+ pose('sd',t4+.05,t5-.1,t,{x:505,y:750,rot:-1.2,from:1.3});
+ [['w1',14.5],['w2',15.7]].forEach(([i,a])=>{const k=clamp((t-a)/.15);$(i).style.opacity=.18+.82*k;$(i).style.transform=`translateX(${(1-ease((t-a)/.35))*36}px) scale(${1+.06*Math.max(0,1-Math.abs(t-a-.2)/.3)})`;$(i).style.transformOrigin='left center'});
+ pose('sm',18.0,t5-.1,t,{x:500,y:1165,rot:-2,from:1.6});
  // C5 1,473 dots vs the robot
  cx.clearRect(0,0,1080,1920);
  if(c==5){const k=ease((t-t5)/.8);D.forEach((d,i)=>{const x=490+d[0]*k*1.0+Math.sin(t*2+d[2])*5,y=905+d[1]*k+Math.cos(t*2.4+d[2])*5;const dd=Math.hypot(d[0],d[1]);if(dd<105)return;cx.fillStyle=i%9?'#ffc542':'#fff';cx.beginPath();cx.arc(x,y,5,0,7);cx.fill()});
@@ -146,7 +138,7 @@ window.seek=function(t){
  // word captions (timings: whisper on voice.wav)
  {let q=CAP.length-1;while(q>0&&t<CAP[q][0][0]-.02)q--;const C=CAP[q],nx=CAP[q+1]?CAP[q+1][0][0]:99,last=C[C.length-1][0];const show=t<Math.min(nx,last+1.1);let k=0;C.forEach((w,i)=>{if(t>=w[0])k=i});$('cap').innerHTML=show?C.map((w,i)=>`<b class="${i==k?'on':''}">${w[1]}</b>`).join(' '):''}
  // labels
- const L=['Example X-ray (CC0), not from the study · Voice: AI-generated','Patients who also had a bone density scan · RSNA, Dec 2, 2026','Patients who also had a bone density scan · RSNA, Dec 2, 2026','News, not medical advice · RSNA, Dec 2, 2026','Scan recommended for women 65+ · USPSTF, Jan 2025','PNAS, December 2026 · Voice: AI-generated'];
+ const L=['Example X-ray (CC0), not from the study · RSNA, Dec 2, 2026','Patients also had bone density scans · RSNA, Dec 2, 2026','','News, not medical advice · Voice: AI-generated','US Preventive Services Task Force, Jan 2025','PNAS, Dec 2026 · Voice: AI-generated'];
  $('lab').textContent=L[c];
  let wx=-700;T.slice(1).forEach(v=>{const q=(t-(v-.2))/.4;if(q>=0&&q<=1)wx=-700+2400*q});$('wipe').style.left=wx+'px';
 };

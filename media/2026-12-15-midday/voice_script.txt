@@ -1,6 +1,5 @@
-L1 AI can spot weak bones on a chest X-ray. It caught eighty-seven percent of osteoporosis cases.
-L2 But when it raised the alarm, it was wrong six times out of ten.
-L3 Its all-clears were right ninety-two percent of the time.
-L4 So treat it like a smoke alarm, not a diagnosis. A bone density scan decides.
-L5 Send this to a mom who's sixty-five or older. That's when U.S. guidelines recommend one.
-L6 Next Monday: fourteen hundred seventy-three people versus A.I. Who tells better stories?
+(0.0) AI caught eighty-seven percent of osteoporosis cases, on ordinary chest X-rays.
+(4.9) But when it raised the alarm, it was wrong about six times out of ten.
+(8.7) So it's a smoke alarm, not a diagnosis. Ask a doctor about a bone density scan.
+(13.3) Who should get screened? Women sixty-five and up, and younger women at higher risk after menopause. Send this to your mom.
+(19.2) Next Monday: people versus AI. Who tells better stories?
