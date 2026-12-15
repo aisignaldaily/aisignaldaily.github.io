@@ -49,6 +49,13 @@ Rules: learn the pattern, never copy (CLAUDE.md). Judge each account by its MEDI
 ## Followed from @aisignaldaily.news: Nov 28, 2026 (all 27 in the tables above, via Chrome; @mitsloan was already followed)
 
 ## CHROME-ON SCAN LOG (newest first; Raheel Nov 28: "do this almost every day or every other day when my computer is on")
+### Dec 15, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 3 (news side, view-only; Instagram not read; no PAUSE in Gmail)
+- Searched: new launches/free features, viral AI claims, AI scams/lawsuits/price changes (WebSearch/WebFetch; several aggregator pages stale or blocked).
+- Signal 1: OpenAI merged ChatGPT "Chat" and "Work" into one experience, Dec 14 (Neowin Dec 15, https://www.neowin.net/news/openai-merges-chat-and-work-into-a-single-chatgpt-experience/): it now switches to deeper reasoning and uses the browser/files on its own; Plus/Pro/Business only (free users not stated), Instant text stays unlimited. Primary doc (learn.chatgpt.com) could not be fetched. Too paid-only and unverified for a slot: proposal only.
+- Checked and rejected: Claude Duet is Oct 21 (the Dec 11 item is only a 150-country expansion; older than 14 days); "OpenAI Skydive" and GPT-6.3 Astra have no primary source found; Gemini free personalization (Mar/Jun) and AI holiday fake-store warnings (Nov 24-27, local news/BBB) are older than 14 days.
+- Viral claims: nothing fresh found on press fact-check pages (Lead Stories/Full Fact items are Aug-Sep).
+- Queued 0. Banked 0 (Dec 14 bank items (a) water claim and (b) Nano Banana 3 still valid). Proposed 1 (STYLE.md WATCHLIST IDEAS Dec 15). No email: bank items exist, not 3 empty days.
+
 ### Dec 14, 2026, 7:45 AM CT: DAILY CLOUD SCAN No. 2 (news side, view-only; Instagram not read)
 - Searched: AI launches / free features / price changes / scams / lawsuits Dec 7-14; viral AI claims; weekly roundups (tech-noisy.com Dec 14, ai.cbagames.jp Dec 14); then checked the two best signals on the primary pages. Search for fact-check items returned only old AI-fake-video checks (nothing new, skip: real people).
 - SIGNAL 1 (verified on primary page): OpenAI published its first per-query study Dec 9: median ChatGPT/Codex query 0.33 Wh electricity, 0.002 mL data-centre water (0.91 mL incl. power-plant water, US only); averages are far higher (2.9 Wh, 0.97 mL); sample just over a quarter of capacity, one month (July 2026), excludes training. https://openai.com/index/how-much-water-and-electricity-does-ai-use/ Press: 6abc, Android Headlines, AA. Broad story + old viral claim ('a bottle of water per question'). 5 days old: fails the 72-hour queue rule, so BANKED.
