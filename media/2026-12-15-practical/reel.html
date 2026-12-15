@@ -67,9 +67,9 @@ const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const END=20,CH=[0,3.62,5.68,9.86,12.1,14.0,16.5,19.8],KI=[0,1,2,3,3,4,4,0];
+const END=20,CH=[0,3.62,5.68,9.86,12.1,14.2,16.5,19.8],KI=[0,1,2,3,3,4,4,0];
 // reel time -> recording time of our real run (marks.json)
-const SEG=[[0,.75,4.95,5.45],[.75,1.5,4.95,5.45],[1.5,1.9,11.0,11.3],[1.9,3.95,11.3,13.35],[3.95,5.68,.7,1.9],[5.68,7.2,2.1,3.95],[7.2,7.62,4.9,5.3],[7.62,8.1,4.93,5.4],[8.1,9.36,5.97,7.12],[9.36,9.86,7.12,7.9],[9.86,10.86,9.75,10.75],[10.86,12.1,11.15,12.5],[12.1,12.75,12.5,13.2],[12.75,14.0,15.6,16.6],[14.0,16.5,12.3,14.8],[16.5,19.8,14.7,15],[19.8,20.5,4.95,5.45]];
+const SEG=[[0,.75,4.95,5.45],[.75,1.5,4.95,5.45],[1.5,1.9,11.0,11.3],[1.9,3.95,11.3,13.35],[3.95,5.68,.65,1.45],[5.68,7.2,2.1,3.95],[7.2,7.62,4.9,5.3],[7.62,8.1,4.93,5.4],[8.1,9.36,5.97,7.12],[9.36,9.86,7.12,7.9],[9.86,10.86,9.75,10.75],[10.86,12.1,11.15,12.5],[12.1,12.75,12.5,13.2],[12.75,14.2,15.6,16.7],[14.2,16.5,12.5,14.8],[16.5,19.8,14.7,15],[19.8,20.5,4.95,5.45]];
 function recT(t){for(const [a,b,r,s] of SEG)if(t>=a&&t<b)return r+(s-r)*(t-a)/(b-a);return 5}
 let FJ=window.FRAMES,FR=[],FP=[];
 const at=rt=>{let lo=0,hi=FJ.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(FJ[m][0]<=rt)lo=m;else hi=m-1}return FR[lo]};
@@ -98,18 +98,18 @@ window.seek=function(T){const t=T<9.75?T:T<10.25?9.75+(T-9.75)*.3:T-.35;
  {const e=$('code');const o=clamp((t-3.62)/.12)*(1-clamp((t-5.6)/.1));e.style.opacity=o;e.style.left='70px';e.style.top=(520+Math.sin(t*2)*6)+'px';e.style.transform=`rotate(-2deg) scale(${1.1-.1*ease((t-3.62)/.4)})`;$('ci').style.top=(-200-(t-3.62)*2300)+'px'}
  pose('s0',4.5,5.6,t,{x:500,y:430,rot:-3,from:2});
  pose('s1',7.26,8.05,t,{x:500,y:450,rot:-3,from:2});
- pose('s2',9.36,9.86,t,{x:500,y:660,rot:-5,from:2.2});
+ pose('s2',9.36,99,t,{x:500,y:660,rot:-5,from:2.2});if(t>=9.86)$('s2').style.opacity=0;
  // pop-out of the real "OK all 6" button
  if(t>9.8&&t<11){$('cvp').getContext('2d').drawImage(at(10.78),24,1490,732,168,0,0,760,176)}
  pose('pop',10.02,10.95,t,{x:500,y:760,rot:-2,from:1.4});
  {const q=(t-10.55)/.4;const T=$('tap');T.style.opacity=q>0&&q<1?1-q:0;T.style.left='600px';T.style.top='690px';T.style.transform=`scale(${.4+1.2*clamp(q)})`;if(q>0&&q<.5)$('pop').style.transform+=' scale(.95)'}
  pose('s3',11.5,12.3,t,{x:500,y:450,rot:-3,from:2});
- pose('s4',12.95,13.92,t,{x:500,y:450,rot:3,from:2});
- pose('ac',14.0,16.28,t,{x:500,y:478,rot:-1.2,from:1.25});
+ pose('s4',12.95,14.02,t,{x:500,y:450,rot:3,from:2});
+ pose('ac',14.2,16.28,t,{x:500,y:478,rot:-1.2,from:1.25});
  // next: our real floor-plan footage
  {const e=$('fp');const o=c==6?1:0;e.style.opacity=o;if(o){e.style.left='70px';e.style.top=(540+Math.sin(t*2)*6)+'px';e.style.transform=`rotate(1.5deg) scale(${1.12-.12*back((t-16.5)/.4)})`;const f=FP[Math.min(FP.length-1,Math.floor((t-16.5)/3.3*FP.length))];$('cvf').getContext('2d').drawImage(f,0,0,f.naturalWidth,f.naturalHeight,0,-20,844,844*f.naturalHeight/f.naturalWidth)}}
  pose('nx',16.5,19.6,t,{x:500,y:455,rot:-1.2,from:1.2});
- $('lab').style.opacity=(t<3.5||lp||(t>=12.75&&t<14.0)||c==6)?1:0;$('labt').textContent=(t>=12.75&&t<14.0)?'Test date set to Monday, Dec 21':c==6?'Our real Dec 10 run':'';$('lab').style.opacity=(t>=12.75&&t<14.0)||c==6?1:0;$('lab0').style.opacity=hk;
+ $('lab').style.opacity=(t<3.5||lp||(t>=12.75&&t<14.2)||c==6)?1:0;$('labt').textContent=(t>=12.75&&t<14.2)?'Test date set to Monday, Dec 21':c==6?'Our real Dec 10 run':'';$('lab').style.opacity=(t>=12.75&&t<14.2)||c==6?1:0;$('lab0').style.opacity=hk;
  {let q=CAP.length-1;while(q>0&&t<CAP[q][0][0]-.02)q--;const C=CAP[q],nx=CAP[q+1]?CAP[q+1][0][0]:16.4;const show=t>=1.92&&t<Math.min(nx,C[C.length-1][0]+.9);let k=0;C.forEach((w,i)=>{if(t>=w[0])k=i});$('cap').innerHTML=show?'<div>'+C.map((w,i)=>`<b class="${i==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
  let wx=-700;[3.62,5.68,16.5,19.8].forEach(v=>{const q=(t-(v-.2))/.4;if(q>=0&&q<=1)wx=-700+2400*q});$('wipe').style.left=wx+'px';
 };

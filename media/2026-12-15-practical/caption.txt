@@ -1,6 +1,6 @@
 No chores, no pizza 🍕🔒 Send this to the parent who nags about chores every Saturday.
 
-Build it No. 2 is a chore chart with a padlock on the reward. We typed one prompt into Claude, and this is what came back. We changed nothing.
+Build it No. 2 is a chore chart with a padlock on the reward. We gave one prompt to a fresh Claude session, and this is what came back. We changed nothing.
 
 How it works:
 1. Kids tap a chore when it's done. It turns yellow and says "Waiting for a grown-up".
@@ -16,7 +16,7 @@ Make your own: paste this into Claude on a computer. (An iPad may not run a down
 
 ⚠️ Before you hand over the tablet: the starter code is 1234, so change it first. The code stops little fingers, not a teen who knows browsers. The chart stays on one device, and clearing the browser wipes it. Your version may look different from ours.
 
-Source: our own test with Claude (claude.ai), Dec 15, 2026. Mia and Leo are demo names. For the Monday part we set the test date to Dec 21.
+Source: our own test with a fresh Claude session, Dec 15, 2026. Mia and Leo are demo names. For the Monday part we set the test date to Dec 21.
 
 📌 Save the prompt for the next "but I already cleaned my room".
 
