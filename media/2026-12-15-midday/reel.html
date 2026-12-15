@@ -59,7 +59,7 @@ canvas{position:absolute;left:0;top:0;z-index:2}
 
 <div id="grid"></div>
 <div class="abs an" id="g1" style="font-size:150px;line-height:1.15;color:#f3f5f7">6 IN 10</div>
-<div class="stamp" id="g2" style="color:#ff5a4f;border-color:#ff5a4f">WRONG</div>
+<div class="stamp" id="g2" style="color:#ff5a4f;border-color:#ff5a4f">FALSE</div>
 
 
 <div id="alarm"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div id="disc"><b></b><div id="led"></div></div></div>
@@ -81,7 +81,7 @@ const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 // chapter starts, from the voice lines
 const T=window.T||[0,4.85,8.66,8.66,13.2,19.1],END=24.6;
-const W={n87:.64,cat:2.9,wrong:6.6,scan:11.15};
+const W={n87:.64,cat:2.9,wrong:6.15,scan:11.15};
 window.TT={T,END,W};
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 // vertebra boxes in #x coords (image scaled 1.25)
@@ -112,10 +112,10 @@ window.seek=function(t){
  const sp=((t*.36)+.12)%1;$('scan').style.top=(60+sp*1560)+'px';$('scan').style.opacity=c==0?1:0;
  vbs.forEach((e,i)=>{const on=c==0?clamp((t+.75-i*.28)/.15):0;const near=Math.max(0,1-Math.abs((60+sp*1560)-VB[i][1])/170);e.style.opacity=on*(.55+.45*Math.max(near,.5+.5*Math.sin(t*5-i*.8)));e.style.transform=`scale(${1+.07*near})`});
  // C0
- pose('h1',-1,t1-.1,t,{x:70,y:372,c:false,rot:-1});pose('h2',-1,t1-.1,t,{x:76,y:664,c:false});
+ pose('h1',-1,t1-.1,t,{x:70,y:362,c:false,rot:-1});pose('h2',-1,t1-.1,t,{x:76,y:672,c:false});
  pose('h4',-1,t1-.1,t,{x:76,y:1022,c:false});pose('h3',-1,t1-.1,t,{x:66,y:738,c:false,rot:-1});
  {const k=t<W.n87?0:1-back((t-W.n87)/.4);$('h3').style.transform+=` scale(${1+.5*k+.02*Math.sin(t*4)})`;$('h3').style.transformOrigin='left center'}
- pose('cat',W.cat,t1-.1,t,{x:240,y:1215,rot:-4,from:2});
+ pose('cat',W.cat,t1-.1,t,{x:250,y:1215,rot:-4,from:2});
  // C1 grid
  $('grid').style.opacity=c==1?1:0;
  if(c==1){tl.forEach((e,i)=>{const a=t1+.05+(i%10)*.03+Math.floor(i/10)*.05;const s=back((t-a)/.3);const fl=W.wrong-1.1+rank[i]*.022;const red=rank[i]<61&&t>=fl;const pop=red?1+.45*(1-ease((t-fl)/.3)):1;
@@ -127,9 +127,9 @@ window.seek=function(t){
   }
  pose('q',W.scan,t4-.1,t,{x:505,y:1170,rot:-1.5});
  // C4 send
- pose('sd',t4+.05,t5-.1,t,{x:505,y:750,rot:-1.2,from:1.3});
+ pose('sd',t4+.05,t5-.1,t,{x:515,y:750,rot:-1.2,from:1.3});
  [['w1',14.5],['w2',15.7]].forEach(([i,a])=>{const k=clamp((t-a)/.15);$(i).style.opacity=.18+.82*k;$(i).style.transform=`translateX(${(1-ease((t-a)/.35))*36}px) scale(${1+.06*Math.max(0,1-Math.abs(t-a-.2)/.3)})`;$(i).style.transformOrigin='left center'});
- pose('sm',17.15,t5-.1,t,{x:500,y:1165,rot:-2,from:1.4});
+ pose('sm',16.95,t5-.1,t,{x:500,y:1165,rot:-2,from:1.4});
  // C5 1,473 dots vs the robot
  cx.clearRect(0,0,1080,1920);
  if(c==5){const k=ease((t-t5)/.8);D.forEach((d,i)=>{const x=490+d[0]*k*1.0+Math.sin(t*2+d[2])*5,y=905+d[1]*k+Math.cos(t*2.4+d[2])*5;const dd=Math.hypot(d[0],d[1]);if(dd<105)return;cx.fillStyle=i%9?'#ffc542':'#fff';cx.beginPath();cx.arc(x,y,5,0,7);cx.fill()});
@@ -138,7 +138,7 @@ window.seek=function(t){
  // word captions (timings: whisper on voice.wav)
  {let q=CAP.length-1;while(q>0&&t<CAP[q][0][0]-.02)q--;const C=CAP[q],nx=CAP[q+1]?CAP[q+1][0][0]:99,last=C[C.length-1][0];const show=t<Math.min(nx,last+1.1);let k=0;C.forEach((w,i)=>{if(t>=w[0])k=i});$('cap').innerHTML=show?C.map((w,i)=>`<b class="${i==k?'on':''}">${w[1]}</b>`).join(' '):''}
  // labels
- const L=['Example X-ray (CC0), not from the study · RSNA, Dec 2, 2026','Patients also had bone density scans · RSNA, Dec 2, 2026','','News, not medical advice · Voice: AI-generated','US Preventive Services Task Force, Jan 2025','PNAS, Dec 2026 · Voice: AI-generated'];
+ const L=['Scan effect on an example X-ray (CC0) · RSNA, Dec 2, 2026','Patients also had bone density scans · RSNA, Dec 2, 2026','','News, not medical advice · Voice: AI-generated','US Preventive Services Task Force, Jan 2025','PNAS, Dec 2026 · Voice: AI-generated'];
  $('lab').textContent=L[c];
  let wx=-700;T.slice(1).forEach(v=>{const q=(t-(v-.2))/.4;if(q>=0&&q<=1)wx=-700+2400*q});$('wipe').style.left=wx+'px';
 };

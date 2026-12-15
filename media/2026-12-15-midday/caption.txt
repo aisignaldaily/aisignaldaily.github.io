@@ -1,4 +1,4 @@
-Send this to the mom (or the daughter of a mom) who's 65+ and hasn't had a bone density scan 🦴
+Send this to a mom who's 65+ and hasn't had a bone density scan 🦴
 
 Wild but true No. 4: an AI looked at ordinary chest X-rays and flagged weak bones, something those X-rays aren't typically checked for.
 
@@ -7,7 +7,7 @@ What the study found (5,495 patients, 7 countries, every one also had a real bon
 🚨 When it said "osteoporosis", it was wrong about 6 times in 10
 👌 When it said "no osteoporosis", it was right 92% of the time
 
-So it works like a smoke alarm: good at "go check", bad at "you have it". The researchers say the same: a screening flag, not a replacement for the scan (called DXA). These numbers could look different in people who were never sent for a scan.
+So it works like a smoke alarm: good at "go check", bad at "you have it". It still missed 13% of people who had it, so an all-clear doesn't replace a scan either. The study lead calls it more useful for screening than as a replacement for that scan (DXA). Our note: the numbers could look different in people who were never sent for one.
 
 Who should get checked anyway? The US Preventive Services Task Force recommends osteoporosis screening for women 65 and older, and for younger women after menopause who are at higher risk. The question to bring to the doctor: "Am I due for a bone density scan?"
 
