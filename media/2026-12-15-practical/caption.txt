@@ -1,0 +1,28 @@
+No chores, no pizza 🍕🔒 Send this to the parent who nags about chores every Saturday.
+
+Build it No. 2 is a chore chart with a padlock on the reward. We typed one prompt into Claude, and this is what came back. We changed nothing.
+
+How it works:
+1. Kids tap a chore when it's done. It turns yellow and says "Waiting for a grown-up".
+2. You type your 4-digit code and tap OK (or Not yet).
+3. Every chore OK'd? The lock pops, the confetti flies, the pizza is theirs.
+4. On Monday the ticks clear and the lock is back.
+
+Easiest way: open ours on the family tablet. It's free, the top entry on our links page (link in bio).
+
+Make your own: paste this into Claude on a computer. (An iPad may not run a downloaded HTML file, so there you need it as a web page.)
+
+"Build me a one-page chore chart for my kids' tablet. Two kids, with their own list of chores for the week. At the top, show this week's reward with a big lock on it. My kids tap a chore to tick it off, but it stays "waiting" until I OK it with my 4-digit parent code. When every chore is OK'd, the lock pops open and it celebrates. Start fresh every Monday. Let me change the names, chores, reward and code. Save it on this device. No sign-up, no ads. Give me one HTML file."
+
+⚠️ Before you hand over the tablet: the starter code is 1234, so change it first. The code stops little fingers, not a teen who knows browsers. The chart stays on one device, and clearing the browser wipes it. Your version may look different from ours.
+
+Source: our own test with Claude (claude.ai), Dec 15, 2026. Mia and Leo are demo names. For the Monday part we set the test date to Dec 21.
+
+📌 Save the prompt for the next "but I already cleaned my room".
+
+Next: Build it No. 3, a floor plan turned into a 3D house tour, Thu, Dec 17, 5:45 PM CT.
+
+What's the reward at your house: pizza, screen time or cash? 👇
+
+Made with AI: chart built by Claude, voice AI-generated. Video: our real screen recording + code. No music.
+#parenting #chorechart
