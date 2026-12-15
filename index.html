@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 15, 2026', tag:'Build it', title:'Build it No. 2: a chore chart that keeps pizza night locked until a parent OKs every chore',
+     note:"Kids tick a chore, it stays 'waiting' until a parent OKs it with a 4-digit code, and the lock on the reward pops open when every chore is OK'd. It starts fresh every Monday. Open it on the family tablet, tap the settings button and change the starter code (1234), names, chores and reward. It saves in one browser on one device; clearing the browser wipes it. The code stops little fingers, not a teen who knows browsers. Built by a fresh Claude session from one prompt, no edits by us. The prompt: Build me a one-page chore chart for my kids' tablet. Two kids, with their own list of chores for the week. At the top, show this week's reward with a big lock on it. My kids tap a chore to tick it off, but it stays \"waiting\" until I OK it with my 4-digit parent code. When every chore is OK'd, the lock pops open and it celebrates. Start fresh every Monday. Let me change the names, chores, reward and code. Save it on this device. No sign-up, no ads. Give me one HTML file. On an iPad a downloaded HTML file may not run, so use our link. Next: Build it No. 3, Thu Dec 17.",
+     links:[
+       {label:'Open the free chore chart', sub:'No sign-up, saves on your device', url:'https://aisignaldaily.github.io/builds/chore-chart/'},
+       {label:'Make your own with Claude', sub:'Paste the prompt above', url:'https://claude.ai/'}
+     ]},
     {date:'Dec 15, 2026', tag:'Wild but true', title:'Wild but true No. 4: AI caught 87% of osteoporosis on ordinary chest X-rays, but 6 in 10 of its alarms were false',
      note:"One chest X-ray AI, tested on 5,873 X-rays from 5,495 patients who also had a bone density scan (DXA) within 6 months. It caught 87% of people with osteoporosis. Its 'yes' was right only 39% of the time; its 'no' was right 92% of the time. The study lead calls it more useful for screening than as a replacement for DXA. The US Preventive Services Task Force recommends screening for women 65+ and younger postmenopausal women at higher risk. Question to ask a doctor: 'Am I due for a bone density scan?' News, not medical advice. Next: No. 5, Mon Dec 21.",
      links:[
@@ -320,16 +326,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'How to use live translate', sub:'support.google.com · Google Translate Help', url:'https://support.google.com/translate/answer/6142474'},
        {label:'Google: Gemini 4 Live Translate (Dec 2)', sub:'blog.google · faster live translation', url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/'}
-     ]},
-    {date:'Dec 4, 2026', tag:'Free swaps', title:'Free swaps No. 5: you already have a free password manager (4 swaps for Dashlane and Keeper)',
-     note:"Paid (US, billed yearly, checked Dec 4, 2026): Dashlane Premium $65.04/yr ($5.42/mo), Keeper Personal $42.99/yr. Free swaps: only Apple devices -> Apple's Passwords app (iOS 18 / macOS Sequoia or later); Android or Chrome -> Google Password Manager (built into Chrome and Android); iPhone AND Android at home -> Proton Pass Free (unlimited logins and devices; sharing, file attachments and the full 2FA authenticator are paid); laptop only, offline -> KeePassXC (free, open-source, no official phone app). Switch safely: export from the old app, import, test 5 logins, DELETE the export file (it holds every password unencrypted), then cancel. Not sponsored. Next: Free swaps No. 6, invoice apps, Sun Dec 6, 9:15 AM CT.",
-     links:[
-       {label:'Apple Passwords app', sub:'support.apple.com · free on iPhone, iPad, Mac', url:'https://support.apple.com/en-us/120758'},
-       {label:'Google Password Manager', sub:'passwords.google · free in Chrome + Android', url:'https://passwords.google/'},
-       {label:'Proton Pass (Free plan)', sub:'proton.me · $0', url:'https://proton.me/pass/pricing'},
-       {label:'KeePassXC', sub:'keepassxc.org · free, open-source', url:'https://keepassxc.org/'},
-       {label:'Dashlane pricing', sub:'dashlane.com · Premium $65.04/yr', url:'https://www.dashlane.com/pricing'},
-       {label:'Keeper pricing', sub:'keepersecurity.com · Personal $42.99/yr', url:'https://www.keepersecurity.com/pricing/personal-and-family.html'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
