@@ -165,3 +165,4 @@ One line per post: date | slot | title | hook/send/save/follow/clarity/readabili
 - voice: yes (Grady seed_speech) | hashtags: 2 | captions: yes | clip: no (Dec 14 rule: no routine MAGI-2) | theme: dark | flow: v2 | look: pass, appeal 8 | isAiGenerated: true (AI photo + AI voice) | skeleton: myth-bust verdict + worry + fix | hook type: proof-first statement + verdict stamp
 - LESSON: a voiced next-part line read over the end card made a 7 s static tail; next time end card <= 3 s with a new picture.
 - SCHEDULED Mon Dec 14, 6:54 PM for 7:45 PM CT via Buffer (post 6b208fd08f61f5c2da4307aa, asset 6b208fc3ba1b13016dac6890, isAiGenerated true, 33.4 s). Final file: https://d2ol7oe51mr4n9.cloudfront.net/user_3MbUidJFDKMQU4i1XB1MVHYKxMH/0b5f0b5b-d490-4797-a8fc-12964fd8672b.mp4 . Results: (fill at the Dec 21 report)
+- POSTED Mon Dec 14, 7:48 PM CT (Buffer status sent, https://www.instagram.com/reel/Dg84WF1zTyn/).
