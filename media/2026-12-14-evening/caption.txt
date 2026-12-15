@@ -1,6 +1,6 @@
 Send this to your friend who runs a bakery and posts AI cake photos 📤
 
-"Instagram is burying AI posts." Half true. We read Instagram's own Dec 2 announcement:
+TechCrunch, Dec 2: Instagram "cracks down" on AI content. So is it burying AI posts? Half true. We read Instagram's own Dec 2 announcement:
 
 ✅ TRUE: realistic AI photos, videos and audio with no AI label are now ineligible for recommendations, so they stop reaching new people.
 ✅ TRUE: keep posting unlabeled realistic AI and your profile "along with all their content" may stop being recommended too.
