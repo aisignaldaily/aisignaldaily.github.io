@@ -76,8 +76,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0c1016
 <div class="stamp x" id="s3">FALSE</div>
 
 
-<div class="card fix" id="fa"><i style="background:var(--mint)">✓</i>Turn on AI label</div>
-<div class="card fix" id="fb"><i style="background:#c3ccd5">–</i>Cartoons: skip</div>
+<div class="hl" id="h4">Tap: <u>Add AI label</u></div><div class="card page" id="fa" style="width:760px"><div class="src credit"><b></b>Instagram's own screenshot · Dec 2, 2026</div><img src="toggle_crop.png"><div id="ring" style="position:absolute;border:7px solid var(--mint);border-radius:50%;width:190px;height:120px;opacity:0;transform-origin:center"></div></div>
+<div class="card fix" id="fb"><i style="background:#c3ccd5">✓</i>Cartoons: skip</div>
 
 <div class="card" id="send"><div class="lb">SEND TO</div><div class="who">YOUR BAKERY FRIEND</div></div>
 <div class="card" id="nx"><div class="lb">FOLLOW · DEC 21</div><div class="who">No. 5: ChatGPT's water bill</div></div>
@@ -135,7 +135,8 @@ window.seek=function(t){
  mark('m3a',15.9,t,'c3',1020,12,80,914);mark('m3b',16.5,t,'c3',1020,12,132,90);
  stamp('s3',17.3,t,770,1060,-8,18.95);
  // C4 fix
- show('fa',19.25,t,{y:760,rot:-1,from:1.2,out:23.3});show('fb',21.55,t,{y:960,rot:1,from:1.2,out:23.3});
+ head('h4',19.15,23.3,t);show('fa',19.25,t,{y:860,rot:-1,from:1.15,out:23.3});show('fb',21.55,t,{y:1230,rot:1,from:1.2,out:23.3});
+ {const r=$('ring');const sc=740/288;const src=$('fa').querySelector('.src').offsetHeight;r.style.left=(253*sc-95)+'px';r.style.top=(src+114*sc-60)+'px';r.style.opacity=t<20.2?0:clamp((t-20.2)/0.15);r.style.transform=`scale(${1+0.5*(1-back((t-20.2)/0.35))}) rotate(-6deg)`;}
  // C5 send, C6 next (voiced)
  show('send',23.5,t,{y:760,rot:-1.5,from:1.3,out:25.85});
  show('nx',26.05,t,{y:820,rot:1.2,from:1.25});
