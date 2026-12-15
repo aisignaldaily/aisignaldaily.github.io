@@ -1,0 +1,3 @@
+xr.jpg: crop of "Chest Xray PA 3-8-2010.png" by Stillwaterising, CC0, https://commons.wikimedia.org/wiki/File:Chest_Xray_PA_3-8-2010.png
+qh.png / head.jpg / c87.jpg / c39.jpg: crops of https://dailybulletin.rsna.org/en/2026/wed/wed13 (RSNA 2026 Daily Bulletin, Dec 2, 2026), highlights ours
+Voice: Higgsfield text2speech_v2 seed_speech Grady, jobs c97e35b6 3b8a66d0 c544ae89 280fdc6a ef3dca5a dc787d62

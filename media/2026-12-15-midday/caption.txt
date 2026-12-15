@@ -1,0 +1,22 @@
+Send this to the mom (or the daughter of a mom) who's 65+ and hasn't had a bone density scan 🦴
+
+Wild but true No. 4: an AI looked at ordinary chest X-rays and flagged weak bones, something those X-rays aren't typically checked for.
+
+What the study found (5,495 patients, 7 countries, every one also had a real bone density scan to compare):
+✅ It caught 87% of the people with osteoporosis
+🚨 When it said "osteoporosis", it was wrong about 6 times in 10
+👌 When it said "no osteoporosis", it was right 92% of the time
+
+So it works like a smoke alarm: good at "go check", bad at "you have it". The researchers say the same: a screening flag, not a replacement for the scan (called DXA). These numbers could look different in people who were never sent for a scan.
+
+Who should get checked anyway? The US Preventive Services Task Force recommends osteoporosis screening for women 65 and older, and for younger women after menopause who are at higher risk. The question to bring to the doctor: "Am I due for a bone density scan?"
+
+This is news, not medical advice. Talk to your doctor about your own X-ray.
+
+Source: RSNA 2026 Daily Bulletin, Dec 2, 2026, "AI Detects Bone Loss on Routine Chest X-Rays" + USPSTF, Jan 14, 2025
+
+Follow for Wild but true No. 5, Mon, Dec 21, 12:30 PM CT: 1,473 people and 8,590 AI agents. Whose stories were more creative?
+
+Voice: AI-generated. X-ray: real example (Wikimedia Commons, CC0), not from the study.
+
+#osteoporosis #healthnews
