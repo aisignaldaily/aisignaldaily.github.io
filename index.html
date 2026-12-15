@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 15, 2026', tag:'Free AI, checked', title:'Free AI, checked No. 2: this phone bill went up $14. AI found $36.50 in mistakes',
+     note:"Our own test, Dec 15: we made up a phone bill with 3 planted mistakes (payment 37 of 36 for $22.50, a missing $10 AutoPay discount, a $90 locked plan billed at $94) and asked Claude Sonnet 5.5 in 3 fresh chats. All 3 chats caught all 3. Message: 'Here's a photo of my phone bill. Is anything wrong with it? Tell me what to ask the phone company.' Cover your name, address and account number first, and add last month's bill + your plan terms. One made-up bill, run on the model directly, not in the app; check every line yourself.",
+     links:[
+       {label:'Try Claude (free plan)', sub:'claude.ai', url:'https://claude.ai/'},
+       {label:'Claude plans', sub:'What the free plan includes, checked Dec 15, 2026', url:'https://claude.com/pricing'},
+       {label:'FCC tip sheet: unauthorized phone charges', sub:'What to check and who to call (PDF)', url:'https://docs.fcc.gov/public/attachments/DOC-307731A1.pdf'}
+     ]},
     {date:'Dec 14, 2026', tag:'Fact-check', title:'Viral claim checked No. 4: is Instagram burying AI posts? Half true.',
      note:"Checked against Instagram's own Dec 2, 2026 announcement. TRUE: realistic AI photos, videos and audio with no AI label are ineligible for recommendations, and repeat offenders' whole profiles may be too. FALSE: the label itself hurting you; Instagram says AI labels are neutral and it does not penalize content on the basis of an AI label. Needs a label: anything someone could mistake for a real photo, video or audio recording. No label needed: cartoons, animation, minor AI edits. Fix: turn on 'Add AI label' when you post; got a notice, add the label or request a review. Limit: Instagram can't catch every AI post and doesn't say how many strikes hit a profile. Next: No. 5, Mon Dec 21.",
      links:[
@@ -323,16 +330,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Try Claude (free plan)', sub:'claude.ai · Sonnet 5.5', url:'https://claude.ai/'},
        {label:'Claude changelog', sub:'claude.com · Nov 24: Sonnet 4.6 leaves the free menu Dec 8', url:'https://claude.com/changelog'},
        {label:'Report scam texts (US)', sub:'reportfraud.ftc.gov · FTC', url:'https://reportfraud.ftc.gov/'}
-     ]},
-    {date:'Dec 3, 2026', tag:'Our team', title:'Your last 20 customer messages = your next 10 post ideas: the MARKETING half of our free blueprint (Part 2 of 2)',
-     note:"5 free AI helpers in one loop. 1) Scout: paste your last 20 customer messages and reviews into ChatGPT or Claude: \"Here are my last 20 customer messages and reviews: [paste]. List the 10 questions and worries they mention most, and turn each into a post idea with a hook under 10 words.\" (We ran it on 3 sample messages we made up and got 6 post ideas.) Google Trends shows what your area searches. 2) Writer: \"Using my brand file, write 5 Instagram posts for next week from these ideas: [paste]. Each: a hook under 10 words, 3 short useful lines, one question, and 'Book: [link]'. No claims that aren't in my brand file.\" 3) Designer: one Canva template (free plan has free templates); real photos of your work beat AI images. 4) Scheduler: Buffer Free = 3 channels, 10 scheduled posts per channel (checked Dec 3, 2026). 5) DM helper: comment a keyword, get a DM with your link (ManyChat has a free plan; check its current limits). DM flow prompt: \"Write a friendly Instagram DM flow: (1) thank them and offer my [price list / booking link] with a button, (2) the message with the link, (3) one follow-up a day later if they didn't book. Under 40 words each.\" You still approve every post and never let AI invent prices, offers or reviews. Or run it in one place with Latis AI (drafts posts and emails, schedules posts with approval, answers calls, outbound calls with your customers' consent, tracks Meta ads). Full disclosure: Latis AI is our team.",
-     links:[
-       {label:'Get the full free blueprint', sub:'aisignaldaily.github.io · every helper + prompt', url:'https://aisignaldaily.github.io/blueprints/sales-marketing/'},
-       {label:'Latis AI', sub:'latisai.com · our team', url:'https://latisai.com/'},
-       {label:'Buffer pricing (free plan)', sub:'buffer.com', url:'https://buffer.com/pricing'},
-       {label:'Google Trends', sub:'trends.google.com · free', url:'https://trends.google.com/'},
-       {label:'Canva', sub:'canva.com · free plan', url:'https://www.canva.com/'},
-       {label:'ManyChat', sub:'manychat.com · check current free limits', url:'https://manychat.com/'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1,0 +1,27 @@
+Send this to whoever pays the family phone bill 📱 This one went up $14. AI found $36.50 in mistakes.
+
+Free AI, checked No. 2. We made up a phone bill, planted 3 errors and asked Claude: "Here's a photo of my phone bill. Is anything wrong with it? Tell me what to ask the phone company."
+
+What it caught, in 3 out of 3 fresh chats:
+1️⃣ Phone payment "37 of 36": $22.50 for a phone that was already paid off
+2️⃣ A $10 AutoPay discount that quietly vanished
+3️⃣ A "locked" $90 plan billed at $94
+
+Why the gap? The phone was paid off, so the bill should have dropped to $102.15. It said $138.65.
+
+Try it on yours:
+→ Cover your name, address and account number first
+→ Add last month's bill and your plan terms, so it has something to compare
+→ Ask the company for a corrected bill in writing + a reference number
+
+⚠️ Watch out: this was one made-up bill, and real ones are messier. It can't know about a deal you don't show it, so check every line yourself before you call. The FCC's advice: review your phone bill every month, and ask for an explanation before you pay a charge you don't recognize.
+
+Source: our own test, Dec 15, 2026, on Claude Sonnet 5.5 (run on the model directly, not in the app; Sonnet is on Claude's free plan per claude.com/pricing); FCC Consumer Tip Sheet on phone bill "cramming".
+
+📌 Save slide 6 for the night your next bill lands
+
+Next check, as a Reel: Thu, Dec 17, 12:30 PM CT, The fine print No. 3: a "free" AI phone app and its catches. Follow so you don't miss it.
+
+Which one did you spot first: 1, 2 or 3?
+
+Maple Mobile is a made-up company. Not sponsored.
