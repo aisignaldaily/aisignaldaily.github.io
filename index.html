@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 14, 2026', tag:'Fact-check', title:'Viral claim checked No. 4: is Instagram burying AI posts? Half true.',
+     note:"Checked against Instagram's own Dec 2, 2026 announcement. TRUE: realistic AI photos, videos and audio with no AI label are ineligible for recommendations, and repeat offenders' whole profiles may be too. FALSE: the label itself hurting you; Instagram says AI labels are neutral and it does not penalize content on the basis of an AI label. Needs a label: anything someone could mistake for a real photo, video or audio recording. No label needed: cartoons, animation, minor AI edits. Fix: turn on 'Add AI label' when you post; got a notice, add the label or request a review. Limit: Instagram can't catch every AI post and doesn't say how many strikes hit a profile. Next: No. 5, Mon Dec 21.",
+     links:[
+       {label:'Instagram announcement (Dec 2, 2026)', sub:'Evolving Our Approach to Labeling AI-Generated Content', url:'https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content'},
+       {label:'TechCrunch (Dec 2, 2026)', sub:'Instagram cracks down on undisclosed realistic AI-generated content', url:'https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/'}
+     ]},
     {date:'Dec 14, 2026', tag:'How-to', title:'Make an app No. 3: an unpaid-invoice tracker from one prompt',
      note:"Our test (Dec 14, 2026): a fresh Claude session built this from one prompt, no edits. It shows the total you're still owed, the overdue part in red, the most overdue client first, and a Paid button; the list is saved in that one browser on that one device (no sync, no reminders, no payments). The prompt: \"Build me a one-page unpaid invoice tracker I can use on my phone. I add who owes me, the amount, and the due date. Show the total I'm still owed in big numbers at the top, and how much of it is overdue in red. List the most overdue first and show how many days late each one is. Let me tap 'Paid' when the money comes in. Save my list on this device so it's still there tomorrow. No sign-up, no ads. Give me one HTML file.\" Open the downloaded HTML file in your phone's browser; saving may not work inside the chat preview. Last episode of Make an app; next: Build it No. 2 (chore chart), Tue Dec 15.",
      links:[
@@ -328,13 +334,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Canva', sub:'canva.com · free plan', url:'https://www.canva.com/'},
        {label:'ManyChat', sub:'manychat.com · check current free limits', url:'https://manychat.com/'}
      ]},
-    {date:'Dec 3, 2026', tag:'Wild but true', title:'Wild but true No. 2: Google\'s AI ran 1 million simulations, picked the drugs, and cancer cells died (in a lab dish)',
-     note:"On Dec 1, 2026, Google DeepMind released CellGemma, an open AI model that predicts how cells respond to treatments. The wild part: some thyroid cancer cells hide the target that a CAR T immune-cell therapy looks for. CellGemma ran over a million virtual simulations (a screen of about 20,000 genes and about 15,000 drugs) to rank which drugs might bring that target back. Researchers then tested the AI's picks in a real lab: several drugs brought the target back, and with the drug first, the immune cells eliminated the cancer cells; immune cells alone did not. Real or hype? Real lab test: yes, but on cancer cells in a dish. In people: not yet (no animal or human tests). Outside experts: none have weighed in yet. Google calls it a laboratory proof-of-concept. It is not a treatment; talk to a doctor about real options. Bonus: the model is open and can run on a single workstation graphics card. Next: Wild but true No. 3, Tue Dec 8, 12:30 PM CT.",
-     links:[
-       {label:"Read Google DeepMind's announcement", sub:'blog.google · Dec 1, 2026', url:'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/'},
-       {label:'CellGemma technical report (PDF)', sub:'Google DeepMind', url:'https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf'},
-       {label:'Interesting Engineering report', sub:'interestingengineering.com · Dec 1, 2026', url:'https://interestingengineering.com/ai-robotics/google-cellgemma-cancer-drug-discovery'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
