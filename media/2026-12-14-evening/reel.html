@@ -56,13 +56,13 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0c1016
 <div class="kick credit" id="kick"></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<div class="hl" id="h0">Is Instagram <u>burying</u><br>AI posts?</div>
+<div class="hl" id="h0">This cake is <u>AI</u>.</div><div class="hl" id="h0b" style="top:500px;font-size:64px">Buried by Instagram?</div>
 <div id="tag"><span class="p credit" style="font:34px InterB;color:var(--mint)">AI photo</span><span class="credit">Made with AI · Voice: AI-generated</span></div>
 <div class="stamp a" id="s0">HALF TRUE</div>
 
 <div class="hl" id="h1">Unlabeled:<br><u>not recommended</u></div>
 <div class="pill credit" id="nolab" style="background:var(--red);color:#fff;font:36px InterB">NO LABEL</div>
-<div class="card" id="scr"></div>
+
 <div class="card page" id="c1"><div class="src credit"><b></b>Instagram · Dec 2, 2026</div><img src="p_rec.png"><div class="mk" id="m1a"></div><div class="mk" id="m1b"></div><div class="mk" id="m1c"></div></div>
 <div class="stamp k" id="s1">TRUE</div>
 
@@ -76,21 +76,21 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0c1016
 <div class="stamp x" id="s3">FALSE</div>
 
 
-<div class="card fix" id="fa"><i style="background:var(--mint)">✓</i>Realistic: label</div>
+<div class="card fix" id="fa"><i style="background:var(--mint)">✓</i>Turn on AI label</div>
 <div class="card fix" id="fb"><i style="background:#c3ccd5">–</i>Cartoons: skip</div>
 
-<div class="card" id="send"><div class="lb">SEND TO</div><div class="who">YOUR BAKER FRIEND</div></div>
+<div class="card" id="send"><div class="lb">SEND TO</div><div class="who">YOUR BAKERY FRIEND</div></div>
 <div class="card" id="nx"><div class="lb">FOLLOW · DEC 21</div><div class="who">No. 5: ChatGPT's water bill</div></div>
 <div class="wipe" id="wipe"></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-for(let k=0;k<75;k++){const im=document.createElement('img');im.src='scroll/s'+String(k).padStart(3,'0')+'.jpg';document.getElementById('scr').appendChild(im);}
+
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-// voice: v1 0.25-3.89 | v2 4.35-9.86 | v3 10.25-13.0 | v4 13.45-17.5 | v5 17.9-19.43 | v6 19.8-22.72 | end card to 27.0
-const CH=[0,4.1,10.1,13.3,17.75,19.65,22.85], END=27.0;
+// voice: w1 0.2-4.81 | w2 5.2-10.71 | w3 11.0-14.69 | w4 15.0-18.87 | w5 19.2-23.31 | w6 23.6-25.88 | w7 26.1-32.57 | end 33.4
+const CH=[0,5.0,10.85,14.85,19.05,23.4,25.95], END=33.4;
 const KICK=["THE CLAIM","TRUE HALF","THE WORRY","FALSE HALF","THE FIX","SEND IT","NEXT"];
 function show(el,t0,t,{x=540,y=1000,rot=0,from=1.2,dur=.45,out=null}={}){
  const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
@@ -106,41 +106,39 @@ function pill(id,t0,t1,t,x,y){const e=$(id);const o=clamp((t-t0)/0.15)*(t1?1-cla
 window.seek=function(t){
  let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
  $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
- // cake: push-in all the way; grey + dim while "no label", colour back from 13.3
- const z=1+0.10*clamp(t/END)+0.04*ease(t/4);$('cake').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*8}px,${Math.cos(t*0.4)*6}px)`;
- const grey=t<4.1?0:(t<13.3?clamp((t-4.1)/0.4):1-clamp((t-13.3)/0.5));
+ const z=1+0.10*clamp(t/END)+0.04*ease(t/5);$('cake').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*8}px,${Math.cos(t*0.4)*6}px)`;
+ const grey=t<5.0?0:(t<14.85?clamp((t-5.0)/0.4):1-clamp((t-14.85)/0.5));
  $('cake').style.filter=`grayscale(${grey})`;
- $('dim').style.opacity=t<4.1?0.05:Math.min(0.62,0.05+0.57*clamp((t-4.1)/0.4));
- // C0 hook
- head('h0',0,3.95,t);$('h0').style.opacity=t<3.95?1:1-clamp((t-3.95)/0.25);
- $('tag').style.opacity=t<4.0?1:1-clamp((t-4.0)/0.2);
- stamp('s0',1.15,t,540,880,-7,3.95);
- // C1 TRUE half: real page scroll, then the highlighted sentence
- head('h1',4.25,9.95,t);
- pill('nolab',4.5,9.95,t,70,1250);
- show('scr',4.25,t,{y:1010,rot:1.5,from:1.1,out:5.9});
- {const k=Math.round(74*clamp((t-4.3)/1.5));[...$('scr').children].forEach((im,j)=>im.style.display=j==k?'block':'none');}
- show('c1',5.95,t,{y:900,rot:-1.5,from:1.15,out:9.95});
- mark('m1a',6.6,t,'c1',1020,12,80,560);mark('m1b',7.6,t,'c1',1020,484,132,340);mark('m1c',8.0,t,'c1',1020,12,184,330);
- stamp('s1',8.4,t,800,1110,-8,9.95);
+ $('dim').style.opacity=t<5.0?0.05:Math.min(0.62,0.05+0.57*clamp((t-5.0)/0.4));
+ // C0 hook: fully visible from frame 0
+ const g0=1-clamp((t-4.85)/0.25);
+ $('h0').style.opacity=g0;$('h0').style.transform=`translateY(${Math.sin(t*2)*4}px)`;
+ $('h0b').style.opacity=g0;$('h0b').style.transform=`translateY(${Math.sin(t*2+1)*4}px)`;
+ $('tag').style.opacity=t<4.9?1:1-clamp((t-4.9)/0.2);
+ stamp('s0',1.15,t,540,880,-7,4.85);
+ // C1 TRUE half
+ head('h1',5.1,10.8,t);
+ pill('nolab',5.4,10.8,t,70,1250);
+ show('c1',5.25,t,{y:900,rot:-1.5,from:1.15,out:10.8});
+ mark('m1a',6.1,t,'c1',1020,12,80,560);mark('m1b',7.2,t,'c1',1020,484,132,340);mark('m1c',7.7,t,'c1',1020,12,184,330);
+ stamp('s1',8.6,t,800,1110,-8,10.8);
  // C2 the worry: whole profile
- head('h2',10.15,13.15,t);
- show('c2',10.2,t,{y:780,rot:1.2,from:1.15,out:13.15});
- mark('m2a',10.9,t,'c2',1020,12,132,958);mark('m2b',11.3,t,'c2',1020,12,184,330);
- show('grid',10.6,t,{x:540,y:1150,rot:-1.5,from:1.1,out:13.15});
- [...$('grid').children].forEach((d,k)=>{const g=clamp((t-(11.4+k*0.22))/0.25);d.style.filter=`grayscale(${g}) brightness(${1-0.6*g})`});
- // C3 FALSE half: the label itself does not cut reach
- head('h3',13.4,17.6,t);
- pill('yeslab',13.6,17.6,t,70,1250);
- show('c3',13.5,t,{y:830,rot:-1.2,from:1.15,out:17.6});
- mark('m3a',14.4,t,'c3',1020,12,80,914);mark('m3b',15.0,t,'c3',1020,12,132,90);
- stamp('s3',15.6,t,770,1060,-8,17.6);
+ head('h2',10.95,14.8,t);
+ show('c2',11.0,t,{y:780,rot:1.2,from:1.15,out:14.8});
+ mark('m2a',11.7,t,'c2',1020,12,132,958);mark('m2b',12.1,t,'c2',1020,12,184,330);
+ show('grid',11.4,t,{x:540,y:1150,rot:-1.5,from:1.1,out:14.8});
+ [...$('grid').children].forEach((d,k)=>{const g=clamp((t-(12.3+k*0.18))/0.25);d.style.filter=`grayscale(${g}) brightness(${1-0.6*g})`});
+ // C3 FALSE half: the label itself is not a penalty
+ head('h3',14.95,18.95,t);
+ pill('yeslab',15.2,18.95,t,70,1250);
+ show('c3',15.05,t,{y:830,rot:-1.2,from:1.15,out:18.95});
+ mark('m3a',15.9,t,'c3',1020,12,80,914);mark('m3b',16.5,t,'c3',1020,12,132,90);
+ stamp('s3',17.3,t,770,1060,-8,18.95);
  // C4 fix
- 
- show('fa',17.85,t,{y:760,rot:-1,from:1.2,out:19.55});show('fb',18.3,t,{y:960,rot:1,from:1.2,out:19.55});
- // C5 send, C6 next
- show('send',19.7,t,{y:760,rot:-1.5,from:1.3,out:22.75});
- show('nx',22.9,t,{y:820,rot:1.2,from:1.25});
+ show('fa',19.25,t,{y:760,rot:-1,from:1.2,out:23.3});show('fb',21.55,t,{y:960,rot:1,from:1.2,out:23.3});
+ // C5 send, C6 next (voiced)
+ show('send',23.5,t,{y:760,rot:-1.5,from:1.3,out:25.85});
+ show('nx',26.05,t,{y:820,rot:1.2,from:1.25});
  const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
