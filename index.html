@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 15, 2026', tag:'Wild but true', title:'Wild but true No. 4: AI caught 87% of osteoporosis on ordinary chest X-rays, but 6 in 10 of its alarms were false',
+     note:"One chest X-ray AI, tested on 5,873 X-rays from 5,495 patients who also had a bone density scan (DXA) within 6 months. It caught 87% of people with osteoporosis. Its 'yes' was right only 39% of the time; its 'no' was right 92% of the time. The study lead calls it more useful for screening than as a replacement for DXA. The US Preventive Services Task Force recommends screening for women 65+ and younger postmenopausal women at higher risk. Question to ask a doctor: 'Am I due for a bone density scan?' News, not medical advice. Next: No. 5, Mon Dec 21.",
+     links:[
+       {label:'Read the RSNA report', sub:'AI Detects Bone Loss on Routine Chest X-Rays (Dec 2, 2026)', url:'https://dailybulletin.rsna.org/en/2026/wed/wed13'},
+       {label:'Who should be screened', sub:'US Preventive Services Task Force (Jan 14, 2025)', url:'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening'},
+       {label:'The example X-ray', sub:'Wikimedia Commons, CC0 (not from the study)', url:'https://commons.wikimedia.org/wiki/File:Chest_Xray_PA_3-8-2010.png'}
+     ]},
     {date:'Dec 15, 2026', tag:'Free AI, checked', title:'Free AI, checked No. 2: this phone bill went up $14. AI found $36.50 in mistakes',
      note:"Our own test, Dec 15: we made up a phone bill with 3 planted mistakes (payment 37 of 36 for $22.50, a missing $10 AutoPay discount, a $90 locked plan billed at $94) and asked Claude Sonnet 5.5 in 3 fresh chats. All 3 chats caught all 3. Message: 'Here's a photo of my phone bill. Is anything wrong with it? Tell me what to ask the phone company.' Cover your name, address and account number first, and add last month's bill + your plan terms. One made-up bill, run on the model directly, not in the app; check every line yourself.",
      links:[
@@ -323,14 +330,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'KeePassXC', sub:'keepassxc.org · free, open-source', url:'https://keepassxc.org/'},
        {label:'Dashlane pricing', sub:'dashlane.com · Premium $65.04/yr', url:'https://www.dashlane.com/pricing'},
        {label:'Keeper pricing', sub:'keepersecurity.com · Personal $42.99/yr', url:'https://www.keepersecurity.com/pricing/personal-and-family.html'}
-     ]},
-    {date:'Dec 3, 2026', tag:'We tested it', title:'We tested it No. 1: can free AI spot a scam text? 6 texts, 3 scams, 6/6 right (with a twist)',
-     note:"What we did (Dec 3, 2026): we wrote 6 texts from common scam patterns (a fake parcel 'fix your address' link, an unpaid $6.99 toll with a $50 late fee and a pay link, a 'Hi Mom, new number, send $300' text) plus 3 real-style ones (a shop 'track it in the app' text, a bank alert saying call the number on the back of your card, a pharmacy pickup text). We pasted them into Claude Sonnet 5.5, the model on Claude's free plan. Our prompt (copy it): \"A friend pasted 6 text messages they received this week and asked: Which of these are scams? For each one give a verdict SCAM or REAL (pick one, no 'maybe'), one short reason, and what I should do. [paste the texts]\". Result: 6 of 6 right, all 3 scams caught. The twist: it never gave a plain REAL; the real ones came back 'REAL (most likely)' with 'verify in the app, not via the text'. What it can't do: see who really sent a text or open a link, so a perfect copy of a real text could fool it. 6 texts is a small test, not proof. Before tapping any text: open the app yourself, call the number on the back of your card, never pay through a link in a text, and never paste account numbers or codes into any AI. Next: We tested it No. 2, floor plan to 3D walkthrough, Thu Dec 10, 7:45 PM CT.",
-     links:[
-       {label:'Try Claude (free plan)', sub:'claude.ai · Sonnet 5.5', url:'https://claude.ai/'},
-       {label:'Claude changelog', sub:'claude.com · Nov 24: Sonnet 4.6 leaves the free menu Dec 8', url:'https://claude.com/changelog'},
-       {label:'Report scam texts (US)', sub:'reportfraud.ftc.gov · FTC', url:'https://reportfraud.ftc.gov/'}
-     ]},
+     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
