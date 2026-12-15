@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- Evening Reel Mon Dec 14, 2026: Viral claim checked No. 4 "Is Instagram burying AI posts? Half true."
+Source: Instagram Creators blog "Evolving Our Approach to Labeling AI-Generated Content on Instagram", Dec 2, 2026 (real page, screenshotted by us Dec 14).
+Frame 1 = our own AI photo of a cake (gpt_image_2_6, labelled Made with AI), push-in. Voiced Grady (text2speech_v2 seed_speech), captions by tools/captions.py. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--ink:#f3f5f7;--mut:#9aa6b2;--card:#161d27;--line:#263140;--mint:#3DF5C8;--red:#ff5a4f;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0c1016}
+#st{position:absolute;inset:0;overflow:hidden}
+#cake{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 45%}
+#dim{position:absolute;inset:0;background:#0b0f15;opacity:0}
+#shade{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(180deg,rgba(8,11,16,.9) 0%,rgba(8,11,16,.7) 55%,rgba(8,11,16,0) 100%)}
+.hdr{position:absolute;z-index:5;left:70px;top:250px}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:5;left:70px;top:338px;font:24px InterB;color:#c3ccd5;letter-spacing:2px}
+.dots{position:absolute;z-index:5;left:600px;top:346px;display:flex;gap:10px}
+.dots i{width:30px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+.credit{font:26px InterM;color:var(--mut)}
+.hl{position:absolute;z-index:4;left:70px;top:400px;font:78px/1.12 InterB;color:var(--ink);letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,0,.7);opacity:0;white-space:nowrap}
+.hl u{text-decoration:none;position:relative;isolation:isolate;color:#0c1016;padding:0 10px}
+.hl u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px}
+#tag{position:absolute;z-index:4;left:70px;top:1250px;opacity:1}
+#tag .p{display:inline-block;background:rgba(12,16,22,.85);border:2px solid var(--mint);color:var(--mint);font:34px InterB;padding:10px 24px;border-radius:30px}
+#tag .credit{display:block;margin-top:12px;color:#dfe5ea;text-shadow:0 2px 10px #000}
+.pill{position:absolute;z-index:4;font:36px InterB;padding:10px 26px;border-radius:30px;opacity:0;white-space:nowrap}
+.card{position:absolute;z-index:3;background:var(--card);border:2px solid var(--line);border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.5);color:var(--ink);opacity:0}
+.page{width:940px;padding:0;overflow:hidden;background:#fff;border:10px solid #f3f5f7;border-radius:20px}
+.page img{display:block;width:100%}
+.page .src{background:#000;color:#fff;font:26px InterM;padding:14px 22px;display:flex;align-items:center;gap:14px}
+.page .src b{width:30px;height:30px;border:3px solid #fff;border-radius:9px;display:inline-block}
+.mk{position:absolute;background:rgba(61,245,200,.6);mix-blend-mode:multiply;border-radius:6px;transform-origin:left;opacity:0}
+#scr{width:760px;height:760px;padding:0;overflow:hidden;border:10px solid #f3f5f7;border-radius:20px;background:#fff}
+#scr img{width:100%;display:none}
+#grid{width:560px;padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#grid div{height:200px;border-radius:12px;background:url(cake.jpg) center/cover}
+.stamp{position:absolute;z-index:6;font:110px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.92);white-space:nowrap}
+.stamp.x{color:var(--red);border-color:var(--red)}.stamp.a{color:var(--amb);border-color:var(--amb)}.stamp.k{color:var(--mint);border-color:var(--mint)}
+.fix{width:900px;padding:34px 44px;display:flex;align-items:center;gap:30px;font:74px InterB}
+.fix i{font-style:normal;width:100px;height:100px;border-radius:24px;flex:none;font:70px/100px Anton;text-align:center;color:#0c1016}
+#send{width:880px;padding:44px 48px;background:var(--mint);color:#0c1016;border-color:var(--mint)}
+#send .lb{font:34px InterB;letter-spacing:2px;color:#0b4e40}
+#send .who{font:92px/1.04 Anton;margin-top:10px;letter-spacing:1px}
+#nx{width:880px;padding:40px 46px}
+#nx .lb{font:32px InterB;letter-spacing:2px;color:var(--mint)}
+#nx .who{font:84px/1.08 InterB;margin-top:12px;letter-spacing:-1px}
+#nx .f{font:44px InterB;margin-top:20px;color:#c3ccd5}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+</style></head><body><div id="st">
+<img id="cake" src="cake.jpg">
+<div id="dim"></div>
+<div id="shade"></div>
+<div class="hdr"><span class="ser">VIRAL CLAIM CHECKED · No. 4</span></div>
+<div class="kick credit" id="kick"></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="hl" id="h0">Is Instagram <u>burying</u><br>AI posts?</div>
+<div id="tag"><span class="p credit" style="font:34px InterB;color:var(--mint)">AI photo</span><span class="credit">Made with AI · Voice: AI-generated</span></div>
+<div class="stamp a" id="s0">HALF TRUE</div>
+
+<div class="hl" id="h1">Unlabeled: <u>not recommended</u></div>
+<div class="pill credit" id="nolab" style="background:var(--red);color:#fff;font:36px InterB">NO LABEL</div>
+<div class="card" id="scr"></div>
+<div class="card page" id="c1"><div class="src credit"><b></b>Instagram · Dec 2, 2026</div><img src="p_rec.png"><div class="mk" id="m1a"></div><div class="mk" id="m1b"></div><div class="mk" id="m1c"></div></div>
+<div class="stamp k" id="s1">TRUE</div>
+
+<div class="hl" id="h2">Whole <u>profile</u></div>
+<div class="card page" id="c2"><div class="src credit"><b></b>Instagram · Dec 2, 2026</div><img src="p_rep.png"><div class="mk" id="m2a"></div><div class="mk" id="m2b"></div></div>
+<div class="card" id="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+
+<div class="hl" id="h3">Label <u>kills reach?</u></div>
+<div class="pill" id="yeslab" style="background:var(--mint);color:#0c1016">LABELED</div>
+<div class="card page" id="c3"><div class="src credit"><b></b>Instagram · Dec 2, 2026</div><img src="p_pen.png"><div class="mk" id="m3a"></div><div class="mk" id="m3b"></div></div>
+<div class="stamp x" id="s3">FALSE</div>
+
+
+<div class="card fix" id="fa"><i style="background:var(--mint)">✓</i>Realistic: label</div>
+<div class="card fix" id="fb"><i style="background:#c3ccd5">–</i>Cartoons: skip</div>
+
+<div class="card" id="send"><div class="lb">SEND TO</div><div class="who">YOUR BAKER FRIEND</div></div>
+<div class="card" id="nx"><div class="lb">FOLLOW · DEC 21</div><div class="who">No. 5: ChatGPT's water bill</div></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+for(let k=0;k<75;k++){const im=document.createElement('img');im.src='scroll/s'+String(k).padStart(3,'0')+'.jpg';document.getElementById('scr').appendChild(im);}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// voice: v1 0.25-3.89 | v2 4.35-9.86 | v3 10.25-13.0 | v4 13.45-17.5 | v5 17.9-19.43 | v6 19.8-22.72 | end card to 27.0
+const CH=[0,4.1,10.1,13.3,17.75,19.65,22.85], END=27.0;
+const KICK=["THE CLAIM","TRUE HALF","THE WORRY","FALSE HALF","THE FIX","SEND IT","NEXT"];
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.2,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.6, dx=(1-ease((t-t0)/0.4))*140;
+ e.style.opacity=o;e.style.left=(x-w/2+dx)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function head(el,t0,t1,t){const e=$(el);const o=clamp((t-t0)/0.2)*(1-clamp((t-t1)/0.25));e.style.opacity=t<t0?0:o;e.style.transform=`translateX(${(1-ease((t-t0)/0.4))*-120}px) translateY(${Math.sin(t*2)*4}px)`}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+function mark(id,t0,t,card,cw,x,y,w){const m=$(id);const sc=($(card).offsetWidth-20)/cw;const src=$(card).querySelector('.src').offsetHeight;m.style.left=(x*sc)+'px';m.style.top=(src+(y-24)*sc)+'px';m.style.width=(w*sc)+'px';m.style.height=(48*sc)+'px';m.style.opacity=t<t0?0:1;m.style.transform=`scaleX(${ease((t-t0)/0.45)})`}
+function pill(id,t0,t1,t,x,y){const e=$(id);const o=clamp((t-t0)/0.15)*(t1?1-clamp((t-t1)/0.25):1);e.style.opacity=t<t0?0:o;e.style.left=x+'px';e.style.top=(y+Math.sin(t*2.5)*5)+'px';e.style.transform=`scale(${1+0.5*(1-back((t-t0)/0.3))})`}
+window.seek=function(t){
+ let ci=0;CH.forEach((c,k)=>{if(t>=c)ci=k});
+ $('kick').textContent=KICK[ci];[...$('dots').children].forEach((d,k)=>d.className=k<=ci?'on':'');
+ // cake: push-in all the way; grey + dim while "no label", colour back from 13.3
+ const z=1+0.10*clamp(t/END)+0.04*ease(t/4);$('cake').style.transform=`scale(${z}) translate(${Math.sin(t*0.5)*8}px,${Math.cos(t*0.4)*6}px)`;
+ const grey=t<4.1?0:(t<13.3?clamp((t-4.1)/0.4):1-clamp((t-13.3)/0.5));
+ $('cake').style.filter=`grayscale(${grey})`;
+ $('dim').style.opacity=t<4.1?0.05:Math.min(0.62,0.05+0.57*clamp((t-4.1)/0.4));
+ // C0 hook
+ head('h0',0,3.95,t);$('h0').style.opacity=t<3.95?1:1-clamp((t-3.95)/0.25);
+ $('tag').style.opacity=t<4.0?1:1-clamp((t-4.0)/0.2);
+ stamp('s0',1.15,t,540,880,-7,3.95);
+ // C1 TRUE half: real page scroll, then the highlighted sentence
+ head('h1',4.25,9.95,t);
+ pill('nolab',4.5,9.95,t,760,1250);
+ show('scr',4.25,t,{y:900,rot:1.5,from:1.1,out:5.9});
+ {const k=Math.round(74*clamp((t-4.3)/1.5));[...$('scr').children].forEach((im,j)=>im.style.display=j==k?'block':'none');}
+ show('c1',5.95,t,{y:880,rot:-1.5,from:1.15,out:9.95});
+ mark('m1a',6.6,t,'c1',1020,12,80,680);mark('m1b',7.6,t,'c1',1020,484,132,340);mark('m1c',8.0,t,'c1',1020,12,184,330);
+ stamp('s1',8.4,t,800,1110,-8,9.95);
+ // C2 the worry: whole profile
+ head('h2',10.15,13.15,t);
+ show('c2',10.2,t,{y:780,rot:1.2,from:1.15,out:13.15});
+ mark('m2a',10.9,t,'c2',1020,12,132,958);mark('m2b',11.3,t,'c2',1020,12,184,330);
+ show('grid',10.6,t,{x:540,y:1140,rot:-1.5,from:1.1,out:13.15});
+ [...$('grid').children].forEach((d,k)=>{const g=clamp((t-(11.4+k*0.22))/0.25);d.style.filter=`grayscale(${g}) brightness(${1-0.6*g})`});
+ // C3 FALSE half: the label itself does not cut reach
+ head('h3',13.4,17.6,t);
+ pill('yeslab',13.6,17.6,t,720,1250);
+ show('c3',13.5,t,{y:830,rot:-1.2,from:1.15,out:17.6});
+ mark('m3a',14.4,t,'c3',1020,12,80,914);mark('m3b',15.0,t,'c3',1020,12,132,90);
+ stamp('s3',15.6,t,770,1060,-8,17.6);
+ // C4 fix
+ 
+ show('fa',17.85,t,{y:760,rot:-1,from:1.2,out:19.55});show('fb',18.3,t,{y:960,rot:1,from:1.2,out:19.55});
+ // C5 send, C6 next
+ show('send',19.7,t,{y:760,rot:-1.5,from:1.3,out:22.75});
+ show('nx',22.9,t,{y:820,rot:1.2,from:1.25});
+ const W=$('wipe');let wx=-700;CH.slice(1).forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>document.fonts.ready).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
