@@ -35,7 +35,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0c1016
 #scr{width:760px;height:760px;padding:0;overflow:hidden;border:10px solid #f3f5f7;border-radius:20px;background:#fff}
 #scr img{width:100%;display:none}
 #grid{width:560px;padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-#grid div{height:200px;border-radius:12px;background:url(cake.jpg) center/cover}
+#grid div{height:165px;border-radius:12px;background:url(cake.jpg) center/cover}
 .stamp{position:absolute;z-index:6;font:110px Anton;border:10px solid;border-radius:20px;padding:0 30px;opacity:0;letter-spacing:5px;background:rgba(12,16,22,.92);white-space:nowrap}
 .stamp.x{color:var(--red);border-color:var(--red)}.stamp.a{color:var(--amb);border-color:var(--amb)}.stamp.k{color:var(--mint);border-color:var(--mint)}
 .fix{width:900px;padding:34px 44px;display:flex;align-items:center;gap:30px;font:74px InterB}
@@ -118,7 +118,7 @@ window.seek=function(t){
  // C1 TRUE half: real page scroll, then the highlighted sentence
  head('h1',4.25,9.95,t);
  pill('nolab',4.5,9.95,t,70,1250);
- show('scr',4.25,t,{y:960,rot:1.5,from:1.1,out:5.9});
+ show('scr',4.25,t,{y:1010,rot:1.5,from:1.1,out:5.9});
  {const k=Math.round(74*clamp((t-4.3)/1.5));[...$('scr').children].forEach((im,j)=>im.style.display=j==k?'block':'none');}
  show('c1',5.95,t,{y:900,rot:-1.5,from:1.15,out:9.95});
  mark('m1a',6.6,t,'c1',1020,12,80,560);mark('m1b',7.6,t,'c1',1020,484,132,340);mark('m1c',8.0,t,'c1',1020,12,184,330);
@@ -127,7 +127,7 @@ window.seek=function(t){
  head('h2',10.15,13.15,t);
  show('c2',10.2,t,{y:780,rot:1.2,from:1.15,out:13.15});
  mark('m2a',10.9,t,'c2',1020,12,132,958);mark('m2b',11.3,t,'c2',1020,12,184,330);
- show('grid',10.6,t,{x:540,y:1190,rot:-1.5,from:1.1,out:13.15});
+ show('grid',10.6,t,{x:540,y:1150,rot:-1.5,from:1.1,out:13.15});
  [...$('grid').children].forEach((d,k)=>{const g=clamp((t-(11.4+k*0.22))/0.25);d.style.filter=`grayscale(${g}) brightness(${1-0.6*g})`});
  // C3 FALSE half: the label itself does not cut reach
  head('h3',13.4,17.6,t);
