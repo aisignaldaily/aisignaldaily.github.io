@@ -111,6 +111,16 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 16, 2026', tag:'Today in AI', title:'Today in AI: Google\'s free AI calls the store, a job offer that was a war, Mac clicks and phone widgets',
+     note:"Four stories from official pages, Dec 14-15. Google's free Gemini agent can phone local businesses (US; Google's blog also lists Canada, Australia and New Zealand). A Russian network used Claude, ChatGPT and other AI tools to recruit foreigners for 'noncombat' army work that records show was meant for the front line. Gemini computer use on Mac went free; ChatGPT's Skydive needs Pro or Business Premium. Claude builds phone widgets on paid plans, in beta. We read the pages, we have not tested these yet.",
+     links:[
+       {label:'Gemini agent', sub:'Google blog, Dec 14', url:'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/'},
+       {label:'Gemini release notes', sub:'Free computer use on Mac, Dec 15', url:'https://gemini.google/release-notes/'},
+       {label:'Recruitment report', sub:'Anthropic, Dec 15', url:'https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia'},
+       {label:'OpenAI\'s report + 5 warning signs', sub:'December 2026', url:'https://disrupting-deceptive-war-recruitment-russia.openai.chatgpt.site/'},
+       {label:'ChatGPT Skydive', sub:'How it works and who gets it', url:'https://learn.chatgpt.com/docs/features/skydive'},
+       {label:'Claude phone widgets', sub:'Claude changelog, Dec 14', url:'https://claude.com/changelog/home-screen-widgets-from-claude'}
+     ]},
     {date:'Dec 15, 2026', tag:'We tested it', title:'Pause it and the robot disappears: a hidden-shape test, people vs AI',
      note:"The shape exists only while the dashes move, so no single frame shows it. In a CVPR 2026 study people got over 98% of clips like this right and the video AIs tested got 0%. We hid a new shape and gave Claude 8 stills in order: 4 of 4 fresh chats said mug, in 45 to 68 seconds. Not a rerun of the study: one easy shape, stills instead of video, and we told it there was one clear object. The trick for your own clips: take 8 screenshots a split second apart, upload them in order, and say 'These are frames in order from one short video, 0.2 seconds apart. What moves, and how?'",
      links:[
@@ -321,13 +331,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'RMIT: Sans AI, the machine resistant font', sub:'rmit.edu.au · official page + Chrome extension', url:'https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai'},
        {label:'PC Gamer: the ChatGPT test', sub:'pcgamer.com · Dec 2, 2026', url:'https://www.pcgamer.com/hardware/if-you-can-read-this-text-you-arent-an-ai/'},
        {label:'The Register: 1 sentence, 32,000 characters', sub:'theregister.com · Dec 4, 2026', url:'https://www.theregister.com/ai-and-ml/2026/12/04/australian-university-and-ad-agency-create-a-font-ai-cant-read/5314475'}
-     ]},
-    {date:'Dec 5, 2026', tag:'The List', title:'The List No. 2: 4 scribbled lines to a ready shop post, plus 9 story posts a small business can make this week with free AI',
-     note:"Works in the free plans of ChatGPT, Claude or Gemini. You bring the facts, AI shapes the post. ROW 1, show the work: 01 Behind the scenes: 'Turn my notes on today\'s prep into a 5-line post.' 02 Teach one thing: 'Turn this tip into 3 easy steps for customers.' 03 One photo, one story: attach a photo + 'Write a 3-line caption about what\'s happening here.' ROW 2, let customers talk: 04 Review to post: 'Turn this real review into a thank-you post. Quote it exactly.' 05 Customer of the week (ask first): 'Write a warm post about this regular. They agreed.' 06 The question you always get: 'Answer this customer question in a short, friendly post.' ROW 3, your story: 07 Why you started: 'Turn my 3 reasons for opening into a short story post.' 08 A mistake you fixed: 'Write an honest post about this mistake and how we fixed it.' 09 What\'s coming next: 'Turn this week\'s plan into a coming-up post with one ask.' ONE PROMPT FOR ALL 9: 'I run [business] in [town]. Turn my notes into an Instagram post about [story type 01-09]. Use ONLY my facts. Under 80 words, warm, one clear ask at the end. My notes: [paste]'. Never let AI invent reviews, quotes, prices, hours or 'best in town' claims; read every post first; only feature customers who said yes. Our test (Dec 5, 2026, Claude, a sample note for a test bakery, not a real shop): 4 scribbled lines became a warm 5-line post with nothing invented. Next: The List No. 3, 10 free AI helpers for holiday orders, Sat Dec 12, 9:15 AM CT.",
-     links:[
-       {label:'Try ChatGPT (free plan)', sub:'chatgpt.com · OpenAI', url:'https://chatgpt.com/'},
-       {label:'Try Claude (free plan)', sub:'claude.ai · Anthropic', url:'https://claude.ai/'},
-       {label:'Try Gemini (free)', sub:'gemini.google.com · Google', url:'https://gemini.google.com/'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
