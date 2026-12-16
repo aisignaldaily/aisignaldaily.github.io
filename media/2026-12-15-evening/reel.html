@@ -36,14 +36,14 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .card .lb{font:32px InterB;letter-spacing:2px}.card .w{white-space:nowrap;font:96px/1.25 Anton;letter-spacing:1px}
 #sd{background:var(--mint);color:#06090F}#nx{background:#0f1a24;border:5px solid var(--mint);color:var(--ink)}#nx .lb{color:var(--mint)}#nx .w u{text-decoration:none;color:var(--mint)}
 #pl{position:absolute;z-index:5;width:820px;height:740px;background:#f6f1e4;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.75);opacity:0}
-#lab{position:absolute;z-index:8;left:60px;top:1502px;width:880px;text-align:center}#lab span{font:28px InterM;color:#c6d0d8;background:rgba(6,9,15,.92);padding:8px 18px;border-radius:12px;white-space:nowrap}
-#cap{position:absolute;z-index:9;left:20px;width:960px;top:1392px;text-align:center}
+#lab{position:absolute;z-index:8;left:60px;top:1466px;width:880px;text-align:center}#lab span{font:28px InterM;color:#c6d0d8;background:rgba(6,9,15,.92);padding:8px 18px;border-radius:12px;white-space:nowrap}
+#cap{position:absolute;z-index:9;left:20px;width:960px;top:1362px;text-align:center}
 #cap div{display:inline-block;background:rgba(6,9,15,.95);border:2px solid #26323d;border-radius:24px;padding:8px 30px 10px;font:66px/1.15 InterB;letter-spacing:-.5px;color:#fff;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:var(--mint)}
 #wipe{position:absolute;z-index:10;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
-</style></head><body><div id="st">
+#four{font-size:92px;border-width:9px;padding:0 28px;line-height:1.2}#rol{position:absolute;left:0;top:500px;z-index:4;opacity:0}</style></head><body><div id="st">
 <div id="fw"><canvas id="cv" width="1080" height="1920"></canvas></div><div id="dim"></div><div id="gt"></div><div id="gb"></div>
 <svg id="ol" width="1080" height="1080"><path id="op" fill="none" stroke="#3DF5C8" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" d="M220 255 L590 255 Q620 255 620 285 L620 310 A270 220 0 0 1 620 750 Q612 825 530 825 L280 825 Q190 825 190 735 L190 285 Q190 255 220 255 Z M620 408 L620 652 A172 122 0 0 0 620 408 Z"/></svg>
-<div class="hdr"><span class="ser" data-nocount>WE TESTED IT · BONUS</span></div>
+<svg id="rol" width="1080" height="1080"><path id="rp" fill="none" stroke="#3DF5C8" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" d="M350 395 L730 395 Q840 395 840 505 L840 755 Q840 865 730 865 L350 865 Q240 865 240 755 L240 505 Q240 395 350 395 Z M525 395 L525 270 M555 395 L555 270 M590 228 A50 50 0 1 1 490 228 A50 50 0 1 1 590 228 Z M473 600 A78 78 0 1 1 317 600 A78 78 0 1 1 473 600 Z M763 600 A78 78 0 1 1 607 600 A78 78 0 1 1 763 600 Z"/></svg><div class="hdr"><span class="ser" data-nocount>WE TESTED IT · BONUS</span></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="hl" id="h0">Pause this. The<br><u>robot</u> disappears.</div>
 <div class="stamp r" id="gone">GONE</div>
@@ -65,17 +65,17 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <script>
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-clamp(x),3),back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 // beats (s): L1 .15 | freeze 1.6 | L2 3.3 | L3 10.3 | guess 12.8 | L4 15.3 | L5 19.75 | L6 23.9 | loop 27.75
-const DUR=28.1,B={fz:2.0,l2:3.3,l3:10.35,gs:12.8,l4:15.3,an:17.15,l5:19.75,sd:22.5,l6:23.95,lp:27.75};
+const DUR=29.0,B={fz:2.0,fe:3.9,l2:3.3,l3:10.35,gs:12.8,l4:15.3,an:17.15,l5:19.75,sd:21.1,l6:23.95,lp:28.45};
 const TOP=500;let IR=[],IM=[],ready=0;
 function pose(id,t0,out,t,{x,y,rot=0,from=1.3,dur=.4}){const e=$(id),w=e.offsetWidth,hh=e.offsetHeight;
  let o=t<t0?0:clamp((t-t0)/.1),s=from+(1-from)*back((t-t0)/dur);o*=1-clamp((t-out)/.16);e.style.opacity=o;
  e.style.left=(x-w/2)+'px';e.style.top=(y-hh/2+Math.sin(t*2.3+t0)*6)+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.7+t0*3)*.6}deg)`}
 const L=[[B.l2,"0:In .08:a .16:2026 .74:study,|1.68:people 1.86:got 2.0:98%|2.98:of 3.18:clips 3.36:like 3.72:this.|4.38:The 4.44:video 4.7:AIs|5.48:they 5.64:tested 6.0:got 6.26:zero."],
-[B.l3,"0:So .2:we .4:hid|.62:a .74:new .96:shape.|1.72:What 1.8:do 1.96:you 2.04:see?"],
-[B.l4,"0:A .08:mug!|.34:We .8:gave .96:Claude|1.24:8 1.62:frames.|2.48:Four 2.64:tries,|3.36:four 3.64:mugs."],
-[B.l5,"0:But .1:each .24:try .64:took|.98:45 1.36:seconds|2.0:or 2.28:more.|2.88:How 2.98:long|3.14:did 3.32:you 3.44:take?"],
-[B.l6,"0:Thursday,|.78:a .82:harder 1.08:picture:|1.86:can 1.92:it 2.0:read|2.2:our 2.44:hand-drawn|2.86:floor 3.16:plan?"]];
-const CAP=[];L.forEach(([o,s],li)=>s.split('|').forEach(c=>CAP.push({w:c.split(' ').map(w=>{const i=w.indexOf(':');return [o+ +w.slice(0,i),w.slice(i+1)]}),end:[10.2,12.75,19.6,23.75,27.7][li]})));
+[B.l3,"0:So .2:we .4:hid|.62:a .74:new .96:shape."],
+[B.l4,"0:A .1:mug!|.68:Claude .88:got|1.06:8 1.42:still 1.74:pictures.|2.62:Four 2.74:tries,|3.5:four 3.62:mugs."],
+[B.l5,"0:But .1:each .24:try .58:took|.8:45 1.18:seconds|1.68:or 1.9:more.|2.44:Can 2.5:your|2.62:sharpest-eyed 3.18:friend|3.4:beat 3.64:that?"],
+[B.l6,"0:Thursday,|.78:a .82:harder 1.08:picture:|1.9:can 2.0:it 2.12:read|2.36:a 2.68:rough 2.94:floor|3.46:plan 3.74:sketch?"]];
+const CAP=[];L.forEach(([o,s],li)=>s.split('|').forEach(c=>CAP.push({w:c.split(' ').map(w=>{const i=w.indexOf(':');return [o+ +w.slice(0,i),w.slice(i+1)]}),end:[10.2,12.75,19.6,23.9,28.4][li]})));
 const TM=[46,45,46,68];
 // wobbly hand-drawn plan
 (function(){let s=7;const R=()=>{s=(s*16807)%2147483647;return s/2147483647-.5};const ln=(a,b,c,d)=>{const n=6;let p='';for(let i=0;i<=n;i++){p+=(i?'L':'M')+(a+(c-a)*i/n+R()*7).toFixed(1)+' '+(b+(d-b)*i/n+R()*7).toFixed(1)}return p};
@@ -86,19 +86,19 @@ const PS=[...$('ps').children];
 window.seek=function(t){
  const lp=t>=B.lp,c=lp?0:t<B.l2?0:t<B.l3?1:t<B.an?2:t<B.l6?3:4;
  [...$('dots').children].forEach((d,k)=>d.className=k<=c?'on':'');
- const mug=t>=B.l3&&t<B.lp,fz=t>=B.fz&&t<B.l2;
+ const mug=t>=B.l3&&t<B.lp,fz=t>=B.fz&&t<B.fe;
  // field: real recorded frames at real speed (30 fps)
- const rt=lp?.3+(t-B.lp):t<B.fz?.65+t:fz?.65+B.fz:.65+B.fz+(t-B.l2);
+ const rt=lp?.3+(t-B.lp):t<B.fz?.65+t:fz?.65+B.fz:.65+B.fz+(t-B.fe);
  const im=mug?IM[Math.min(IM.length-1,Math.round((t-B.l3+.5)*30))]:IR[Math.min(IR.length-1,Math.round(rt*30))];
  const g=$('cv').getContext('2d');g.globalAlpha=.3;g.drawImage(im,0,TOP-1080);g.drawImage(im,0,TOP+1080);g.globalAlpha=1;g.drawImage(im,0,TOP);
- $('fw').style.transform=fz?`scale(${1+.03*(t-B.fz)})`:'none';
- const hk=lp?1:1-clamp((t-B.l2+.05)/.12);$('h0').style.opacity=hk;$('h0').style.transform=`translateY(${Math.sin(t*2)*4}px)`;
- pose('gone',B.fz,B.l2-.1,t,{x:500,y:1000,rot:-6,from:1.9,dur:.25});
+ $('fw').style.transform=fz?`scale(${1+.03*(t-B.fz)})`:'none';{const rr=$('rol');rr.style.opacity=lp?1:0;$('rp').setAttribute('stroke-dashoffset',1-ease((t-B.lp)/.3))}
+ const hk=lp?1:1-clamp((t-B.fe+.1)/.12);$('h0').style.opacity=hk;$('h0').style.transform=`translateY(${Math.sin(t*2)*4}px)`;
+ pose('gone',B.fz,B.fe-.12,t,{x:500,y:1000,rot:-6,from:1.9,dur:.25});
  // study
  const sdm=clamp((t-4)/.4)*(1-clamp((t-B.l3)/.1));
  {const e=$('study'),q=ease((t-3.95)/.45);e.style.opacity=t<3.95||t>=B.l3?0:1;e.style.left='50px';e.style.top=(740+Math.sin(t*1.8)*7)+'px';e.style.transform=`translateX(${(1-q)*1100}px) rotate(${-1.6+Math.sin(t*1.5)*.5}deg)`;
-  const k=900/1048,m=(id,x,y,w,t0)=>{const b=$(id);b.style.left=x*k+'px';b.style.top=y*k+'px';b.style.width=w*k+'px';b.style.transform=`scaleX(${ease((t-t0)/.4)})`};m('m1',500,531,534,5.6);m('m2',20,563,262,8.9)}
- pose('p98',5.25,B.l3-.12,t,{x:275,y:560,rot:-3,from:1.7});pose('p0',9.3,B.l3-.12,t,{x:735,y:560,rot:3,from:1.9,dur:.28});
+  const k=900/1048,m=(id,x,y,w,t0)=>{const b=$(id);b.style.left=x*k+'px';b.style.top=y*k+'px';b.style.width=w*k+'px';b.style.transform=`scaleX(${ease((t-t0)/.4)})`};m('m1',500,531,534,5.6);m('m2',20,563,282,8.0)}
+ pose('p98',5.25,B.l3-.12,t,{x:275,y:560,rot:-3,from:1.7});pose('p0',7.7,B.l3-.12,t,{x:735,y:560,rot:3,from:1.9,dur:.28});
  // guess
  const g1=t>=11.95&&t<B.l4?1:0;$('h1').style.opacity=g1;$('h1').style.transform=`translateX(${(1-ease((t-11.95)/.35))*-900}px) translateY(${Math.sin(t*2)*4}px)`;
  $('ring').style.opacity=t>=B.gs&&t<B.l4?1:0;$('rc').setAttribute('stroke-dashoffset',clamp((t-B.gs)/(B.l4-B.gs)));$('ring').style.transform=`scale(${1+.07*Math.abs(Math.sin(t*3.14*1.2))})`;
@@ -106,16 +106,16 @@ window.seek=function(t){
  $('ol').style.opacity=t>=B.l4&&t<B.an?1:0;$('op').setAttribute('stroke-dashoffset',1-ease((t-B.l4)/.7));
  // answers
  const ao=t>=B.an&&t<B.l6?1:0;$('h2').style.opacity=ao&&t<B.sd?1:t>=15.75&&t<B.sd?1:0;$('h2').style.transform=`translateX(${(1-ease((t-15.75)/.35))*-1000}px) translateY(${Math.sin(t*2)*4}px)`;
- for(let i=0;i<4;i++){pose('a'+i,17.2+i*.22,B.l6-.1,t,{x:i%2?725:275,y:i<2?810:1195,rot:[-2,1.6,1.4,-1.8][i],from:1.35});const e=$('a'+i),cc=e.querySelector('canvas').getContext('2d');cc.drawImage(IM[15+i*7+Math.max(0,Math.floor((t-17.2)*30))%330],150,250,832,744,0,0,416,372);
+ for(let i=0;i<4;i++){pose('a'+i,17.2+i*.22,B.l6-.1,t,{x:i%2?725:275,y:i<2?792:1163,rot:[-2,1.6,1.4,-1.8][i],from:1.35});const e=$('a'+i),cc=e.querySelector('canvas').getContext('2d');cc.drawImage(IM[15+i*7+Math.max(0,Math.floor((t-17.2)*30))%330],150,250,832,744,0,0,416,372);
   const wq=(t-(17.95+i*.28))/.3;const w=e.querySelector('.w');w.style.opacity=clamp(wq*4);w.style.transform=`scale(${1.7-.7*back(wq)})`;
   const s=e.querySelector('.s'),q=clamp((t-19.95)/1.35);s.style.opacity=clamp((t-19.85)/.15);s.textContent=Math.min(TM[i],Math.round(q*68))+' s';e.style.borderColor=t>=17.95+i*.28?'#3DF5C8':'#2d3d4b'}
- pose('four',18.85,19.8,t,{x:500,y:1000,rot:-6,from:1.9,dur:.28});
+ pose('four',18.85,B.sd,t,{x:640,y:532,rot:-4,from:1.9,dur:.28});
  pose('sd',B.sd,B.l6-.1,t,{x:500,y:470,rot:-1.4,from:1.25});
  // next
- {const e=$('pl'),on=t>=B.l6&&!lp;e.style.opacity=on?1:0;e.style.left='90px';e.style.top=(630+Math.sin(t*2)*6)+'px';e.style.transform=`rotate(${2+Math.sin(t*1.3)*.7}deg) scale(${1.1-.1*back((t-B.l6)/.4)})`;PS.forEach((p,i)=>p.setAttribute('stroke-dashoffset',1-clamp((t-B.l6-.25-i*.07)/.18)))}
+ {const e=$('pl'),on=t>=B.l6&&!lp;e.style.opacity=on?1:0;e.style.left='90px';e.style.top=(590+Math.sin(t*2)*6)+'px';e.style.transform=`rotate(${2+Math.sin(t*1.3)*.7}deg) scale(${1.1-.1*back((t-B.l6)/.4)})`;PS.forEach((p,i)=>p.setAttribute('stroke-dashoffset',1-clamp((t-B.l6-.25-i*.07)/.18)))}
  pose('nx',B.l6+.3,B.lp-.1,t,{x:500,y:470,rot:-1.2,from:1.2});
  $('dim').style.opacity=Math.max(sdm*.72,ao*.72*clamp((t-B.an)/.2),(t>=B.l6&&!lp)?.72:0);
- $('labt').textContent=(t<B.l2||lp)?"Illusions coded by Claude · Made with AI · AI voice":c==1?'Source: “Time Blindness”, CVPR 2026':t<B.l4?'Our own clip, coded by Claude':t<B.l6?'Our test: 8 still frames, told “one clear object”':'Our own sketch · coming Thursday, Dec 17';
+ $('labt').textContent=(t<B.l2||lp)?"Illusions coded by Claude · Made with AI · AI voice":c==1?'Source: “Time Blindness”, CVPR 2026':t<B.l4?'Our own clip, coded by Claude':t<B.l6?'Our test: 8 still frames, told “one clear object” is there':'Example sketch, drawn with code · Thursday, Dec 17';
  let q=CAP.length-1;while(q>0&&t<CAP[q].w[0][0]-.02)q--;const C=CAP[q],nx=CAP[q+1]?CAP[q+1].w[0][0]-.02:99,show=t>=C.w[0][0]-.02&&t<Math.min(nx,C.end,C.w[C.w.length-1][0]+1);let k=0;C.w.forEach((w,i)=>{if(t>=w[0])k=i});
  $('cap').innerHTML=show?'<div>'+C.w.map((w,i)=>`<b class="${i==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':'';
  let wx=-700;[B.l3,B.l6,B.lp].forEach(v=>{const q=(t-(v-.2))/.4;if(q>=0&&q<=1)wx=-700+2400*q});$('wipe').style.left=wx+'px';

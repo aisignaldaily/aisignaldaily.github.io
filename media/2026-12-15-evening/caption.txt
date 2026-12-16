@@ -1,0 +1,22 @@
+Send this to the friend with the sharpest eyes 👀 Can they name the second shape before Claude's answer shows up?
+
+Pause on the dashes and the robot is gone. It isn't in any single frame, only in the movement.
+
+A study at CVPR 2026, a big computer-vision conference, tried this idea on people and video AIs:
+👤 People: over 98% right
+🤖 The video AIs they tested: 0%
+
+So we hid a new shape and tried Claude. Four fresh chats, four right answers: a mug. Each took 45 to 68 seconds, comparing dashes from frame to frame.
+
+⚠️ This doesn't prove the study wrong. We used one easy shape, gave Claude 8 still frames instead of a video, and told it there was one clear object. We also threw out an earlier round with the robot (2 of 3 right), because our project notes mention a robot and may have tipped it off.
+
+Why care? If you ask an AI about a video, it may work from still frames and miss what only shows in motion. Check those answers yourself.
+
+How long did you take: 1 second, 5, or still looking?
+
+Next, We tested it No. 3, Thursday at 7:45 PM CT: can Claude turn a rough floor plan sketch into 3D? Follow so you catch it.
+
+Source: "Time Blindness: Why Video-Language Models Can't See What Humans Can?" (Upadhyay et al., CVPR 2026, first posted May 2025). Our test: Dec 15, 2026.
+Visuals: Made with AI (illusions coded by Claude). Voice: AI-generated.
+
+#opticalillusion #claudeai
