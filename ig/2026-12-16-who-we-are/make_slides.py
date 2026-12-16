@@ -50,9 +50,9 @@ S.append(page(1,"READ THIS FIRST",'''<h1 style="font-size:190px;margin-top:180px
 S.append(page(2,"OUR STORY",'''<h1 style="font-size:118px">WE ALMOST<br>DIDN'T <span class=m>START IT.</span></h1>
 <p style="margin-top:44px">We're <b>3 physicians.</b> A new Instagram page was the last thing we had time for.</p>
 <div class=badge><div class=bd style="transform:rotate(-3deg)"><div class=md>MD</div><div class=t>PHYSICIAN 1</div></div><div class=bd><div class=md>MD</div><div class=t>PHYSICIAN 2</div></div><div class=bd style="transform:rotate(3deg)"><div class=md>MD</div><div class=t>PHYSICIAN 3</div></div></div>'''))
-S.append(page(3,"IT STARTED WITH DOCTORS",'''<h1 style="font-size:104px">WE BUILD AI TOOLS<br>FOR <span class=m>DOCTORS.</span></h1>
+S.append(page(3,"WHAT WE DO",'''<h1 style="font-size:100px">WE BUILD AI FOR<br>PHYSICIANS <span class=m>AND EVERY</span><br><span class=m>BUSINESS.</span></h1>
 <div class=tilt><div class=tc style="transform:rotate(-2.5deg)"><div class=l>OUR TEAM BUILT</div><div class=v>Allyzent AI</div></div><div class=tc style="transform:rotate(2.5deg)"><div class=l>OUR TEAM BUILT</div><div class=v>Latis AI</div></div></div>
-<p style="margin-top:50px">Made to help doctors use AI in their practices. Now both serve businesses in <b>every industry.</b></p>
+<p style="margin-top:50px">AI for <b>physicians</b> and for <b>businesses in every industry.</b></p>
 <p style="margin-top:36px;font-size:34px;color:#C9D3DE">Full disclosure: Allyzent AI and Latis AI are our team.</p>'''))
 S.append(page(4,"THEN PEOPLE STARTED ASKING",'''<h1 style="font-size:92px;margin-top:90px">FRIENDS, FAMILY,<br><span class=m>STRANGERS.</span></h1>
 <div class=card style="margin-top:50px">
