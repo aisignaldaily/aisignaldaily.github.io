@@ -45,8 +45,8 @@ def page(i,kicker,body,swipe="SWIPE →",bit=False):
     return f"""<html><head><style>{CSS}</style></head><body><div class=pad><span class=pill>{kicker}</span><span class=num>{i}/{N}</span><div class=c>{body}</div></div>{BIT if bit else ''}
 <div class=foot><span>@aisignaldaily.news</span><span class=s>{swipe}</span></div><div class=bar><i style="width:{i/N*100:.1f}%"></i></div></body></html>"""
 S=[]
-S.append(page(1,"READ THIS FIRST",'''<h1 style="font-size:190px;margin-top:180px">DON'T<br>FOLLOW<br>THIS <span class=m>PAGE.</span></h1>
-<p style="margin-top:50px;font-size:46px">Unless you want to keep up with AI<br><b>without the hype.</b></p>''',bit=True))
+S.append(page(1,"⚠ WARNING",'''<h1 style="font-size:176px">DO NOT<br>FOLLOW<br>THIS <span class=m>PAGE.</span></h1>
+<p style="margin-top:46px;font-size:44px">We show you <b>exactly how we make every AI video.</b> For free. Then you'll make your own.</p>''',bit=True))
 S.append(page(2,"OUR STORY",'''<h1 style="font-size:118px">WE ALMOST<br>DIDN'T <span class=m>START IT.</span></h1>
 <p style="margin-top:44px">We're <b>3 physicians.</b> A new Instagram page was the last thing we had time for.</p>
 <div class=badge><div class=bd style="transform:rotate(-3deg)"><div class=md>MD</div><div class=t>PHYSICIAN 1</div></div><div class=bd><div class=md>MD</div><div class=t>PHYSICIAN 2</div></div><div class=bd style="transform:rotate(3deg)"><div class=md>MD</div><div class=t>PHYSICIAN 3</div></div></div>'''))
@@ -63,26 +63,26 @@ S.append(page(4,"THEN PEOPLE STARTED ASKING",'''<h1 style="font-size:92px;margin
 S.append(page(5,"THE PROBLEM",'''<h1 style="font-size:100px">AI MOVES FAST.<br>SO DO THE <span class=m>SHORTCUTS.</span></h1>
 <div class=tilt><div class=tc style="transform:rotate(-2.5deg);border-color:#5A2633"><div class=l style="color:#FF6B81">WHAT'S OUT THERE</div><div class=v>"Get rich with AI" courses</div></div><div class=tc style="transform:rotate(2.5deg);border-color:#3DF5C8"><div class=l style="color:#3DF5C8">WHAT WE WANTED</div><div class=v>Honest, checked, and free</div></div></div>
 <p style="margin-top:50px">So we built it ourselves.</p>'''))
-S.append(page(6,"SO WE MADE ONE PLACE",'''<h1 style="font-size:96px;margin-top:80px">AI NEWS IN THE MORNING.<br>A REAL <span class=m>AI SKILL</span> BY NIGHT.</h1>
-<div class=card style="margin-top:46px">
+S.append(page(6,"SO WE MADE ONE PLACE",'''<h1 style="font-size:92px">AI NEWS. FUNNY AI VIDEOS.<br>AND <span class=m>HOW WE MADE THEM.</span></h1>
+<div class=card style="margin-top:44px">
 <div class=row><span class=dot></span>AI news, checked, every day</div>
-<div class=row><span class=dot></span>AI you can use at work</div>
-<div class=row><span class=dot></span>AI for your job search</div>
+<div class=row><span class=dot></span>Funny AI videos + the exact steps</div>
+<div class=row><span class=dot></span>AI for your job and your job search</div>
 <div class=row><span class=dot></span>Start a side project with AI, step by step</div>
-<div class=row><span class=dot></span>Free guides. Always free.</div></div>'''))
+<div class=row><span class=dot></span>All of it open. Learn it. Do it yourself. Free.</div></div>'''))
 S.append(page(7,"TRY THIS TONIGHT",'''<h1 style="font-size:96px;margin-top:100px">ONE PROMPT.<br>ONE <span class=m>BETTER RÉSUMÉ.</span></h1>
 <p style="margin-top:40px">Paste a job post + your résumé into any free AI chat and ask:</p>
 <div class=box style="margin-top:36px"><div class=k>COPY THIS · SAVE FOR TONIGHT</div><div class=t>"Which 3 skills does this role want that my résumé doesn't show yet? How can I show them honestly?"</div></div>'''))
-S.append(page(8,"WHAT YOU WON'T GET HERE",'''<h1 style="font-size:104px;margin-top:130px">NO HYPE.<br>NO <span class=m>FACES.</span></h1>
-<div class=card style="margin-top:50px">
-<div class=row><span class="dot x"></span>"Make $10K a month with AI"</div>
-<div class=row><span class="dot x"></span>Rumors and leaks</div>
-<div class=row><span class="dot x"></span>Tools we haven't checked</div>
-<div class=row><span class="dot x"></span>Our faces (the focus stays on you)</div></div>'''))
-S.append(page(9,"SO...",'''<h1 style="font-size:150px;margin-top:130px">DON'T FOLLOW<br>THIS <span class=m>PAGE.</span></h1>
-<p style="margin-top:40px;font-size:46px">Unless you want AI to work <b>for you.</b></p>
-<div class=box style="margin-top:56px"><div class=t>Follow @aisignaldaily.news, then comment <span style="text-decoration:underline">AI</span> and we'll DM you our free AI toolkit.</div></div>
-<p style="margin-top:34px;font-size:34px;color:#C9D3DE">Send this to the friend who says AI isn't for them.</p>''',swipe="",bit=True))
+S.append(page(8,"WHY YOU SHOULDN'T FOLLOW US",'''<h1 style="font-size:100px">WE'RE BAD<br>AT <span class=m>KEEPING SECRETS.</span></h1>
+<div class=card style="margin-top:46px">
+<div class=row><span class=dot></span>We show how we did it. You won't need us.</div>
+<div class=row><span class=dot></span>It's all free. No course to upsell you.</div>
+<div class=row><span class=dot></span>No hype. Boring, we know.</div>
+<div class=row><span class=dot></span>No faces. Just what works.</div></div>'''))
+S.append(page(9,"LAST CHANCE",'''<h1 style="font-size:132px">STILL HERE?<br>THEN DON'T<br><span class=m>FOLLOW US.</span></h1>
+<p style="margin-top:36px;font-size:44px">Unless you want AI to work <b>for you.</b></p>
+<div class=box style="margin-top:46px"><div class=t>Follow @aisignaldaily.news, then comment <span style="text-decoration:underline">AI</span> and we'll DM you our free AI toolkit.</div></div>
+<p style="margin-top:30px;font-size:34px;color:#C9D3DE">Send this to the friend who says AI isn't for them.</p>''',swipe=""))
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":1080,"height":1350})
     for i,h in enumerate(S,1):
