@@ -33,7 +33,7 @@ This file is the short brief. The full playbook is `tools/STYLE.md` (read it ful
 
 - **POSTING ROUTE (Raheel Dec 15, after 3 Buffer disconnects):** read `tools/POSTING_ROUTE.txt` first: `buffer` = Buffer as before; `queue` = our own Cloudflare Worker (repo aisignaldaily/social-poster, account `ig-aisignaldaily`) posts approved items from `ig/queue.json` in this repo (media in `ig/<post-id>/`). Still `buffer` (reconnected Dec 15 ~6:25 PM); if Buffer disconnects ONE more time we switch to `queue` for good and Raheel cancels Buffer (Raheel Dec 15, 6:26 PM; steps in the STYLE.md banner). Queue route needs Raheel's Instagram token for @aisignaldaily.news saved on the Social Poster and one test post first. Banner at the top of STYLE.md has the exact item format.
 
-- **"START IT WITH AI" SERIES, 2-WEEK TEST (Raheel Dec 16):** Mon + Wed 5:45 PM how-to Reels Dec 21-30 (4 episodes) become "Start it with AI No. N": each builds one real thing with AI on screen (ebook, one-page site, helper for a local trade, AI in your day job), "build with us" tone, Saufiyah caption structure, keyword START (AI until the ManyChat trigger is live), no income claims, no Allyzent AI / Latis AI. Judged Jan 4 on follows per 1,000 views vs how-tos. Banner at the top of STYLE.md.
+- **"START IT WITH AI" SERIES, DAILY 2-WEEK TEST (Raheel Dec 16):** every day 5:45 PM CT Fri Dec 18 - Thu Dec 31 (14 episodes; replaces the 5:45 how-to/Build it/What is X slots and adds a Sat 5:45 Reel; Thu Dec 17 stays Build it No. 3). Each episode builds one real thing with AI on screen (ebook, one-page site, helper for a local trade, AI in your day job), "build with us" tone, Saufiyah caption structure, keyword START (LIVE in ManyChat inside the AI automation; steps go in the toolkit's #startList), no income claims, no Allyzent AI / Latis AI. Judged Jan 4 on follows per 1,000 views vs how-tos. Banner at the top of STYLE.md.
 
 - **NO BAKERY ANGLE (Raheel Dec 15):** no bakery/baker/cake as story, example business or 'send this to' person; rotate other small businesses (plumber, salon, cleaner, Etsy seller, food truck, trainer ...), never the same two posts in a row. Banner at the top of STYLE.md; queued items that mention a bakery swap it first.
 
@@ -92,7 +92,7 @@ Open Chrome to-do (5): watch @shanepduggan's "Steal my $10,000/month Instagram c
 
 ## Comment keywords (ManyChat, live)
 - PLAN: ManyChat Essential CANCELLED Dec 11; drops to FREE ~Jan 9, 2027 (25 active contacts/month, max 4 live triggers, "Powered by Manychat" on first DM). 3 live keywords fit; details + test to run after the switch in tools/MANYCHAT.txt.
-- **AI**: today's tools + the toolkit (default CTA). The toolkit is FOLLOW-GATED: never link aisignaldaily.github.io/toolkit/ directly in captions, slides, Stories, the bio or the links page; say "Follow + comment AI". Blueprint pages are not gated. Details: STYLE.md "FOLLOW-GATE".
+- **AI** (+ toolkit, tools, START since Dec 16): today's tools + the toolkit (default CTA). The toolkit is FOLLOW-GATED: never link aisignaldaily.github.io/toolkit/ directly in captions, slides, Stories, the bio or the links page; say "Follow + comment AI". Blueprint pages are not gated. Details: STYLE.md "FOLLOW-GATE".
 - **BLUEPRINT**: the blueprint page + "Book a demo".
 - **DEMO**: Allyzent AI booking flow.
 
