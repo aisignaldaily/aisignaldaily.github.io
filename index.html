@@ -111,6 +111,11 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 16, 2026', tag:'Normal → AI', title:'The mug storm prompt: Normal → AI No. 3',
+     note:"How we made the mug Reel: 1) Film a plain mug on your phone and save one steady frame. 2) In Higgsfield pick MAGI-2 (image to video), use that frame as the START image, 5 s, 9:16, 1080p, audio off, prompt enhancer off. 3) The exact prompt: Photorealistic handheld phone footage, vertical. The white ceramic mug stays exactly as in the first frame, sitting on the granite kitchen counter, same lighting, same background. The camera slowly pushes in and rises, tilting down toward the mug's opening. Inside the mug, instead of the empty white ceramic, a small real-looking stormy ocean is revealed: dark blue-green water with rolling swells and white foam, a tiny wooden sailing ship with cream sails climbing over a wave, thin mist drifting up over the rim, a soft cool light glowing from within that catches the white rim. The water stays inside the mug, nothing spills. Natural handheld shake, shallow depth of field, real phone video look, believable physics. No people, no hands, no text, no logos. 4) Play the AI clip first, then your real clip. Cost: 12.5 credits, one try. We also removed a brand logo from the background. Label it Made with AI.",
+     links:[
+       {label:'Higgsfield (MAGI-2)', sub:'Image to video; 12.5 credits for 5 s on our plan', url:'https://higgsfield.ai'}
+     ]},
     {date:'Dec 16, 2026', tag:'Today in AI', title:'Today in AI: Google\'s free AI calls the store, a job offer that was a war, Mac clicks and phone widgets',
      note:"Four stories from official pages, Dec 14-15. Google's free Gemini agent can phone local businesses (US; Google's blog also lists Canada, Australia and New Zealand). A Russian network used Claude, ChatGPT and other AI tools to recruit foreigners for 'noncombat' army work that records show was meant for the front line. Gemini computer use on Mac went free; ChatGPT's Skydive needs Pro or Business Premium. Claude builds phone widgets on paid plans, in beta. We read the pages, we have not tested these yet.",
      links:[
@@ -324,13 +329,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Google: Ask Family Link (Dec 1)', sub:'blog.google · official announcement', url:'https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/'},
        {label:'Get Google Family Link', sub:'families.google · free parental controls', url:'https://families.google/familylink/'}
-     ]},
-    {date:'Dec 5, 2026', tag:'Wild but true', title:'You can read this font. ChatGPT couldn\'t: Sans AI, the font AI scrapers get as gibberish',
-     note:"Sans AI (RMIT University with TBWA and the Australian Writers' Guild, Dec 2026) swaps each letter for a random hidden code that only your copy of the font turns back into the right shape: people read it normally, copied or scraped text comes out as nonsense. Tests: PC Gamer pasted a Sans AI PDF into ChatGPT and it couldn't read it (Dec 2); The Register turned one sentence into 32,000 characters of gibberish (Dec 4). How: add the Sans AI Chrome extension, highlight text, right-click to obscure it, publish with the Sans AI web font; runs on your own computer, no account. The catch (RMIT's own page): AI that reads screenshots can still read it, and scrambled text can break copying, search and translation, so use it for blog posts, manuscripts and scripts, not shop product pages. Next: Wild but true No. 3, the AI that caught lung X-ray spots doctors missed, Tue Dec 8, 12:30 PM CT.",
-     links:[
-       {label:'RMIT: Sans AI, the machine resistant font', sub:'rmit.edu.au · official page + Chrome extension', url:'https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai'},
-       {label:'PC Gamer: the ChatGPT test', sub:'pcgamer.com · Dec 2, 2026', url:'https://www.pcgamer.com/hardware/if-you-can-read-this-text-you-arent-an-ai/'},
-       {label:'The Register: 1 sentence, 32,000 characters', sub:'theregister.com · Dec 4, 2026', url:'https://www.theregister.com/ai-and-ml/2026/12/04/australian-university-and-ad-agency-create-a-font-ai-cant-read/5314475'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
