@@ -4,3 +4,5 @@ paused
 # ONE-OFF EXCEPTIONS (Raheel approved Nov 26, 2026), made even while paused - see STYLE.md "Blueprint company posts":
 one-off 2026-12-01 Allyzent AI blueprint post (Sales side)
 one-off 2026-12-03 Latis AI blueprint post (Marketing side)
+
+# ONE-OFF (Raheel Dec 16, 2026, 2:53 PM: "make a post like noorandnext ... that we are physicians ... and pin it"): pinned 'Don't follow this page' who-we-are carousel, 9 slides, ig/2026-12-16-who-we-are/. Names Allyzent AI + Latis AI only as our background, with the full-disclosure line on slide 3 and in the caption; no pitch, no links. Pinned in place of the Nov 24 'Welcome to AI Signal Daily' post.
