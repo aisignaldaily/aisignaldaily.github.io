@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion illusion</title>
+<style>
+html,body{margin:0;height:100%;background:#06090F;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:min(100vw,100vh);height:min(100vw,100vh)}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1080"></canvas>
+<script>
+(() => {
+  const SIZE = 1080, PAD = 30, SPAN = SIZE + PAD * 2, SPEED = 60;
+  const PER_FIELD = 2800;            // about 2500 visible on the canvas at any time
+  const COLORS = ['#5EF2C2', '#FFFFFF', '#7FB2FF'];
+  const ctx = document.getElementById('c').getContext('2d');
+
+  // Seeded generator (mulberry32): every load gives the same frames.
+  let seed = 20261215;
+  const rnd = () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+
+  // Invisible mask, 700 px wide: body x 190-620, handle out to x 890.
+  function inMug(x, y) {
+    if (x >= 190 && x <= 620 && y >= 255 && y <= 825) {
+      const r = y > 540 ? 90 : 30;
+      const dx = Math.max(190 + r - x, 0, x - (620 - r));
+      const dy = Math.max(255 + r - y, 0, y - (825 - r));
+      return dx * dx + dy * dy <= r * r;
+    }
+    if (x <= 620) return false;
+    const ex = x - 620, ey = y - 530;
+    return (ex / 270) ** 2 + (ey / 220) ** 2 <= 1 &&
+           (ex / 172) ** 2 + (ey / 122) ** 2 > 1;
+  }
+
+  // Two independent, uniformly random fields with identical statistics, one per
+  // direction. A dash shows only while its centre is in its own region, always
+  // drawn whole. Any still frame is therefore one even random field: no pile-up,
+  // gap or cut dash at the edge. Directions alternate so stacking is mixed too.
+  const dashes = [];
+  for (let i = 0; i < PER_FIELD * 2; i++) {
+    const a = rnd() * Math.PI, half = 6 + rnd() * 4;
+    dashes.push({
+      inside: i % 2 === 1, x: rnd() * SPAN, y: rnd() * SPAN - PAD,
+      dx: Math.cos(a) * half, dy: Math.sin(a) * half,
+      color: COLORS[Math.floor(rnd() * 3)]
+    });
+  }
+
+  function draw(t) {
+    ctx.fillStyle = '#06090F';
+    ctx.fillRect(0, 0, SIZE, SIZE);
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    for (const d of dashes) {
+      const moved = d.x + (d.inside ? 1 : -1) * SPEED * t;
+      const x = ((moved % SPAN) + SPAN) % SPAN - PAD;
+      if (inMug(x, d.y) !== d.inside) continue;
+      ctx.strokeStyle = d.color;
+      ctx.beginPath();
+      ctx.moveTo(x - d.dx, d.y - d.dy);
+      ctx.lineTo(x + d.dx, d.y + d.dy);
+      ctx.stroke();
+    }
+  }
+
+  let time = 0, playing = true, last = null;
+  function loop(now) {
+    if (playing) {
+      if (last !== null) time += Math.min((now - last) / 1000, 0.1);
+      draw(time);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+  addEventListener('keydown', e => {
+    if (e.code !== 'Space') return;
+    e.preventDefault();
+    if (!e.repeat) playing = !playing;
+  });
+
+  // Draws the exact frame for t and stops live playback (space resumes from t).
+  window.step = t => { playing = false; time = t; draw(t); };
+
+  draw(0);
+  requestAnimationFrame(loop);
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# We tested it (bonus), Tue Dec 15, 2026, ~6:20-6:30 PM CT: can Claude find a shape that only exists in motion?
+Study: "Time Blindness: Why Video-Language Models Can't See What Humans Can?" (SpookyBench), Upadhyay, Ranjan, Shen, Elhoseiny, CVPR 2026 (June 2026), pp. 30906-30918. Abstract: people over 98%, state-of-the-art video AIs 0%. https://openaccess.thecvf.com/content/CVPR2026/html/Upadhyay_Time_Blindness_Why_Video-Language_Models_Cant_See_What_Humans_Can_CVPR_2026_paper.html (arXiv v1: May 2025; six human raters, 451 videos, exact-match scoring)
+Our clips: two HTML illusions written by Claude, each from one prompt (prompt.txt robot, prompt_mug.txt mug), unedited. Dashes outside drift left, inside drift right, 60 px/s.
+Our test: fresh Claude agents, Read tool only, 8 still frames 0.2 s apart, told "people who watch the video see one clear object", asked for one answer.
+- Robot clip, 3 runs: pumpkin (60%) / robot (75%) / robot (75%). DISCARDED as evidence: both robot answers said project notes mentioning a robot mascot may have nudged them. Not used in the post as a score (disclosed in the caption).
+- Mug clip, 4 runs: mug 4 of 4 (85% each). Times 46.1 / 45.1 / 46.0 / 67.8 s. All four said no single still shows it; they tracked dashes between frames.
+Limits: one simple shape, told an object exists, stills not video, Claude not in the study's table, so NOT a rerun of the benchmark and not comparable to its 0%.
