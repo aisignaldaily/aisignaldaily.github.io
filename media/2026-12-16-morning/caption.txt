@@ -3,8 +3,8 @@ Send this to the friend who always asks you "so what's new in AI?" 📲
 Today in AI, Wed, Dec 16:
 
 1️⃣ A "plumber" job that was really a war. A Russian network used Claude, ChatGPT and other AI tools to pitch foreigners noncombat army work; records show recruits were meant for the front line. Anthropic saw signs at least 15 people traveled to Russia. The companies say they banned the accounts. (Anthropic + OpenAI reports, Dec 15)
-2️⃣ Google's free Gemini agent can phone local businesses for you: quotes, stock, appointments. Calls work in the US; Google's blog also lists Canada and Australia, its release notes name only the US. (Google blog, Dec 14)
-3️⃣ AI can click around your Mac. Gemini's version went free on Dec 15. ChatGPT's Skydive needs Pro (not in the EEA, UK or Switzerland yet) or Business Premium. (Gemini release notes, Dec 15; ChatGPT docs, read Dec 16)
+2️⃣ Google's free Gemini agent can phone local businesses for you: quotes, stock, appointments. Calls work in the US; Google's blog also lists Canada, Australia and New Zealand, its release notes name only the US. (Google blog, Dec 14)
+3️⃣ AI can click around your Mac. Gemini's version went free on Dec 15. ChatGPT's Skydive needs Pro (not in the EEA, UK or Switzerland yet) or Business Premium. (Gemini release notes, Dec 15; ChatGPT changelog, Dec 14)
 4️⃣ Ask Claude for a phone widget and it builds one. Pro, Max and Ultra plans, in beta. (Claude changelog, Dec 14)
 
 ⚠️ The honest limit: we read the official pages, we haven't tested these yet. The Gemini agent is still rolling out, so your app may not show it today. The software firm named in the recruitment reports denies it, per the Kyiv Independent (Dec 16).

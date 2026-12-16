@@ -1,4 +1,4 @@
 1 (slide 2): https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia (Dec 15, 2026); https://disrupting-deceptive-war-recruitment-russia.openai.chatgpt.site/ (Dec 2026); warning signs: .../job-scam-signs.png; denial: https://kyivindependent.com/russian-firm-used-ai-to-lure-foreign-recruits-into-war-against-ukraine-tech-companies-say/ (Dec 16)
 2 (slides 1, 3): https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/ (footnote 3 = calling countries, under "More Information"); https://gemini.google/release-notes/ (2026.12.14)
-3 (slide 4): https://gemini.google/release-notes/ (2026.12.15); https://learn.chatgpt.com/docs/features/skydive (undated docs page, read Dec 16; press dates the launch Dec 14)
+3 (slide 4): https://gemini.google/release-notes/ (2026.12.15); https://learn.chatgpt.com/docs/features/skydive (undated docs page); https://learn.chatgpt.com/docs/changelog (Dec 14, 2026)
 4 (slide 5): https://claude.com/changelog/home-screen-widgets-from-claude (Dec 14, 2026); examples https://claude.com/resources/articles/make-widgets
