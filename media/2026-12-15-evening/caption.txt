@@ -13,7 +13,7 @@ So we hid a new shape and tried Claude. Four fresh chats, four right answers: a 
 2. Upload them in order.
 3. Say: "These are frames in order from one short video, 0.2 seconds apart. What moves, and how?"
 
-Why it can help: Google's docs say Gemini looks at 1 frame per second by default, and that fast action can lose detail.
+Why it can help: Google's developer docs say Gemini looks at 1 frame per second by default, and that fast action can lose detail.
 
 ⚠️ This doesn't prove the study wrong. Ours was one easy shape, stills instead of a video, and we told Claude there was one clear object. We also threw out an earlier round with the robot (2 of 3 right), because our project notes mention a robot and may have tipped it off.
 

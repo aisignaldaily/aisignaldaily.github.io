@@ -111,6 +111,14 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 15, 2026', tag:'We tested it', title:'Pause it and the robot disappears: a hidden-shape test, people vs AI',
+     note:"The shape exists only while the dashes move, so no single frame shows it. In a CVPR 2026 study people got over 98% of clips like this right and the video AIs tested got 0%. We hid a new shape and gave Claude 8 stills in order: 4 of 4 fresh chats said mug, in 45 to 68 seconds. Not a rerun of the study: one easy shape, stills instead of video, and we told it there was one clear object. The trick for your own clips: take 8 screenshots a split second apart, upload them in order, and say 'These are frames in order from one short video, 0.2 seconds apart. What moves, and how?'",
+     links:[
+       {label:'Play the hidden shape', sub:'Coded by Claude. On a computer, press space to pause', url:'https://aisignaldaily.github.io/media/2026-12-15-evening/illusion_mug.html'},
+       {label:'Play the robot', sub:'Same trick, first version', url:'https://aisignaldaily.github.io/media/2026-12-15-evening/illusion_robot.html'},
+       {label:'Read the study', sub:'Time Blindness, CVPR 2026', url:'https://openaccess.thecvf.com/content/CVPR2026/html/Upadhyay_Time_Blindness_Why_Video-Language_Models_Cant_See_What_Humans_Can_CVPR_2026_paper.html'},
+       {label:'How Gemini reads video', sub:'Google developer docs: 1 frame per second by default', url:'https://ai.google.dev/gemini-api/docs/video-understanding'}
+     ]},
     {date:'Dec 15, 2026', tag:'Build it', title:'Build it No. 2: a chore chart that keeps pizza night locked until a parent OKs every chore',
      note:"Kids tick a chore, it stays 'waiting' until a parent OKs it with a 4-digit code, and the lock on the reward pops open when every chore is OK'd. It starts fresh every Monday. Open it on the family tablet, tap the settings button and change the starter code (1234), names, chores and reward. It saves in one browser on one device; clearing the browser wipes it. The code stops little fingers, not a teen who knows browsers. Built by a fresh Claude session from one prompt, no edits by us. The prompt: Build me a one-page chore chart for my kids' tablet. Two kids, with their own list of chores for the week. At the top, show this week's reward with a big lock on it. My kids tap a chore to tick it off, but it stays \"waiting\" until I OK it with my 4-digit parent code. When every chore is OK'd, the lock pops open and it celebrates. Start fresh every Monday. Let me change the names, chores, reward and code. Save it on this device. No sign-up, no ads. Give me one HTML file. On an iPad a downloaded HTML file may not run, so use our link. Next: Build it No. 3, Thu Dec 17.",
      links:[
@@ -320,12 +328,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Try ChatGPT (free plan)', sub:'chatgpt.com · OpenAI', url:'https://chatgpt.com/'},
        {label:'Try Claude (free plan)', sub:'claude.ai · Anthropic', url:'https://claude.ai/'},
        {label:'Try Gemini (free)', sub:'gemini.google.com · Google', url:'https://gemini.google.com/'}
-     ]},
-    {date:'Dec 4, 2026', tag:'How-to', title:'Talk to anyone No. 1: lay your phone flat, they read Spanish, you read English (free Google Translate live translate)',
-     note:"How (Google Translate Help, read Dec 4, 2026): open the free Google Translate app and update it, tap live translate at the bottom, pick Face to face and your two languages, then lay the phone flat between you: each person reads their own language on their half of the screen. Which mode, when: dinner table = Face to face; shop counter = Conversation (plays out loud, take turns); tour or talk = Listening (headphones); quiet room = Text only. New: Google's Gemini 4 Live Translate (Dec 2, 2026) is rolling out in Google Translate and Google Meet; Google says the first translated words now arrive in under 2 seconds (was 3+), in 70+ languages. Watch out: still rolling out; offline languages only on Pixel 9, 10 and 11; for a doctor, lawyer or contract use a real interpreter (our advice). Say these first: 'Nice to meet you.' 'This is delicious.' 'Thank you for having me.' Next: Talk to anyone No. 2, the travel version (hotel desk, taxi, shop counter), Fri Dec 11, 5:45 PM CT.",
-     links:[
-       {label:'How to use live translate', sub:'support.google.com · Google Translate Help', url:'https://support.google.com/translate/answer/6142474'},
-       {label:'Google: Gemini 4 Live Translate (Dec 2)', sub:'blog.google · faster live translation', url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
