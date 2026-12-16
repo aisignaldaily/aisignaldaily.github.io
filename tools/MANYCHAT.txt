@@ -12,3 +12,6 @@ BLUEPRINT: live
 # - BLUEPRINT flow: LIVE, no follow check (by design), buttons "Get the blueprint" + "Book a demo", follow-up DM if no click.
 # - DEMO qualifier (Allyzent + Latis): LIVE, 0 runs so far.
 # - Plan: Essential TRIAL, ends ~Dec 8, 2026, then $17/mo for 250 contacts (+$25/mo for up to 250 more). 3 contacts used.
+# TO-DO for Raheel (Dec 16, 2026): add keyword START (4th trigger, fits the Free plan's 4) for the "Start it with AI" series:
+#   reply asks them to follow first (same follow-gate as AI), then sends that episode's free step-by-step page.
+#   Tell Claude "START is live" so captions switch from "comment AI" to "comment START". Until then runs use AI.
