@@ -1,7 +1,7 @@
-See the robot? In one big study, AI scored zero on videos like this.
-Pause it, and the robot is gone. It only exists while it moves.
-So we hid a new shape, and asked Claude four times. What do you see?
-A mug. Claude got it, four out of four!
-But it took forty-five seconds or more. You took a blink.
-Send this to the friend who says AI sees everything.
-Thursday: can it read a hand-drawn floor plan?
+(0.15) Pause this, and the robot disappears.
+(3.3) In a 2026 study, people got ninety-eight percent of clips like this. The video AIs they tested got zero.
+(10.35) So we hid a new shape. What do you see?
+(15.3) A mug! Claude got eight still pictures. Four tries, four mugs.
+(19.7) The trick? Eight stills, in order. Try it when AI misses something that moves.
+(24.15) Send this to your sharpest-eyed friend.
+(26.8) Thursday, round two: a rough floor plan sketch.

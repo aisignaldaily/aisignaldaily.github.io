@@ -6,17 +6,22 @@ A study at CVPR 2026, a big computer-vision conference, tried this idea on peopl
 👤 People: over 98% right
 🤖 The video AIs they tested: 0%
 
-So we hid a new shape and tried Claude. Four fresh chats, four right answers: a mug. Each took 45 to 68 seconds, comparing dashes from frame to frame.
+So we hid a new shape and tried Claude. Four fresh chats, four right answers: a mug. It took 45 to 68 seconds each time, comparing dashes from frame to frame.
 
-⚠️ This doesn't prove the study wrong. We used one easy shape, gave Claude 8 still frames instead of a video, and told it there was one clear object. We also threw out an earlier round with the robot (2 of 3 right), because our project notes mention a robot and may have tipped it off.
+📌 Save the trick for the next time AI gets a video wrong (a golf swing, a wobbly wheel, a machine that jams):
+1. Take 8 screenshots, a split second apart.
+2. Upload them in order.
+3. Say: "These are frames in order from one short video, 0.2 seconds apart. What moves, and how?"
 
-Why care? If you ask an AI about a video, it may work from still frames and miss what only shows in motion. Check those answers yourself.
+Why it can help: Google's docs say Gemini looks at 1 frame per second by default, and that fast action can lose detail.
+
+⚠️ This doesn't prove the study wrong. Ours was one easy shape, stills instead of a video, and we told Claude there was one clear object. We also threw out an earlier round with the robot (2 of 3 right), because our project notes mention a robot and may have tipped it off.
 
 How long did you take: 1 second, 5, or still looking?
 
-Next, We tested it No. 3, Thursday at 7:45 PM CT: can Claude turn a rough floor plan sketch into 3D? Follow so you catch it.
+Next, round two: We tested it No. 3, Thursday at 7:45 PM CT. Can Claude turn a rough floor plan sketch into 3D? Follow so you catch it.
 
-Source: "Time Blindness: Why Video-Language Models Can't See What Humans Can?" (Upadhyay et al., CVPR 2026, first posted May 2025). Our test: Dec 15, 2026.
+Sources: "Time Blindness: Why Video-Language Models Can't See What Humans Can?" (Upadhyay et al., CVPR 2026, first posted May 2025); Google Gemini API docs, video understanding (checked Dec 15). Our test: Dec 15, 2026.
 Visuals: Made with AI (illusions coded by Claude). Voice: AI-generated.
 
 #opticalillusion #claudeai

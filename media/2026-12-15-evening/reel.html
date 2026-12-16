@@ -14,7 +14,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #gb{position:absolute;left:0;top:1500px;width:1080px;height:420px;background:linear-gradient(rgba(6,9,15,0),#06090F 60%)}
 .hdr{position:absolute;left:70px;top:258px;z-index:9}
 .ser{background:var(--mint);color:#06090F;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
-.dots{position:absolute;z-index:9;left:640px;top:274px;display:flex;gap:10px}
+.dots{position:absolute;z-index:9;left:700px;top:274px;display:flex;gap:10px}
 .dots i{width:40px;height:8px;border-radius:4px;background:#26323d;display:block}.dots i.on{background:var(--mint)}
 .hl{position:absolute;z-index:4;left:66px;top:338px;font:100px/1.14 InterB;white-space:nowrap;color:var(--ink);letter-spacing:-3px;opacity:0}
 .hl u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 14px;margin-left:-8px;color:#06090F}
@@ -28,7 +28,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #p98{background:var(--mint);color:#06090F}#p0{background:#14202b;color:var(--red);border:6px solid var(--red)}#p0 span{color:var(--ink)}
 .ans{position:absolute;z-index:6;width:416px;height:372px;border-radius:30px;background:#0f1a24;border:5px solid #2d3d4b;box-shadow:0 34px 70px rgba(0,0,0,.7);opacity:0;overflow:hidden;box-sizing:border-box}
 .ans canvas{position:absolute;left:0;top:0;opacity:.45}
-.ans .w{position:absolute;left:0;right:0;top:34px;text-align:center;font:128px/1.1 Anton;color:var(--mint);letter-spacing:3px;text-shadow:0 0 26px #06090F,0 0 12px #06090F,0 0 12px #06090F}
+.ans .w{position:absolute;left:0;right:0;top:112px;text-align:center;font:128px/1.1 Anton;color:var(--mint);letter-spacing:3px;text-shadow:0 0 26px #06090F,0 0 12px #06090F,0 0 12px #06090F}
 .ans .s{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:76px/1.1 InterB;color:#fff;opacity:0;text-shadow:0 0 18px #06090F,0 0 10px #06090F,0 0 10px #06090F}
 #ring{position:absolute;z-index:6;left:800px;top:372px;opacity:0}
 #ol{position:absolute;left:0;top:500px;z-index:4;opacity:0}
@@ -40,10 +40,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #cap{position:absolute;z-index:9;left:20px;width:960px;top:1362px;text-align:center}
 #cap div{display:inline-block;background:rgba(6,9,15,.95);border:2px solid #26323d;border-radius:24px;padding:8px 30px 10px;font:66px/1.15 InterB;letter-spacing:-.5px;color:#fff;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:var(--mint)}
 #wipe{position:absolute;z-index:10;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
-#four{font-size:92px;border-width:9px;padding:0 28px;line-height:1.2}#rol{position:absolute;left:0;top:500px;z-index:4;opacity:0}</style></head><body><div id="st">
+#four{font-size:92px;border-width:9px;padding:0 28px;line-height:1.2}#rol{position:absolute;left:0;top:500px;z-index:4;opacity:0}.fr{position:absolute;z-index:6;width:210px;height:310px;border-radius:22px;overflow:hidden;border:5px solid #3a4d5d;box-shadow:0 26px 50px rgba(0,0,0,.65);opacity:0;box-sizing:border-box;background:#0f1a24}.fr canvas{position:absolute;left:0;top:0;opacity:.8}.fr span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:100px/1 Anton;color:#06090F;background:var(--mint);width:118px;height:118px;border-radius:50%;line-height:118px;text-align:center}#tk{background:#0f1a24;border:5px solid var(--mint);color:var(--ink)}#tk .lb{color:var(--mint)}#tk .w u{text-decoration:none;color:var(--mint)}#nx .w{font-size:84px}</style></head><body><div id="st">
 <div id="fw"><canvas id="cv" width="1080" height="1920"></canvas></div><div id="dim"></div><div id="gt"></div><div id="gb"></div>
 <svg id="ol" width="1080" height="1080"><path id="op" fill="none" stroke="#3DF5C8" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" d="M220 255 L590 255 Q620 255 620 285 L620 310 A270 220 0 0 1 620 750 Q612 825 530 825 L280 825 Q190 825 190 735 L190 285 Q190 255 220 255 Z M620 408 L620 652 A172 122 0 0 0 620 408 Z"/></svg>
-<svg id="rol" width="1080" height="1080"><path id="rp" fill="none" stroke="#3DF5C8" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" d="M350 395 L730 395 Q840 395 840 505 L840 755 Q840 865 730 865 L350 865 Q240 865 240 755 L240 505 Q240 395 350 395 Z M525 395 L525 270 M555 395 L555 270 M590 228 A50 50 0 1 1 490 228 A50 50 0 1 1 590 228 Z M473 600 A78 78 0 1 1 317 600 A78 78 0 1 1 473 600 Z M763 600 A78 78 0 1 1 607 600 A78 78 0 1 1 763 600 Z"/></svg><div class="hdr"><span class="ser" data-nocount>WE TESTED IT · BONUS</span></div>
+<svg id="rol" width="1080" height="1080"><path id="rp" fill="none" stroke="#3DF5C8" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" d="M350 395 L730 395 Q840 395 840 505 L840 755 Q840 865 730 865 L350 865 Q240 865 240 755 L240 505 Q240 395 350 395 Z M525 395 L525 270 M555 395 L555 270 M590 228 A50 50 0 1 1 490 228 A50 50 0 1 1 590 228 Z M473 600 A78 78 0 1 1 317 600 A78 78 0 1 1 473 600 Z M763 600 A78 78 0 1 1 607 600 A78 78 0 1 1 763 600 Z"/></svg><div class="hdr"><span class="ser" data-nocount>WE TESTED IT · HUMAN vs AI</span></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="hl" id="h0">Pause this. The<br><u>robot</u> disappears.</div>
 <div class="stamp r" id="gone">GONE</div>
@@ -53,19 +53,20 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="hl" id="h1">What do <u>you</u><br>see?</div>
 <svg id="ring" width="150" height="150"><circle cx="75" cy="75" r="60" fill="none" stroke="#26323d" stroke-width="16"/><circle id="rc" cx="75" cy="75" r="60" fill="none" stroke="#3DF5C8" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1" transform="rotate(-90 75 75)"/></svg>
 <div class="hl" id="h2">We asked Claude<br><u>4 times</u></div>
-<div class="ans" id="a0"><canvas width="416" height="372"></canvas><div class="w">MUG</div><div class="s" data-nocount>0 s</div></div>
-<div class="ans" id="a1"><canvas width="416" height="372"></canvas><div class="w">MUG</div><div class="s" data-nocount>0 s</div></div>
-<div class="ans" id="a2"><canvas width="416" height="372"></canvas><div class="w">MUG</div><div class="s" data-nocount>0 s</div></div>
-<div class="ans" id="a3"><canvas width="416" height="372"></canvas><div class="w">MUG</div><div class="s" data-nocount>0 s</div></div>
+<div class="ans" id="a0"><canvas width="416" height="372"></canvas><div class="w">MUG</div></div>
+<div class="ans" id="a1"><canvas width="416" height="372"></canvas><div class="w">MUG</div></div>
+<div class="ans" id="a2"><canvas width="416" height="372"></canvas><div class="w">MUG</div></div>
+<div class="ans" id="a3"><canvas width="416" height="372"></canvas><div class="w">MUG</div></div>
 <div class="stamp k" id="four">4 / 4</div>
+<div class="fr" id="f0"><canvas width="210" height="310"></canvas><span data-nocount>1</span></div><div class="fr" id="f1"><canvas width="210" height="310"></canvas><span data-nocount>2</span></div><div class="fr" id="f2"><canvas width="210" height="310"></canvas><span data-nocount>3</span></div><div class="fr" id="f3"><canvas width="210" height="310"></canvas><span data-nocount>4</span></div><div class="fr" id="f4"><canvas width="210" height="310"></canvas><span data-nocount>5</span></div><div class="fr" id="f5"><canvas width="210" height="310"></canvas><span data-nocount>6</span></div><div class="fr" id="f6"><canvas width="210" height="310"></canvas><span data-nocount>7</span></div><div class="fr" id="f7"><canvas width="210" height="310"></canvas><span data-nocount>8</span></div><div class="card" id="tk"><div class="lb" data-nocount>TRY THIS</div><div class="w">8 stills, <u>in order</u></div></div>
 <div class="card" id="sd"><div class="lb" data-nocount>SEND TO YOUR</div><div class="w">sharp-eyed friend</div></div>
 <div id="pl"><svg width="820" height="740" id="ps"></svg></div>
-<div class="card" id="nx"><div class="lb" data-nocount>NEXT: WE TESTED IT No. 3</div><div class="w">Thu: <u>sketch</u> → 3D?</div></div>
+<div class="card" id="nx"><div class="lb" data-nocount>NEXT · THURSDAY, DEC 17</div><div class="w">Round 2: <u>sketch</u> → 3D?</div></div>
 <div id="lab" class="credit"><span id="labt"></span></div><div id="cap"></div><div id="wipe"></div></div>
 <script>
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-clamp(x),3),back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 // beats (s): L1 .15 | freeze 1.6 | L2 3.3 | L3 10.3 | guess 12.8 | L4 15.3 | L5 19.75 | L6 23.9 | loop 27.75
-const DUR=29.0,B={fz:1.85,fe:3.9,l2:3.3,l3:10.35,gs:12.8,l4:15.3,an:17.15,l5:19.75,sd:20.95,l6:23.95,lp:28.45};
+const DUR=30.45,B={fz:1.85,fe:3.9,l2:3.3,l3:10.35,gs:12.8,l4:15.3,an:16.75,tr:19.85,l5:19.7,sd:24.0,l6:26.75,lp:29.9};
 const TOP=500;let IR=[],IM=[],ready=0;
 function pose(id,t0,out,t,{x,y,rot=0,from=1.3,dur=.4}){const e=$(id),w=e.offsetWidth,hh=e.offsetHeight;
  let o=t<t0?0:clamp((t-t0)/.1),s=from+(1-from)*back((t-t0)/dur);o*=1-clamp((t-out)/.16);e.style.opacity=o;
@@ -73,9 +74,9 @@ function pose(id,t0,out,t,{x,y,rot=0,from=1.3,dur=.4}){const e=$(id),w=e.offsetW
 const L=[[B.l2,"0:In .08:a .16:2026 .74:study,|1.68:people 1.86:got 2.0:98%|2.98:of 3.18:clips 3.36:like 3.72:this.|4.38:The 4.44:video 4.7:AIs|5.48:they 5.64:tested 6.0:got 6.26:zero."],
 [B.l3,"0:So .2:we .4:hid|.62:a .74:new .96:shape."],
 [B.l4,"0:A .1:mug!|.68:Claude .88:got|1.06:8 1.42:still 1.74:pictures.|2.62:Four 2.74:tries,|3.5:four 3.62:mugs."],
-[B.l5,"0:But .1:each .24:try .58:took|.8:45 1.18:seconds|1.68:or 1.9:more.|2.44:Can 2.5:your|2.62:sharpest-eyed 3.18:friend|3.4:beat 3.64:that?"],
-[B.l6,"0:Thursday,|.78:a .82:harder 1.08:picture:|1.9:can 2.0:it 2.12:read|2.36:a 2.68:rough 2.94:floor|3.46:plan 3.74:sketch?"]];
-const CAP=[];L.forEach(([o,s],li)=>s.split('|').forEach(c=>CAP.push({w:c.split(' ').map(w=>{const i=w.indexOf(':');return [o+ +w.slice(0,i),w.slice(i+1)]}),end:[10.2,12.75,19.6,23.9,28.4][li]})));
+[B.l5,"0:The .08:trick?|1.84:Try 2.04:it 2.2:when|2.38:AI 2.64:misses|3.12:something 3.42:that|3.68:moves."],
+[26.8,"0:Thursday,|.7:round .84:two:|1.56:a 1.62:rough 1.8:floor|2.12:plan 2.42:sketch."]];
+const CAP=[];L.forEach(([o,s],li)=>s.split('|').forEach(c=>CAP.push({w:c.split(' ').map(w=>{const i=w.indexOf(':');return [o+ +w.slice(0,i),w.slice(i+1)]}),end:[10.2,12.75,19.65,24.1,29.85][li]})));
 const TM=[46,45,46,68];
 // wobbly hand-drawn plan
 (function(){let s=7;const R=()=>{s=(s*16807)%2147483647;return s/2147483647-.5};const ln=(a,b,c,d)=>{const n=6;let p='';for(let i=0;i<=n;i++){p+=(i?'L':'M')+(a+(c-a)*i/n+R()*7).toFixed(1)+' '+(b+(d-b)*i/n+R()*7).toFixed(1)}return p};
@@ -105,22 +106,24 @@ window.seek=function(t){
  // reveal
  $('ol').style.opacity=t>=B.l4&&t<B.an?1:0;$('op').setAttribute('stroke-dashoffset',1-ease((t-B.l4)/.7));
  // answers
- const ao=t>=B.an&&t<B.l6?1:0;$('h2').style.opacity=ao&&t<B.sd?1:t>=15.75&&t<B.sd?1:0;$('h2').style.transform=`translateX(${(1-ease((t-15.75)/.35))*-1000}px) translateY(${Math.sin(t*2)*4}px)`;
- for(let i=0;i<4;i++){pose('a'+i,17.2+i*.22,B.l6-.18,t,{x:i%2?725:275,y:i<2?792:1163,rot:[-2,1.6,1.4,-1.8][i],from:1.35});const e=$('a'+i),cc=e.querySelector('canvas').getContext('2d');cc.drawImage(IM[15+i*7+Math.max(0,Math.floor((t-17.2)*30))%330],150,250,832,744,0,0,416,372);
-  const wq=(t-(17.95+i*.28))/.3;const w=e.querySelector('.w');w.style.opacity=clamp(wq*4);w.style.transform=`scale(${1.7-.7*back(wq)})`;
-  const s=e.querySelector('.s'),q=clamp((t-19.95)/1.35);s.style.opacity=clamp((t-19.85)/.15);s.textContent=Math.min(TM[i],Math.round(q*68))+' s';e.style.borderColor=t>=17.95+i*.28?'#3DF5C8':'#2d3d4b'}
- pose('four',18.85,B.sd-.15,t,{x:640,y:532,rot:-4,from:1.9,dur:.28});
+ const ao=t>=B.an&&t<B.lp?1:0;$('h2').style.opacity=t>=15.75&&t<B.tr?1:0;$('h2').style.transform=`translateX(${(1-ease((t-15.75)/.35))*-1000}px) translateY(${Math.sin(t*2)*4}px)`;
+ for(let i=0;i<4;i++){pose('a'+i,16.8+i*.15,B.tr-.16,t,{x:i%2?725:275,y:i<2?792:1163,rot:[-2,1.6,1.4,-1.8][i],from:1.35});const e=$('a'+i),cc=e.querySelector('canvas').getContext('2d');cc.drawImage(IM[15+i*7+Math.max(0,Math.floor((t-16.8)*30))%330],150,250,832,744,0,0,416,372);
+  const wq=(t-(17.35+i*.15))/.3;const w=e.querySelector('.w');w.style.opacity=clamp(wq*4);w.style.transform=`scale(${1.7-.7*back(wq)})`;
+  e.style.borderColor=t>=17.35+i*.15?'#3DF5C8':'#2d3d4b'}
+ pose('four',17.95,B.tr-.02,t,{x:640,y:532,rot:-4,from:1.9,dur:.28});
+ pose('tk',B.tr,B.sd-.14,t,{x:500,y:470,rot:-1.2,from:1.25});
+ for(let i=0;i<8;i++){pose('f'+i,B.tr+.25+i*.14,B.sd-.14,t,{x:152+232*(i%4),y:i<4?805:1150,rot:[-2,1.5,-1,2,1.5,-2,1.2,-1.2][i],from:1.5,dur:.3});const e=$('f'+i),hot=Math.floor((t-B.tr-1.5)/.28)%8===i&&t>B.tr+1.5;e.style.borderColor=hot?'#3DF5C8':'#3a4d5d';if(hot)e.style.transform+=' scale(1.07)';if(t>=B.tr&&t<B.sd)e.querySelector('canvas').getContext('2d').drawImage(IM[30+i*6],220+i*8,300,420,620,0,0,210,310)}
  pose('sd',B.sd,B.l6-.16,t,{x:500,y:470,rot:-1.4,from:1.25});
  // next
  {const e=$('pl'),on=t>=B.l6&&!lp;e.style.opacity=on?1:0;e.style.left='90px';e.style.top=(590+Math.sin(t*2)*6)+'px';e.style.transform=`rotate(${2+Math.sin(t*1.3)*.7}deg) scale(${1.1-.1*back((t-B.l6)/.4)})`;PS.forEach((p,i)=>p.setAttribute('stroke-dashoffset',1-clamp((t-B.l6+.1-i*.07)/.18)))}
  pose('nx',B.l6+.08,B.lp-.1,t,{x:500,y:470,rot:-1.2,from:1.2});
- $('dim').style.opacity=Math.max(sdm*.72,ao*.72*clamp((t-B.an)/.2),(t>=B.l6&&!lp)?.72:0);
- $('labt').style.fontSize=t>=B.l4&&t<B.l6?'32px':'28px';$('labt').textContent=(t<B.l2||lp)?"Illusions coded by Claude · Made with AI · AI voice":c==1?'Source: “Time Blindness”, CVPR 2026':t<B.l4?'Our own clip, coded by Claude':t<B.l6?'Our test: 8 still frames + told “one clear object”':'Example sketch, drawn with code · Thursday, Dec 17';
+ $('dim').style.opacity=Math.max(sdm*.72,(ao&&t<B.sd)?.72*clamp((t-B.an)/.2):0,(t>=B.l6&&!lp)?.72:0);
+ $('labt').style.fontSize=t>=B.l4&&t<B.l6?'32px':'28px';$('labt').textContent=(t<B.l2||lp)?"Illusions coded by Claude · Made with AI · AI voice":c==1?'Source: “Time Blindness”, CVPR 2026':t<B.l4?'Our own clip, coded by Claude':t<B.tr?'Our test: 8 still frames + told “one clear object”':t<B.sd?'Worked 4 of 4 times on our one easy shape':t<B.l6?'Our own clip, coded by Claude':'Example sketch, drawn with code';
  let q=CAP.length-1;while(q>0&&t<CAP[q].w[0][0]-.02)q--;const C=CAP[q],nx=CAP[q+1]?CAP[q+1].w[0][0]-.02:99,show=t>=C.w[0][0]-.02&&t<Math.min(nx,C.end,C.w[C.w.length-1][0]+1);let k=0;C.w.forEach((w,i)=>{if(t>=w[0])k=i});
  $('cap').innerHTML=show?'<div>'+C.w.map((w,i)=>`<b class="${i==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':'';
  let wx=-700;[B.l3,B.l6,B.lp].forEach(v=>{const q=(t-(v-.2))/.4;if(q>=0&&q<=1)wx=-700+2400*q});$('wipe').style.left=wx+'px';
 };
 const ld=s=>{const i=new Image();i.src=s;return i},p4=i=>String(i).padStart(4,'0');
-IR=[...Array(290)].map((_,i)=>ld(`rec/r${p4(i)}.jpg`));IM=[...Array(405)].map((_,i)=>ld(`rec/m${p4(i)}.jpg`));
+IR=[...Array(290)].map((_,i)=>ld(`rec/r${p4(i)}.jpg`));IM=[...Array(615)].map((_,i)=>ld(`rec/m${p4(i)}.jpg`));
 Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>Promise.all([...IR,...IM,...document.images].map(i=>i.decode().catch(e=>console.log('bad',i.src))))).then(()=>{window.READY=true;seek(0)});
 </script></body></html>
