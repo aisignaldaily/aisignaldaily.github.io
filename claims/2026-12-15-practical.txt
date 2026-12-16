@@ -1,3 +1,2 @@
 cloud Practical 2026-12-15 16:20 CT
-NOT POSTED at 5:45 PM: Buffer error "lost authorization to post on your behalf" (Instagram channel needs a refresh). NOT a spam flag, NOT a quality skip. Raheel emailed + notified 5:49 PM; watchdog: no second email.
-READY REEL (all checks passed): Buffer post 6b21c384807eb274112cffcc, asset 6b21c35dc4f6fb0302f78074, caption media/2026-12-15-practical/caption.txt. The practical run re-checks at 6:05 PM and 9:30 PM and publishes it itself; other runs: do not publish it.
+POSTED 9:32 PM CT (sent, no error) after Raheel reconnected Instagram in Buffer; the 5:45 PM try failed on lost authorization. Buffer post 6b2205f515fab30c3c5239aa. Nothing left to do.
