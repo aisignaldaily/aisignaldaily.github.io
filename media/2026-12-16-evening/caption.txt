@@ -1,17 +1,19 @@
 Send this to the friend who always looks up 🔭
 
-One dot in these real telescope images is moving. AI spotted it, and it may be a new dwarf planet.
+That moving dot is real: three telescope images taken over 50 minutes. It may be a new dwarf planet, and AI spotted it.
 
 What happened:
 • Nolan Koblischke, a University of Toronto PhD student who studies galaxies, asked Claude to find Planet 9 in public telescope data.
 • Just under 5 hours later it had found something else: an object about 700-900 km wide, roughly a third of Pluto.
-• Telescopes had caught it as far back as 2010. It sits in the Milky Way's bright band, where crowded stars hide faint objects.
+• Telescopes had photographed it as far back as 2010 without anyone noticing. It sits in the Milky Way's bright band, where crowded stars hide faint objects.
 
 The part the headline leaves out: a team at MIT found the same dot in its own, much broader search. AI helped them with code and figures, but it didn't run the search. Then both sides combined their measurements, and the orbit is now about 4x more precise than MIT's first fit.
 
 Honest limit: it's a candidate, not an official dwarf planet. And the 5-hour story comes from Anthropic, the company that makes Claude (we use Claude to make this page too).
 
-Borrow the idea: give AI one big pile you already have (old reviews, receipts, survey answers) and ask what you missed. Then check what it finds, like they did.
+Save this prompt for your own pile of old files (reviews, receipts, survey answers):
+"Read everything here. What pattern or odd one out have I missed? Quote the exact lines that prove it."
+Then check what it finds, like they did.
 
 A different object from the one in our Dec 1 Reel.
 
