@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 16, 2026', tag:'Wild but true', title:'This moving dot may be a new dwarf planet. AI found it.',
+     note:"A student asked Claude to find Planet 9 in public telescope data. Just under 5 hours later it had found something else: an object about 700-900 km wide, roughly a third of Pluto. It is a candidate, not official. An MIT team found the same dot on its own, and the two sides combined their measurements. The 5-hour story comes from Anthropic, which makes Claude. The prompt to try on your own old files: Read everything here. What pattern or odd one out have I missed? Quote the exact lines that prove it.",
+     links:[
+       {label:'The full story', sub:'Anthropic, Dec 8, 2026', url:'https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data'},
+       {label:'AI finds a dwarf planet', sub:'NPR, Dec 10, 2026', url:'https://www.npr.org/2026/12/10/nx-s1-6070738/ai-finds-a-dwarf-planet'}
+     ]},
     {date:'Dec 16, 2026', tag:'Normal → AI', title:'The mug storm prompt: Normal → AI No. 3',
      note:"How we made the mug Reel: 1) Film a plain mug on your phone and save one steady frame. 2) In Higgsfield pick MAGI-2 (image to video), use that frame as the START image, 5 s, 9:16, 1080p, audio off, prompt enhancer off. 3) The exact prompt: Photorealistic handheld phone footage, vertical. The white ceramic mug stays exactly as in the first frame, sitting on the granite kitchen counter, same lighting, same background. The camera slowly pushes in and rises, tilting down toward the mug's opening. Inside the mug, instead of the empty white ceramic, a small real-looking stormy ocean is revealed: dark blue-green water with rolling swells and white foam, a tiny wooden sailing ship with cream sails climbing over a wave, thin mist drifting up over the rim, a soft cool light glowing from within that catches the white rim. The water stays inside the mug, nothing spills. Natural handheld shake, shallow depth of field, real phone video look, believable physics. No people, no hands, no text, no logos. 4) Play the AI clip first, then your real clip. Cost: 12.5 credits, one try. We also removed a brand logo from the background. Label it Made with AI.",
      links:[
@@ -324,12 +330,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'FreshBooks pricing (paid)', sub:'freshbooks.com/pricing', url:'https://www.freshbooks.com/pricing'},
        {label:'QuickBooks Online pricing (paid)', sub:'quickbooks.intuit.com/pricing', url:'https://quickbooks.intuit.com/pricing/'},
        {label:'HoneyBook pricing (paid)', sub:'honeybook.com/pricing', url:'https://www.honeybook.com/pricing'}
-     ]},
-    {date:'Dec 5, 2026', tag:'How-to', title:'AI for parents No. 1: lock your kid\'s phone for dinner by typing one sentence (Ask Family Link)',
-     note:"New from Google (Dec 1, 2026): Ask Family Link, a Gemini-powered chat assistant inside the free Family Link parental-controls app. Type what you want and it changes the setting. Google's own examples: 'Lock Alex\'s phone for dinner', 'Adjust downtime to 8 p.m.', 'Grant 30 minutes of bonus screen time' (Google says changes apply right away). Or ask it why: it uses your kid's screen-time data plus the web to explain, e.g. how to set up School Time or Parent-Managed Contacts. Who gets it now: parents in the U.S., in English, with kids supervised in Family Link (controls depend on your kid's device); Google plans more markets and languages soon. Don't see it yet? Update the app and check back. Watch out: check the setting after a change; Google says kids' screen-time data isn't used to train AI and you can see and delete your chats; tell your kid before you lock the phone (our advice). Next: AI for parents No. 2, 5 checks before your kid chats with an AI app, Sat Dec 12, 5:45 PM CT.",
-     links:[
-       {label:'Google: Ask Family Link (Dec 1)', sub:'blog.google · official announcement', url:'https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/'},
-       {label:'Get Google Family Link', sub:'families.google · free parental controls', url:'https://families.google/familylink/'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
