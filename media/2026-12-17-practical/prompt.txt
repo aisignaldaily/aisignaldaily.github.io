@@ -1,0 +1,17 @@
+Here is my floor plan. Build it in 3D so I can see it in my browser, and tell me where my couch fits before I sign the lease.
+
+The apartment is 24 ft wide and 23 ft deep, ceilings 8.5 ft. x goes left to right, y goes from the front wall (0) to the back wall (23), in feet.
+- Living room: x 0-14, y 0-12. Front door in the front wall at x 10.5-13.5, it swings into the room. Big window in the front wall at x 2.5-7.5. Balcony door (sliding glass) in the left wall at y 4-8.
+- Kitchen: x 14-24, y 0-12. You get in through a 5 ft opening in the wall at x 14, y 3.5-8.5. Counter along the right wall, small round table.
+- Bedroom: x 0-16, y 12-23. Door from the living room in the wall at y 12, x 6-8.7, it swings into the bedroom. Queen bed. Window in the back wall.
+- Bathroom: x 16-24, y 12-23. Door from the kitchen in the wall at y 12, x 17-19.5.
+
+My couch is 90 inches wide, 38 inches deep and 33 inches high.
+
+I want:
+1. A dollhouse view from above with no ceiling, so I see every room, and a walk through the apartment at eye height.
+2. Let me drag and turn the couch. Turn it red when it blocks a door, an opening or a wall, and say what it blocks. Turn it green when everything still opens and you can walk past.
+3. Try the couch on all 4 living room walls for me and tell me which ones work.
+Make it look warm and real: late afternoon sun through the windows, soft shadows, light wood floor, off-white walls, and a couch with rounded cushions, not boxes.
+
+Give me one HTML file.

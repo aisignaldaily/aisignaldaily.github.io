@@ -1,0 +1,6 @@
+1. This couch blocks the door. Check yours before you buy it.
+2. We typed a floor plan. Claude built it in 3D, then tried every wall.
+3. Balcony? Blocked. Kitchen? Blocked.
+4. Under the window? It fits. One wall out of four.
+5. And you can walk around inside.
+6. Save the prompt in the caption. Send it to a friend buying a couch.

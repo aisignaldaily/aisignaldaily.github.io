@@ -1,0 +1,33 @@
+Send this to a friend who's about to buy a couch 🛋️🚪 Theirs might fit the room and still block the door.
+
+Build it No. 3: we typed a floor plan and a couch size into Claude. One prompt. 4 min 49 s later we had the apartment in 3D, and it had tried the couch on all 4 living room walls.
+
+Back wall: blocks the bedroom door.
+Left wall: blocks the balcony.
+Right wall: blocks the kitchen.
+Under the window: fits.
+
+A 90-inch couch, a 14 × 12 ft room, and only 1 wall works.
+
+How we made it (short version, fill in the blanks):
+"Here is my floor plan. Build it in 3D so I can see it in my browser, and tell me where my couch fits before I sign the lease.
+Apartment: [width × depth, ceiling height]. Rooms: [name + size]. Doors: [which wall, where, which way they swing]. Windows: [where].
+My couch: [width × depth × height].
+I want: 1. a view from above and a walk at eye height. 2. Let me drag and turn the couch. Red when it blocks a door, an opening or a wall, and say what. Green when everything still opens and I can walk past. 3. Try the couch on every living room wall and tell me which ones work.
+Give me one HTML file."
+Then open the file on a computer. Our own prompt also had exact wall positions, a line on the look and notes for screen recording.
+
+⚠️ It's only as good as your tape measure. Ours is a made-up demo apartment, and Claude chose to keep 30 inches of walking space. It checks the room, not whether the couch gets through your front door.
+
+Want to drag the couch yourself? Our 3D apartment is the top entry on our links page (link in bio, best on a computer), with the full prompt.
+
+Source: our own run with a fresh Claude session, Dec 17, 2026.
+
+📌 Save the prompt for your next move.
+
+Next: We tested it No. 3, can Claude turn a rough sketch into 3D? Tonight, Thu, Dec 17, 7:45 PM CT.
+
+Which door does your couch block? 👇
+
+Made with AI: Claude wrote the 3D code, voice AI-generated. We didn't edit Claude's code; for the video we moved the camera and couch, raised the walls, and added the red outlines and text. No music.
+#floorplan #apartmenthunting

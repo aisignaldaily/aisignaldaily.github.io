@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will my couch fit?</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#e9dcc8;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#3a2f25}
+canvas{display:block;touch-action:none;position:fixed;inset:0}
+#ui{position:fixed;left:16px;top:16px;width:300px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);overflow:auto;background:rgba(255,251,244,.93);border-radius:16px;padding:16px;box-sizing:border-box;box-shadow:0 8px 30px rgba(80,50,20,.22)}
+h1{font-size:19px;margin:0 0 8px}
+#status{border-radius:10px;padding:10px 12px;font-weight:600;color:#fff;margin:8px 0}
+.ok{background:#2f7d4a}.bad{background:#b93a2b}
+.row{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 11px;background:#eadcc6;color:inherit;cursor:pointer;flex:1 1 auto}
+button:hover{background:#dfcdb0}button.on{background:#5b4632;color:#fff}
+button:focus-visible{outline:3px solid #b5712f}
+#walls button{display:block;width:100%;text-align:left;margin:5px 0;font-weight:400;border-left:6px solid}
+small{color:#6f5f4e;display:block}
+.lab{position:fixed;transform:translate(-50%,-50%);pointer-events:none;background:rgba(255,251,244,.85);padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600}
+.rec #ui,.rec #labels{display:none!important}
+@media(max-width:640px){#ui{top:auto;bottom:10px;left:10px;width:calc(100vw - 20px);max-width:none;max-height:44vh}}
+</style>
+</head>
+<body>
+<div id="labels"></div>
+<div id="ui">
+  <h1>Will my couch fit?</h1>
+  <div class="row"><button id="bDoll">Dollhouse</button><button id="bTour">Walk tour</button><button id="bWalk">Walk myself</button></div>
+  <div id="status" role="status"></div>
+  <div class="row"><button id="rL">Turn left</button><button id="rR">Turn right</button><button id="r90">Turn 90°</button></div>
+  <label>Doors <input id="doors" type="range" min="0" max="1" step="0.01" value="1" style="width:75%;vertical-align:middle"></label>
+  <div class="row"><button id="bTest">Try all 4 living room walls</button></div>
+  <div id="walls"></div>
+  <small id="help"></small>
+  <small style="margin-top:6px">My guesses, please measure: window sill 36 in, inside walls 4 in thick, front door hinged on the right, bathroom door swings into the bathroom, furniture in the other rooms. Rules: 30 in to walk, 36 in left free at the kitchen opening.</small>
+</div>
+<script type="module">
+import * as THREE from "./three.module.min.js";
+const REC = new URLSearchParams(location.search).get('rec') === '1';
+if (REC) document.body.classList.add('rec');
+const $ = id => document.getElementById(id), PI = Math.PI;
+const W = 24, D = 23, H = 8.5, T = .36, h = T / 2, EX = .5;   // feet; T inside wall, EX outside wall
+const CW = 90 / 12, CD = 38 / 12, CH = 33 / 12;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+/* ---------- renderer, scene, light ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(REC ? 1 : Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, .1, 900);
+const root = new THREE.Group(); root.position.set(-W / 2, 0, D / 2); scene.add(root);   // children use (x, height, -y)
+const toWorld = (x, y, z = 0) => new THREE.Vector3(x - W / 2, z, D / 2 - y);
+
+function canvasTex(w, hh, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = hh; draw(c.getContext('2d'), w, hh);
+  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+const skyTex = canvasTex(16, 512, (g, w, hh) => {
+  const a = g.createLinearGradient(0, 0, 0, hh);
+  [[0, '#8fb2cf'], [.3, '#c9d3d2'], [.44, '#f6dcb4'], [.5, '#f5cf9c'], [.53, '#dfcdb2'], [1, '#c9b497']].forEach(s => a.addColorStop(...s));
+  g.fillStyle = a; g.fillRect(0, 0, w, hh);
+});
+const skyGeo = new THREE.SphereGeometry(400, 32, 24);
+const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })); scene.add(sky);
+{ const s = new THREE.Scene(); s.add(new THREE.Mesh(skyGeo, sky.material));
+  const p = new THREE.PMREMGenerator(renderer); scene.environment = p.fromScene(s, 0, 1, 900).texture; scene.environmentIntensity = .55; }
+scene.fog = new THREE.Fog('#f0d3a8', 90, 330);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(390, 48).rotateX(-PI / 2), new THREE.MeshStandardMaterial({ color: '#cdbb9d', roughness: 1 }));
+ground.position.y = -.6; ground.receiveShadow = true; scene.add(ground);
+for (let i = 0; i < 46; i++) { // far skyline for the window view
+  const a = i / 46 * PI * 2, r = 170 + rnd() * 70, hh = 12 + rnd() * 26;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(16 + rnd() * 16, hh, 14), new THREE.MeshStandardMaterial({ color: '#b79c7e', roughness: 1 }));
+  m.position.set(Math.cos(a) * r, hh / 2 - .6, Math.sin(a) * r); m.rotation.y = -a + PI / 2; scene.add(m);
+}
+scene.add(new THREE.HemisphereLight('#fff1dc', '#c9a478', 1.15));
+const sun = new THREE.DirectionalLight('#ffc88a', 6.2);
+sun.position.set(-39, 33, 45); sun.castShadow = true;      // low in the front left
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 3.2; sun.shadow.bias = -.0004; sun.shadow.normalBias = .04;
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 15, far: 120 });
+scene.add(sun, sun.target);
+
+/* ---------- materials ---------- */
+const std = (color, roughness = .8, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...o });
+const woodTex = canvasTex(2048, 2048, (g, S) => {            // 12 x 12 ft of planks
+  const rows = 24, rh = S / rows, tones = ['#dcbc8e', '#d6b485', '#e1c498', '#cfac7c', '#dabb91', '#e4c9a0'];
+  for (let r = 0; r < rows; r++) {
+    const off = rnd() * S; let x = 0; const n = 3, cuts = [0, .28 + rnd() * .1, .62 + rnd() * .1, 1];
+    for (let i = 0; i < n; i++) for (const sh of [0, -S]) {
+      x = cuts[i] * S + off + sh; const w = (cuts[i + 1] - cuts[i]) * S; if (x > S || x + w < 0) continue;
+      const s0 = seed; seed = 1000 + r * 77 + i * 13;
+      g.save(); g.beginPath(); g.rect(x, r * rh, w, rh); g.clip();
+      g.fillStyle = tones[Math.floor(rnd() * 6)]; g.fillRect(x, r * rh, w, rh);
+      for (let k = 0; k < 26; k++) {
+        g.strokeStyle = `rgba(120,80,40,${.04 + rnd() * .1})`; g.lineWidth = .6 + rnd() * 1.8; const y = (r + rnd()) * rh, b = (rnd() - .5) * 16;
+        g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + w * .3, y + b, x + w * .6, y - b, x + w, y + b * .4); g.stroke();
+      }
+      g.fillStyle = 'rgba(85,55,25,.5)'; g.fillRect(x, r * rh, 2, rh); g.fillRect(x, r * rh, w, 1.8); g.restore(); seed = s0;
+    }
+  }
+});
+const tileTex = canvasTex(512, 512, (g, S) => {
+  g.fillStyle = '#cfc6b8'; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = `hsl(36,24%,${86 + rnd() * 5}%)`; g.fillRect(i * 128 + 3, j * 128 + 3, 122, 122); }
+});
+const weave = canvasTex(256, 256, (g, S) => {
+  g.fillStyle = '#888'; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 64; i++) for (let j = 0; j < 64; j++) { const v = ((i + j) % 2 ? 150 : 95) + rnd() * 50 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(i * 4, j * 4, 4, 4); }
+}, false); weave.repeat.set(4, 4);
+const M = {
+  oak: std('#b98c5b', .55), darkOak: std('#7d5736', .6), white: std('#f6f1e7', .5), linen: std('#f1e8d9', .95, { bumpMap: weave, bumpScale: .6 }),
+  sage: std('#8c977d', .7), stone: std('#e8e0d3', .3), steel: std('#c9c6c0', .3, { metalness: .7 }), brass: std('#b8904f', .35, { metalness: .8 }),
+  black: std('#33302c', .4), blanket: std('#bd7752', .95, { bumpMap: weave, bumpScale: .8 }), leaf: std('#5f7a4d', .8), porcelain: std('#fffdf8', .15), clay: std('#b86d49', .8),
+  door: std('#e9ddca', .5), cap: new THREE.MeshBasicMaterial({ color: '#d9c8b0' }),
+};
+
+/* ---------- mesh helpers (plan feet) ---------- */
+const shadow = (m, c = true) => { m.castShadow = c; m.receiveShadow = true; return m; };
+function box(par, x0, y0, x1, y1, z0, z1, mat, cast = true) {
+  const m = shadow(new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), mat), cast);
+  m.position.set((x0 + x1) / 2, (z0 + z1) / 2, -(y0 + y1) / 2); par.add(m); return m;
+}
+function softGeo(w, hh, d, r, puff = 0, seg = 16) {         // rounded, optionally puffy cushion; outer size stays w x hh x d
+  const g = new THREE.BoxGeometry(w, hh, d, seg, seg, seg), p = g.attributes.position, half = [w / 2, hh / 2, d / 2], v = [0, 0, 0], inn = [0, 0, 0];
+  r = Math.min(r, ...half);
+  for (let i = 0; i < p.count; i++) {
+    v[0] = p.getX(i); v[1] = p.getY(i); v[2] = p.getZ(i);
+    const u = v.map((a, k) => a / half[k]);
+    for (let k = 0; k < 3; k++) { v[k] = half[k] * Math.sin(u[k] * PI / 2) * .35 + v[k] * .65; inn[k] = clamp(v[k], r - half[k], half[k] - r); }
+    const q = v.map((a, k) => a - inn[k]), L = Math.hypot(...q) || 1;
+    const o = q.map((a, k) => inn[k] + a / L * r);
+    if (puff) { // pull edges in so the middle swells
+      const e = [0, 1, 2].map(k => 1 - u[k] * u[k]);
+      o[1] *= 1 - puff * (1 - e[0] * e[2]) ; o[2] *= 1 - puff * .45 * (1 - e[0] * e[1]);
+    }
+    p.setXYZ(i, ...o);
+  }
+  g.computeVertexNormals();
+  const n = g.attributes.normal, map = new Map(), key = i => [p.getX(i), p.getY(i), p.getZ(i)].map(a => Math.round(a * 2000)).join();
+  for (let i = 0; i < p.count; i++) { const k = key(i), a = map.get(k) || [0, 0, 0]; a[0] += n.getX(i); a[1] += n.getY(i); a[2] += n.getZ(i); map.set(k, a); }
+  for (let i = 0; i < p.count; i++) { const a = map.get(key(i)), L = Math.hypot(...a) || 1; n.setXYZ(i, a[0] / L, a[1] / L, a[2] / L); }
+  return g;
+}
+function soft(par, x0, y0, x1, y1, z0, z1, r, mat, puff = 0) {
+  const m = shadow(new THREE.Mesh(softGeo(x1 - x0, z1 - z0, y1 - y0, r, puff), mat));
+  m.position.set((x0 + x1) / 2, (z0 + z1) / 2, -(y0 + y1) / 2); par.add(m); return m;
+}
+function cyl(par, x, y, r0, r1, z0, z1, mat, seg = 40) {
+  const m = shadow(new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, z1 - z0, seg), mat)); m.position.set(x, (z0 + z1) / 2, -y); par.add(m); return m;
+}
+
+/* ---------- plan geometry used by both the model and the checks ---------- */
+const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const sector = (cx, cy, r, a0, a1) => { const p = [[cx, cy]]; for (let i = 0; i <= 24; i++) { const a = (a0 + (a1 - a0) * i / 24) * PI / 180; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return p; };
+const solids = [];  // {name, poly, inner}
+
+/* ---------- walls ---------- */
+const fades = [];
+const glassMat = () => new THREE.MeshStandardMaterial({ color: '#ffe9c9', roughness: .05, transparent: true, opacity: .13, depthWrite: false });
+function wall(name, horiz, a, b, c0, c1, ops, outward) {     // runs a..b, from c0 to c1 in the other direction
+  const g = new THREE.Group(); root.add(g);
+  const own = !!outward, mw = std('#f5eee1', .92), mt = std('#fffaf0', .5), mc = own ? M.cap.clone() : M.cap, gl = glassMat();
+  const B = (s, e, z0, z1, m, pad = 0, cast = true) => horiz ? box(g, s, c0 - pad, e, c1 + pad, z0, z1, m, cast) : box(g, c0 - pad, s, c1 + pad, e, z0, z1, m, cast);
+  const solid = (s, e) => solids.push({ name, wall: true, inner: !own, poly: horiz ? rect(s, c0, e, c1) : rect(c0, s, c1, e) });
+  let cur = a; const low = [];
+  for (const o of [...ops, null]) {
+    const e = o ? o.a : b; if (e > cur) { B(cur, e, 0, H, mw); low.push([cur, e]); }
+    if (!o) break;
+    B(o.a, o.b, o.z1, H, mw);
+    if (o.z0 > 0) { B(o.a, o.b, 0, o.z0, mw); low.push([o.a, o.b]); B(o.a - .2, o.b + .2, o.z0 - .12, o.z0, mt, .14); }
+    const f = .22; B(o.a - f, o.a + .03, o.z0, o.z1 + f, mt, .05); B(o.b - .03, o.b + f, o.z0, o.z1 + f, mt, .05); B(o.a - f, o.b + f, o.z1 - .03, o.z1 + f, mt, .05);
+    if (o.window) {
+      const n = 3; for (let i = 1; i < n; i++) { const x = o.a + (o.b - o.a) * i / n; B(x - .06, x + .06, o.z0, o.z1, mt, -.15); }
+      B(o.a, o.b, o.z0, o.z0 + .12, mt, -.12); B(o.a, o.b, o.z0, o.z1, gl, -.23, false);
+    }
+    cur = o.b;
+  }
+  // merge touching floor-level runs, then add skirting and collision
+  const runs = []; for (const r of low) { const l = runs[runs.length - 1]; if (l && Math.abs(l[1] - r[0]) < 1e-6) l[1] = r[1]; else runs.push([...r]); }
+  runs.forEach(([s, e]) => { solid(s, e); B(s, e, 0, .42, mt, .04); });
+  B(a, b, H, H + .05, mc);
+  if (own) fades.push({ g, outward, mats: [mw, mt, mc], gl });
+  return g;
+}
+const front = wall('front wall', true, -EX, W + EX, -EX, 0, [{ a: 2.5, b: 7.5, z0: 3, z1: 7.4, window: 1 }, { a: 10.5, b: 13.5, z0: 0, z1: 6.9 }], [0, -1]);
+wall('back wall', true, -EX, W + EX, D, D + EX, [{ a: 7.5, b: 12.5, z0: 3, z1: 7.2, window: 1 }], [0, 1]);
+const left = wall('left wall', false, 0, D, -EX, 0, [{ a: 4, b: 8, z0: 0, z1: 7.2 }], [-1, 0]);
+wall('right wall', false, 0, D, W, W + EX, [], [1, 0]);
+wall('wall to the bedroom and bathroom', true, 0, W, 12 - h, 12 + h, [{ a: 6, b: 8.7, z0: 0, z1: 6.9 }, { a: 17, b: 19.5, z0: 0, z1: 6.9 }]);
+wall('wall to the kitchen', false, 0, 12 - h, 14 - h, 14 + h, [{ a: 3.5, b: 8.5, z0: 0, z1: 7.4 }]);
+wall('wall between bedroom and bathroom', false, 12 + h, D, 16 - h, 16 + h, []);
+
+/* ---------- floor, ceiling, balcony ---------- */
+function floor(x0, y0, x1, y1, z, map, per) {
+  const g = new THREE.PlaneGeometry(x1 - x0, y1 - y0).rotateX(-PI / 2), uv = g.attributes.uv, p = g.attributes.position, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (p.getX(i) + cx) / per, (cy - p.getZ(i)) / per);
+  const m = new THREE.Mesh(g, std('#ffffff', .5, { map })); m.receiveShadow = true; m.position.set(cx, z, -cy); root.add(m);
+}
+floor(-EX, -EX, W + EX, D + EX, 0, woodTex, 12);
+floor(16 + h, 12, W, D, .012, tileTex, 4);
+box(root, -EX, -EX, W + EX, D + EX, -.6, -.02, std('#cbb798', 1));
+{ // soft darkening where walls meet the floor
+  const S = 1024, k = S / W, ao = canvasTex(S, Math.round(D * k), g => {
+    for (const s of solids) for (let i = 10; i > 0; i--) { g.strokeStyle = 'rgba(70,40,15,.028)'; g.lineJoin = 'round'; g.lineWidth = i * .28 * k; g.beginPath(); s.poly.forEach(([x, y], j) => g[j ? 'lineTo' : 'moveTo'](x * k, (D - y) * k)); g.closePath(); g.stroke(); }
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(W, D).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: ao, transparent: true, depthWrite: false }));
+  m.position.set(W / 2, .02, -D / 2); m.renderOrder = 1; root.add(m);
+}
+const ceilOn = std('#f8f2e7', .95), ceilOff = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+const ceiling = box(root, -EX, -EX, W + EX, D + EX, H + .06, H + .3, ceilOff);   // unseen in the dollhouse, but the sun still only enters by the windows
+const setCeiling = on => { ceiling.material = on ? ceilOn : ceilOff; };
+box(root, -5, 2.5, -EX, 9.5, -.6, -.08, std('#c4ad8c', .9));
+for (let i = 0; i <= 14; i++) box(root, -4.95, 2.5 + i * .5 - .03, -4.89, 2.5 + i * .5 + .03, -.08, 3.2, M.black);
+box(root, -5, 2.45, -4.84, 9.55, 3.2, 3.32, M.darkOak);
+
+/* ---------- doors ---------- */
+const leaves = [];
+function hinged(hx, hy, w, closed, dir) {                    // closed: leaf direction in degrees, dir: +1 opens counter-clockwise
+  const g = new THREE.Group(); g.position.set(hx, 0, -hy); root.add(g);
+  box(g, .03, -.07, w - .03, .07, .04, 6.84, M.door);
+  for (const [a, b] of [[.5, 3], [3.5, 6.3]]) box(g, .45, -.09, w - .45, .09, a, b, std('#efe5d5', .5));
+  for (const s of [-1, 1]) { const k = shadow(new THREE.Mesh(new THREE.SphereGeometry(.1, 20, 14), M.brass)); k.position.set(w - .28, 3.1, s * .19); g.add(k); }
+  leaves.push(t => { g.rotation.y = (closed + dir * 90 * t) * PI / 180; });
+}
+hinged(13.5, -.07, 3, 180, -1); hinged(6, 12 + h - .07, 2.7, 0, 1); hinged(17, 12 + h - .07, 2.5, 0, 1);
+function slider(y0, x) {
+  const g = new THREE.Group(), f = M.white; root.add(g);
+  box(g, x, y0, x + .12, y0 + .16, .05, 7.15, f); box(g, x, y0 + 1.88, x + .12, y0 + 2.04, .05, 7.15, f); box(g, x, y0, x + .12, y0 + 2.04, .05, .25, f); box(g, x, y0, x + .12, y0 + 2.04, 6.95, 7.15, f);
+  box(g, x + .04, y0 + .1, x + .08, y0 + 1.95, .2, 7, glassMat(), false); return g;
+}
+slider(4, -.36); const slide = slider(5.96, -.2); leaves.push(t => { slide.position.z = 1.85 * t; });
+let doorT = 1; const setDoors = t => { doorT = clamp(t, 0, 1); leaves.forEach(f => f(doorT)); }; setDoors(1);
+
+/* ---------- other rooms ---------- */
+const obstacle = (name, x0, y0, x1, y1) => solids.push({ name, poly: rect(x0, y0, x1, y1), inner: true });
+// living room: rug and pictures only, so the couch test is fair
+const rugMat = std('#d8c3a5', 1, { bumpMap: weave, bumpScale: 1 });
+soft(root, 3.4, 4.4, 10.4, 9.6, 0, .07, .03, rugMat); soft(root, 3.75, 4.75, 10.05, 9.25, 0, .08, .03, std('#ead9bf', 1));
+const art = (x0, y0, x1, y1, z0, z1, c, horiz) => {
+  box(root, x0, y0, x1, y1, z0, z1, M.darkOak); const p = .12;
+  horiz ? box(root, x0 + p, y0 - .02, x1 - p, y1 + .02, z0 + p, z1 - p, std(c, 1)) : box(root, x0 - .02, y0 + p, x1 + .02, y1 - p, z0 + p, z1 - p, std(c, 1));
+};
+art(2, 11.72, 3.8, 11.81, 4, 6.4, '#c98c62', true); art(4.1, 11.72, 5.2, 11.81, 4.4, 6, '#8c977d', true); art(10, 11.72, 12.4, 11.81, 4.1, 6.3, '#dcb477', true);
+// kitchen
+box(root, 22, 0, 24, 9.6, .3, 2.9, M.sage); box(root, 22.15, 0, 24, 9.6, 0, .3, M.black); box(root, 21.92, 0, 24, 9.62, 2.9, 3.05, M.stone);
+for (let i = 0; i < 4; i++) { const y = i * 2.4; box(root, 21.95, y + .06, 22.02, y + 2.34, .4, 2.8, std('#97a288', .65)); box(root, 21.86, y + .8, 21.92, y + 1.6, 2.5, 2.56, M.brass); }
+box(root, 22.8, 0, 24, 9.6, 5, 7.4, M.sage); for (let i = 0; i < 4; i++) box(root, 22.75, i * 2.4 + .06, 22.81, i * 2.4 + 2.34, 5.06, 7.34, std('#97a288', .65));
+box(root, 22.3, 1.9, 23.6, 4, 3.04, 3.07, M.steel); box(root, 22.4, 2, 23.5, 3.9, 3.05, 3.085, M.black); cyl(root, 23.7, 2.95, .05, .05, 3.05, 4.1, M.brass);
+box(root, 22.2, 5.9, 23.8, 8.2, 3.05, 3.09, M.black); for (const [x, y] of [[22.65, 6.5], [22.65, 7.6], [23.35, 6.5], [23.35, 7.6]]) cyl(root, x, y, .22, .22, 3.09, 3.12, M.steel, 24);
+box(root, 21.7, 9.65, 24, 11.8, .05, 6.2, M.steel); box(root, 21.6, 9.85, 21.68, 9.95, 2.4, 5.4, M.black); obstacle('kitchen counter', 21.9, 0, 24, 9.62); obstacle('fridge', 21.6, 9.65, 24, 11.8);
+cyl(root, 18, 3, 1.5, 1.5, 2.35, 2.5, M.oak, 64); cyl(root, 18, 3, .16, .16, .1, 2.35, M.darkOak); cyl(root, 18, 3, .8, .7, 0, .12, M.darkOak);
+solids.push({ name: 'kitchen table', inner: true, poly: sector(18, 3, 1.5, 0, 360).slice(1) });
+for (const s of [-1, 1]) { const x = 18 + s * 2; soft(root, x - .7, 2.3, x + .7, 3.7, 1.4, 1.65, .1, M.linen); for (const a of [-.55, .55]) for (const b of [-.55, .55]) cyl(root, x + a, 3 + b, .05, .06, 0, 1.45, M.oak, 12);
+  const bx = x + s * .62; soft(root, bx - .08, 2.3, bx + .08, 3.7, 1.9, 2.9, .07, M.oak); for (const b of [-.55, .55]) cyl(root, bx, 3 + b, .05, .05, 1.5, 2, M.oak, 12); obstacle('kitchen chair', x - .7, 2.3, x + .7, 3.7); }
+cyl(root, 18, 3, .2, .3, 2.5, 2.75, M.clay); for (let i = 0; i < 3; i++) { const m = shadow(new THREE.Mesh(new THREE.SphereGeometry(.13, 18, 14), M.blanket)); m.position.set(18 + Math.cos(i * 2.1) * .13, 2.82, -3 + Math.sin(i * 2.1) * .13); root.add(m); }
+// bedroom: queen bed 60 x 80 in
+soft(root, .1, 15.9, .4, 21.1, 0, 3.8, .14, M.oak); soft(root, .35, 16, 7, 21, .35, 1, .1, M.oak); soft(root, .4, 16.02, 7, 20.98, .95, 1.85, .25, M.linen);
+soft(root, 2.4, 15.9, 7.08, 21.1, 1.1, 2.02, .22, M.white, .05); soft(root, 4.9, 15.86, 7.12, 21.14, 1.05, 2.1, .22, M.blanket, .05);
+for (const y of [16.3, 18.65]) soft(root, .55, y, 2.1, y + 2.05, 1.8, 2.5, .3, M.white, .3); obstacle('bed', .1, 15.86, 7.12, 21.14);
+for (const y of [14.5, 21.4]) { soft(root, .1, y, 1.5, y + 1.3, .3, 1.8, .06, M.oak); for (const a of [.3, 1.3]) cyl(root, a, y + .65, .06, .06, 0, .4, M.darkOak, 12); cyl(root, .75, y + .65, .22, .1, 1.8, 2.5, M.clay); cyl(root, .75, y + .65, .5, .32, 2.5, 3.2, std('#fff0d4', 1, { emissive: '#ffb765', emissiveIntensity: .5 })); obstacle('nightstand', .1, y, 1.5, y + 1.3); }
+soft(root, 14.2, 15.5, 15.75, 20.5, .4, 2.9, .06, M.oak); for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { box(root, 14.15, 15.6 + i * 2.45, 14.22, 17.95 + i * 2.45, .5 + j * .8, 1.22 + j * .8, std('#c59a69', .55)); box(root, 14.08, 16.5 + i * 2.45, 14.14, 17.05 + i * 2.45, .84 + j * .8, .89 + j * .8, M.brass); }
+for (const y of [15.8, 20.2]) cyl(root, 14.9, y, .08, .08, 0, .45, M.darkOak, 12); obstacle('dresser', 14.1, 15.5, 15.8, 20.5); art(15.72, 16.6, 15.81, 19.4, 3.7, 6.2, '#d6a26c', false);
+soft(root, 5, 15, 11, 22, 0, .06, .03, std('#e3d3bb', 1));
+// bathroom
+{ soft(root, 17.6, 20.5, 23.9, 22.95, 0, 1.9, .3, M.porcelain); const t = shadow(new THREE.Mesh(softGeo(5.5, .1, 1.7, .05), std('#d5e2e0', .05))); t.position.set(20.75, 1.88, -21.72); root.add(t); obstacle('bathtub', 17.6, 20.5, 23.9, 22.95); }
+box(root, 22.3, 12.6, 23.98, 16, .4, 2.8, M.oak); box(root, 22.2, 12.5, 24, 16.1, 2.8, 2.95, M.stone); cyl(root, 23.1, 14.3, .4, .62, 2.95, 3.35, M.porcelain); box(root, 23.9, 13.1, 23.97, 15.5, 4, 6.8, std('#dfe6e4', .05, { metalness: .9 })); obstacle('bathroom sink', 22.2, 12.5, 24, 16.1);
+soft(root, 23.1, 17.3, 23.95, 18.9, 1.2, 2.7, .12, M.porcelain); { const b = cyl(root, 22.6, 18.1, .45, .68, 0, 1.35, M.porcelain); b.scale.x = 1.25; } obstacle('toilet', 21.7, 17.3, 23.95, 18.9);
+soft(root, 18.4, 18.2, 21.2, 20.1, 0, .09, .04, M.sage);
+
+/* ---------- couch: 90 x 38 x 33 in, local +z is the front ---------- */
+const couch = new THREE.Group(); root.add(couch);
+const fabric = std('#999', .95, { bumpMap: weave, bumpScale: .9 }), fabric2 = std('#999', .95, { bumpMap: weave, bumpScale: .9 });
+{
+  const hw = CW / 2, hd = CD / 2, P = (...a) => soft(couch, ...a);       // plan y here = -z, so the back is at +hd
+  P(-hw + .1, -hd + .1, hw - .1, hd - .05, .38, 1.02, .16, fabric);
+  P(-hw + .1, hd - .72, hw - .1, hd, .4, 2.5, .24, fabric);
+  for (const s of [-1, 1]) { const x = s * (hw - .36); P(x - .36, -hd + .03, x + .36, hd - .02, .36, 2.02, .3, fabric, .05); }
+  const iw = (CW - 1.44) / 3;
+  for (let i = 0; i < 3; i++) {
+    const x = -hw + .72 + i * iw;
+    P(x + .01, -hd, x + iw - .01, hd - .6, .96, 1.62, .22, fabric2, .13);
+    const b = P(x + .02, hd - 1.22, x + iw - .02, hd - .5, 1.5, 2.72, .3, fabric2, .16); b.rotation.x = -.1;
+  }
+  for (const s of [-1, 1]) { const p = shadow(new THREE.Mesh(softGeo(1.3, 1.3, .5, .22, .3), s < 0 ? M.linen : std('#d9a66a', .95, { bumpMap: weave, bumpScale: .8 }))); p.position.set(s * 2.55, 2.1, -.12); p.rotation.set(-.3, -s * .35, s * .12); couch.add(p); }
+  for (const x of [-hw + .4, hw - .4]) for (const y of [-hd + .35, hd - .35]) cyl(couch, x, y, .07, .11, 0, .42, M.darkOak, 16);
+}
+const blob = new THREE.Mesh(new THREE.PlaneGeometry(CW + 1.4, CD + 1.4).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: canvasTex(512, 256, (g, w, hh) => {
+  for (let i = 0; i < 22; i++) { g.fillStyle = 'rgba(50,25,8,.04)'; const m = i * 2.6; g.beginPath(); g.roundRect(m, m, w - 2 * m, hh - 2 * m, 46 - i); g.fill(); } }) }));
+blob.position.y = .1; blob.renderOrder = 3; root.add(blob);
+
+/* ---------- the checks: real polygons, in feet ---------- */
+const WALK = 2.5, OPENING_MIN = 3;
+const gates = [
+  { name: 'front door', zones: [sector(13.5, 0, 3, 90, 180), rect(10.5, -EX, 13.5, 0)] },
+  { name: 'balcony door', zones: [rect(-EX, 4, WALK, 8)] },
+  { name: 'kitchen opening', zones: [rect(14 - h - WALK, 3.5, 14 + h + WALK, 8.5)], span: [3.5, 8.5] },
+  { name: 'bedroom door', zones: [rect(6, 12 - h - WALK, 8.7, 12 + h), sector(6, 12 + h, 2.7, 0, 90)] },
+  { name: 'bathroom door', zones: [rect(17, 12 - h - WALK, 19.5, 12 + h), sector(17, 12 + h, 2.5, 0, 90)] },
+];
+const area = p => { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return a / 2; };
+function clip(sub, cl) {                                     // overlap of two convex polygons (both counter-clockwise)
+  let out = sub;
+  for (let i = 0; i < cl.length && out.length; i++) {
+    const a = cl[i], b = cl[(i + 1) % cl.length], side = p => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]), inp = out; out = [];
+    for (let j = 0; j < inp.length; j++) { const p = inp[j], q = inp[(j + 1) % inp.length], sp = side(p), sq = side(q);
+      if (sp >= 0) out.push(p); if ((sp >= 0) !== (sq >= 0)) { const t = sp / (sp - sq); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } }
+  }
+  return out;
+}
+function dist(x, y, poly) {
+  let inside = true, d = 1e9;
+  for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], ex = b[0] - a[0], ey = b[1] - a[1], px = x - a[0], py = y - a[1];
+    if (ex * py - ey * px < 0) inside = false; const t = clamp((px * ex + py * ey) / (ex * ex + ey * ey || 1), 0, 1); d = Math.min(d, Math.hypot(px - ex * t, py - ey * t)); }
+  return inside ? 0 : d;
+}
+const footprint = (x, y, deg) => { const c = Math.cos(deg * PI / 180), s = Math.sin(deg * PI / 180); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const u = a * CW / 2, v = b * CD / 2; return [x + u * c - v * s, y + u * s + v * c]; }); };
+// walking: a 30 in wide person has to get from the front door to every other room
+const ST = .25, NX = W / ST + 1, NY = D / ST + 1, R = WALK / 2 - 1e-6, free0 = new Uint8Array(NX * NY);
+for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const x = i * ST, y = j * ST; free0[j * NX + i] = x >= R && y >= R && x <= W - R && y <= D - R && solids.every(s => !s.inner || dist(x, y, s.poly) >= R) ? 1 : 0; }
+const goals = [['balcony door', 1.25, 6, 1], ['kitchen', 15.5, 7, 1], ['bedroom', 7.25, 13.5, 1], ['bathroom', 18.25, 13.5, 1]];
+function reach(poly) {
+  const seen = new Uint8Array(NX * NY), ok = k => free0[k] && (!poly || dist(k % NX * ST, Math.floor(k / NX) * ST, poly) >= R), q = [];
+  const s = 5 * NX + 48; if (ok(s)) { seen[s] = 1; q.push(s); }
+  while (q.length) { const k = q.pop(); for (const n of [k - 1, k + 1, k - NX, k + NX]) if (n >= 0 && n < seen.length && !seen[n] && ok(n)) { seen[n] = 1; q.push(n); } }
+  return goals.map(([, gx, gy, r]) => { for (let y = gy - r; y <= gy + r; y += ST) for (let x = gx; x <= gx + r / 2; x += ST) if (seen[Math.round(y / ST) * NX + Math.round(x / ST)]) return true; return false; });
+}
+const base = reach(null);
+function check(x, y, deg) {
+  const c = footprint(x, y, deg), blocks = [], marks = []; let bad = 0;
+  for (const g of gates) {
+    const hit = g.zones.map(z => clip(c, z)).filter(p => p.length > 2 && area(p) > .004); if (!hit.length) continue;
+    if (g.span) { const ys = hit.flat().map(p => p[1]), clear = Math.max(Math.min(...ys) - g.span[0], g.span[1] - Math.max(...ys)); if (clear >= OPENING_MIN) continue; }
+    blocks.push(g.name); bad += hit.reduce((a, p) => a + area(p), 0); marks.push(...g.zones.map(p => [p, 0]), ...hit.map(p => [p, 1]));
+  }
+  for (const s of solids) { const p = clip(c, s.poly); if (p.length > 2 && area(p) > .004) { if (!blocks.includes(s.name)) blocks.push(s.name); bad += area(p) * 5; marks.push([p, 1]); } }
+  if (!blocks.length && c.some(p => p[0] < -.01 || p[1] < -.01 || p[0] > W + .01 || p[1] > D + .01)) { blocks.push('outside the apartment'); bad += 50; marks.push([c, 1]); }
+  if (!blocks.length) reach(c).forEach((r, i) => { if (!r && base[i]) { blocks.push('walkway to the ' + goals[i][0]); bad += 1; if (marks.length < 1) { const o = footprint(x, y, deg).map(p => [x + (p[0] - x) * 1.25, y + (p[1] - y) * 1.6]); marks.push([o, 0]); } } });
+  return { fits: !blocks.length, blocks, marks, bad };
+}
+
+/* ---------- placing, colours, floor marks ---------- */
+const marksG = new THREE.Group(); root.add(marksG);
+const red = [0, 1].map(i => new THREE.MeshBasicMaterial({ color: '#e0301e', transparent: true, opacity: i ? .5 : .34, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, fog: false }));
+const state = { x: 5, y: 3, r: 180, res: null };
+function placeCouch(x, y, r = 0) {
+  const res = check(x, y, r); Object.assign(state, { x, y, r, res });
+  couch.position.x = x; couch.position.z = -y; couch.rotation.y = blob.rotation.y = r * PI / 180; blob.position.x = x; blob.position.z = -y;
+  fabric.color.set(res.fits ? '#3f9a5c' : '#c93a2a'); fabric2.color.set(res.fits ? '#4dab6a' : '#d84837');
+  marksG.children.forEach(m => m.geometry.dispose()); marksG.clear();
+  res.marks.forEach(([p, i], n) => { const m = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(p.map(q => new THREE.Vector2(...q)))).rotateX(-PI / 2), red[i]); m.position.y = .11 + n * .002; m.renderOrder = 4; marksG.add(m); });
+  showStatus(); return { fits: res.fits, blocks: res.blocks.slice() };
+}
+function testWalls() {                                       // slide the couch along each wall, 1 in off it, in 1 in steps
+  const g = 1 / 12, off = g + CD / 2, X = 14 - h, Y = 12 - h, half = CW / 2;
+  return [
+    ['front wall (window + front door)', 180, X, t => [t, off]],
+    ['left wall (balcony door)', 90, Y, t => [off, t]],
+    ['back wall (bedroom door)', 0, X, t => [t, Y - off]],
+    ['right wall (kitchen opening)', -90, Y, t => [X - off, t]],
+  ].map(([wall, rotation, len, at]) => {
+    const all = [], n = Math.floor((len - 2 * g - CW) * 12 + 1e-6);
+    for (let i = 0; i <= n; i++) { const [x, y] = at(half + g + i / 12); all.push({ x, y, ...check(x, y, rotation) }); }
+    const ok = all.filter(a => a.fits), b = ok.length ? ok[ok.length >> 1] : all.reduce((p, a) => a.bad < p.bad ? a : p);
+    return { wall, fits: b.fits, blocks: b.blocks, x: +b.x.toFixed(3), y: +b.y.toFixed(3), rotation, spotsTried: all.length, spotsThatWork: ok.length };
+  });
+}
+
+/* ---------- views ---------- */
+let mode = 'doll'; const orbit = { a: -.16, e: 1.02, d: 46, t: new THREE.Vector3(0, 1, .5) }, me = { x: 12, y: 1.5, yaw: 90, pitch: -6 };
+function dollCam() {
+  const fit = clamp(1.15 / camera.aspect, 1, 2.1), d = orbit.d * fit;
+  camera.fov = 36; camera.position.set(orbit.t.x + d * Math.cos(orbit.e) * Math.sin(orbit.a), orbit.t.y + d * Math.sin(orbit.e), orbit.t.z + d * Math.cos(orbit.e) * Math.cos(orbit.a));
+  camera.up.set(0, 1, 0); camera.lookAt(orbit.t); camera.updateProjectionMatrix();
+}
+const EYE = 5.4;
+function eyeCam(x, y, yaw, pitch) {
+  camera.fov = camera.aspect < 1 ? 78 : 64; camera.position.copy(toWorld(x, y, EYE)); const a = yaw * PI / 180, p = pitch * PI / 180;
+  camera.lookAt(toWorld(x + Math.cos(a) * Math.cos(p), y + Math.sin(a) * Math.cos(p), EYE + Math.sin(p))); camera.updateProjectionMatrix();
+}
+const tour = new THREE.CatmullRomCurve3([[12, 1], [11.6, 4], [9.5, 6.6], [7.6, 8.4], [7.35, 10.4], [7.35, 12], [7.35, 13.8], [8.6, 16], [10.6, 17.4], [12, 16], [10.6, 14.2], [8.4, 13.9], [7.35, 12.6], [7.35, 11.2], [8.4, 8.8], [11, 6.9], [14, 6.6], [16.6, 7.3], [18.2, 9.4], [18.25, 12], [18.4, 14], [19.2, 16]].map(p => new THREE.Vector3(p[0], 0, p[1])), false, 'centripetal');
+function walkTo(t) {                                         // 0..1 along the tour
+  t = clamp(t, 0, 1); const p = tour.getPointAt(t); let vx = 0, vy = 0;
+  for (let i = 0; i <= 8; i++) { const q = tour.getTangentAt(clamp(t + i * .006, 0, 1)); vx += q.x; vy += q.z; }
+  eyeCam(p.x, p.z, Math.atan2(vy, vx) * 180 / PI, -8);
+}
+function render() {
+  const p = camera.position, high = smooth(H + .5, H + 6, p.y);          // outside walls between you and the rooms turn to glass
+  for (const f of fades) { const [ox, oy] = f.outward, lim = ox ? W / 2 : D / 2, out = p.x * ox - p.z * oy - lim, o = 1 - .86 * high * smooth(-1, 5, out);
+    f.mats.forEach(m => { const tr = o < .999; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } m.opacity = o; m.depthWrite = !tr; }); f.gl.opacity = .13 * o; }
+  blob.material.opacity = 1 / (1 + Math.max(0, couch.position.y) * 1.2);
+  renderer.render(scene, camera); labels();
+}
+function setMode(m) { mode = m; setCeiling(m !== 'doll'); if (m !== 'doll') { setDoors(1); $('doors').value = 1; } tourT = 0; if (m === 'doll') dollCam(); if (m === 'walk') eyeCam(me.x, me.y, me.yaw, me.pitch);
+  [['bDoll', 'doll'], ['bTour', 'tour'], ['bWalk', 'walk']].forEach(([b, k]) => $(b).classList.toggle('on', k === m));
+  $('help').textContent = m === 'doll' ? 'Drag the couch to move it. Drag anywhere else to look around, scroll or pinch to zoom.' : m === 'walk' ? 'W A S D or arrow keys to walk, drag to look.' : 'Sit back, you are being shown around.'; }
+let tourT = 0;
+
+/* ---------- panel ---------- */
+const labs = REC ? [] : [['Living room', 7, 6.5], ['Kitchen', 18, 7.3], ['Bedroom', 10.5, 18.5], ['Bathroom', 19.8, 16.8]].map(([n, x, y]) => { const e = document.createElement('div'); e.className = 'lab'; e.textContent = n; $('labels').append(e); return { e, p: toWorld(x, y, 0) }; });
+const tv = new THREE.Vector3();
+function labels() { for (const l of labs) { l.e.style.display = mode === 'doll' ? '' : 'none'; tv.copy(l.p).project(camera); l.e.style.left = (tv.x + 1) * innerWidth / 2 + 'px'; l.e.style.top = (1 - tv.y) * innerHeight / 2 + 'px'; } }
+function showStatus() { const r = state.res, s = $('status'); s.className = r.fits ? 'ok' : 'bad'; s.textContent = r.fits ? 'It fits. Every door opens and you can walk past.' : 'Blocked: ' + r.blocks.join(', ') + '.'; }
+function runTest() {
+  const res = testWalls(), box = $('walls'); box.textContent = '';
+  for (const r of res) { const b = document.createElement('button'); b.style.borderColor = r.fits ? '#2f7d4a' : '#b93a2b'; b.innerHTML = `<b>${r.fits ? 'Works' : 'No'}: ${r.wall}</b><small>${r.fits ? `${r.spotsThatWork} of ${r.spotsTried} spots work` : `best spot still blocks: ${r.blocks.join(', ')}`}</small>`; b.onclick = () => placeCouch(r.x, r.y, r.rotation); box.append(b); }
+  return res;
+}
+$('bDoll').onclick = () => setMode('doll'); $('bTour').onclick = () => setMode('tour'); $('bWalk').onclick = () => setMode('walk');
+const turn = d => placeCouch(state.x, state.y, state.r + d);
+$('rL').onclick = () => turn(15); $('rR').onclick = () => turn(-15); $('r90').onclick = () => turn(90);
+$('doors').oninput = e => setDoors(+e.target.value);
+$('bTest').onclick = () => { const r = runTest().find(r => r.fits); if (r) placeCouch(r.x, r.y, r.rotation); };
+
+/* ---------- mouse, touch, keys ---------- */
+const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), el = renderer.domElement, ptr = new Map(); let grab = null, pinch = 0;
+const aim = (e, yy = 0) => { ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera); plane.constant = -yy; const p = ray.ray.intersectPlane(plane, new THREE.Vector3()); return p && [p.x + W / 2, D / 2 - p.z]; };
+el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); grab = null;
+  if (ptr.size === 1 && mode !== 'tour') { aim(e); const hit = ray.intersectObject(couch, true)[0]; if (hit) { const p = aim(e, hit.point.y); if (p) grab = { dx: state.x - p[0], dy: state.y - p[1], z: hit.point.y }; } } });
+el.addEventListener('pointermove', e => { const o = ptr.get(e.pointerId); if (!o) { if (mode === 'doll') { aim(e); el.style.cursor = ray.intersectObject(couch, true).length ? 'grab' : ''; } return; }
+  const dx = e.clientX - o[0], dy = e.clientY - o[1]; ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) orbit.d = clamp(orbit.d * pinch / d, 14, 80); pinch = d; if (mode === 'doll') dollCam(); return; }
+  if (grab) { const p = aim(e, grab.z); if (p) placeCouch(clamp(p[0] + grab.dx, .5, W - .5), clamp(p[1] + grab.dy, .5, D - .5), state.r); }
+  else if (mode === 'doll') { orbit.a -= dx * .006; orbit.e = clamp(orbit.e + dy * .005, .25, 1.55); dollCam(); }
+  else if (mode === 'walk') { me.yaw += dx * .2; me.pitch = clamp(me.pitch + dy * .15, -60, 50); } });
+const up = e => { ptr.delete(e.pointerId); grab = null; pinch = 0; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+el.addEventListener('wheel', e => { e.preventDefault(); orbit.d = clamp(orbit.d * Math.exp(e.deltaY * .001), 14, 80); if (mode === 'doll') dollCam(); }, { passive: false });
+const keys = new Set(); addEventListener('keydown', e => { keys.add(e.key.toLowerCase()); if (e.key.toLowerCase() === 'r') turn(15); }); addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
+const canStand = (x, y) => x > .7 && y > .7 && x < W - .7 && y < D - .7 && solids.every(s => dist(x, y, s.poly) >= .7) && dist(x, y, footprint(state.x, state.y, state.r)) >= .5;
+function step(dt) {
+  const k = (...a) => a.some(b => keys.has(b)) ? 1 : 0, f = k('w', 'arrowup') - k('s', 'arrowdown'), s = k('d') - k('a'); me.yaw += (k('arrowleft') - k('arrowright')) * 90 * dt;
+  const a = me.yaw * PI / 180, v = 5 * dt, x = me.x + (Math.cos(a) * f + Math.sin(a) * s) * v, y = me.y + (Math.sin(a) * f - Math.cos(a) * s) * v;
+  if (canStand(x, me.y) || !canStand(me.x, me.y)) me.x = x; if (canStand(me.x, y) || !canStand(me.x, me.y)) me.y = y; eyeCam(me.x, me.y, me.yaw, me.pitch);
+}
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); if (mode === 'doll' && !REC) dollCam(); }
+addEventListener('resize', resize);
+
+/* ---------- start ---------- */
+resize(); setMode('doll');
+{ const best = runTest().find(r => r.fits); best ? placeCouch(best.x, best.y, best.rotation) : placeCouch(6, 6, 0); }
+window.APP = { THREE, scene, camera, renderer, render, placeCouch, testWalls, setCeiling, setDoors, toWorld, couch, walkTo, ready: true };
+if (REC) render();
+else { let last = performance.now(); renderer.setAnimationLoop(now => { const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (mode === 'walk') step(dt); if (mode === 'tour') { tourT = Math.min(1, tourT + dt / 32); walkTo(tourT); } render(); }); }
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Practical Reel Thu Dec 17, 2026: Build it No. 3, couch fit. Voiced (Grady), FLOW v2, captions in page. The 3D = builds/couch-fit (fresh Claude session, one prompt, 289 s, 0 edits), live in an iframe; we only move its camera. window.seek(t) deterministic. Serve the repo root on :8766. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--ink:#16191d;--mint:#3DF5C8;--mintd:#0f8f6f;--red:#d42a1c;--card:#fffdf8}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#efe0c4}
+iframe{position:absolute;inset:0;width:1080px;height:1920px;border:0}
+#shade{position:absolute;inset:0;background:linear-gradient(rgba(255,250,240,.94) 0,rgba(255,250,240,.88) 470px,rgba(255,250,240,0) 620px)}
+.hdr{position:absolute;left:66px;top:252px;z-index:9}
+.ser{background:var(--ink);color:#f4efe4;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bot{position:absolute;z-index:9;left:890px;top:250px;width:6px;height:6px}
+.h{position:absolute;z-index:4;left:62px;top:326px;font:98px/1.14 InterB;white-space:nowrap;color:var(--ink);letter-spacing:-3px;opacity:0}
+.h u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;padding:0 14px;margin-left:-8px}
+.h u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+.stamp{position:absolute;z-index:6;font:96px/1.2 Anton;border:10px solid;border-radius:22px;padding:4px 34px;opacity:0;letter-spacing:4px;background:rgba(255,253,248,.97);white-space:nowrap;box-shadow:0 18px 36px rgba(40,30,10,.28)}
+.k{color:var(--mintd);border-color:var(--mintd)}.r{color:var(--red);border-color:var(--red)}
+#tally{position:absolute;z-index:7;left:66px;top:590px;display:flex;gap:16px}
+#tally i{width:92px;height:92px;border-radius:24px;background:rgba(255,253,248,.95);border:6px solid var(--ink);box-sizing:border-box;display:block;font:normal 62px/80px InterB;text-align:center;color:#b9b2a3;box-shadow:0 12px 24px rgba(40,30,10,.22)}
+#tally i.x{background:var(--red);color:#fff}#tally i.v{background:var(--mint);color:var(--ink)}
+.dim{position:absolute;z-index:5;font:50px InterB;color:var(--ink);background:var(--card);border:5px solid var(--ink);border-radius:18px;padding:8px 22px;white-space:nowrap;opacity:0;box-shadow:0 14px 26px rgba(40,30,10,.25)}
+.card{position:absolute;z-index:7;background:var(--card);border:5px solid var(--ink);border-radius:30px;box-shadow:0 30px 60px rgba(40,30,10,.32);color:var(--ink);opacity:0;box-sizing:border-box;padding:24px 42px 28px;width:900px}
+.card .lb{font:30px InterB;letter-spacing:2px;color:var(--mintd)}.card .w{white-space:nowrap;font:86px/1.24 Anton;letter-spacing:1px;margin-top:6px}
+.card .w u{text-decoration:none;background:var(--mint);padding:0 12px;border-radius:10px}
+#nx{background:var(--mint)}#nx .lb{color:var(--ink)}
+#lab{position:absolute;z-index:8;left:62px;top:1500px;font:28px InterM;color:#2c2f33;background:rgba(250,246,238,.94);padding:8px 16px;border-radius:12px;white-space:nowrap}
+#cap{position:absolute;z-index:8;left:20px;width:930px;top:1384px;text-align:center}
+#cap div{display:inline-block;background:rgba(16,19,23,.94);border-radius:24px;padding:8px 30px 10px;font:66px/1.15 InterB;letter-spacing:-.5px;color:#fff;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:var(--mint)}
+.wipe{position:absolute;z-index:10;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+</style></head><body>
+<iframe id="f" src="../../builds/couch-fit/index.html?rec=1"></iframe><svg id="zone" style="position:absolute;inset:0;z-index:3" width="1080" height="1920"><polygon id="zp" fill="rgba(224,32,16,.30)" stroke="#e02010" stroke-width="12" stroke-linejoin="round" stroke-dasharray="34 20"/></svg><div id="shade"></div>
+<div class="hdr"><span class="ser" data-nocount>BUILD IT · No. 3</span></div><div id="bot"></div>
+<div class="h" id="h0">This couch<br><u>blocks the door.</u></div>
+<div class="h" id="h1">Floor plan in.<br><u>3D home out.</u></div>
+<div class="h" id="h3">1 of 4 walls<br><u>works.</u></div>
+<div class="dim" id="d0">14 × 12 ft</div><div class="dim" id="d1">90-inch couch</div>
+<div id="tally" data-nocount><i>1</i><i>2</i><i>3</i><i>4</i></div>
+<div class="stamp r" id="s1">BALCONY BLOCKED</div><div class="stamp r" id="s2">KITCHEN BLOCKED</div>
+<div class="card" id="sd"><div class="lb" data-nocount>SEND TO A FRIEND</div><div class="w">about to <u>buy a couch</u></div></div>
+<div class="card" id="nx"><div class="lb" data-nocount>NEXT: WE TESTED IT No. 3</div><div class="w">Rough sketch → 3D?</div></div>
+<div id="lab" class="credit">Made with AI: Claude, one prompt · demo apartment</div>
+<div id="cap"></div><div class="wipe" id="wipe"></div>
+<script src="timing.js"></script>
+<script>
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},out3=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+const {CH,CAP,END}=TIMING; // CH: start of hook,plan,left,right,front,walk,send,next,loop
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*6}px ${y*6}px 0 #16191d`)}));sh.push('12px 12px 0 #3DF5C8','30px 12px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+let A,root,lastKey='';
+function cam(p,l,fov){const c=A.camera;c.up.set(0,1,0);c.fov=fov;c.aspect=1080/1920;c.position.copy(A.toWorld(...p));c.lookAt(A.toWorld(...l));c.updateProjectionMatrix()}
+function couchAt(x,y,r,h,vis=true){const k=[x,y,r].join();if(k!=lastKey){A.placeCouch(x,y,r);lastKey=k}A.couch.position.y=h;A.couch.visible=vis;A.couch.scale.setScalar(1)}
+const land=(q,d=.42)=>q<0?9:9*(1-Math.min(1,Math.pow(clamp(q/d),2)))+(q>d?.35*Math.abs(Math.sin((q-d)*16))*Math.exp(-(q-d)*9):0);
+function pose(id,t0,t1,t,{x,y,rot=0,from=1.5,dur=.34}){const e=$(id);let o=t<t0?0:clamp((t-t0)/.08);o*=1-clamp((t-t1)/.14);e.style.opacity=o;if(!o)return;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=(x-e.offsetWidth/2)+'px';e.style.top=(y-e.offsetHeight/2+Math.sin(t*2.3+t0)*5)+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.7+t0)*.5}deg)`}
+function head(id,t0,t1,t){const e=$(id),o=(t0<=0?1:clamp((t-t0)/.12))*(1-clamp((t-t1)/.12));e.style.opacity=o;e.style.transform=`translate(${(1-out3(t0<=0?1:(t-t0)/.35))*-90}px,${Math.sin(t*2)*4}px)`}
+window.seek=function(t){
+ const lp=t>=CH[8];let c=0;CH.forEach((v,k)=>{if(t>=v)c=k});const q=t-CH[c],D=(CH[c+1]||END)-CH[c],u=clamp(q/D);
+ A.setCeiling(false);root.scale.y=1;let doors=1;
+ if(c==0||c==8){const k=c==8?-.02*(END-t):ease(u*.95);const uu=c==8?0:u;
+  doors=.8+.2*Math.sin(q*6);
+  cam(mix([11.4+(c==8?-(END-t)*1.1:0),-9.5,18],[8.2,-6.5,15.2],out3(uu*.9)+uu*.1),mix([7.1,10,3.9],[7.2,10.6,3.9],uu),39);
+  couchAt(7.35,10.153,0,Math.max(0,.28*Math.abs(Math.sin(q*9))*Math.exp(-q*2.2)));
+ }else if(c==1){const r=ease((q-.75)/1.1);root.scale.y=.012+.988*r;couchAt(7,7,0,900,false);
+  const a=ease((q-.6)/1.9);cam(mix([12,7.2,66],[21,-19,40],a),mix([12,8.5,0],[12,10.5,0],a),43-u*3);doors=.2;
+ }else if(c==2){couchAt(1.667,5.4,90,land(q));cam(mix([15.5,1.2,15.5],[14.3,2,14],u),mix([2.6,6.2,3.4],[2.1,6.2,3.2],u),52);
+ }else if(c==3){couchAt(12.153,6.5,-90,land(q));cam(mix([-3,1.2,15.5],[-1.2,2,14],u),mix([11.4,6.4,3.4],[11.9,6.4,3.2],u),50);
+ }else if(c==4){couchAt(5.333,1.667,180,land(q));cam(mix([10.2,14.6,15.5],[7.6,14,14],u),mix([5.6,2,3.2],[5.4,2,3],u),50);
+ }else if(c==5){couchAt(5.333,1.667,180,0);A.setCeiling(true);const p=mix([7.4,15.2,5.5],[9.6,8.6,5.2],ease(u)*.6+u*.4);cam(p,mix([6.6,3,3.6],[4.6,1.6,2.6],ease(u)),74);
+ }else if(c==6){couchAt(5.333,1.667,180,0);cam(mix([12.4,10.5,15],[8.6,12.2,15.5],ease(u)),mix([5.8,2.4,3.2],[5.4,2.4,3.2],u),52);
+ }else if(c==7){couchAt(5.333,1.667,180,0);const a=.35-u*.5;cam([9.5+38*Math.sin(a),8-40*Math.cos(a),46],[9.4,9,0],38);}
+ A.setDoors(doors);{const S=A.renderer.shadowMap,k=[lastKey,A.couch.position.y.toFixed(3),doors.toFixed(3),root.scale.y.toFixed(3),c==5].join();S.autoUpdate=false;if(k!==window.SK){S.needsUpdate=true;window.SK=k}}A.render();
+ {let Z=null,o=0;if(c==0||c==8){Z=[[6,12,2.1],[8.7,12,2.1],[8.7,12,7],[6,12,7]];o=1}else if(c==2){Z=[[0,4,2.3],[0,8,2.3],[0,8,7],[0,4,7]];o=clamp((q-TIMING.hit)/.1)}else if(c==3){Z=[[14,3.5,2.3],[14,8.5,2.3],[14,8.5,7.5],[14,3.5,7.5]];o=clamp((q-TIMING.hit)/.1)}
+ $('zone').style.opacity=o;if(Z){$('zp').setAttribute('points',Z.map(p=>{const v=A.toWorld(...p).project(A.camera);return ((v.x+1)*540).toFixed(1)+','+((1-v.y)*960).toFixed(1)}).join(' '));$('zp').style.opacity=.72+.28*Math.sin(t*9);$('zp').setAttribute('stroke-dashoffset',-t*60)}}
+ $('shade').style.opacity=(c==5)?0:1;
+ head('h0',c==8?0:0,c==8?99:CH[1]-.15,t);if(c!=0&&c!=8)$('h0').style.opacity=0;
+ head('h1',CH[1]+.05,CH[2]-.12,t);head('h3',CH[4]+TIMING.one,CH[5]-.05,t);
+ pose('d0',CH[1]+.35,CH[1]+D*.62+(c==1?0:-9),t,{x:340,y:1060});pose('d1',CH[2]+TIMING.hit+.15,CH[3]-.12,t,{x:520,y:1290});
+ // running checklist: wall 1 = back (hook), 2 left, 3 right, 4 front
+ const T=$('tally');const on=c>=2&&c<=4;T.style.opacity=on?1:0;T.style.top=((c==4)?590:350)+'px';
+ const st=[['x',-1],['x',CH[2]+TIMING.hit],['x',CH[3]+TIMING.hit],['v',CH[4]+TIMING.one]];[...T.children].forEach((e,k)=>{const f=t>=st[k][1];e.className=f?st[k][0]:'';e.textContent=f?(st[k][0]=='x'?'✕':'✓'):k+1;e.style.transform=`scale(${f?1+.5*Math.exp(-(t-st[k][1])*9)*(k?1:0):1}) translateY(${Math.sin(t*3+k)*3}px)`});
+ pose('s1',CH[2]+TIMING.hit,CH[3]-.12,t,{x:500,y:560,rot:-2.5,from:2});pose('s2',CH[3]+TIMING.hit,CH[4]-.02,t,{x:500,y:560,rot:2.5,from:2});
+ pose('sd',CH[6]+1.5,CH[7]-.1,t,{x:512,y:470,rot:-1});pose('nx',CH[7]+.1,CH[8]-.1,t,{x:512,y:470,rot:1});
+ $('lab').style.opacity=1;
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const C=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=C[0][0]-.02&&t<Math.min(nx,C[C.length-1][0]+.85);let k=0;C.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+C.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
+ let wx=-900;[CH[1],CH[5],CH[8]].forEach(v=>{const z=(t-(v-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+$('f').onload=()=>{const w=$('f').contentWindow;const iv=setInterval(()=>{if(w.APP&&w.APP.ready){clearInterval(iv);A=w.APP;root=A.couch.parent;Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>{seek(0);window.READY=true})}},50)};
+</script></body></html>

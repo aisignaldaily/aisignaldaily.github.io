@@ -1,0 +1,5 @@
+Technical notes, so I can screen-record it:
+- Three.js only, imported from "./three.module.min.js" (r170, sits next to the file). No other libraries, nothing to download, works offline. preserveDrawingBuffer: true.
+- When the URL has ?rec=1, hide every on-screen panel, button and label, do not run an animation loop, and only render when I call APP.render().
+- Expose window.APP = { THREE, scene, camera, renderer, render(), placeCouch(xFt, yFt, rotationDeg) -> {fits, blocks:[...]} (couch centre in plan feet; also recolours the couch), testWalls() -> results for the 4 living room walls with the position used, setCeiling(bool), setDoors(0..1) (0 closed, 1 fully open), toWorld(xFt,yFt,heightFt) -> THREE.Vector3, ready:true }. The couch may be lifted with APP.couch.position.y for a drop animation. Also expose APP.couch.
+- When a spot is blocked, also mark the blocked area on the floor in translucent red.
