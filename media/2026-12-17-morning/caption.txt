@@ -1,0 +1,22 @@
+Send this to a parent whose kid has a Google account 👀
+
+Today in AI, Thu, Dec 17:
+
+1️⃣ Siri AI has a daily limit. Hit it and the complex requests pause until around midnight, or until you move to a bigger iCloud+ plan (200 GB or more). Timers and simple texts keep working. On iPhone, Siri AI needs a 15 Pro or newer. The bigger limits aren't sold in the EU, UK, China, Brazil or South Korea. (Apple Support, Dec 14)
+2️⃣ Google is set to pay $1 billion, the largest penalty ever under the US children's privacy rule. The FTC says Google turned Gemini on by default for under-13s without properly telling parents or schools. Google says an AI-free Search is coming for schools and for parents, "in the coming months." (FTC + Google blog, Dec 16)
+3️⃣ Photoshop and Lightroom got one box that turns generative AI off. Update first, then look in Preferences. It's on until you uncheck it. It doesn't switch off AI in third-party plugins. (Adobe blog, Dec 16)
+4️⃣ Instagram is getting effects that turn a photo into a short video for your Story. (Meta Newsroom, Dec 16)
+
+To switch Gemini off for your child now: Family Link → your child → Controls → Gemini → Gemini Apps.
+
+⚠️ The honest limit: we read the official pages, we haven't tried these ourselves. The Google case rests on FTC allegations, and a judge still has to sign the order. Apple doesn't say how many requests you get.
+
+Source: ftc.gov, blog.google, support.google.com/families, support.apple.com/127901, blog.adobe.com, about.fb.com
+
+Follow for Today in AI. Next one: Friday, 9:15 AM CT.
+
+Should AI be off by default for kids? Yes or no 👇
+
+Slide 5 picture: Meta's own sample. Made with AI.
+
+#AInews #Parenting

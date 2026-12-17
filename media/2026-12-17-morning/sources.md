@@ -1,0 +1,4 @@
+1 (slide 2): https://support.apple.com/en-us/127901 (published Dec 14, 2026); US prices https://support.apple.com/en-us/108047; device list https://support.apple.com/en-us/149076 (iOS 27.3)
+2 (slides 1, 3): https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law (Dec 16, 2026; opens with WebFetch, not in the sandbox browser); https://blog.google/products-and-platforms/products/education/ai-products-controls/ (Dec 16, 2026); steps: https://support.google.com/families/answer/16109150?hl=en
+3 (slide 4): https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud (Dec 16, 2026)
+4 (slide 5): https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/ (Dec 16, 2026)
