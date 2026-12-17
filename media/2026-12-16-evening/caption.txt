@@ -16,7 +16,7 @@ Save this prompt for your own pile of old files (reviews, receipts, survey answe
 Then check what it finds, like they did.
 
 Source: Anthropic, "A new dwarf planet, hidden in public data", Dec 8, 2026 + NPR, Dec 10, 2026
-Images: Pan-STARRS1 and Subaru, via Anthropic.
+Images: Pan-STARRS1, Subaru and NASA (Pluto), sky animation by Anthropic.
 How we made it: real telescope images, animation written in code with Claude, AI voice (Seed Speech).
 
 Follow for Wild but true No. 5, Mon, Dec 21, 12:30 PM CT: AI wrote stories against 1,473 people. Who was more creative?

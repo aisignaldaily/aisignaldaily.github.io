@@ -121,7 +121,7 @@ window.seek=function(t){
   const tx=470,ty=340;const lx=clamp(tx-A[0]*s,940-900*s,0),ly=clamp(ty-A[1]*s,720-506*s,0);const r=$('rz'),rr=96+12*Math.sin(t*7);r.style.width=r.style.height=rr+'px';r.style.left=(lx+A[0]*s-rr/2)+'px';r.style.top=(ly+A[1]*s-rr/2)+'px';
   $('zm').style.transformOrigin='0 0';$('zm').style.transform=`translate(${lx}px,${ly}px) scale(${s})`;}
  pose('y1',9.95,T[3]-.1,t,{x:500,y:490,rot:-1,from:1.5});
- pose('y2',5.95,T[2]-.1,t,{x:500,y:1225,rot:-3,from:2.1});
+ pose('y2',5.95,T[2]-.1,t,{x:500,y:1203,rot:-3,from:2.1});
  // C2 Planet 9 ask
  pose('bub',4.35,T[2]-.1,t,{x:505,y:462,rot:-1.2,from:1.25});
  if(c==1){const sw=7.3,k=ease((t-T[1])/.45)*(1-io((t-sw+.12)/.3)),fa=1;const X=505,Y=830,R=Math.max(.5,270*k);
@@ -147,7 +147,7 @@ window.seek=function(t){
  pose('no',17.93,T[5]-.1,t,{x:505,y:1145,rot:-3,from:2});
  // C5 tip: scan beam over a pile of old papers, one lights up
  if(c==5)pile(t);
- pose('tq',21.7,T[6]-.1,t,{x:500,y:490,rot:-1.5,from:1.5});
+ pose('tq',20.85,T[6]-.1,t,{x:500,y:490,rot:-1.5,from:1.5});
  // C6 send: the dot crosses the sky
  if(c==6){const k=(t-T[6])/2.3;const pt=q=>[60+q*860,1190-Math.sin(q*2.6)*230];for(let i=40;i>0;i--){const q=Math.max(0,k-i*.011),p=pt(q);cx.globalAlpha=(1-i/40)*.8;cx.fillStyle='#3DF5C8';cx.beginPath();cx.arc(p[0],p[1],13*(1-i/46),0,7);cx.fill()}
   cx.globalAlpha=1;const p=pt(k);cx.fillStyle='#fff';cx.shadowColor='#3DF5C8';cx.shadowBlur=50;cx.beginPath();cx.arc(p[0],p[1],20,0,7);cx.fill();cx.shadowBlur=0}
