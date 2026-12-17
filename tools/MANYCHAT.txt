@@ -15,3 +15,4 @@ BLUEPRINT: live
 # DONE Dec 16, 2026, 2:50 PM (Claude in Raheel's Chrome, his request): START added as a keyword to the LIVE AI automation
 #   ("Auto-DM links from comments", keywords now: AI, toolkit, tools, START). No new trigger used (Free plan max 4).
 #   Account checked: AI Signal Daily workspace now shows FREE. Live: BLUEPRINT, DEMO qualifier, AI(+START).
+# Dec 16, 2026, 7:30 PM: PROMPT added to the same AI automation (keywords now: AI, toolkit, tools, START, PROMPT). Payoff = toolkit section 'PROMPTS FROM OUR AI VIDEOS' (fill-in-the-blank templates per AI video).
