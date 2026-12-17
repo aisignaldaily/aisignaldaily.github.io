@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- Evening Reel Wed Dec 16, 2026: Wild but true (bonus): the moving dot = dwarf planet candidate TESS TNO-2.
+Source: anthropic.com/research/new-dwarf-planet-hidden-in-public-data (Dec 8, 2026). d0-d2 = Pan-STARRS1 exposures Dec 3, 2014; sub = Subaru Dec 3, 2019; z*, mw = sky animation from the same page; pluto = NASA image.
+Voiced Grady; in-page captions from whisper times. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff5a4f;--amb:#ffc542}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06090f}
+#st{position:absolute;inset:0;overflow:hidden}
+.sc{position:absolute;inset:0;opacity:0}#s4{z-index:3}
+#sky{position:absolute;left:0;top:0;height:1920px;width:3413px}
+#skyd{position:absolute;inset:0;background:#05080d}
+#dots{position:absolute;left:0;top:0;width:1380px;height:1380px;transform-origin:20% 49%;filter:contrast(1.18) brightness(1.12)}
+#dots img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#sh0{position:absolute;inset:0;background:linear-gradient(180deg,#06090f 0%,#06090f 34%,rgba(6,9,15,.55) 44%,rgba(6,9,15,0) 52%,rgba(6,9,15,0) 67%,rgba(6,9,15,.9) 80%,#06090f 100%)}
+.ring{position:absolute;border-radius:50%;border:9px solid var(--mint);box-shadow:0 0 34px rgba(61,245,200,.75),inset 0 0 24px rgba(61,245,200,.35);box-sizing:border-box}
+.hdr{position:absolute;z-index:6;left:70px;top:255px}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:30px InterB;letter-spacing:1.5px}
+#botb{position:absolute;z-index:5;left:852px;top:240px;width:100px;height:96px;border-radius:24px;background:rgba(8,12,18,.88)}#bot{position:absolute;z-index:6;left:870px;top:256px;width:8px;height:8px}
+.abs{position:absolute;z-index:4;opacity:0;white-space:nowrap}
+.an{font-family:Anton;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.hi{background:var(--mint);color:#0c1016;text-shadow:none;padding:0 30px;border-radius:18px}
+.card{position:absolute;z-index:3;opacity:0;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 0 8px #f3f5f7}
+.credit{font:29px/1.35 InterM;color:#e6ebf0;text-shadow:0 2px 10px #000}
+#lab{position:absolute;z-index:7;left:70px;top:1466px;width:860px}
+.stamp{position:absolute;z-index:5;font:120px/1.2 Anton;border:12px solid;border-radius:24px;padding:0 34px;opacity:0;letter-spacing:3px;background:rgba(8,12,18,.94);white-space:nowrap}
+.chip{position:absolute;z-index:5;opacity:0;font:50px InterB;padding:18px 30px;border-radius:22px;color:#0c1016;white-space:nowrap;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+#bub{position:absolute;z-index:5;opacity:0;background:#f3f5f7;color:#0c1016;font:84px/1.15 InterB;letter-spacing:-2px;padding:38px 46px;border-radius:44px 44px 10px 44px;white-space:nowrap;box-shadow:0 34px 70px rgba(0,0,0,.65)}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+#cap{position:absolute;z-index:7;left:0;width:1000px;top:1352px;text-align:center;font:70px/1.1 InterB;letter-spacing:-.5px;color:#fff;-webkit-text-stroke:14px #05080d;paint-order:stroke fill;text-transform:uppercase;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:#3DF5C8}
+canvas{position:absolute;left:0;top:0}
+#zm img{position:absolute;left:0;top:0;opacity:0}
+#plu{position:absolute;border-radius:50%;background-image:url(pluto.jpg);background-size:108% 108%;background-position:42% 50%;box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 70px rgba(255,232,200,.12)}
+#obj{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d7bd,#c6a283 55%,#6e5542);box-shadow:0 20px 50px rgba(0,0,0,.8)}
+</style></head><body><div id="st">
+<div id="skyw" style="position:absolute;inset:0"><img id="sky" src="mw.jpg"></div><div id="skyd"></div>
+<canvas id="cv" width="1080" height="1920" style="z-index:2"></canvas>
+
+<div class="sc" id="s0"><div id="dots"><img src="d0.jpg"><img src="d1.jpg"><img src="d2.jpg"></div><div id="sh0"></div><div class="ring" id="r0"></div></div>
+<div class="abs an" id="h1" style="font-size:126px;line-height:1.16;color:#f3f5f7">THIS MOVING DOT:</div>
+<div class="abs an hi" id="h2" style="font-size:136px;line-height:1.2">DWARF PLANET?</div>
+<div class="stamp" id="h3" style="color:#ffc542;border-color:#ffc542;font-size:110px">FOUND BY AI</div>
+
+<div class="card" id="zc" style="width:940px;height:720px"><div id="zm"></div><div class="ring" id="rz" style="display:none"></div></div>
+<div class="abs an" id="y1" style="font-size:104px;line-height:1.16;color:#f3f5f7">UNNOTICED SINCE 2010</div>
+<div class="stamp" id="y2" style="color:#3DF5C8;border-color:#3DF5C8;font-size:160px">5 HOURS</div>
+
+<div id="bub">…find Planet 9<i id="strk" style="position:absolute;left:0;top:50%;height:14px;width:0;background:#ff5a4f;border-radius:7px"></i></div>
+<div id="rd" style="position:absolute;z-index:3;left:235px;top:560px;width:540px;height:540px;border-radius:50%;overflow:hidden;opacity:0"><img src="sub.jpg" style="position:absolute;width:1500px;left:-481px;top:-478px"></div><div class="ring" id="rdr" style="z-index:4;opacity:0"></div>
+
+<div class="card" id="sb" style="width:860px;height:800px"><img id="sbi" src="sub.jpg" style="position:absolute"></div>
+<div class="ring" id="ra" style="z-index:4;width:210px;height:210px;opacity:0"></div><div class="ring" id="rb" style="z-index:4;width:290px;height:290px;opacity:0;border-color:#ffc542;box-shadow:0 0 34px rgba(255,197,66,.7)"></div>
+<div class="chip" id="ca" style="background:#3DF5C8">STUDENT + AI</div><div class="chip" id="cb" style="background:#ffc542">MIT TEAM</div>
+<div class="stamp" id="sd" style="color:#f3f5f7;border-color:#f3f5f7;font-size:150px">SAME DOT</div>
+
+<div class="sc" id="s4"><div id="plu"></div><div id="obj"></div><div class="ring" id="ro"></div></div>
+<div class="chip" id="tp" style="background:#3DF5C8;font-size:50px">PLUTO</div>
+<div class="stamp" id="no" style="color:#ffc542;border-color:#ffc542;font-size:150px">NOT OFFICIAL</div>
+
+<div class="abs an hi" id="tq" style="font-size:112px;line-height:1.2">WHAT DID I MISS?</div>
+<div class="abs an" id="se1" style="font-size:150px;line-height:1.16;color:#f3f5f7">SEND TO</div>
+<div class="abs an hi" id="se2" style="font-size:176px;line-height:1.2">STARGAZERS</div>
+
+<div class="abs an" id="nx1" style="font-size:110px;line-height:1.15;color:#f3f5f7">1,400+ PEOPLE VS AI</div>
+<div class="chip" id="nx2" style="background:#3DF5C8;font-size:58px;padding:26px 44px">No. 5 · Dec 21</div>
+
+<div class="hdr"><span class="ser">WILD BUT TRUE</span></div><div id="botb"></div><div id="bot"></div>
+<div id="cap"></div><div id="lab" class="credit"></div><div class="wipe" id="wipe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const io=x=>{x=clamp(x);return x*x*(3-2*x)};
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const T=[0,3.62,8.76,12.3,16.53,19.08,23.36,25.58],END=28.9;
+const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+(function(){let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+const NZ=24;let z='';for(let i=0;i<NZ;i++)z+=`<img src="z${String(i).padStart(2,'0')}.jpg">`;$('zm').innerHTML=z;const zi=[...$('zm').children];
+// object position inside each 900x506 frame (measured from the source animation)
+const ZP=[[190,268],[190,268],[190,268],[190,268],[190,268],[194,267],[202,265],[213,262],[225,260],[237,258],[249,256],[262,255],[275,253],[288,252],[303,251],[318,250],[335,248],[352,246],[372,244],[393,241],[416,236],[440,230],[465,224],[492,216]];
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const ST=[...Array(170)].map(()=>[rnd()*1080,rnd()*1920,rnd()*2.4+.8,rnd()*6.28]);
+const D=[];for(let i=0;i<150;i++){const r=Math.sqrt((i+3)/153),a=i*2.39996;D.push([Math.cos(a)*r*440,Math.sin(a)*r*300,rnd()*6.28,rnd()*.8-.4])}
+const PL=[];for(let i=0;i<46;i++)PL.push([110+rnd()*780,660+rnd()*560,(rnd()-.5)*.9,i%5==0?1:i%7==0?2:0,rnd()]);PL[45]=[610,930,.16,3,0];
+function pile(t){const u=t-T[5];const bx=40+((u*.42)%1)*940;const found=t>=21.98;PL.forEach((p,i)=>{const a=ease((u-.02*i)/.45);if(a<=0)return;const w=p[3]==1?190:p[3]==2?120:150,h=p[3]==1?140:p[3]==2?230:196;cx.save();cx.translate(p[0],p[1]-(1-a)*700+Math.sin(t*2+i)*4);cx.rotate(p[2]+(1-a)*2);
+  const hit=Math.abs(bx-p[0])<90,star=p[3]==3;cx.globalAlpha=found&&!star?.35:1;cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=24;cx.shadowOffsetY=12;cx.fillStyle=star&&found?'#ffc542':p[3]==1?'#b9c6d6':'#f3f5f7';cx.fillRect(-w/2,-h/2,w,h);cx.shadowBlur=0;cx.shadowOffsetY=0;
+  if(p[3]==1){cx.fillStyle='#5d7fa8';cx.fillRect(-w/2+10,-h/2+10,w-20,h-34);cx.fillStyle='#dfe8f2';cx.beginPath();cx.moveTo(-w/2+10,h/2-24);cx.lineTo(-20,-20);cx.lineTo(20,20);cx.lineTo(45,-5);cx.lineTo(w/2-10,h/2-24);cx.fill()}
+  else{cx.fillStyle='rgba(12,16,22,.5)';for(let l=0;l<(p[3]==2?8:6);l++)cx.fillRect(-w/2+16,-h/2+20+l*25,(l*37+i*13)%40+w*.45,7)}
+  if(hit&&!found){cx.fillStyle='rgba(61,245,200,.38)';cx.fillRect(-w/2,-h/2,w,h)}cx.restore()});
+ cx.globalAlpha=1;if(!found&&u>.5){const g=cx.createLinearGradient(bx-90,0,bx+14,0);g.addColorStop(0,'rgba(61,245,200,0)');g.addColorStop(1,'rgba(61,245,200,.55)');cx.fillStyle=g;cx.fillRect(bx-90,560,100,760);cx.fillStyle='#3DF5C8';cx.fillRect(bx+8,560,7,760)}
+ if(found){const rr=170+12*Math.sin(t*7)+200*(1-ease((t-21.98)/.35));cx.lineWidth=10;cx.strokeStyle='#3DF5C8';cx.shadowColor='#3DF5C8';cx.shadowBlur=30;cx.beginPath();cx.arc(610,930,rr,0,7);cx.stroke();cx.shadowBlur=0}}
+const cx=$('cv').getContext('2d');
+function pose(el,t0,out,t,{x,y,rot=0,from=1.3,dur=.4,c=true}={}){const e=$(el);const w=e.offsetWidth,hh=e.offsetHeight;
+ let o=t<t0?0:clamp((t-t0)/.1);if(t0<=0)o=1;let s=t0<=0?1:from+(1-from)*back((t-t0)/dur);
+ if(out!=null)o*=1-clamp((t-out)/.16);
+ e.style.opacity=o;const L=c?x-w/2:x,U=c?y-hh/2:y;
+ e.style.left=L+'px';e.style.top=(U+Math.sin(t*2.2+t0)*6)+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.6+t0*3)*.6}deg)`}
+const CAP=`0:This .16:moving .5:dot|.76:may 1.04:be 1.2:a|1.34:new 1.54:dwarf 1.76:planet.|2.5:AI 2.76:found 3.06:it.|3.68:A 3.8:student 4.06:had|4.32:asked 4.56:it 4.7:for|4.88:Planet 5.12:9.|5.8:About 6.02:five|6.32:hours 6.58:later,|7.22:it 7.36:found|7.64:this 7.94:instead.|8.98:Telescopes 9.4:caught|9.66:it 9.84:back 10.08:in 10.28:2010.|11.22:Nobody 11.38:noticed.|12.42:Then 12.62:MIT|13.06:scientists|13.62:revealed 14.1:they'd|14.44:found 14.66:the|14.84:same 15.08:dot.|15.6:On 15.8:their 15.92:own.|16.6:It's 16.84:still 17.02:a|17.18:candidate,|17.94:not 18.22:official.|19.14:Try 19.32:the 19.48:idea|19.74:yourself:|20.46:give 20.58:AI 21.0:your|21.22:old 21.42:files|21.8:and 22.2:ask|22.44:what 22.62:you 22.74:missed.|23.48:Send 23.64:this 23.82:to|23.96:the 24.08:friend|24.26:who 24.48:always|24.72:looks 24.96:up.|25.68:Next 25.86:Monday:|26.56:AI 26.82:versus|27.08:over 27.4:1,400|27.98:people.`.split('|').map(c=>c.split(' ').map(w=>{const i=w.indexOf(':');return [+w.slice(0,i),w.slice(i+1)]}));
+window.seek=function(t){
+ let c=0;T.forEach((v,i)=>{if(t>=v)c=i});
+ // sky stage
+ $('sky').style.left=(-(c==6?620:1050)-t*22)+'px';$('skyd').style.opacity=c==0?1:c==6?.18:c==7?.8:.62;
+ cx.clearRect(0,0,1080,1920);
+ if(c>0)ST.forEach(s=>{cx.globalAlpha=.25+.6*Math.abs(Math.sin(t*2.6+s[3]));cx.fillStyle='#fff';cx.beginPath();cx.arc((s[0]-t*9+2160)%1080,s[1],s[2],0,7);cx.fill()});cx.globalAlpha=1;
+ // C0 real blink
+ $('s0').style.opacity=c==0?1:0;
+ if(c==0){const cy=1.2,q=(t%cy)/cy,k=q<.32?0:q<.64?1:2;[...$('dots').querySelectorAll('img')].forEach((e,i)=>e.style.opacity=i==k?1:0);
+  const zs=1+.05*t;const X0=-60,Y0=470;$('dots').style.left=X0+'px';$('dots').style.top=Y0+'px';$('dots').style.transform=`scale(${zs})`;
+  const DP=[[180,465],[230,465],[305,475]];const u=q*3.12;const a=clamp(Math.floor(u),0,2);const o=DP[k];
+  const S=1380/946,ox=.2*1380,oy=.49*1380;const px=X0+ox+(o[0]*S-ox)*zs,py=Y0+oy+(o[1]*S-oy)*zs;
+  const pu=((q*3.12)%1);const rr=(200+60*(1-ease(pu*2)))*1;const r=$('r0');r.style.width=r.style.height=rr+'px';r.style.left=(px-rr/2)+'px';r.style.top=(py-rr/2)+'px';}
+ pose('h1',-1,T[1]-.1,t,{x:66,y:352,c:false,rot:-1});pose('h2',-1,T[1]-.1,t,{x:66,y:512,c:false,rot:-1});
+ pose('h3',2.45,T[1]-.1,t,{x:630,y:880,rot:3,from:1.9});
+ // C1 sky zoom card
+ pose('zc',T[2]+.05,T[3]-.1,t,{x:505,y:968,rot:-1.6,from:1.12});
+ if(c==2){const f=clamp((t-T[2]-.3)/2.3)*(NZ-1),i=Math.round(f);zi.forEach((e,j)=>e.style.opacity=j==i?1:0);
+  const A=ZP[i];const s=1.5+.06*(t-T[2])+.16*Math.max(0,t-T[2]-2.6);
+  const tx=470,ty=340;const lx=clamp(tx-A[0]*s,940-900*s,0),ly=clamp(ty-A[1]*s,720-506*s,0);const r=$('rz'),rr=96+12*Math.sin(t*7);r.style.width=r.style.height=rr+'px';r.style.left=(lx+A[0]*s-rr/2)+'px';r.style.top=(ly+A[1]*s-rr/2)+'px';
+  $('zm').style.transformOrigin='0 0';$('zm').style.transform=`translate(${lx}px,${ly}px) scale(${s})`;}
+ pose('y1',9.95,T[3]-.1,t,{x:500,y:490,rot:-1,from:1.5});
+ pose('y2',5.95,T[2]-.1,t,{x:500,y:1203,rot:-3,from:2.1});
+ // C2 Planet 9 ask
+ pose('bub',4.35,T[2]-.1,t,{x:505,y:462,rot:-1.2,from:1.25});
+ if(c==1){const sw=7.3,k=ease((t-T[1])/.45)*(1-io((t-sw+.12)/.3)),fa=1;const X=505,Y=830,R=Math.max(.5,270*k);
+  const g=cx.createRadialGradient(X-90,Y-110,30,X,Y,R+1);g.addColorStop(0,'#3a5f9e');g.addColorStop(.6,'#15284d');g.addColorStop(1,'#060b18');
+  cx.globalAlpha=.25+.75*fa;cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R*(1-.0*fa),0,7);cx.fill();
+  cx.save();cx.beginPath();cx.arc(X,Y,R,0,7);cx.clip();for(let b=-5;b<6;b++){cx.fillStyle=b%2?'rgba(130,170,230,.13)':'rgba(10,20,50,.22)';cx.beginPath();cx.ellipse(X+Math.sin(t*.8+b)*30,Y+b*56,360,20+6*Math.sin(t*1.5+b),-.12,0,7);cx.fill()}cx.restore();
+  cx.lineWidth=8;cx.strokeStyle='#8fb4ff';cx.setLineDash([34,26]);cx.lineDashOffset=-t*70;cx.beginPath();cx.arc(X,Y,R+30,0,7);if(k>.05)cx.stroke();cx.setLineDash([]);cx.globalAlpha=1;}
+ {const on=c==1&&t>=7.3,z=back((t-7.3)/.4),e=$('rd');e.style.opacity=on?1:0;e.style.transform=`scale(${Math.max(.01,z)*(1+.05*(t-7.3))})`;const g=$('rdr'),q=560+16*Math.sin(t*7);g.style.opacity=on?1:0;g.style.width=g.style.height=q+'px';g.style.left=(505-q/2)+'px';g.style.top=(830-q/2)+'px';$('strk').style.width=(c==1?clamp((t-7.1)/.2)*100:0)+'%'}
+ // C3 same dot
+ pose('sb',T[3]+.05,T[4]-.1,t,{x:505,y:880,rot:1.2,from:1.12});
+ {const s=1.02+.05*(t-T[3]);const w=955*s;const e=$('sbi');e.style.width=w+'px';e.style.left=(430-478*s)+'px';e.style.top=(400-475*s)+'px'}
+ {const on=c==3?1:0;const a=io((t-12.88)/1.7),b=io((t-13.28)/1.55);const pl=1+.05*Math.sin(t*7);
+  const A=[230+(505-230)*a,600+(880-600)*a],B=[800+(505-800)*b,1180+(880-1180)*b];
+  $('ra').style.opacity=on*clamp((t-12.43)/.15);$('rb').style.opacity=on*clamp((t-12.63)/.15);
+  $('ra').style.left=(A[0]-105)+'px';$('ra').style.top=(A[1]-105)+'px';$('rb').style.left=(B[0]-145)+'px';$('rb').style.top=(B[1]-145)+'px';$('ra').style.transform=$('rb').style.transform=`scale(${pl})`}
+ pose('ca',12.43,T[4]-.1,t,{x:290,y:505,rot:-2});pose('cb',12.63,T[4]-.1,t,{x:755,y:1265,rot:2});
+ pose('sd',14.78,T[4]-.1,t,{x:505,y:1095,rot:-3,from:2});
+ // C4 size vs Pluto
+ $('s4').style.opacity=c==4?1:0;
+ if(c==4){const k=back((t-T[4])/.45),k2=back((t-T[4]-.3)/.45);const d=520*Math.max(.01,k),d2=176*Math.max(.01,k2);const e=$('plu');e.style.width=e.style.height=d+'px';e.style.left=(350-d/2)+'px';e.style.top=(760-d/2+Math.sin(t*2)*8)+'px';e.style.transform=`rotate(${(t-T[4])*3}deg)`;
+  const o=$('obj');o.style.width=o.style.height=d2+'px';o.style.left=(780-d2/2)+'px';o.style.top=(800-d2/2+Math.sin(t*2+1)*10)+'px';const r=$('ro'),rr=250+14*Math.sin(t*6);r.style.width=r.style.height=rr+'px';r.style.left=(780-rr/2)+'px';r.style.top=(800-rr/2+Math.sin(t*2+1)*10)+'px';r.style.opacity=clamp((t-T[4]-.5)/.2)}
+ pose('tp',16.95,T[5]-.1,t,{x:350,y:472,rot:-2,from:1.4});
+ pose('no',17.93,T[5]-.1,t,{x:505,y:1145,rot:-3,from:2});
+ // C5 tip: scan beam over a pile of old papers, one lights up
+ if(c==5)pile(t);
+ pose('tq',20.85,T[6]-.1,t,{x:500,y:490,rot:-1.5,from:1.5});
+ // C6 send: the dot crosses the sky
+ if(c==6){const k=(t-T[6])/2.3;const pt=q=>[60+q*860,1190-Math.sin(q*2.6)*230];for(let i=40;i>0;i--){const q=Math.max(0,k-i*.011),p=pt(q);cx.globalAlpha=(1-i/40)*.8;cx.fillStyle='#3DF5C8';cx.beginPath();cx.arc(p[0],p[1],13*(1-i/46),0,7);cx.fill()}
+  cx.globalAlpha=1;const p=pt(k);cx.fillStyle='#fff';cx.shadowColor='#3DF5C8';cx.shadowBlur=50;cx.beginPath();cx.arc(p[0],p[1],20,0,7);cx.fill();cx.shadowBlur=0}
+ pose('se1',T[6]+.03,T[7]-.08,t,{x:500,y:520,rot:-1.5,from:1.3});pose('se2',T[6]+.1,T[7]-.08,t,{x:500,y:745,rot:-1.5,from:1.5});
+ // C6 story pages vs the robot
+ if(c==7){const k=ease((t-T[7])/.8);D.forEach((d,i)=>{const sp=t*.35;const ca=Math.cos(sp),sa=Math.sin(sp);const x=490+(d[0]*ca-d[1]*sa*1.3)*k,y=880+(d[1]*ca*.95+d[0]*sa*.6)*k;if(Math.hypot((x-490)/1.1,y-880)<135)return;cx.save();cx.translate(x,y);cx.rotate(d[3]+Math.sin(t*3+d[2])*.25);cx.fillStyle=i%6?'#f3f5f7':'#ffc542';cx.fillRect(-17,-22,34,44);cx.fillStyle='rgba(12,16,22,.55)';for(let l=0;l<4;l++)cx.fillRect(-11,-14+l*8,l==3?13:22,3);cx.restore()});
+  cx.fillStyle='#0b1119';cx.beginPath();cx.arc(490,880,128,0,7);cx.fill();cx.lineWidth=8;cx.strokeStyle='#3DF5C8';cx.stroke();
+  const u=18+1.2*Math.sin(t*5);P.forEach((r,y)=>[...r].forEach((ch,x)=>{const eye=y==2&&(x==2||x==5);if(ch=='X'){cx.fillStyle=eye?'#3DF5C8':'#f3f5f7';cx.fillRect(490-4*u+x*u,880-4*u+y*u,u+.5,u+.5)}}));}
+ pose('nx1',T[7]+.05,null,t,{x:490,y:470,rot:-2,from:1.4});pose('nx2',T[7]+.3,null,t,{x:490,y:1262,rot:1});
+ {let q=CAP.length-1;while(q>0&&t<CAP[q][0][0]-.02)q--;const C=CAP[q],nx=CAP[q+1]?CAP[q+1][0][0]:99,last=C[C.length-1][0];const show=t<Math.min(nx,last+1.1);let k=0;C.forEach((w,i)=>{if(t>=w[0])k=i});$('cap').innerHTML=show?C.map((w,i)=>`<b class="${i==k?'on':''}">${w[1]}</b>`).join(' '):''}
+ const L=['Real telescope images, Dec 3, 2014 · Pan-STARRS1 via Anthropic · Voice: AI-generated',t<7.3?'Planet: illustration · Prompt: N. Koblischke':'Real telescope image, Dec 3, 2019 · Subaru via Anthropic','Sky animation: Anthropic, Dec 8, 2026','Real telescope image, Dec 3, 2019 · Subaru via Anthropic','Estimate: 700–900 km wide · Object: drawing · Pluto: NASA','Full prompt in caption · Always check what AI finds','Voice: AI-generated','Wild but true · Voice: AI-generated'];
+ $('lab').textContent=L[c];
+ let wx=-700;T.slice(1).forEach(v=>{const q=(t-(v-.2))/.4;if(q>=0&&q<=1)wx=-700+2400*q});$('wipe').style.left=wx+'px';
+};
+Promise.allSettled(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))).then(()=>{window.READY=true;seek(0)});
+</script></body></html>
