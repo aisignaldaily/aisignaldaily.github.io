@@ -49,6 +49,13 @@ Rules: learn the pattern, never copy (CLAUDE.md). Judge each account by its MEDI
 ## Followed from @aisignaldaily.news: Nov 28, 2026 (all 27 in the tables above, via Chrome; @mitsloan was already followed)
 
 ## CHROME-ON SCAN LOG (newest first; Raheel Nov 28: "do this almost every day or every other day when my computer is on")
+### Dec 17, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 5 (news side, view-only; Instagram not read; no PAUSE in Gmail)
+- Searched: Fox live AI blog Dec 15-16, The Neuron digest Dec 16, Anthropic/TechCrunch pages, viral-claim fact-check feeds, free-feature and scam/lawsuit queries. No new live Chrome scan since Dec 13 to add.
+- QUEUED (item 52, Sat Dec 19 12:30 PM AI news Reel): Anthropic's Dec 15 report on a bot-recruiter running fake Facebook/Instagram job ads ($0.34 a lead, passport + off-store app asks) -> '3 tells' scam warning. Send: friend who's job hunting. Primary: anthropic.com/news/disrupting-deceptive-recruitment-russia (read Dec 17). Needs Semafor Dec 15 to confirm OpenAI/Meta parts.
+- BANKED: Gemini for Mac computer use free (Verge via The Neuron; run must open Google release notes); Florida AG vs Meta Muse subpoena (weak, political).
+- Skipped: Mercor/Google pause (only 'reportedly', Google declined comment), Newsom order N-16-26 (state agencies only, no normal-person payoff), Dec 2025 digests (stale), Fox items that are proposals/statements only.
+- Cost 0 credits. No email needed.
+
 ### Dec 16, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 4 (news side, view-only; Instagram not read; no PAUSE in Gmail)
 - Searched: new launches / free features, viral AI claims + fact-check pages, scams / lawsuits / price changes, Dec 14-16 consumer features (aitoolly.com Dec 16 page not fetchable; buildfastwithai.com Dec 7-13 roundup read: it lists no news dated Dec 13-16).
 - Signal 1: South Korea launched a free government-backed "A.I. for All" assistant (SK Telecom / KT / Kakao; unveiled Dec 14, live Dec 15; Breitbart Dec 14 citing Bloomberg/Reuters, https://www.breitbart.com/tech/2026/12/14/south-korea-rolls-out-free-government-backed-ai-service/). Korea-only, no official link found, no US normal-person use: skipped.
