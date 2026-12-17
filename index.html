@@ -111,6 +111,16 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 17, 2026', tag:'Today in AI', title:'Today in AI: Google to pay $1 billion over AI for kids, Siri AI gets a daily limit, Photoshop\'s AI off switch',
+     note:"Four stories from official pages, Dec 14-16. The FTC says Google turned Gemini on by default for under-13s; Google is set to pay a record $1 billion (a judge still has to sign the order). To switch Gemini off for your child: Family Link, your child, Controls, Gemini, Gemini Apps. Siri AI pauses complex requests after a daily limit Apple doesn't put a number on. Photoshop and Lightroom have one box that turns generative AI off. Instagram is getting effects that turn a photo into a short video. We read the pages, we have not tested these yet.",
+     links:[
+       {label:'FTC press release', sub:'Google and Gemini for kids, Dec 16', url:'https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law'},
+       {label:'Google\'s response', sub:'AI-free Search for schools and parents, Dec 16', url:'https://blog.google/products-and-platforms/products/education/ai-products-controls/'},
+       {label:'Turn Gemini off for your child', sub:'Google For Families Help', url:'https://support.google.com/families/answer/16109150?hl=en'},
+       {label:'Siri AI daily limits', sub:'Apple Support, Dec 14', url:'https://support.apple.com/en-us/127901'},
+       {label:'Photoshop and Lightroom AI switch', sub:'Adobe blog, Dec 16', url:'https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud'},
+       {label:'New Muse video features', sub:'Meta Newsroom, Dec 16', url:'https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/'}
+     ]},
     {date:'Dec 16, 2026', tag:'Wild but true', title:'This moving dot may be a new dwarf planet. AI found it.',
      note:"A student asked Claude to find Planet 9 in public telescope data. Just under 5 hours later it had found something else: an object about 700-900 km wide, roughly a third of Pluto. It is a candidate, not official. An MIT team found the same dot on its own, and the two sides combined their measurements. The 5-hour story comes from Anthropic, which makes Claude. The prompt to try on your own old files: Read everything here. What pattern or odd one out have I missed? Quote the exact lines that prove it.",
      links:[
@@ -320,17 +330,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Google Cloud: What is an AI agent?', sub:'cloud.google.com/discover/what-are-ai-agents', url:'https://cloud.google.com/discover/what-are-ai-agents'},
        {label:'OpenAI: ChatGPT Work (Jul 9, 2026)', sub:'openai.com', url:'https://openai.com/index/chatgpt-for-your-most-ambitious-work/'},
        {label:'OpenAI Help: ChatGPT agent (prompt injection)', sub:'help.openai.com', url:'https://help.openai.com/en/articles/11752874'}
-     ]},
-    {date:'Dec 6, 2026', tag:'Free swaps', title:'Free swaps No. 6: sending invoices costs $0 with these 4 apps (FreshBooks / QuickBooks / HoneyBook swaps)',
-     note:"Paid (US, lowest plans, billed monthly, regular price, checked Dec 6, 2026): FreshBooks Lite $23/mo (shows 80% off for 3 months right now), QuickBooks Simple Start $38/mo, HoneyBook Starter $36/mo. Free swaps: lots of invoices -> Wave Starter ($0, unlimited invoices, estimates, bookkeeping; cards 2.9% + $0.60; auto reminders need Pro, $190/yr). Want automatic payment reminders -> Zoho Invoice (forever-free, recurring invoices + automatic reminders; yearly invoice cap, data deleted after 180 days inactive). Take cards at a counter -> Square Free plan ($0/mo invoices, recurring invoices, estimates, contracts; 3.3% + 30c when a client pays online). 5 clients or fewer -> Invoice Ninja Free (unlimited invoicing for 5 clients; reminders are Pro, $14/mo). Switch safely: export clients + unpaid invoices, import clients, send yourself one test invoice, keep old PDFs for taxes, then cancel. Fair note: the paid apps do much more (books, proposals, payroll); this is for people who mainly send invoices. Not sponsored. Next: Free swaps No. 7, PDF apps, Wed Dec 9, 9:15 AM CT.",
-     links:[
-       {label:'Wave (free Starter plan)', sub:'waveapps.com/pricing', url:'https://www.waveapps.com/pricing'},
-       {label:'Zoho Invoice (free)', sub:'zoho.com/us/invoice', url:'https://www.zoho.com/us/invoice/'},
-       {label:'Square Invoices (Free plan)', sub:'squareup.com/us/en/invoices/pricing', url:'https://squareup.com/us/en/invoices/pricing'},
-       {label:'Invoice Ninja (Free plan)', sub:'invoiceninja.com/pricing-plans', url:'https://invoiceninja.com/pricing-plans/'},
-       {label:'FreshBooks pricing (paid)', sub:'freshbooks.com/pricing', url:'https://www.freshbooks.com/pricing'},
-       {label:'QuickBooks Online pricing (paid)', sub:'quickbooks.intuit.com/pricing', url:'https://quickbooks.intuit.com/pricing/'},
-       {label:'HoneyBook pricing (paid)', sub:'honeybook.com/pricing', url:'https://www.honeybook.com/pricing'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
