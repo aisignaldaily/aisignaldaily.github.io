@@ -10,5 +10,5 @@ CAP=[[[round(float(w.split(':',1)[0])+AT[k],2),w.split(':',1)[1]] for w in c.spl
 CH=[0,3.55,7.8,10.1,12.25,15.9,18.1,22.4,24.95]
 open('timing.js','w').write('window.TIMING='+json.dumps(dict(END=25.3,hit=.5,one=1.05,CH=CH,CAP=CAP))+';')
 H=lambda k:round(CH[k]+.5,2)
-cues=[[.02,"stamp"],[.5,"tick"],[1.2,"tick"],[1.9,"tick"],[3.35,"whoosh",{"len":.5}],[3.9,"pop"],[4.35,"whoosh",{"len":.9}],[7.65,"whoosh",{"len":.4}],[8.22,"stamp"],[8.45,"pop"],[9.95,"whoosh",{"len":.4}],[10.52,"stamp"],[12.1,"whoosh",{"len":.4}],[12.67,"stamp"],[13.3,"chime"],[15.7,"whoosh",{"len":.5}],[16.5,"tick"],[17.1,"tick"],[17.7,"tick"],[18.0,"whoosh",{"len":.4}],[19.62,"pop"],[22.3,"whoosh",{"len":.4}],[22.52,"pop_hi"],[24.75,"whoosh",{"len":.4}],[24.97,"stamp"]]
-json.dump({"dur":25.3,"bed":"air","bed_db":-30,"cues":cues},open('sound.json','w'))
+cues=[[.02,"stamp"],[.5,"tick"],[1.2,"tick"],[1.9,"tick"],[3.35,"whoosh",{"len":.5}],[3.9,"pop"],[4.35,"whoosh",{"len":.9}],[7.65,"whoosh",{"len":.4}],[8.22,"stamp"],[8.45,"pop"],[9.95,"whoosh",{"len":.4}],[10.52,"stamp"],[12.1,"whoosh",{"len":.4}],[12.67,"stamp"],[13.3,"chime"],[15.7,"whoosh",{"len":.5}],[16.5,"tick"],[17.1,"tick"],[17.7,"tick"],[18.0,"whoosh",{"len":.4}],[19.62,"pop"],[22.3,"whoosh",{"len":.4}],[22.52,"pop_hi"],[23.1,"tick"],[23.6,"tick"],[24.1,"tick"],[24.75,"whoosh",{"len":.4}],[24.97,"stamp"]]
+json.dump({"dur":25.3,"bed":"air","bed_db":-24,"cues":cues},open('sound.json','w'))
