@@ -39,16 +39,16 @@ canvas{position:absolute;left:0;top:0}
 <canvas id="cv" width="1080" height="1920" style="z-index:2"></canvas>
 
 <div class="sc" id="s0"><div id="dots"><img src="d0.jpg"><img src="d1.jpg"><img src="d2.jpg"></div><div id="sh0"></div><div class="ring" id="r0"></div></div>
-<div class="abs an" id="h1" style="font-size:126px;line-height:1.16;color:#f3f5f7">THIS MOVING DOT</div>
+<div class="abs an" id="h1" style="font-size:126px;line-height:1.16;color:#f3f5f7">THIS MOVING DOT:</div>
 <div class="abs an hi" id="h2" style="font-size:136px;line-height:1.2">DWARF PLANET?</div>
 <div class="stamp" id="h3" style="color:#ffc542;border-color:#ffc542;font-size:110px">FOUND BY AI</div>
 
 <div class="card" id="zc" style="width:940px;height:720px"><div id="zm"></div><div class="ring" id="rz" style="display:none"></div></div>
 <div class="abs an" id="y1" style="font-size:104px;line-height:1.16;color:#f3f5f7">UNNOTICED SINCE 2010</div>
-<div class="stamp" id="y2" style="color:#3DF5C8;border-color:#3DF5C8;font-size:190px">5 HOURS</div>
+<div class="stamp" id="y2" style="color:#3DF5C8;border-color:#3DF5C8;font-size:160px">5 HOURS</div>
 
-<div id="bub">…find Planet 9</div>
-<div class="stamp" id="np" style="color:#ff5a4f;border-color:#ff5a4f;font-size:200px">NOPE</div>
+<div id="bub">…find Planet 9<i id="strk" style="position:absolute;left:0;top:50%;height:14px;width:0;background:#ff5a4f;border-radius:7px"></i></div>
+<div id="rd" style="position:absolute;z-index:3;left:235px;top:560px;width:540px;height:540px;border-radius:50%;overflow:hidden;opacity:0"><img src="sub.jpg" style="position:absolute;width:1500px;left:-481px;top:-478px"></div><div class="ring" id="rdr" style="z-index:4;opacity:0"></div>
 
 <div class="card" id="sb" style="width:860px;height:800px"><img id="sbi" src="sub.jpg" style="position:absolute"></div>
 <div class="ring" id="ra" style="z-index:4;width:210px;height:210px;opacity:0"></div><div class="ring" id="rb" style="z-index:4;width:290px;height:290px;opacity:0;border-color:#ffc542;box-shadow:0 0 34px rgba(255,197,66,.7)"></div>
@@ -56,12 +56,12 @@ canvas{position:absolute;left:0;top:0}
 <div class="stamp" id="sd" style="color:#f3f5f7;border-color:#f3f5f7;font-size:150px">SAME DOT</div>
 
 <div class="sc" id="s4"><div id="plu"></div><div id="obj"></div><div class="ring" id="ro"></div></div>
-<div class="chip" id="tp" style="background:#3DF5C8;font-size:64px">⅓ OF PLUTO</div>
+<div class="chip" id="tp" style="background:#3DF5C8;font-size:50px">PLUTO</div>
 <div class="stamp" id="no" style="color:#ffc542;border-color:#ffc542;font-size:150px">NOT OFFICIAL</div>
 
-<div class="abs an hi" id="tq" style="font-size:132px;line-height:1.2">WHAT'S MISSING?</div>
-<div class="abs an" id="se1" style="font-size:150px;line-height:1.16;color:#f3f5f7">SEND TO YOUR</div>
-<div class="abs an hi" id="se2" style="font-size:196px;line-height:1.2">STARGAZER</div>
+<div class="abs an hi" id="tq" style="font-size:112px;line-height:1.2">WHAT DID I MISS?</div>
+<div class="abs an" id="se1" style="font-size:150px;line-height:1.16;color:#f3f5f7">SEND TO</div>
+<div class="abs an hi" id="se2" style="font-size:176px;line-height:1.2">STARGAZERS</div>
 
 <div class="abs an" id="nx1" style="font-size:110px;line-height:1.15;color:#f3f5f7">1,400+ PEOPLE VS AI</div>
 <div class="chip" id="nx2" style="background:#3DF5C8;font-size:58px;padding:26px 44px">No. 5 · Dec 21</div>
@@ -75,7 +75,7 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const io=x=>{x=clamp(x);return x*x*(3-2*x)};
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const T=[0,3.62,9.42,13.32,17.55,20.1,24.38,26.6],END=30;
+const T=[0,3.62,8.76,12.3,16.53,19.08,23.36,25.58],END=28.9;
 const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 (function(){let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 const NZ=24;let z='';for(let i=0;i<NZ;i++)z+=`<img src="z${String(i).padStart(2,'0')}.jpg">`;$('zm').innerHTML=z;const zi=[...$('zm').children];
@@ -85,20 +85,20 @@ let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const ST=[...Array(170)].map(()=>[rnd()*1080,rnd()*1920,rnd()*2.4+.8,rnd()*6.28]);
 const D=[];for(let i=0;i<150;i++){const r=Math.sqrt((i+3)/153),a=i*2.39996;D.push([Math.cos(a)*r*440,Math.sin(a)*r*300,rnd()*6.28,rnd()*.8-.4])}
 const PL=[];for(let i=0;i<46;i++)PL.push([110+rnd()*780,660+rnd()*560,(rnd()-.5)*.9,i%5==0?1:i%7==0?2:0,rnd()]);PL[45]=[610,930,.16,3,0];
-function pile(t){const u=t-T[5];const bx=40+((u*.42)%1)*940;const found=t>=23.0;PL.forEach((p,i)=>{const a=ease((u-.02*i)/.45);if(a<=0)return;const w=p[3]==1?190:p[3]==2?120:150,h=p[3]==1?140:p[3]==2?230:196;cx.save();cx.translate(p[0],p[1]-(1-a)*700+Math.sin(t*2+i)*4);cx.rotate(p[2]+(1-a)*2);
+function pile(t){const u=t-T[5];const bx=40+((u*.42)%1)*940;const found=t>=21.98;PL.forEach((p,i)=>{const a=ease((u-.02*i)/.45);if(a<=0)return;const w=p[3]==1?190:p[3]==2?120:150,h=p[3]==1?140:p[3]==2?230:196;cx.save();cx.translate(p[0],p[1]-(1-a)*700+Math.sin(t*2+i)*4);cx.rotate(p[2]+(1-a)*2);
   const hit=Math.abs(bx-p[0])<90,star=p[3]==3;cx.globalAlpha=found&&!star?.35:1;cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=24;cx.shadowOffsetY=12;cx.fillStyle=star&&found?'#ffc542':p[3]==1?'#b9c6d6':'#f3f5f7';cx.fillRect(-w/2,-h/2,w,h);cx.shadowBlur=0;cx.shadowOffsetY=0;
   if(p[3]==1){cx.fillStyle='#5d7fa8';cx.fillRect(-w/2+10,-h/2+10,w-20,h-34);cx.fillStyle='#dfe8f2';cx.beginPath();cx.moveTo(-w/2+10,h/2-24);cx.lineTo(-20,-20);cx.lineTo(20,20);cx.lineTo(45,-5);cx.lineTo(w/2-10,h/2-24);cx.fill()}
   else{cx.fillStyle='rgba(12,16,22,.5)';for(let l=0;l<(p[3]==2?8:6);l++)cx.fillRect(-w/2+16,-h/2+20+l*25,(l*37+i*13)%40+w*.45,7)}
   if(hit&&!found){cx.fillStyle='rgba(61,245,200,.38)';cx.fillRect(-w/2,-h/2,w,h)}cx.restore()});
  cx.globalAlpha=1;if(!found&&u>.5){const g=cx.createLinearGradient(bx-90,0,bx+14,0);g.addColorStop(0,'rgba(61,245,200,0)');g.addColorStop(1,'rgba(61,245,200,.55)');cx.fillStyle=g;cx.fillRect(bx-90,560,100,760);cx.fillStyle='#3DF5C8';cx.fillRect(bx+8,560,7,760)}
- if(found){const rr=170+12*Math.sin(t*7)+200*(1-ease((t-23)/.35));cx.lineWidth=10;cx.strokeStyle='#3DF5C8';cx.shadowColor='#3DF5C8';cx.shadowBlur=30;cx.beginPath();cx.arc(610,930,rr,0,7);cx.stroke();cx.shadowBlur=0}}
+ if(found){const rr=170+12*Math.sin(t*7)+200*(1-ease((t-21.98)/.35));cx.lineWidth=10;cx.strokeStyle='#3DF5C8';cx.shadowColor='#3DF5C8';cx.shadowBlur=30;cx.beginPath();cx.arc(610,930,rr,0,7);cx.stroke();cx.shadowBlur=0}}
 const cx=$('cv').getContext('2d');
 function pose(el,t0,out,t,{x,y,rot=0,from=1.3,dur=.4,c=true}={}){const e=$(el);const w=e.offsetWidth,hh=e.offsetHeight;
  let o=t<t0?0:clamp((t-t0)/.1);if(t0<=0)o=1;let s=t0<=0?1:from+(1-from)*back((t-t0)/dur);
  if(out!=null)o*=1-clamp((t-out)/.16);
  e.style.opacity=o;const L=c?x-w/2:x,U=c?y-hh/2:y;
  e.style.left=L+'px';e.style.top=(U+Math.sin(t*2.2+t0)*6)+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.6+t0*3)*.6}deg)`}
-const CAP=`0:This .16:moving .5:dot|.76:may 1.04:be 1.22:a|1.34:new 1.54:dwarf 1.76:planet.|2.5:AI 2.76:found 3.06:it.|3.84:Telescopes 4.26:caught|4.52:it 4.7:back 4.94:in 5.14:2010.|6.08:Nobody 6.26:noticed.|7.08:The 7.18:AI 7.52:search|7.9:took 8.12:about|8.36:five 8.66:hours.|9.46:The 9.6:funny 9.78:part?|10.32:A 10.46:student 10.72:had|10.98:asked 11.22:it 11.36:for|11.54:Planet 11.74:9.|12.4:This 12.52:isn't 12.8:it.|13.42:Then 13.64:MIT|14.06:scientists|14.62:revealed 15.12:they'd|15.46:found 15.68:the|15.86:same 16.1:dot.|16.6:On 16.82:their 16.94:own.|17.6:It's 17.84:still 18.04:a|18.2:candidate,|18.96:not 19.26:official.|20.16:Try 20.34:the 20.48:idea|20.76:yourself:|21.48:give 21.6:AI 22.04:your|22.24:old 22.46:files|22.8:and 23.22:ask|23.46:what 23.64:you 23.78:missed.|24.5:Send 24.66:this 24.84:to|24.98:the 25.1:friend|25.28:who 25.52:always|25.74:looks 25.98:up.|26.64:Next 26.86:Monday:|27.5:AI 27.74:versus|28.12:over 28.42:1,400|28.98:people.`.split('|').map(c=>c.split(' ').map(w=>{const i=w.indexOf(':');return [+w.slice(0,i),w.slice(i+1)]}));
+const CAP=`0:This .16:moving .5:dot|.76:may 1.04:be 1.2:a|1.34:new 1.54:dwarf 1.76:planet.|2.5:AI 2.76:found 3.06:it.|3.68:A 3.8:student 4.06:had|4.32:asked 4.56:it 4.7:for|4.88:Planet 5.12:9.|5.8:About 6.02:five|6.32:hours 6.58:later,|7.22:it 7.36:found|7.64:this 7.94:instead.|8.98:Telescopes 9.4:caught|9.66:it 9.84:back 10.08:in 10.28:2010.|11.22:Nobody 11.38:noticed.|12.42:Then 12.62:MIT|13.06:scientists|13.62:revealed 14.1:they'd|14.44:found 14.66:the|14.84:same 15.08:dot.|15.6:On 15.8:their 15.92:own.|16.6:It's 16.84:still 17.02:a|17.18:candidate,|17.94:not 18.22:official.|19.14:Try 19.32:the 19.48:idea|19.74:yourself:|20.46:give 20.58:AI 21.0:your|21.22:old 21.42:files|21.8:and 22.2:ask|22.44:what 22.62:you 22.74:missed.|23.48:Send 23.64:this 23.82:to|23.96:the 24.08:friend|24.26:who 24.48:always|24.72:looks 24.96:up.|25.68:Next 25.86:Monday:|26.56:AI 26.82:versus|27.08:over 27.4:1,400|27.98:people.`.split('|').map(c=>c.split(' ').map(w=>{const i=w.indexOf(':');return [+w.slice(0,i),w.slice(i+1)]}));
 window.seek=function(t){
  let c=0;T.forEach((v,i)=>{if(t>=v)c=i});
  // sky stage
@@ -115,39 +115,39 @@ window.seek=function(t){
  pose('h1',-1,T[1]-.1,t,{x:66,y:352,c:false,rot:-1});pose('h2',-1,T[1]-.1,t,{x:66,y:512,c:false,rot:-1});
  pose('h3',2.45,T[1]-.1,t,{x:630,y:880,rot:3,from:1.9});
  // C1 sky zoom card
- pose('zc',T[1]+.05,T[2]-.1,t,{x:505,y:968,rot:-1.6,from:1.12});
- if(c==1){const f=clamp((t-T[1]-.7)/2.2)*(NZ-1),i=Math.round(f);zi.forEach((e,j)=>e.style.opacity=j==i?1:0);
-  const A=ZP[i];const s=1.5+.06*(t-T[1])+.16*Math.max(0,t-T[1]-2.9);
+ pose('zc',T[2]+.05,T[3]-.1,t,{x:505,y:968,rot:-1.6,from:1.12});
+ if(c==2){const f=clamp((t-T[2]-.3)/2.3)*(NZ-1),i=Math.round(f);zi.forEach((e,j)=>e.style.opacity=j==i?1:0);
+  const A=ZP[i];const s=1.5+.06*(t-T[2])+.16*Math.max(0,t-T[2]-2.6);
   const tx=470,ty=340;const lx=clamp(tx-A[0]*s,940-900*s,0),ly=clamp(ty-A[1]*s,720-506*s,0);const r=$('rz'),rr=96+12*Math.sin(t*7);r.style.width=r.style.height=rr+'px';r.style.left=(lx+A[0]*s-rr/2)+'px';r.style.top=(ly+A[1]*s-rr/2)+'px';
   $('zm').style.transformOrigin='0 0';$('zm').style.transform=`translate(${lx}px,${ly}px) scale(${s})`;}
- pose('y1',4.9,T[2]-.1,t,{x:500,y:490,rot:-1,from:1.5});
- pose('y2',8.2,T[2]-.1,t,{x:500,y:1170,rot:-4,from:2.1});
+ pose('y1',9.95,T[3]-.1,t,{x:500,y:490,rot:-1,from:1.5});
+ pose('y2',5.95,T[2]-.1,t,{x:500,y:1225,rot:-3,from:2.1});
  // C2 Planet 9 ask
- pose('bub',10.3,T[3]-.1,t,{x:515,y:500,rot:-1.2,from:1.25});
- if(c==2){const k=ease((t-T[2])/.5),fa=1-clamp((t-12.4)/.5);const X=505,Y=920,R=300*k;
+ pose('bub',4.35,T[2]-.1,t,{x:505,y:462,rot:-1.2,from:1.25});
+ if(c==1){const sw=7.3,k=ease((t-T[1])/.45)*(1-io((t-sw+.12)/.3)),fa=1;const X=505,Y=830,R=Math.max(.5,270*k);
   const g=cx.createRadialGradient(X-90,Y-110,30,X,Y,R+1);g.addColorStop(0,'#3a5f9e');g.addColorStop(.6,'#15284d');g.addColorStop(1,'#060b18');
   cx.globalAlpha=.25+.75*fa;cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R*(1-.0*fa),0,7);cx.fill();
   cx.save();cx.beginPath();cx.arc(X,Y,R,0,7);cx.clip();for(let b=-5;b<6;b++){cx.fillStyle=b%2?'rgba(130,170,230,.13)':'rgba(10,20,50,.22)';cx.beginPath();cx.ellipse(X+Math.sin(t*.8+b)*30,Y+b*56,360,20+6*Math.sin(t*1.5+b),-.12,0,7);cx.fill()}cx.restore();
-  cx.lineWidth=8;cx.strokeStyle='#8fb4ff';cx.setLineDash([34,26]);cx.lineDashOffset=-t*70;cx.beginPath();cx.arc(X,Y,R+34,0,7);cx.stroke();cx.setLineDash([]);cx.globalAlpha=1}
- pose('np',12.4,T[3]-.1,t,{x:505,y:925,rot:-7,from:2.4});
+  cx.lineWidth=8;cx.strokeStyle='#8fb4ff';cx.setLineDash([34,26]);cx.lineDashOffset=-t*70;cx.beginPath();cx.arc(X,Y,R+30,0,7);if(k>.05)cx.stroke();cx.setLineDash([]);cx.globalAlpha=1;}
+ {const on=c==1&&t>=7.3,z=back((t-7.3)/.4),e=$('rd');e.style.opacity=on?1:0;e.style.transform=`scale(${Math.max(.01,z)*(1+.05*(t-7.3))})`;const g=$('rdr'),q=560+16*Math.sin(t*7);g.style.opacity=on?1:0;g.style.width=g.style.height=q+'px';g.style.left=(505-q/2)+'px';g.style.top=(830-q/2)+'px';$('strk').style.width=(c==1?clamp((t-7.1)/.2)*100:0)+'%'}
  // C3 same dot
  pose('sb',T[3]+.05,T[4]-.1,t,{x:505,y:880,rot:1.2,from:1.12});
  {const s=1.02+.05*(t-T[3]);const w=955*s;const e=$('sbi');e.style.width=w+'px';e.style.left=(430-478*s)+'px';e.style.top=(400-475*s)+'px'}
- {const on=c==3?1:0;const a=io((t-13.9)/1.7),b=io((t-14.3)/1.55);const pl=1+.05*Math.sin(t*7);
+ {const on=c==3?1:0;const a=io((t-12.88)/1.7),b=io((t-13.28)/1.55);const pl=1+.05*Math.sin(t*7);
   const A=[230+(505-230)*a,600+(880-600)*a],B=[800+(505-800)*b,1180+(880-1180)*b];
-  $('ra').style.opacity=on*clamp((t-13.45)/.15);$('rb').style.opacity=on*clamp((t-13.65)/.15);
+  $('ra').style.opacity=on*clamp((t-12.43)/.15);$('rb').style.opacity=on*clamp((t-12.63)/.15);
   $('ra').style.left=(A[0]-105)+'px';$('ra').style.top=(A[1]-105)+'px';$('rb').style.left=(B[0]-145)+'px';$('rb').style.top=(B[1]-145)+'px';$('ra').style.transform=$('rb').style.transform=`scale(${pl})`}
- pose('ca',13.45,T[4]-.1,t,{x:290,y:505,rot:-2});pose('cb',13.65,T[4]-.1,t,{x:755,y:1265,rot:2});
- pose('sd',15.8,T[4]-.1,t,{x:505,y:1095,rot:-3,from:2});
+ pose('ca',12.43,T[4]-.1,t,{x:290,y:505,rot:-2});pose('cb',12.63,T[4]-.1,t,{x:755,y:1265,rot:2});
+ pose('sd',14.78,T[4]-.1,t,{x:505,y:1095,rot:-3,from:2});
  // C4 size vs Pluto
  $('s4').style.opacity=c==4?1:0;
  if(c==4){const k=back((t-T[4])/.45),k2=back((t-T[4]-.3)/.45);const d=520*Math.max(.01,k),d2=176*Math.max(.01,k2);const e=$('plu');e.style.width=e.style.height=d+'px';e.style.left=(350-d/2)+'px';e.style.top=(760-d/2+Math.sin(t*2)*8)+'px';e.style.transform=`rotate(${(t-T[4])*3}deg)`;
   const o=$('obj');o.style.width=o.style.height=d2+'px';o.style.left=(780-d2/2)+'px';o.style.top=(800-d2/2+Math.sin(t*2+1)*10)+'px';const r=$('ro'),rr=250+14*Math.sin(t*6);r.style.width=r.style.height=rr+'px';r.style.left=(780-rr/2)+'px';r.style.top=(800-rr/2+Math.sin(t*2+1)*10)+'px';r.style.opacity=clamp((t-T[4]-.5)/.2)}
- pose('tp',18.0,T[5]-.1,t,{x:735,y:560,rot:2,from:1.4});
- pose('no',18.95,T[5]-.1,t,{x:505,y:1145,rot:-3,from:2});
+ pose('tp',16.95,T[5]-.1,t,{x:350,y:472,rot:-2,from:1.4});
+ pose('no',17.93,T[5]-.1,t,{x:505,y:1145,rot:-3,from:2});
  // C5 tip: scan beam over a pile of old papers, one lights up
  if(c==5)pile(t);
- pose('tq',22.75,T[6]-.1,t,{x:500,y:490,rot:-1.5,from:1.5});
+ pose('tq',21.7,T[6]-.1,t,{x:500,y:490,rot:-1.5,from:1.5});
  // C6 send: the dot crosses the sky
  if(c==6){const k=(t-T[6])/2.3;const pt=q=>[60+q*860,1190-Math.sin(q*2.6)*230];for(let i=40;i>0;i--){const q=Math.max(0,k-i*.011),p=pt(q);cx.globalAlpha=(1-i/40)*.8;cx.fillStyle='#3DF5C8';cx.beginPath();cx.arc(p[0],p[1],13*(1-i/46),0,7);cx.fill()}
   cx.globalAlpha=1;const p=pt(k);cx.fillStyle='#fff';cx.shadowColor='#3DF5C8';cx.shadowBlur=50;cx.beginPath();cx.arc(p[0],p[1],20,0,7);cx.fill();cx.shadowBlur=0}
@@ -158,7 +158,7 @@ window.seek=function(t){
   const u=18+1.2*Math.sin(t*5);P.forEach((r,y)=>[...r].forEach((ch,x)=>{const eye=y==2&&(x==2||x==5);if(ch=='X'){cx.fillStyle=eye?'#3DF5C8':'#f3f5f7';cx.fillRect(490-4*u+x*u,880-4*u+y*u,u+.5,u+.5)}}));}
  pose('nx1',T[7]+.05,null,t,{x:490,y:470,rot:-2,from:1.4});pose('nx2',T[7]+.3,null,t,{x:490,y:1262,rot:1});
  {let q=CAP.length-1;while(q>0&&t<CAP[q][0][0]-.02)q--;const C=CAP[q],nx=CAP[q+1]?CAP[q+1][0][0]:99,last=C[C.length-1][0];const show=t<Math.min(nx,last+1.1);let k=0;C.forEach((w,i)=>{if(t>=w[0])k=i});$('cap').innerHTML=show?C.map((w,i)=>`<b class="${i==k?'on':''}">${w[1]}</b>`).join(' '):''}
- const L=['Real telescope images, Dec 3, 2014 · Pan-STARRS1 via Anthropic · Voice: AI-generated','Sky animation: Anthropic, Dec 8, 2026','Planet: illustration · Prompt, first line: N. Koblischke','Real telescope image, Dec 3, 2019 · Subaru via Anthropic','Estimate: 700–900 km wide · Object: drawing · Pluto: NASA','Illustration · Always check what AI finds','Voice: AI-generated','Wild but true · Voice: AI-generated'];
+ const L=['Real telescope images, Dec 3, 2014 · Pan-STARRS1 via Anthropic · Voice: AI-generated',t<7.3?'Planet: illustration · Prompt: N. Koblischke':'Real telescope image, Dec 3, 2019 · Subaru via Anthropic','Sky animation: Anthropic, Dec 8, 2026','Real telescope image, Dec 3, 2019 · Subaru via Anthropic','Estimate: 700–900 km wide · Object: drawing · Pluto: NASA','Full prompt in caption · Always check what AI finds','Voice: AI-generated','Wild but true · Voice: AI-generated'];
  $('lab').textContent=L[c];
  let wx=-700;T.slice(1).forEach(v=>{const q=(t-(v-.2))/.4;if(q>=0&&q<=1)wx=-700+2400*q});$('wipe').style.left=wx+'px';
 };

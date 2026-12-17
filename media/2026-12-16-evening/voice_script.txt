@@ -1,6 +1,6 @@
 This moving dot may be a new dwarf planet. AI found it.
-Telescopes caught it back in twenty ten. Nobody noticed. The AI search took about five hours.
-The funny part? A student had asked it for Planet Nine. This isn't it.
+A student had asked it for Planet Nine. About five hours later, it found this instead.
+Telescopes caught it back in twenty ten. Nobody noticed.
 Then MIT scientists revealed they'd found the same dot. On their own.
 It's still a candidate, not official.
 Try the idea yourself: give AI your old files, and ask what you missed.

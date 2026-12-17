@@ -15,8 +15,6 @@ Save this prompt for your own pile of old files (reviews, receipts, survey answe
 "Read everything here. What pattern or odd one out have I missed? Quote the exact lines that prove it."
 Then check what it finds, like they did.
 
-A different object from the one in our Dec 1 Reel.
-
 Source: Anthropic, "A new dwarf planet, hidden in public data", Dec 8, 2026 + NPR, Dec 10, 2026
 Images: Pan-STARRS1 and Subaru, via Anthropic.
 How we made it: real telescope images, animation written in code with Claude, AI voice (Seed Speech).
