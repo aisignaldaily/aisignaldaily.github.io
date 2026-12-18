@@ -34,13 +34,13 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f5ecd9
 <div class="card" id="p1"><div class="lb">PRICES</div><div class="w">$65 to $140</div></div>
 <div class="card" id="p2"><div class="lb">HOURS</div><div class="w">Tue to Sat</div></div>
 <div class="card" id="p3"><div class="lb">PHONE</div><div class="w">316-555-0142</div></div>
-<div class="card" id="clock"><div class="lb">1 PROMPT</div><div class="w" id="ck" data-nocount>4:47</div></div>
-<div class="card" id="r0"><div class="lb">FROM OUR PROMPT:</div><div class="q" data-nocount>“Only use <mark>facts</mark><br>I gave you.”</div></div>
-<div class="card" id="r1"><div class="lb">ON THE PAGE?</div><div class="w">REVIEWS</div></div><div class="stamp" id="r2">LEFT OUT</div>
+<div class="card" id="clock"><div class="lb">1 PROMPT</div><div class="w" id="ck">4:47</div></div>
+<div class="card" id="r0"><div class="lb">OUR PROMPT:</div><div class="q" style="font-size:80px">“Only use <mark>facts</mark>…”</div></div>
+<div class="card" id="r1"><div class="lb">THE PAGE:</div><div class="w">REVIEWS</div></div><div class="stamp" id="r2">LEFT OUT</div>
 <div class="card" id="r3"><div class="lb">STILL NEEDS:</div><div class="q">“<mark>Real</mark> customer reviews”</div></div>
-<div class="card" id="sd"><div class="lb" data-nocount>SEND TO SOMEONE:</div><div class="w"><mark>no website</mark></div></div>
+<div class="card" id="sd"><div class="lb">WHO HAS</div><div class="w"><mark>no website?</mark></div></div>
 <svg id="paint" viewBox="0 0 1080 1330"></svg>
-<div class="card" id="nx" style="background:var(--mint)"><div class="lb" style="color:var(--ink)" data-nocount>TOMORROW · No. 2</div><div class="w">Drag it.<br>See the quote.</div></div>
+<div class="card" id="nx" style="background:var(--mint)"><div class="lb" style="color:var(--ink)">TOMORROW · No. 2</div><div class="w">Drag it.<br>See the quote.</div></div>
 <div class="wipe" id="wipe"></div>
 <script src="timing.js"></script><script>
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -75,13 +75,13 @@ window.seek=async function(t){
  $('ph').style.transform=`translate(${x}px,${y+Math.sin(t*2.1)*5}px) scale(${z}) rotate(${r}deg)`;
  $('dim').style.opacity=c==5?.62*ease(q/.25):c==6?.0:0;
  // finger
- const f=$('fin');let fo=0,fx=0,fy=0,fs=1;if(n=='drag'&&(c<=1||c==6||lp)){fo=1;fx=10+P[0]*2;fy=88+P[1]*2}if(n=='tap'){fo=ease(q/.2);fx=10+P[2]*2+60;fy=88+P[3]*2+14;const h=W[4][0]+.1;fs=t<h?1.35-.35*ease((t-CH[4])/(h-CH[4])):1-.22*Math.exp(-Math.pow((t-h-.08)/.08,2))}
+ const f=$('fin');let fo=0,fx=0,fy=0,fs=1;if(n=='drag'&&(c<=1||c==6||lp)){fo=1;fx=10+P[0]*2;fy=88+P[1]*2}if(n=='tap'){fo=ease(q/.2);fx=10+P[2]*2;fy=88+P[3]*2;const h=W[4][0]+.1;fs=t<h?1.35-.35*ease((t-CH[4])/(h-CH[4])):1-.22*Math.exp(-Math.pow((t-h-.08)/.08,2))}
  f.style.opacity=fo;f.style.left=fx+'px';f.style.top=fy+'px';f.style.transform=`scale(${fs})`;
  {const g=$('ring'),o=n=='msg'&&c==4?ease((lt-.45)/.2):0;g.style.opacity=o;const m=14+5*Math.sin(t*8);g.style.left=10+P[4]*2-m+'px';g.style.top=88+P[5]*2-m+'px';g.style.width=P[6]*2+2*m+'px';g.style.height=P[7]*2+2*m+'px'}
  // cards
  const e2=CH[3]-.08;pose('p0',CH[2]+.02,e2,t,500,1060,0,1.15);$('car').style.opacity=Math.sin(t*9)>0?1:0;pose('p1',CH[2]+.04,e2,t,430,860,-3);pose('p2',CH[2]+.5,e2,t,620,1090,3);pose('p3',CH[2]+1.15,e2,t,480,1330,-2);
  pose('clock',CH[3]+.1,CH[4]-.1,t,760,700,4);{const s=Math.round(287*ease((t-CH[3]-.1)/Math.max(.5,W[3][3]-CH[3]-.1)));$('ck').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
- pose('r0',CH[5]+.02,W[5][7]-.04,t,480,960,-2);pose('r1',W[5][7],CH[6]-.1,t,480,800,-2);pose('r2',W[5][9],CH[6]-.1,t,520,985,-5,1.9);pose('r3',W[5][11]-.1,CH[6]-.1,t,480,1250,1.5);
+ pose('r0',CH[5]+.02,W[5][7]-.04,t,480,960,-2);pose('r1',W[5][7]+.08,CH[6]-.1,t,480,800,-2);pose('r2',W[5][9],CH[6]-.1,t,520,985,-5,1.9);pose('r3',W[5][10]-.12,CH[6]-.1,t,480,1250,1.5);
  pose('sd',CH[6]+.08,CH[7]-.1,t,480,740,-2);
  // paint preview
  const pe=$('paint');pe.style.opacity=last?1:0;if(last){const p=clamp((q-.1)/Math.max(1,LOOP-CH[7]-.3));const rows=4,h=985/rows,g=p*rows;let s='<rect width="1080" height="1330" fill="#fffaf0"/>';for(let i=0;i<rows;i++){const u=clamp(g-i),w=u*1080;s+=`<rect x="${i%2?1080-w:0}" y="${i*h-1}" width="${w}" height="${h+2}" fill="#7db8ff"/>`}const i=Math.min(rows-1,Math.floor(g)),u=clamp(g-i),px=i%2?1080-u*1080:u*1080,py=i*h;s+=`<path d="M${px} ${py+h*.5}h80v100h-50v160" fill="none" stroke="#16191d" stroke-width="18" stroke-linejoin="round"/><rect x="${px-46}" y="${py+14}" width="92" height="${h-28}" rx="36" fill="#4a94f5" stroke="#16191d" stroke-width="10"/>`;s+='<rect x="620" y="60" width="330" height="300" rx="12" fill="#fff" stroke="#16191d" stroke-width="12"/><rect x="646" y="86" width="278" height="248" fill="#ffe6a3"/><path d="M785 86v248M646 210h278" stroke="#16191d" stroke-width="10"/><circle cx="860" cy="140" r="30" fill="#ffb703"/><rect y="1010" width="1080" height="320" fill="#c98f5a"/><rect y="985" width="1080" height="34" fill="#fff" stroke="#16191d" stroke-width="8"/><path d="M130 1090l20 130h130l20-130z" fill="#3DF5C8" stroke="#16191d" stroke-width="10"/><ellipse cx="215" cy="1090" rx="85" ry="22" fill="#4a94f5" stroke="#16191d" stroke-width="10"/>';pe.innerHTML=s}
