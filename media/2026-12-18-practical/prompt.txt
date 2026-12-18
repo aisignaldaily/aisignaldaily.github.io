@@ -1,0 +1,18 @@
+Build a one-page website for my small business. I have no website, just a phone number, and I don't know how to code.
+
+Business: Suds and Scout, a mobile dog groomer. I drive a van to the customer's house.
+Where: Wichita, Kansas, up to 20 miles around the city.
+Phone for texts: 316-555-0142
+Hours: Tuesday to Saturday, 8 AM to 5 PM.
+Prices for a bath and haircut: small dog (up to 20 lb) $65, medium (21 to 50 lb) $85, large (51 to 90 lb) $110, giant (over 90 lb) $140. Nail trim only: $20.
+One thing people should know: one dog at a time, no cages.
+
+What I want:
+1. At the very top: a big slider where people drag to set their dog's weight. A drawn dog grows and shrinks with it, and the price changes live. This is the fun part, make it feel great.
+2. A "Text me to book" button that opens a text message to my number, already filled in with the dog's size and the price.
+3. Below that: prices, how it works in 3 steps, my hours and area.
+4. Made for phones first. Warm, friendly, colorful, not a boring template.
+
+Only use facts I gave you. If something is missing, leave it out and tell me what you still need from me.
+
+Give me one HTML file called index.html.

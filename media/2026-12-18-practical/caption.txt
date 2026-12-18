@@ -1,0 +1,30 @@
+Send this to someone with a business and no website 🐶🚐
+
+We made up a mobile dog groomer who only has a phone number. We typed one prompt into Claude. 4 min 47 s later there was a whole page: drag the paw, the dog grows, the price changes. The booking button writes the text for you.
+
+Start it with AI No. 1: we're early, so build with us.
+
+1️⃣ Copy our prompt, with the groomer's details turned into blanks:
+
+"Build a one-page website for my small business. I have no website and I don't know how to code.
+Business: [name + what you do]. Where: [town + how far you travel]. Phone for texts: [number]. Hours: [days + times]. Prices: [list]. One thing people should know: [yours].
+I want: 1. At the top, a big slider where people set [size / rooms / hours] and the price changes live. 2. A 'Text me to book' button that opens a text to my number, already filled in. 3. Below: prices, how it works in 3 steps, hours and area. 4. Made for phones first. Warm and colorful, not a template.
+Only use facts I gave you. If something is missing, leave it out and tell me what you still need.
+Give me one HTML file called index.html."
+
+2️⃣ Open the file. Check every price and tap the button on your own phone.
+3️⃣ To put it online: drop the file in a folder and drag that onto Netlify Drop. Log in right away to claim it, or it stays locked behind a password.
+
+What we liked: Claude put no reviews on the page. It asked for real ones.
+
+⚠️ The button opens a text, the customer still hits send. Yours will look different from ours.
+
+Want to play with the dog? The page is the top entry on our links page (link in bio).
+
+What would your slider change: rooms, hours, or pounds?
+
+Follow + comment START for our filled-in groomer prompt and 6 slider ideas for other trades.
+📌 Save the prompt. Follow for No. 2 tomorrow, Sat, Dec 19, 5:45 PM CT: drag a wall, see a painter's quote.
+
+Source: our own run, Claude Opus 5.5, Dec 18, 2026, 0 edits to its code. Made with AI. Voice: AI-generated. No music.
+#smallbusiness #claudeai
