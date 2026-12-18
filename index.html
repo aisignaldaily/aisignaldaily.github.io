@@ -111,6 +111,14 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 18, 2026', tag:'Today in AI', title:'Today in AI: 4 states sue to pause risky AI, PNC\'s new rules for AI agents, Gemini works after you hang up',
+     note:"Four stories from official pages, Dec 14-19. Rhode Island, Kentucky, New Mexico and New Hampshire want a judge to stop new high-risk AI until outside experts check it's safe (filed, no ruling yet). PNC's online banking terms from Dec 19 say other companies' AI agents can't make payments or transfers unless PNC expressly allows it, and you can't give them your password or one-time codes. Gemini Live finishes jobs after you hang up, free in 70+ languages (18+, some features need setup or a subscription). Anthropic finds AI has not visibly affected US unemployment or pay, but junior jobs fell more in AI-exposed work. We read the pages, we have not tested Gemini Live ourselves. Anthropic makes Claude, the AI we use, and is one of the companies being sued.",
+     links:[
+       {label:'The states\' lawsuit', sub:'Rhode Island Attorney General, Dec 16', url:'https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent'},
+       {label:'PNC Digital Services Agreement', sub:'PDF, AI agents on pages 8-10, effective Dec 19', url:'https://www.pnc.com/content/dam/digital-assets/en/documents/digital_services_agreement_UPDATE.pdf'},
+       {label:'Gemini Live update', sub:'Google blog, Dec 14', url:'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/'},
+       {label:'Anthropic Economic Index', sub:'AI and jobs, Dec 15', url:'https://www.anthropic.com/research/economic-index-december-2026-report'}
+     ]},
     {date:'Dec 17, 2026', tag:'We tested it', title:'We sketched a childhood home. Claude turned it into a 3D house you can walk through',
      note:"We tested it No. 3. A rough, made-up sketch (drawn with code), one prompt, one fresh Claude session, about 9 minutes. 16 of 16 details were in the right place; it also added things we never drew, like a teddy bear and flowers. The prompt: This is a rough sketch of the house I grew up in. Turn it into a 3D house I can walk through in my browser. Put everything I drew where I drew it. Make it blue hour outside with warm lights on inside. Give me one HTML file.",
      links:[
@@ -320,15 +328,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      note:"What's real: our phone video, the door, the hand, the walk in. What's AI: the valley, the stone throne and the tiny world in the bowl, made with Seedance 2.5 in Higgsfield (4 short clips, no people in any AI frame). The method: 1) film 15 s on your phone: open a door, walk in, look at something ordinary; 2) make short AI clips of a world with no people, joined on exact start/end frames so the camera never cuts; 3) put the AI world only in the gap behind the real door, traced frame by frame. Honest limit: AI can't follow a shaky phone camera on its own; matching the door edge took longer than making the clips. Next: Normal \u2192 AI No. 2, the fridge, Wed Dec 16, 12:30 PM CT. Some links are affiliate links; we may earn a commission at no cost to you.",
      links:[
        {label:'Try Higgsfield (affiliate link)', sub:'we use it ourselves; independent affiliate', url:'https://higgsfield.ai?fpr=mohammad-raheel-29168d'}
-     ]},
-    {date:'Dec 7, 2026', tag:'We asked AI', title:'We asked AI No. 2: how to spot an AI photo (fact-checked)',
-     note:"Real or AI? In a Microsoft study (12,500+ people, ~287,000 guesses, July 2025) people were right only 62% of the time, worst on landscapes. Our prompt to Claude: 'How can a normal person tell if a photo online was made by AI?' Claude's 5 tips + our verdicts: hands, teeth, garbled text = CLUE ONLY (newer image tools often get them right); background/shadows = not checked; too-perfect plastic look = CLUE ONLY (real photos get filters too); reverse image search + AI labels = TRUE (ask Google Lens or Circle to Search 'Is this AI generated?', Google, May 19, 2026; limit: it mainly catches hidden watermarks like SynthID, so 'nothing found' does not mean real); photos built to make you feel something fast = good advice, not checked. Bottom line 'no single sign proves anything' = TRUE. Our 3-step check: 1) look for an 'AI info' / 'Made with AI' tag, 2) ask Lens 'Is this AI generated?', 3) reverse search: who posted it first? The lake in the Reel is Made with AI. Next: Mon Dec 14, We asked AI No. 3, AI voice scam calls.",
-     links:[
-       {label:'Microsoft study: How good are humans at detecting AI images?', sub:'arxiv.org/abs/2507.18640 · July 2025', url:'https://arxiv.org/abs/2507.18640'},
-       {label:'Google: check if an image was made with AI (May 19, 2026)', sub:'blog.google', url:'https://blog.google/innovation-and-ai/products/making-it-easier-to-understand-how-content-was-created-and-edited/'},
-       {label:'Gemini Help: verify AI-generated images', sub:'support.google.com/gemini', url:'https://support.google.com/gemini/answer/16722517?hl=en'},
-       {label:'Engadget: the limits (May 19, 2026)', sub:'engadget.com', url:'https://engadget.com/2176090/google-expand-synthid-to-chrome-pixel-search'}
-     ]},
+     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
