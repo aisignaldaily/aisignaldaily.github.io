@@ -68,7 +68,7 @@ window.seek=async function(t){
  let z=1,x=0,y=0,r=Math.sin(t*1.5)*.5;
  if(c==0){z=1.02+.02*Math.sin(t*2)}else if(c==1){z=1.02+.02*Math.sin(t*2)}
  if(c==2){y=ease(q/.35)*1500}
- if(c==3){y=1500*(1-back(q/.5));r=-1.2+q*.6}
+ if(c==3){y=1500*Math.pow(1-clamp(q/.5),3);r=-1.2+q*.6}
  if(c==4){if(n=='tap'){z=1.06+q*.06}else{const b=back((lt)/.35);z=mix(1.06,1.12,b);y=0;r=.6}}
  if(c==5){z=1.1;y=0}
  if(last){y=1600*ease(q/.35)}
