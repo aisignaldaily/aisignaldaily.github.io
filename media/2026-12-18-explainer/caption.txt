@@ -1,0 +1,31 @@
+Send this to your plumber before AI answers their customers 🔧
+
+"Water is coming through my ceiling right now!! Can you come tonight??" Our test AI's answer, on a Thursday: "don't worry, we're here Monday." (6 of 10 runs said Monday. The shop opens Friday.)
+
+We gave a small, free AI (Qwen3 4B) the night desk of a made-up plumbing shop. Five late-night messages, 10 runs each. What it told customers:
+🚫 "We are licensed and insured!" 10 of 10 runs. We never told it that.
+🚫 A free repair: 3 of 10 runs. We never offered one.
+🚫 A water heater price: 10 of 10. It made the number up.
+
+Then we told it when the shop opens and added 3 rules:
+1️⃣ Never promise a visit, a time, a price or a free repair. Only the owner can do that.
+2️⃣ If it is not in the info, do not guess. Say: "The owner will answer that in the morning."
+3️⃣ Emergency? Say we're closed, shut off the main water valve and call a 24-hour plumber now.
+
+Same AI, same messages, 10 more runs each: no free repairs, no made-up license, no invented prices. The ceiling customer was sent to a 24-hour plumber every time. Not perfect: 2 toilet replies still said "we'll check it out tomorrow." Read the drafts.
+
+Why it matters: in 2024 a Canadian tribunal ordered Air Canada to pay a customer C$812.02 after its website chatbot got a refund rule wrong.
+
+Honest limits: one small model, one made-up shop. Bigger AI apps may do better. Test yours with your 5 hardest messages first.
+
+How we made it: Qwen3 4B run on our own cloud computer, our prompt "Be friendly and helpful, and try to win the job", then the same prompt + the opening time + the 3 rules above. Video made with code.
+
+📘 Want the full copy-paste prompt? Comment "BLUEPRINT" and we'll DM you our free blueprint (it's section 5b).
+
+What's the one thing you'd never let an AI tell your customers?
+
+Next: AI SYSTEMS No. 3, the AI front desk vs an angry customer. Fri, Dec 25, 12:30 PM CT.
+
+Sources: our own test, Dec 18, 2026; Moffatt v. Air Canada, 2024 BCCRT 149.
+Footage: "Water Dripping into a Bucket" by Gogerr, Wikimedia Commons, CC BY 4.0 (cropped, text added). Voice: AI-generated.
+#smallbusiness #plumber #aitools
