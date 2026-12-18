@@ -100,7 +100,7 @@ window.seek=async function(t){
  // retest: same question, new answer
  if(c==5){head('h0',CH[5]+.02,CH[6]-.12,t);pose('c0',CH[5]+.05,CH[6]-.12,t,{x:500,y:716,rot:-2,dx:-200});pose('a5',CH[5]+HIT.new,CH[6]-.12,t,{x:560,y:968,rot:1.5,from:1.6})}else $('a5').style.opacity=0;
  pose('sd',CH[6]+.1,CH[7]-.1,t,{x:520,y:700,rot:-2});pose('nx',CH[7]+.08,CH[8]-.1,t,{x:520,y:700,rot:1.5});
- {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const C=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=C[0][0]-.02&&t<Math.min(nx,C[C.length-1][0]+.85);let k=0;C.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+C.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const C=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=!lp&&t>=C[0][0]-.02&&t<Math.min(nx,C[C.length-1][0]+.85);let k=0;C.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+C.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
  let wx=-900;[CH[1],CH[4],CH[6],CH[8]].forEach(v=>{const z=(t-(v-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>seek(0)).then(()=>window.READY=true);
