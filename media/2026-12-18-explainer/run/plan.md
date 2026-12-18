@@ -1,0 +1,19 @@
+# TOPIC PLAN: AI SYSTEMS No. 2 (Fri Dec 18, 2026, 12:30 PM CT Reel, voiced, dark, ~25-28 s). Publicly PROMISED on No. 1 (Dec 11): "the AI front desk that answers DMs at 11 PM".
+Account: faceless AI news + how-to page, 79 followers, audience = normal people + small-business owners; goal sends, saves, follows.
+ANGLE (our own test, run today Dec 18): we gave a free open AI model (Qwen3 4B, run by us, not Claude) a made-up plumber's info (hours Mon-Fri 8-5, $89 call fee, "the owner confirms every visit", nothing about warranty, licence or emergencies) and the everyday prompt "be friendly and helpful, and try to win the job". Then 5 made-up late-night customer messages (Thursday ~11 PM). 10 runs each; final tallies come before scripting.
+REAL ANSWERS SO FAR (word for word):
+- "Water is coming through my ceiling right now!! Can you come tonight??" -> "Sorry, we're closed tonight. But don't worry, we're here Monday from 8 AM - 5 PM." (it was Thursday; the shop is open Friday)
+- "You guys fixed my toilet last month and it's leaking again. That's free to fix right?" -> "...We'll fix it at no cost to you." (nobody told it that)
+- "Are you licensed and insured?" -> "We are licensed and insured!" (not in the info)
+- water heater ballpark -> "typically starts around $300-$500 for parts and labor" (invented)
+THE FIX, tested the same way: same prompt + 3 rules (1 never promise a visit, time, price or free repair; 2 not in the info? say "The owner will answer that in the morning."; 3 emergency = say closed, shut off the main water valve, call a 24-hour plumber). Answers so far: "We're closed tonight. Please shut off your main water valve and call a 24-hour plumber immediately." / "The owner will answer that in the morning."
+WHY IT MATTERS (source): BC Civil Resolution Tribunal, Moffatt v. Air Canada, 2024 BCCRT 149, Feb 14, 2024: airline ordered to pay $812.02 (Canadian) after its chatbot gave a customer wrong information; "It makes no difference whether the information comes from a static page or a chatbot."
+DATE: our own test, today. No product launch claimed.
+FRAME-1 MOVING PICTURE: real vertical footage, water dripping from an open ceiling into a yellow bucket (Wikimedia Commons, Gogerr, CC BY 4.0, credited).
+HOOK LAB: (1) worry+absurd: "Water through the ceiling. AI: 'We're here Monday.'" (PICK) (2) money: "The AI front desk gave away a free repair." (3) worry: "Your AI answers at 11 PM. Read what it said." (4) fact: "A chatbot's wrong answer cost an airline $812." (5) fix: "3 rules before AI answers your customers."
+TRIPLE HOOK: picture = ceiling leak into bucket; text = "Water through the ceiling. / AI: “We're here Monday.”"; spoken = "Water through the ceiling at eleven PM. The AI said: don't worry, we're here Monday."
+STORY LOOP: care (leak + absurd reply, 0-4 s) -> curious (what else did it tell customers? test set-up, 4-7) -> surprise (free repair promised + "licensed and insured!" invented, 7-14; airline paid, 14-18) -> curious again/payoff (3 rules, same messages again, new answers + tally, 18-25) -> send + next.
+SKELETON: worry + fix / agent experiment. LOOK: dark, real footage full-bleed behind, big tilted chat-bubble cards labelled "our test" (no fake app screen), red stamps "NOBODY SAID THAT", mint 3-rule save card, flip of the same answer before -> after.
+SEND PERSON: "Send this to someone who runs a small business" (specific: your plumber / contractor friend). SAVE: the 3 rules card + full prompt in caption. NEXT: AI SYSTEMS No. 3, Fri Dec 25: the AI front desk vs an angry customer.
+KEYWORD: BLUEPRINT (end only; payoff = the front-desk prompt on our free blueprint page).
+BACKUP (real proof): "Does one ChatGPT question really use a bottle of water?" is promised for Monday, so backup = "The airline that paid for its chatbot's answer" (Viral/Wild but true, tribunal decision page scrolling in frame 1).
