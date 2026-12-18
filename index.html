@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 18, 2026', tag:'Blueprint', title:'We gave a free AI a plumber\'s night desk. It told a ceiling leak to wait until Monday',
+     note:"AI SYSTEMS No. 2. Our own test with a small free AI (Qwen3 4B) and a made-up plumbing shop: 5 late-night messages, 10 runs each. It said it was licensed and insured in 10 of 10 runs and promised a free repair in 3 of 10; we never told it either. With the opening time and 3 rules added, both stopped, and the ceiling customer was sent to a 24-hour plumber in 10 of 10. Two toilet replies still said they would check it out tomorrow, so read the drafts. The copy-paste prompt is in section 5b of the free blueprint. Why it matters: in 2024 a tribunal made Air Canada pay C$812.02 over its chatbot's wrong answer.",
+     links:[
+       {label:'Get the front-desk prompt', sub:'Free blueprint, section 5b', url:'https://aisignaldaily.github.io/blueprints/sales-marketing/#frontdesk'},
+       {label:'Want it built? Book a demo', sub:'Full disclosure: Allyzent AI and Latis AI are our team.', url:'https://aisignaldaily.github.io/demo/'},
+       {label:'The Air Canada decision', sub:'Moffatt v. Air Canada, 2024 BCCRT 149', url:'https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do'}
+     ]},
     {date:'Dec 18, 2026', tag:'Today in AI', title:'Today in AI: 4 states sue to pause risky AI, PNC\'s new rules for AI agents, Gemini works after you hang up',
      note:"Four stories from official pages, Dec 14-19. Rhode Island, Kentucky, New Mexico and New Hampshire want a judge to stop new high-risk AI until outside experts check it's safe (filed, no ruling yet). PNC's online banking terms from Dec 19 say other companies' AI agents can't make payments or transfers unless PNC expressly allows it, and you can't give them your password or one-time codes. Gemini Live finishes jobs after you hang up, free in 70+ languages (18+, some features need setup or a subscription). Anthropic finds AI has not visibly affected US unemployment or pay, but junior jobs fell more in AI-exposed work. We read the pages, we have not tested Gemini Live ourselves. Anthropic makes Claude, the AI we use, and is one of the companies being sued.",
      links:[
@@ -323,11 +330,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Read Anthropic\'s guide', sub:'Turn artifacts into Mac and Windows apps (Nov 24, 2026)', url:'https://claude.com/resources/articles/install-as-app'},
        {label:'Get the Claude desktop app', sub:'Mac + Windows', url:'https://claude.com/download'}
-     ]},
-    {date:'Dec 7, 2026', tag:'Built with AI', title:'Normal \u2192 AI No. 1: only the door is real (POV: bathroom break)',
-     note:"What's real: our phone video, the door, the hand, the walk in. What's AI: the valley, the stone throne and the tiny world in the bowl, made with Seedance 2.5 in Higgsfield (4 short clips, no people in any AI frame). The method: 1) film 15 s on your phone: open a door, walk in, look at something ordinary; 2) make short AI clips of a world with no people, joined on exact start/end frames so the camera never cuts; 3) put the AI world only in the gap behind the real door, traced frame by frame. Honest limit: AI can't follow a shaky phone camera on its own; matching the door edge took longer than making the clips. Next: Normal \u2192 AI No. 2, the fridge, Wed Dec 16, 12:30 PM CT. Some links are affiliate links; we may earn a commission at no cost to you.",
-     links:[
-       {label:'Try Higgsfield (affiliate link)', sub:'we use it ourselves; independent affiliate', url:'https://higgsfield.ai?fpr=mohammad-raheel-29168d'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
