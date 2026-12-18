@@ -49,6 +49,13 @@ Rules: learn the pattern, never copy (CLAUDE.md). Judge each account by its MEDI
 ## Followed from @aisignaldaily.news: Nov 28, 2026 (all 27 in the tables above, via Chrome; @mitsloan was already followed)
 
 ## CHROME-ON SCAN LOG (newest first; Raheel Nov 28: "do this almost every day or every other day when my computer is on")
+### Dec 18, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 6 (news side, view-only; Instagram not read; no PAUSE in Gmail: only Raheel's own system emails matched)
+- Searched: Dec 15-17 AI releases (ai-tldr.dev archive), viral AI claim fact-check feeds, AI lawsuits / scams / price changes. No new live Chrome scan since Dec 13.
+- QUEUED (item 53, Sun Dec 20 12:30 PM AI news Reel): Google's $1B FTC settlement (Dec 16) over Gemini/AI Search for kids; schools and kids' accounts get an AI-free Search 'in the coming months'. Send: parent with a kid on a Chromebook. Read: K12 Dive + Stateline Dec 16; build run must open Google's blog + TechCrunch (not fetchable today).
+- BANKED: Claude quick write (free-tier dictation into any app + 60 languages, Dec 17, claude.com/resources/articles/talk-instead-of-type; we run on Claude, so it needs the disclosure line, otherwise a 'We tested it' with our own dictation test); ChatGPT dots on Apple Watch (Dec 17, thin source).
+- Skipped: AI-collusion antitrust suit (filed Sept 18, stale), Meta Muse Video 2 (only commentary read), developer-only releases, cyber/security research items.
+- Cost 0 credits. No email needed.
+
 ### Dec 17, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 5 (news side, view-only; Instagram not read; no PAUSE in Gmail)
 - Searched: Fox live AI blog Dec 15-16, The Neuron digest Dec 16, Anthropic/TechCrunch pages, viral-claim fact-check feeds, free-feature and scam/lawsuit queries. No new live Chrome scan since Dec 13 to add.
 - QUEUED (item 52, Sat Dec 19 12:30 PM AI news Reel): Anthropic's Dec 15 report on a bot-recruiter running fake Facebook/Instagram job ads ($0.34 a lead, passport + off-store app asks) -> '3 tells' scam warning. Send: friend who's job hunting. Primary: anthropic.com/news/disrupting-deceptive-recruitment-russia (read Dec 17). Needs Semafor Dec 15 to confirm OpenAI/Meta parts.
