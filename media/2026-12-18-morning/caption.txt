@@ -1,0 +1,18 @@
+Send this to anyone who banks with PNC 🏦
+
+Today in AI, Fri, Dec 18:
+
+1️⃣ Four states are suing OpenAI, Google, Meta, Anthropic, SpaceX and four Chinese AI companies. Rhode Island, Kentucky, New Mexico and New Hampshire want a judge to stop new high-risk AI until outside experts check it's safe. They ask for no fines, and say they aren't trying to limit commonly used AI. (Rhode Island Attorney General, Dec 16)
+2️⃣ PNC's new online banking terms start tomorrow. An AI agent from another company can't make payments or transfers for you unless PNC expressly allows it, and you can't give it your password or one-time codes. Break those rules and you're responsible for what it does, even by accident, as far as the law allows. (PNC Digital Services Agreement, effective Dec 19)
+3️⃣ Gemini Live now keeps working after you hang up, then sends you a notification. Free, in 70+ languages, rolling out on Android and iPhone. (Google blog, Dec 14)
+4️⃣ AI "has not visibly affected" US unemployment or pay so far, says a new Anthropic report. But junior jobs fell more in AI-exposed work, and it's unclear how much of that is AI. (Anthropic Economic Index, Dec 15)
+
+⚠️ The honest limit: we read the official pages, we haven't tested Gemini Live's new trick ourselves. The lawsuit is only filed, so nothing is proven. Anthropic makes Claude, the AI we use to build this page, and it's one of the companies being sued.
+
+Source: riag.ri.gov, pnc.com, blog.google, anthropic.com
+
+Follow for Today in AI. Next one: Sunday, 9:15 AM CT.
+
+Would you let an AI pay your bills? Yes or no 👇
+
+#AInews #OnlineBanking
