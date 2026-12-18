@@ -27,6 +27,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .ai .tx i{font-style:normal;background:linear-gradient(rgba(255,77,77,.42),rgba(255,77,77,.42)) no-repeat left bottom;background-size:var(--w,0%) 100%;border-radius:8px;padding:0 6px;margin:0 -6px}
 .stamp{position:absolute;z-index:7;font:124px/1.2 Anton;border:10px solid var(--red);color:var(--red);border-radius:22px;padding:4px 32px;opacity:0;letter-spacing:3px;background:rgba(12,16,22,.95);white-space:nowrap;box-shadow:0 0 50px rgba(255,77,77,.35)}
 .ck{position:absolute;z-index:5;font:60px Anton;letter-spacing:2px;color:#0c1016;background:var(--mint);border-radius:26px;padding:12px 30px;opacity:0;white-space:nowrap;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+#clk{position:absolute;z-index:6;width:300px;height:300px;opacity:0;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
 #rules{position:absolute;z-index:5;width:900px;box-sizing:border-box;background:#fbfaf7;color:#14181d;border-radius:40px;padding:34px 44px 40px;opacity:0;box-shadow:0 34px 70px rgba(0,0,0,.65)}
 #rules .lb{font:30px InterB;letter-spacing:1.5px;color:#0f8f6f}
 .ru{display:flex;align-items:center;gap:30px;margin-top:30px;font:98px/1.1 Anton;letter-spacing:1px;white-space:nowrap}
@@ -51,6 +52,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="b ai" id="a3"><div class="lb" data-nocount>ASKED ABOUT LICENSE + INSURANCE</div><div class="tx">“We are <i>licensed</i></div><div class="tx" style="margin-top:0"><i>and insured!</i>”</div></div>
 <div class="stamp" id="s0" style="font-size:104px">THEY OPEN FRIDAY</div><div class="stamp" id="s2">3 OF 10</div><div class="stamp" id="s3">10 OF 10</div>
 <div id="rules"><div class="lb" data-nocount>PASTE THESE 3 RULES IN</div><div class="ru"><i data-nocount>1</i>No promises</div><div class="ru"><i data-nocount>2</i>No guessing</div><div class="ru"><i data-nocount>3</i>Emergency plan</div></div>
+<div id="clk"><svg width="300" height="300" viewBox="-150 -150 300 300"><circle r="138" fill="#fbfaf7" stroke="#3DF5C8" stroke-width="22"/><g stroke="#14181d" stroke-width="10" stroke-linecap="round"><path d="M0-112V-96M0 112V96M112 0H96M-112 0H-96"/></g><path id="hh" d="M0 12V-62" stroke="#14181d" stroke-width="20" stroke-linecap="round"/><path id="mh" d="M0 16V-92" stroke="#ff4d4d" stroke-width="12" stroke-linecap="round"/><circle r="12" fill="#14181d"/></svg></div>
 <div class="b ai ok" id="a5"><div class="lb" data-nocount>SAME AI + OPENING TIME + 3 RULES: 10 OF 10</div><div class="tx">“…call a</div><div class="tx" style="margin-top:0">24-hour plumber…”</div></div>
 <div class="card" id="sd"><div class="lb" data-nocount>SEND THIS TO A</div><div class="w"><u>small-business</u> owner</div></div>
 <div class="card" id="nx"><div class="lb" data-nocount>NEXT FRIDAY · No. 3 · AI FRONT DESK VS</div><div class="w">Angry customer</div></div>
@@ -92,7 +94,9 @@ window.seek=async function(t){
  // licensed
  pose('a3',CH[3]+.1,CH[4]-.12,t,{x:530,y:620,rot:-1.5,dx:200});hl('a3',CH[3]+.7,t);pose('s3',CH[3]+HIT.s3,CH[4]-.12,t,{x:530,y:930,rot:3,from:2});
  // rules
- pose('rules',CH[4]+.08,CH[5]-.12,t,{x:520,y:770,rot:-1});document.querySelectorAll('.ru').forEach((e,k)=>{const a=CH[4]+HIT.r[k];e.style.opacity=t<a?.22:1;e.style.transform=`translateX(${t<a?0:(1-out3((t-a)/.3))*-60}px) scale(${t<a?1:1+.1*Math.exp(-(t-a)*8)})`;e.style.transformOrigin='0 50%'});
+ pose('rules',CH[4]+.08,CH[5]-.12,t,{x:520,y:700,rot:-1});document.querySelectorAll('.ru').forEach((e,k)=>{const a=CH[4]+HIT.r[k];e.style.opacity=t<a?.22:1;e.style.transform=`translateX(${t<a?0:(1-out3((t-a)/.3))*-60}px) scale(${t<a?1:1+.1*Math.exp(-(t-a)*8)})`;e.style.transformOrigin='0 50%'});
+ // clock: 11 PM -> 8 AM while the voice says 'our opening time'
+ pose('clk',CH[4]+.45,CH[5]-.12,t,{x:760,y:1130,rot:4,from:1.8});{const k=out3((t-CH[4]-.6)/1.9),h=23+9*k;$('hh').setAttribute('transform',`rotate(${(h%12)*30})`);$('mh').setAttribute('transform',`rotate(${(h%1)*360})`)}
  // retest: same question, new answer
  if(c==5){head('h0',CH[5]+.02,CH[6]-.12,t);pose('c0',CH[5]+.05,CH[6]-.12,t,{x:500,y:716,rot:-2,dx:-200});pose('a5',CH[5]+HIT.new,CH[6]-.12,t,{x:560,y:968,rot:1.5,from:1.6})}else $('a5').style.opacity=0;
  pose('sd',CH[6]+.1,CH[7]-.1,t,{x:520,y:700,rot:-2});pose('nx',CH[7]+.08,CH[8]-.1,t,{x:520,y:700,rot:1.5});
