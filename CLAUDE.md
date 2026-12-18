@@ -6,6 +6,7 @@ This file is the short brief. The full playbook is `tools/STYLE.md` (read it ful
 
 ## Working with Raheel
 - Be direct and honest, no flattery; give your own opinion and push back when something won't work.
+- DISCUSS FIRST (Raheel Dec 17): when he sends an example clip or asks for ideas, study the reference (watch it in Chrome when his computer is on, or ask for the link; a screenshot is not the clip), brainstorm in chat, show the plan + credit cost, and generate NOTHING (no images, no video) until he says an explicit go. 'I like 1' is not a go. If he says stop, stop all tools and say what was spent. Banner at the top of STYLE.md.
 - He wants it hands-off and fully cloud: never depend on his computer. Things that need his login (ManyChat, Instagram app settings, scheduled-task toggles) go to him as short step-by-step instructions.
 - When he sends example posts: learn the pattern (why it worked, sends vs likes), add our own spin. Never copy text, visuals or clips.
 - When he asks for ANY change, be a critic first, not PR. Check it against this file, `tools/STYLE.md`, `tools/REVIEW_RUBRIC.md` (benchmarks + research) and our own numbers (`tools/REVIEW_LOG.md`, weekly report rules). Then say plainly:
