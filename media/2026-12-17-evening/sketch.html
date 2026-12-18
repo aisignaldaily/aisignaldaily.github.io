@@ -1,0 +1,41 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:H;src:url(hand.woff2)}body{margin:0;background:#fbf7ea}</style><canvas id=c width=1800 height=1500></canvas><script>
+// plan feet -> px : 26 px/ft ; origin (x0,y0) = front-left house corner
+const S=27,OX=370,OY=1130,c=document.getElementById('c').getContext('2d');let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647-.5};
+const P=(x,y)=>[OX+x*S,OY-y*S];
+c.fillStyle='#fbf6e6';c.fillRect(0,0,1800,1500);c.strokeStyle='rgba(90,140,200,.28)';c.lineWidth=2;for(let y=70;y<1500;y+=54){c.beginPath();c.moveTo(0,y);c.lineTo(1800,y);c.stroke()}c.strokeStyle='rgba(220,80,80,.35)';c.beginPath();c.moveTo(92,0);c.lineTo(92,1500);c.stroke();
+let ink='#1c3f9e',lw=6;
+function ln(x1,y1,x2,y2,w=lw,col=ink,j=7){const a=P(x1,y1),b=P(x2,y2);raw(a,b,w,col,j)}
+function raw(a,b,w,col,j=7){for(let k=0;k<2;k++){c.strokeStyle=col;c.globalAlpha=k?.45:.95;c.lineWidth=w*(k?.6:1);c.lineCap='round';c.beginPath();const n=Math.max(3,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/60));c.moveTo(a[0]+R()*j,a[1]+R()*j);let o=R()*j;for(let i=1;i<=n;i++){const t=i/n;const px=-(b[1]-a[1]),py=b[0]-a[0],L=Math.hypot(px,py)||1;o=o*.6+R()*j*1.1;c.lineTo(a[0]+(b[0]-a[0])*t+px/L*o,a[1]+(b[1]-a[1])*t+py/L*o)}c.stroke()}c.globalAlpha=1}
+function box(x1,y1,x2,y2,w=4,col=ink){ln(x1,y1,x2,y1,w,col);ln(x2,y1,x2,y2,w,col);ln(x2,y2,x1,y2,w,col);ln(x1,y2,x1,y1,w,col)}
+function circ(x,y,r,w=4,col=ink){const q=P(x,y);c.strokeStyle=col;c.lineWidth=w;c.beginPath();for(let i=0;i<=40;i++){const a=i/38*6.283,rr=r*S*(1+R()*.07);c[i?'lineTo':'moveTo'](q[0]+Math.cos(a)*rr,q[1]+Math.sin(a)*rr)}c.stroke()}
+function tx(s,x,y,z=46,rot=0,col=ink){const q=P(x,y);c.save();c.translate(...q);c.rotate(rot);c.font=z+'px H';c.fillStyle=col;c.textAlign='center';c.fillText(s,0,0);c.restore()}
+function win(x1,y1,x2,y2){const h=y1==y2;const d=.45;if(h){ln(x1,y1+d,x2,y2+d,4,ink,3);ln(x1,y1-d,x2,y2-d,4,ink,3)}else{ln(x1-d,y1,x2-d,y2,4,ink,3);ln(x1+d,y1,x2+d,y2,4,ink,3)}for(const k of[0,.5,1]){const x=x1+(x2-x1)*k,y=y1+(y2-y1)*k;h?ln(x,y-d,x,y+d,4,ink,2):ln(x-d,y,x+d,y,4,ink,2)}}
+function gap(x1,y1,x2,y2){const a=P(x1,y1),b=P(x2,y2);c.strokeStyle='#fbf6e6';c.lineWidth=22;c.lineCap='butt';c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
+function swing(hx,hy,r,a0,a1,col=ink){const q=P(hx,hy);c.strokeStyle=col;c.lineWidth=3.5;c.beginPath();for(let i=0;i<=16;i++){const a=a0+(a1-a0)*i/16;c[i?'lineTo':'moveTo'](q[0]+Math.cos(a)*r*S+R()*3,q[1]-Math.sin(a)*r*S+R()*3)}c.stroke();ln(hx,hy,hx+Math.cos(a1)*r,hy+Math.sin(a1)*r,5,col,3)}
+// walls
+ln(0,0,36,0,9);ln(36,0,36,26,9);ln(36,26,0,26,9);ln(0,26,0,0,9);ln(0,13,36,13,7);ln(0,16,36,16,7);ln(12,16,12,26,7);ln(19,16,19,26,7);
+// openings
+gap(8,0,11,0);gap(14,13,17,13);gap(8,16,10.5,16);gap(14,16,16.5,16);gap(22,16,24.5,16);gap(36,7,36,10);
+gap(2,0,6,0);gap(14,0,19,0);gap(25,0,31,0);gap(0,19,0,23);gap(24,26,31,26);gap(14.5,26,16.5,26);
+const pi=Math.PI;ln(8,0,11,0,14,'#d42a1c',4);ln(8,.25,11,.25,9,'#d42a1c',6);swing(8,16,2.5,0,pi/2);swing(14,16,2.5,0,pi/2);swing(22,16,2.5,0,pi/2);swing(36,7,3,pi/2,0);
+win(2,0,6,0);win(14,0,19,0);win(25,0,31,0);win(0,19,0,23);win(24,26,31,26);win(14.5,26,16.5,26);
+// crossed-out wall
+ln(20,0.4,20,12.8,6);for(let i=0;i<9;i++)ln(19.2+R(),1+i*1.35,20.9+R(),2.3+i*1.35,5);tx('no wall here!',23.6,11.2,38,-.05);tx('(open)',22.6,9.9,36,-.03);
+// furniture
+box(.5,3.5,2.8,8.5);for(let i=1;i<8;i++)ln(1.9,3.5+i*.62,2.8,3.5+i*.62,2.5,ink,2);tx('piano',4.8,5.7,42);
+box(13.7,1,18.7,3.4);ln(13.7,1.8,18.7,1.8,3);tx('couch',16.2,4,40);
+circ(28.5,5.2,2);for(const[a,b]of[[25.9,5.2],[31.1,5.2],[28.5,7.8],[28.5,2.7]])circ(a,b,.55,3);tx('round table',28.4,8.3,34);
+box(27.5,10.8,35.6,12.7);circ(30,11.7,.6,3);tx('sink',32.5,11.3,32);
+box(.5,18.6,3.9,25.5);ln(.5,22,3.9,22,3);for(let i=0;i<4;i++)ln(3.9,19+i*.8,4.8,19+i*.8,3,ink,2);tx('bunk',6.6,19.9,38);tx('beds!',6.8,18.7,38);
+box(12.5,20,14.4,25.4);tx('tub',15.6,22.2,36);
+box(26.5,19.2,32.5,25.2);box(27,23.4,29.2,24.8,3);box(29.8,23.4,32,24.8,3);
+// names
+tx('LIVING ROOM',9.6,10.8,56,-.02);tx('20 x 13',9.4,9,44,-.02);tx('KITCHEN',32,8.9+.9,50,.02);tx('17 x 13',33.4,3.0,38,.03);tx('MY ROOM',8,23.6,50,-.03);tx('12 x 10',8,22,38);tx('BATH',16.7,18.6,40);tx('MOM + DAD',22.7,22.6,40,-.04);tx('hall',30,14,42);
+// porch, steps, yard
+box(6,-4.4,13,-.5,5);ln(7.8,-5.1,11.2,-5.1,4);ln(7.8,-5.8,11.2,-5.8,4);tx('porch',4.1,-3,40,-.05);tx('RED DOOR',15.9,-2.6,44,-.04,'#d42a1c');
+for(let i=0;i<9;i++){const a=i/9*6.283;circ(43.6+Math.cos(a)*2.2,2.2+Math.sin(a)*2.2,1.5,4,'#1f7a3d')}circ(43.6,2.2,.8,5,'#7a4b1f');tx('BIG TREE',43.5,-3.2,44,-.05,'#1f7a3d');tx('+ tire swing',43.8,-4.9,40,-.05,'#1f7a3d');circ(40.2,-1,.8,6,'#222');
+box(-9.5,3,-5.5,7,5);ln(-9.5,7,-7.5,9.2,5);ln(-7.5,9.2,-5.5,7,5);tx('dog house',-7.4,1.4,40,-.04);
+// sizes
+const A=P(0,28),B=P(36,28);raw(A,B,3,'#444',4);tx('36 ft',18,28.5,48,0,'#444');ln(38,0,38,26,3,'#444',4);tx('26 ft-ish',40.5,15.5,46,.04,'#444');
+tx('back door',39.6,8,34,-.04);tx('the old house',7,30.3,62,-.01);
+window.OK=1</script>

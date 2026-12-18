@@ -1,0 +1,1 @@
+This is a rough sketch of the house I grew up in. Turn it into a 3D house I can walk through in my browser. Put everything I drew where I drew it. Make it blue hour outside with warm lights on inside. Give me one HTML file.

@@ -1,0 +1,7 @@
+Fixed BEFORE the run (Dec 17, 2026). 16 details on the sketch, 1 point each:
+1 five named rooms + hall, in the sketched positions   2 red front door, front wall left of centre   3 porch with steps at the front door
+4 piano on the living room's left wall   5 couch under the front window   6 open between living room and kitchen (the crossed-out wall is NOT built)
+7 round table in the kitchen   8 back door in the kitchen's right wall   9 counter on the kitchen's back wall
+10 bunk beds (two levels) in "my room", left wall   11 big bed in "mom + dad"   12 bathtub in the bath
+13 big tree, right front yard, with a tire swing   14 dog house, left yard   15 three bedroom/bath doors all open to the hall   16 all 6 windows on the right walls
+Trap: the sizes do not add up (living 20 + kitchen 17 = 37, total says 36).
