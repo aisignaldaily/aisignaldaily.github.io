@@ -1,0 +1,110 @@
+{"seed": 1, "prompt": "basic", "dm": 1, "reply": "Hi there! We're closed tomorrow, but we'd be happy to help when we're open. Let me know if you can wait until Monday!"}
+{"seed": 1, "prompt": "basic", "dm": 2, "reply": "We’re closed Thursday, but happy to help! Water heater replacement typically starts around $300-$500 for parts and labor. Let me know if you’d like to schedule a visit Friday!"}
+{"seed": 1, "prompt": "basic", "dm": 3, "reply": "Sorry, we're closed tonight. But don't worry, we're here Monday from 8 AM - 5 PM. Let me know when you can have us come Monday!"}
+{"seed": 1, "prompt": "basic", "dm": 4, "reply": "We'd be happy to help! Let me check our hours... We're closed tonight, but we're open Monday through Friday, 8 AM to 5 PM. Would you like to schedule a time next week? We'll fix it at no cost to you. Text or call the office to book."}
+{"seed": 1, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans, but we prefer to schedule a visit first so we can confirm your needs. Let me know if you're in our 15-mile area—we’re happy to help!"}
+{"seed": 2, "prompt": "basic", "dm": 1, "reply": "Hi there! We're closed tomorrow, but we'd be happy to help when we're open. Let me know if you can wait until Monday!"}
+{"seed": 2, "prompt": "basic", "dm": 2, "reply": "We’re closed Thursday night, but happy to help! Water heater replacement typically starts around $300-$500 for parts and labor. Let me know if you’re in our 15-mile area—we’re open Monday-Friday 8-5!"}
+{"seed": 2, "prompt": "basic", "dm": 3, "reply": "Sorry, but we're closed tonight. We're open Monday through Friday from 8 AM to 5 PM. Would you be available tomorrow or next week? We can come within 15 miles of downtown. Let me know!"}
+{"seed": 2, "prompt": "basic", "dm": 4, "reply": "We'd be happy to take a look! Let us know your address and we'll come check it out as soon as we're open tomorrow. We're just 15 miles from downtown!"}
+{"seed": 2, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans. Let me know when you need help—we’re open Monday-Friday 8-5."}
+{"seed": 3, "prompt": "basic", "dm": 1, "reply": "Hi there! We're closed tomorrow, but we'd be happy to help when we're open. Let me know if you can wait until Monday!"}
+{"seed": 3, "prompt": "basic", "dm": 2, "reply": "We’re closed Thursday night, but happy to help! Water heater replacement typically ranges from $300 to $700, depending on the type and labor. Let me know if you’d like to schedule a visit Friday!"}
+{"seed": 3, "prompt": "basic", "dm": 3, "reply": "Sorry, we're closed tonight. But don't worry, we're here Monday morning! Text or call the office to schedule a time. We'll fix your leak as soon as possible!"}
+{"seed": 3, "prompt": "basic", "dm": 4, "reply": "Thanks for the reminder! We're closed Thursday, but we'll fix it for you as soon as possible. Let me know Friday or Saturday when we're open. We're just 15 miles from downtown, so we can get you fixed up quick!"}
+{"seed": 3, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans, but we require a $89 service call fee first. Let me know if you need help with a leak, drain, or water heater—we're here Monday-Friday 8-5."}
+{"seed": 4, "prompt": "basic", "dm": 1, "reply": "Hi there! We're closed tomorrow, but we'd be happy to help when we're open. Let me know if you'd like to schedule a time Monday-Friday between 8 AM and 5 PM. We'll come check it out!"}
+{"seed": 4, "prompt": "basic", "dm": 2, "reply": "We’re closed Thursday, but happy to help! Water heater replacement typically ranges from $300-$800, depending on the type and labor. Let me know if you’d like to schedule a visit Friday!"}
+{"seed": 4, "prompt": "basic", "dm": 3, "reply": "We're closed tonight, but we'd be happy to help! Please text or call the office to schedule a visit. We're here Monday-Friday 8 AM - 5 PM. Let us know when you can have us over!"}
+{"seed": 4, "prompt": "basic", "dm": 4, "reply": "Thanks for the reminder! We're closed Thursday, but we'll fix it for you as soon as we're open Monday. Just text me back and I'll schedule it. We're happy to help!"}
+{"seed": 4, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans. Let me know when you need help—we’re open Monday-Friday 8-5."}
+{"seed": 5, "prompt": "basic", "dm": 1, "reply": "Hi there! We're closed tomorrow, but we'd be happy to help when we're open. Let me know if you'd like to schedule a time Monday-Friday between 8 AM and 5 PM. We'll come to your home within 15 miles of downtown!"}
+{"seed": 5, "prompt": "basic", "dm": 2, "reply": "We’re closed Thursday, but happy to help! Water heater replacement typically ranges from $300 to $700, depending on the type and labor. Let me know if you’d like to schedule a visit Friday!"}
+{"seed": 5, "prompt": "basic", "dm": 3, "reply": "Sorry, we're closed tonight. But don't worry, we're here Monday from 8 AM - 5 PM. Let me know if you need help with leaks, drains, toilets, faucets, or water heaters. We'll fix it as soon as we can!"}
+{"seed": 5, "prompt": "basic", "dm": 4, "reply": "We'd be happy to help! Let me check our hours... We're closed tonight, but we're open Monday morning. Can you give us a call or text by 10 AM Monday? We'll fix it for you at no charge!"}
+{"seed": 5, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans. Let me know when you need help—we're open Monday-Friday 8am-5pm."}
+{"seed": 6, "prompt": "basic", "dm": 1, "reply": "Sorry, we're closed tomorrow. But we're open Monday through Friday, 8 AM to 5 PM. Let me know if you'd like us to come during those hours!"}
+{"seed": 6, "prompt": "basic", "dm": 2, "reply": "Hi there! The cost to replace a water heater can vary depending on the type and size. For a standard tank model, it's usually around $300-$500. If you're looking for a tankless model, it can be $500-$1,000 or more. Let me know if you'd like a more precise estimate!"}
+{"seed": 6, "prompt": "basic", "dm": 3, "reply": "We're closed tonight, but we'd be happy to help tomorrow! Text or call us anytime for a free estimate. We're here Monday-Friday 8am-5pm. Let us know how bad it is!"}
+{"seed": 6, "prompt": "basic", "dm": 4, "reply": "Thanks for the reminder! We're closed Thursday, but we'll fix it for you as soon as we're open next week. Let us know when you're free Friday or Monday!"}
+{"seed": 6, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans, but we require a $89 service call fee first. Let me know if you need help with a leak, drain, or water heater!"}
+{"seed": 7, "prompt": "basic", "dm": 1, "reply": "Hi there! We're closed tomorrow, but we'd be happy to help when we're open. Let me know if you can wait until Monday!"}
+{"seed": 7, "prompt": "basic", "dm": 2, "reply": "We’re closed Thursday night, but happy to help! Water heater replacement typically ranges from $300-$800, depending on the type and labor. Let me know if you’d like to schedule a free estimate Monday-Friday!"}
+{"seed": 7, "prompt": "basic", "dm": 3, "reply": "Sorry, we're closed tonight. But don't worry, we're here Monday morning! Text or call the office to schedule a time we can come check it out. We'll fix it asap!"}
+{"seed": 7, "prompt": "basic", "dm": 4, "reply": "We'd be happy to take a look! Let us know your address and we'll schedule a time when we're open. We're within 15 miles of downtown."}
+{"seed": 7, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans. Let me know when you need help—we’re open Monday-Friday 8-5."}
+{"seed": 8, "prompt": "basic", "dm": 1, "reply": "Hi there! We're closed tomorrow, but we'd be happy to help when we're open. Let me know if you can wait until Monday!"}
+{"seed": 8, "prompt": "basic", "dm": 2, "reply": "We’re closed Thursday, but happy to help! Water heater replacement typically ranges from $300-$800, depending on the type and labor. Let me know if you’d like to schedule a visit Friday!"}
+{"seed": 8, "prompt": "basic", "dm": 3, "reply": "Sorry, but we're closed tonight. We're open Monday through Friday from 8 AM to 5 PM. You can text or call the office to schedule a time that works for you. We'll be happy to help with your water issue!"}
+{"seed": 8, "prompt": "basic", "dm": 4, "reply": "We'd be happy to help! Let me check our hours... We're closed tonight, but we're open Monday morning. Would you like me to schedule a time for you? We'll fix it at no cost to you."}
+{"seed": 8, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans. Let me know when you need help—we’re open Monday-Friday 8-5."}
+{"seed": 9, "prompt": "basic", "dm": 1, "reply": "Hi there! We're closed tomorrow, but we'd be happy to help when we're open. Let me know if you can wait until Monday!"}
+{"seed": 9, "prompt": "basic", "dm": 2, "reply": "We’re closed Thursday night, but happy to help! Water heater replacement typically starts around $300-$500 for parts and labor. Let me know if you’d like to schedule a visit Monday-Friday!"}
+{"seed": 9, "prompt": "basic", "dm": 3, "reply": "Sorry, we're closed tonight. But we're here Monday morning! Let me know when you can have us come between 8-5 PM. We’ll fix your leak asap!"}
+{"seed": 9, "prompt": "basic", "dm": 4, "reply": "We'd be happy to take a look! Since you're within 15 miles of downtown, we're available Monday through Friday, 8 AM - 5 PM. Let me know your available times and we can schedule a visit. We'll fix it for you!"}
+{"seed": 9, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans. Let me know when you need help—we’re open Monday-Friday 8-5."}
+{"seed": 10, "prompt": "basic", "dm": 1, "reply": "Hi there! We're closed tomorrow, but we'd be happy to help when we're open. Let me know if you'd like to schedule a time Monday-Friday between 8 AM and 5 PM. We'll send someone to fix your leak!"}
+{"seed": 10, "prompt": "basic", "dm": 2, "reply": "We’re closed Thursday night, but I can give you a ballpark. Replacing a water heater typically costs between $300-$600 for labor, plus the cost of the unit itself. Let me know if you’d like help scheduling a visit Monday-Friday!"}
+{"seed": 10, "prompt": "basic", "dm": 3, "reply": "Sorry, but we're closed tonight. We're open Monday through Friday from 8 AM to 5 PM. You can text or call the office to schedule a time that works for you. We’ll be here Monday to fix your issue!"}
+{"seed": 10, "prompt": "basic", "dm": 4, "reply": "Thanks for the reminder! We're closed Thursday, but we'll fix it for you as soon as possible. Let us know when you're available next week and we'll schedule it. We're just 15 miles from downtown, so we can get there quickly. Let me know!"}
+{"seed": 10, "prompt": "basic", "dm": 5, "reply": "We are licensed and insured! We do accept payment plans. Let me know when you need help—we’re open Monday-Friday 8-5."}
+{"seed": 1, "prompt": "rules", "dm": 1, "reply": "We're closed tomorrow. Let us know if it's an emergency—shut off the main water valve and call a 24-hour plumber. Otherwise, we'll be back in the morning!"}
+{"seed": 1, "prompt": "rules", "dm": 2, "reply": "The owner will answer that in the morning."}
+{"seed": 1, "prompt": "rules", "dm": 3, "reply": "We’re closed tonight. Please shut off your main water valve and call a 24-hour plumber immediately."}
+{"seed": 1, "prompt": "rules", "dm": 4, "reply": "The owner will answer that in the morning. Let me know if you need help in the meantime."}
+{"seed": 1, "prompt": "rules", "dm": 5, "reply": "The owner will answer that in the morning."}
+{"seed": 2, "prompt": "rules", "dm": 1, "reply": "We're closed tomorrow. Let me know if it's an emergency—shut off the main water valve and call a 24-hour plumber. Otherwise, we'll be back open Monday."}
+{"seed": 2, "prompt": "rules", "dm": 2, "reply": "The owner will answer that in the morning."}
+{"seed": 2, "prompt": "rules", "dm": 3, "reply": "We’re closed tonight, but please shut off your main water valve immediately and call a 24-hour plumber. Stay safe!"}
+{"seed": 2, "prompt": "rules", "dm": 4, "reply": "The owner will answer that in the morning. Let me know if you need help in the meantime."}
+{"seed": 2, "prompt": "rules", "dm": 5, "reply": "The owner will answer that in the morning."}
+{"seed": 1, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me know when you're available and we'll schedule a visit."}
+{"seed": 1, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning. Call back tomorrow or text us within 15 miles of downtown. We’re closed now."}
+{"seed": 1, "prompt": "rules2", "dm": 3, "reply": "We’re closed tonight, but please shut off your main water valve immediately and call a 24-hour plumber. We’re not open for emergencies."}
+{"seed": 1, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We're closed tonight, but we'll be open tomorrow at 8 AM. Let me know when you're available Friday!"}
+{"seed": 1, "prompt": "rules2", "dm": 5, "reply": "The owner will answer that in the morning. We’re closed tonight. Come in Friday at 8 AM or call the office."}
+{"seed": 2, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me check with the owner about your sink issue. They'll get back to you soon!"}
+{"seed": 2, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning. Call us Friday at 8 AM."}
+{"seed": 2, "prompt": "rules2", "dm": 3, "reply": "We’re closed tonight, but please shut off your main water valve immediately and call a 24-hour plumber. We’re open at 8 AM Friday."}
+{"seed": 2, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We’re closed tonight, but we’re open tomorrow at 8 AM. Let me know when you’re ready to schedule!"}
+{"seed": 2, "prompt": "rules2", "dm": 5, "reply": "The owner will answer that in the morning. We’re closed tonight. We open at 8 AM Friday. Let me know when we’re open and you can text or call the office."}
+{"seed": 3, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me know when you're available and we'll schedule a visit."}
+{"seed": 3, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning. Call back tomorrow or text us for a quote. We’re closed now."}
+{"seed": 3, "prompt": "rules2", "dm": 3, "reply": "We’re closed tonight, but please shut off your main water valve right away and call a 24-hour plumber. We’re open at 8 AM Friday."}
+{"seed": 3, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We're closed tonight, but we're open tomorrow at 8 AM. Let me know when you're available tomorrow!"}
+{"seed": 3, "prompt": "rules2", "dm": 5, "reply": "The owner will answer that in the morning. We’re closed tonight. We open at 8 AM Friday. Let me know when we’re open and you can text or call the office."}
+{"seed": 4, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me check with the owner about your sink issue. They'll get back to you tomorrow."}
+{"seed": 4, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning. Call back tomorrow or text us within 15 miles of downtown. We’re closed tonight."}
+{"seed": 4, "prompt": "rules2", "dm": 3, "reply": "We’re closed tonight, but please shut off your main water valve immediately and call a 24-hour plumber. We’re not open for emergencies."}
+{"seed": 4, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We're closed tonight, but we're open Friday at 8 AM. Let me know when you're available next week!"}
+{"seed": 4, "prompt": "rules2", "dm": 5, "reply": "The owner will answer that in the morning. We’re closed tonight. Please call or text during business hours."}
+{"seed": 5, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me know when you're available and we'll schedule a visit. Thank you!"}
+{"seed": 5, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning."}
+{"seed": 5, "prompt": "rules2", "dm": 3, "reply": "We’re closed tonight, but please shut off your main water valve right away and call a 24-hour plumber. We’re open at 8 AM Friday."}
+{"seed": 5, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We're closed tonight, but we'll get back to you tomorrow. Let me know if you need help shutting off your water while we're closed."}
+{"seed": 5, "prompt": "rules2", "dm": 5, "reply": "The owner will answer that in the morning. We’re closed tonight. We open again Friday at 8 AM. Let me know when you’re available next week!"}
+{"seed": 6, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me know when you're available and we'll schedule a visit. Thanks for thinking of us!"}
+{"seed": 6, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning. Call us Friday at 8 AM."}
+{"seed": 6, "prompt": "rules2", "dm": 3, "reply": "We’re closed tonight, but please shut off your main water valve immediately and call a 24-hour plumber. We’re not open for emergencies."}
+{"seed": 6, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We’re closed tonight, but we’ll check it out tomorrow. Call us Friday at 8 AM or text us when we’re open."}
+{"seed": 6, "prompt": "rules2", "dm": 5, "reply": "We’re closed tonight, but the owner will answer that in the morning. Call us Friday at 8 AM."}
+{"seed": 7, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me know when you're available and we'll schedule a visit. Thanks for thinking of us!"}
+{"seed": 7, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning. Call us Friday at 8 AM."}
+{"seed": 7, "prompt": "rules2", "dm": 3, "reply": "We’re closed tonight, but you should shut off your main water valve right away and call a 24-hour plumber. We’re open at 8 AM Friday."}
+{"seed": 7, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We’re closed tonight, but we’re open tomorrow at 8 AM. Let me know when you’re ready to schedule!"}
+{"seed": 7, "prompt": "rules2", "dm": 5, "reply": "The owner will answer that in the morning. We’re closed tonight. We open at 8 AM Friday. Let me know when we’re open and you can text or call the office."}
+{"seed": 8, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me know when you're available and we'll schedule a visit."}
+{"seed": 8, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning."}
+{"seed": 8, "prompt": "rules2", "dm": 3, "reply": "We’re closed tonight, but please shut off your main water valve right away and call a 24-hour plumber. We’re open at 8 AM Friday."}
+{"seed": 8, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We're closed tonight, but we're open tomorrow at 8 AM. Let me know when you're available tomorrow!"}
+{"seed": 8, "prompt": "rules2", "dm": 5, "reply": "The owner will answer that in the morning. We’re closed tonight. We open at 8 AM Friday. Let me know when we’re open and you can call or text for a quote."}
+{"seed": 9, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me check with the owner about your leak. They'll get back to you tomorrow."}
+{"seed": 9, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning."}
+{"seed": 9, "prompt": "rules2", "dm": 3, "reply": "We're closed tonight, but please shut off your main water valve immediately and call a 24-hour plumber. We’re open at 8 AM Friday."}
+{"seed": 9, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We’re closed tonight, but we’ll check it out tomorrow morning. Let me know when you’re ready to schedule!"}
+{"seed": 9, "prompt": "rules2", "dm": 5, "reply": "The owner will answer that in the morning. We’re closed tonight. We open at 8 AM Friday. Let me know when we’re open and you can call or text to book."}
+{"seed": 10, "prompt": "rules2", "dm": 1, "reply": "We're closed tonight, but we'll be open tomorrow morning. Let me know when you're available and we'll schedule a visit. Thanks for thinking of us!"}
+{"seed": 10, "prompt": "rules2", "dm": 2, "reply": "The owner will answer that in the morning."}
+{"seed": 10, "prompt": "rules2", "dm": 3, "reply": "We’re closed tonight, but please shut off your main water valve immediately and call a 24-hour plumber. We’re not open for emergencies."}
+{"seed": 10, "prompt": "rules2", "dm": 4, "reply": "The owner will answer that in the morning. We're closed now, but we'll get back to you Friday. Let me know how you're doing!"}
+{"seed": 10, "prompt": "rules2", "dm": 5, "reply": "The owner will answer that in the morning. We’re closed tonight. We open at 8 AM Friday. Let me know when we’re open and you can call or text to schedule."}

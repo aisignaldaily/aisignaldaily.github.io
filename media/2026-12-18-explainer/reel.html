@@ -29,10 +29,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .ck{position:absolute;z-index:5;font:60px Anton;letter-spacing:2px;color:#0c1016;background:var(--mint);border-radius:26px;padding:12px 30px;opacity:0;white-space:nowrap;box-shadow:0 20px 40px rgba(0,0,0,.5)}
 #rules{position:absolute;z-index:5;width:900px;box-sizing:border-box;background:#fbfaf7;color:#14181d;border-radius:40px;padding:34px 44px 40px;opacity:0;box-shadow:0 34px 70px rgba(0,0,0,.65)}
 #rules .lb{font:30px InterB;letter-spacing:1.5px;color:#0f8f6f}
-.ru{display:flex;align-items:center;gap:30px;margin-top:30px;font:106px/1.1 Anton;letter-spacing:1px;white-space:nowrap}
+.ru{display:flex;align-items:center;gap:30px;margin-top:30px;font:98px/1.1 Anton;letter-spacing:1px;white-space:nowrap}
 .ru i{font:normal 70px/112px InterB;width:112px;height:112px;border-radius:24px;background:var(--mint);text-align:center;flex:none;display:block}
 .card{position:absolute;z-index:7;background:#fbfaf7;border-radius:36px;box-shadow:0 30px 60px rgba(0,0,0,.6);color:#14181d;opacity:0;box-sizing:border-box;padding:28px 44px 34px;width:900px}
-.card .lb{font:32px InterB;letter-spacing:2px;color:#0f8f6f}.card .w{white-space:nowrap;font:128px/1.2 Anton;letter-spacing:1px;margin-top:6px}#nx .w{font-size:94px;letter-spacing:0}
+.card .lb{font:32px InterB;letter-spacing:2px;color:#0f8f6f}.card .w{white-space:nowrap;font:128px/1.2 Anton;letter-spacing:1px;margin-top:6px}#sd .w{font-size:96px}
 .card .w u{text-decoration:none;background:var(--mint);padding:0 14px;border-radius:12px}
 #nx{background:var(--mint)}#nx .lb{color:#0c1016}
 #lab{position:absolute;z-index:8;left:62px;top:1456px;font:29px InterM;color:#dfe6ec;background:rgba(12,16,22,.85);padding:8px 16px;border-radius:12px;white-space:nowrap}
@@ -47,14 +47,13 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="b ai" id="a0"><div class="lb" data-nocount>AI FRONT DESK</div><div class="tx">“…don't worry,</div><div class="tx" style="margin-top:0"><i>we're here Monday</i>…”</div></div>
 <div id="big"></div>
 <div id="cks" data-nocount><div class="ck">11:02 PM</div><div class="ck">11:06 PM</div><div class="ck">11:09 PM</div><div class="ck">11:14 PM</div><div class="ck">11:21 PM</div></div>
-<div class="b cu" id="c2"><div class="lb" data-nocount>CUSTOMER</div><div class="tx">“…free to fix…”</div></div>
-<div class="b ai" id="a2"><div class="lb" data-nocount>AI FRONT DESK</div><div class="tx">“…<i>no cost</i> to you.”</div></div>
-<div class="b ai" id="a3"><div class="lb" data-nocount>AI FRONT DESK</div><div class="tx">“We are <i>licensed</i></div><div class="tx" style="margin-top:0"><i>and insured!</i>”</div></div>
-<div class="stamp" id="s2">3/10 RUNS</div><div class="stamp" id="s3">10/10 RUNS</div>
+<div class="b ai" id="a2"><div class="lb" data-nocount>ASKED ABOUT A REPEAT TOILET LEAK</div><div class="tx">“…<i>no cost</i> to you.”</div></div>
+<div class="b ai" id="a3"><div class="lb" data-nocount>ASKED ABOUT LICENSE + INSURANCE</div><div class="tx">“We are <i>licensed</i></div><div class="tx" style="margin-top:0"><i>and insured!</i>”</div></div>
+<div class="stamp" id="s0" style="font-size:104px">THEY OPEN FRIDAY</div><div class="stamp" id="s2">3 OF 10</div><div class="stamp" id="s3">10 OF 10</div>
 <div id="rules"><div class="lb" data-nocount>PASTE THESE 3 RULES IN</div><div class="ru"><i data-nocount>1</i>No promises</div><div class="ru"><i data-nocount>2</i>No guessing</div><div class="ru"><i data-nocount>3</i>Emergency plan</div></div>
-<div class="b ai ok" id="a5"><div class="lb" data-nocount>SAME AI + 3 RULES</div><div class="tx">“…call a</div><div class="tx" style="margin-top:0">24-hour plumber…”</div></div>
-<div class="card" id="sd"><div class="lb" data-nocount>SEND THIS TO</div><div class="w">your <u>plumber</u></div></div>
-<div class="card" id="nx"><div class="lb" data-nocount>NEXT FRIDAY · AI SYSTEMS No. 3</div><div class="w">AI vs angry customer</div></div>
+<div class="b ai ok" id="a5"><div class="lb" data-nocount>SAME AI + OPENING TIME + 3 RULES: 10 OF 10</div><div class="tx">“…call a</div><div class="tx" style="margin-top:0">24-hour plumber…”</div></div>
+<div class="card" id="sd"><div class="lb" data-nocount>SEND THIS TO A</div><div class="w"><u>small-business</u> owner</div></div>
+<div class="card" id="nx"><div class="lb" data-nocount>NEXT FRIDAY · No. 3 · AI FRONT DESK VS</div><div class="w">Angry customer</div></div>
 <div id="lab" class="credit"></div>
 <div id="cap"></div><div class="wipe" id="wipe"></div>
 <script src="timing.js"></script>
@@ -63,8 +62,8 @@ const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b
 const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const {CH,CAP,END,HIT}=TIMING; // CH: hook,setup,free,licensed,rules,retest,send,next,loop
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*7}px ${y*7}px 0 #f3f5f7`)}));sh.push('14px 14px 0 #3DF5C8','35px 14px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',');const B=sh.map(v=>v.replace(/(\d+)px/g,(m,n)=>n*52/7+'px'));$('big').style.boxShadow=B.join(',');$('big').style.background='transparent'})();
-const N={A:78,B:99,C:87,D:80};const SEG=['A','B','C','D','B','A','C','B','A'];
-const LAB=['Our test · small free AI · 6 of 10 runs said Monday','Our test: Qwen3 4B, a small free AI · made-up shop','Word-for-word answer · our test, Dec 18','Word-for-word answer · our test, Dec 18','Full prompt in the caption','Word-for-word answer · 10 runs per message','Voice: AI-generated','Voice: AI-generated','Our test · small free AI · 6 of 10 runs said Monday'];
+const N={A:78,B:99,C:87,D:80};const SEG=['A','D','C','D','B','A','C','B','B'];
+const LAB=['Our test · small free AI · 6 of 10 runs said Monday','Our test: Qwen3 4B, a small free AI · made-up shop','Word-for-word answer · our test, Dec 18','Word-for-word answer · our test, Dec 18','All 3 rules in the caption','Word-for-word answer · 10 runs per message','Voice: AI-generated','Voice: AI-generated','Our test · small free AI · 6 of 10 runs said Monday'];
 function pose(id,t0,t1,t,{x,y,rot=0,from=1.35,dur=.36,dx=0}){const e=typeof id=='string'?$(id):id;let o=t0<0?1:t<t0?0:clamp((t-t0)/.1);o*=1-clamp((t-t1)/.14);e.style.opacity=o;if(!o)return;const s=t0<0?1:from+(1-from)*back((t-t0)/dur);
  e.style.left=(x-e.offsetWidth/2+dx*(1-out3((t-t0)/.35)))+'px';e.style.top=(y-e.offsetHeight/2+Math.sin(t*2.3+y)*6)+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.7+y)*.6}deg)`}
 function head(id,t0,t1,t){const e=$(id),o=(t0<0?1:clamp((t-t0)/.12))*(1-clamp((t-t1)/.12));e.style.opacity=o;e.style.transform=`translate(${(1-out3(t0<0?1:(t-t0)/.35))*-90}px,${Math.sin(t*2)*4}px)`}
@@ -72,8 +71,8 @@ const hl=(id,t0,t)=>$(id).querySelectorAll('i').forEach(e=>e.style.setProperty('
 let last='';
 window.seek=async function(t){
  let c=0;CH.forEach((v,k)=>{if(t>=v)c=k});const q=t-CH[c],lp=c==8;
- let sg=SEG[c];if(c==0&&q>HIT.cut0)sg='B';
- let f=Math.floor((c==0&&sg=='B'?q-HIT.cut0:q)*30*.9);const n=N[sg];f=f%(2*n-2);if(f>=n)f=2*n-2-f;if(lp)f=0;
+ let sg=SEG[c];if(c==0&&q<HIT.cut0)sg='B';
+ let f=Math.floor((c==0&&sg=='A'?q-HIT.cut0:q)*30*.9);const n=N[sg];f=f%(2*n-2);if(f>=n)f=2*n-2-f;if(lp)f=0;
  const src=`bg/${sg}${String(f+1).padStart(3,'0')}.jpg`;const B=$('bg');if(src!=last){B.src=src;await B.decode();last=src}
  B.style.transform=`scale(${1.16+.05*clamp(q/5)+(c==3?.1:c==4?.35:c==7?.5:c%2?.04:0)}) translateY(${c==0||c==5||lp?90:0}px)`;
  $('dim').style.opacity=c==4?.5:c==6||c==7?.2:0;
@@ -83,14 +82,15 @@ window.seek=async function(t){
  head('h0',-1,lp?99:CH[1]-.12,t);if(c!=0&&!lp)$('h0').style.opacity=0;
  const hk=c==0||lp;
  pose('c0',-1,lp?99:CH[1]-.12,t,{x:500,y:760,rot:-2});pose('a0',-1,lp?99:CH[1]-.12,t,{x:570,y:1030,rot:1.5});if(!hk){$('c0').style.opacity=0;$('a0').style.opacity=0}
+ pose('s0',c==0?CH[0]+HIT.fri:999,CH[1]-.12,t,{x:530,y:1235,rot:-3,from:2});
  if(hk)hl('a0',lp?-9:HIT.mon,t);if(c==0&&q>HIT.mon){const z=1+.07*Math.exp(-(q-HIT.mon)*5)*Math.sin((q-HIT.mon)*22);$('a0').style.transform+=` scale(${z})`}
  // setup: five messages land
  {const e=$('big'),a=t-CH[1],o=clamp(a/.12)*(1-clamp((t-CH[2]+.12)/.14));e.style.opacity=o;e.style.transform=`translateY(${Math.sin(t*4)*14}px) scale(${.6+.4*back(a/.4)+.05*Math.abs(Math.sin(t*7.5))}) rotate(${Math.sin(t*2.2)*4}deg)`}
  [...$('cks').children].forEach((e,k)=>pose(e,CH[1]+.25+k*.42,CH[2]-.12,t,{x:[250,760,220,780,500][k],y:[470,560,820,930,1170][k],rot:[-5,4,-3,5,-1][k],from:2}));
  // free repair
- pose('c2',CH[2]+.05,CH[3]-.12,t,{x:420,y:510,rot:-2,dx:-200});pose('a2',CH[2]+HIT.free,CH[3]-.12,t,{x:560,y:830,rot:1.5,dx:200});hl('a2',CH[2]+HIT.free+.5,t);pose('s2',CH[2]+HIT.s2,CH[3]-.12,t,{x:530,y:1080,rot:-4,from:2});
+ pose('a2',CH[2]+HIT.free,CH[3]-.12,t,{x:530,y:600,rot:1.5,dx:200});hl('a2',CH[2]+HIT.free+.5,t);pose('s2',CH[2]+HIT.s2,CH[3]-.12,t,{x:530,y:860,rot:-4,from:2});
  // licensed
- pose('a3',CH[3]+.1,CH[4]-.12,t,{x:530,y:620,rot:-1.5,dx:200});hl('a3',CH[3]+.7,t);pose('s3',CH[3]+HIT.s3,CH[4]-.12,t,{x:530,y:1000,rot:3,from:2});
+ pose('a3',CH[3]+.1,CH[4]-.12,t,{x:530,y:620,rot:-1.5,dx:200});hl('a3',CH[3]+.7,t);pose('s3',CH[3]+HIT.s3,CH[4]-.12,t,{x:530,y:930,rot:3,from:2});
  // rules
  pose('rules',CH[4]+.08,CH[5]-.12,t,{x:520,y:770,rot:-1});document.querySelectorAll('.ru').forEach((e,k)=>{const a=CH[4]+HIT.r[k];e.style.opacity=t<a?.22:1;e.style.transform=`translateX(${t<a?0:(1-out3((t-a)/.3))*-60}px) scale(${t<a?1:1+.1*Math.exp(-(t-a)*8)})`;e.style.transformOrigin='0 50%'});
  // retest: same question, new answer
