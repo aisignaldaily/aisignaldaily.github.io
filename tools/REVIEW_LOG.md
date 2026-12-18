@@ -255,3 +255,4 @@ One line per post: date | slot | title | hook/send/save/follow/clarity/readabili
 - Dropped: Bloomberg ChatGPT-memory analysis (37% of users had a sensitive memory, Dec 16; Bloomberg blocks automated reading, so no primary opened), "Hey Siri 112" prank (sheriff's post only seen second-hand).
 - Lessons: (1) "US" in an all-caps headline can read as "us"; check the line out loud. (2) A survey bar chart must name who was asked. (3) riag.ri.gov refuses the sandbox browser; WebFetch reads it.
 - credits: 0 | hashtags: 2 | theme: dark | layout: news cards | clip: no | keyword: none | isAiGenerated: false (real page crops + code-made slides)
+- Buffer post 6b254d781e0027272aa15e7b, PUBLISHED Fri Dec 18, 9:17 AM CT (status sent, no spam flag). PAUSE re-checked 9:08 AM: none. Results: (fill at the Dec 21 report; judge the series Dec 30)
