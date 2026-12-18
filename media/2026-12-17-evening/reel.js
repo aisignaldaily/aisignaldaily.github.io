@@ -43,9 +43,9 @@ window.seek=function(t){window.T=t;
  else if(c==8)inset(true,q,460,500,1.35,95,85,.3);
  else if(c==9)inset(true,q,1140,990,1.3,120,110,.3);
  else inset(false);
- pose('s1',CH[3]+.35,CH[4]-.05,t,{x:690,y:560,rot:3});pose('s2',CH[4]+.35,CH[5]-.05,t,{x:675,y:560,rot:-2});pose('s3',CH[5]+.35,CH[6]-.1,t,{x:680,y:560,rot:2});
+ pose('s1',CH[3]+.35,CH[4]-.05,t,{x:700,y:560,rot:3});pose('s2',CH[4]+.35,CH[5]-.05,t,{x:716,y:560,rot:-2});pose('s3',CH[5]+.35,CH[6]-.1,t,{x:716,y:560,rot:2});
  pose('s4',CH[6]+(TIMING.sc||1.6),CH[7]-.1,t,{x:500,y:450,rot:-3});
- pose('s5',CH[8]+1.15,CH[10]-.1,t,{x:690,y:545,rot:-3});
+ pose('s5',CH[8]+1.15,CH[10]-.1,t,{x:716,y:545,rot:-2});
  pose('sd',CH[10]+.35,23.2,t,{x:512,y:450,rot:-1.4});pose('nx',23.25,CH[11]-.08,t,{x:512,y:450,rot:1.2});
  pins.forEach((e,i)=>{const t0=CH[6]+.2+i*.085,on=c==6&&t>t0;e.style.opacity=on?1:0;if(on){const p=proj([...PINS[i],2]);const s=.4+.6*back((t-t0)/.25);e.style.left=(p[0]-27)+'px';e.style.top=(p[1]-27)+'px';e.style.transform=`scale(${s})`}});
  {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const C=CAP[i];if(C){const nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=C[0][0]-.02&&t<Math.min(nx,C[C.length-1][0]+.85);let k=0;C.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+C.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}}
