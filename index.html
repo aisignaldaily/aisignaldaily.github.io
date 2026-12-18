@@ -331,12 +331,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'eBay bans AI chatbot toys for kids', sub:'Mashable via Yahoo News, Dec 5, 2026', url:'https://www.yahoo.com/news/us/articles/ebay-prohibits-sale-ai-chatbot-000551303.html'},
        {label:'Amazon de-lists AI chatbot toys', sub:'US PIRG, Dec 2026', url:'https://pirg.org/edfund/media-center/breaking-news-amazon-de-lists-ai-chatbot-toys-for-children/'}
      ]},
-    {date:'Dec 7, 2026', tag:'How-to', title:'Make an app No. 2: sticky notes \u2192 your own ship-today app',
-     note:"Anthropic's own example when it launched Install as app (beta, Nov 24, rolling out on all plans): \"a tracker for the orders that need to ship that day.\" 1) Describe it. Copy and swap in your shop: \"Build a 'Ship today' tracker for my candle shop. Here are today's orders: [paste: order #, customer name, item, ship-by time]. Add a checkbox for shipped, turn late ones red, and show how many are left.\" (More than one site? Paste all orders into one list. Bakery? Use pickup time.) 2) Test it in the chat and fix it in plain words: \"Put the late ones on top.\" 3) In the Claude desktop app for Mac or Windows: Share menu -> Install as app. Watch out: it does not connect to your shop (you paste each day's orders); you must be online and signed in; Claude asks for permission again after every edit; give full computer access only to apps you trust; app requests count toward your plan's usage. Example orders are made up. Next: Make an app No. 3, Mon Dec 14, 5:45 PM CT (an unpaid-invoice tracker).",
-     links:[
-       {label:'Read Anthropic\'s guide', sub:'Turn artifacts into Mac and Windows apps (Nov 24, 2026)', url:'https://claude.com/resources/articles/install-as-app'},
-       {label:'Get the Claude desktop app', sub:'Mac + Windows', url:'https://claude.com/download'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `

@@ -4,7 +4,9 @@ We made up a mobile dog groomer who only has a phone number. We typed one prompt
 
 Start it with AI No. 1: we're early, so build with us.
 
-1️⃣ Copy our prompt, with the groomer's details turned into blanks:
+How we made it (Claude Opus 5.5, one prompt):
+
+1️⃣ Our prompt, with the groomer's details turned into blanks:
 
 "Build a one-page website for my small business. I have no website and I don't know how to code.
 Business: [name + what you do]. Where: [town + how far you travel]. Phone for texts: [number]. Hours: [days + times]. Prices: [list]. One thing people should know: [yours].
@@ -26,5 +28,5 @@ What would your slider change: rooms, hours, or pounds?
 Follow + comment START for our filled-in groomer prompt and 6 slider ideas for other trades.
 📌 Save the prompt. Follow for No. 2 tomorrow, Sat, Dec 19, 5:45 PM CT: drag a wall, see a painter's quote.
 
-Source: our own run, Claude Opus 5.5, Dec 18, 2026, 0 edits to its code. Made with AI. Voice: AI-generated. No music.
+Source: our own run, Dec 18, 2026, 0 edits to Claude's code. Made with AI. Voice: AI-generated. No music.
 #smallbusiness #claudeai
