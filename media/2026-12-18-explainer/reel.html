@@ -32,7 +32,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 .ru{display:flex;align-items:center;gap:30px;margin-top:30px;font:98px/1.1 Anton;letter-spacing:1px;white-space:nowrap}
 .ru i{font:normal 70px/112px InterB;width:112px;height:112px;border-radius:24px;background:var(--mint);text-align:center;flex:none;display:block}
 .card{position:absolute;z-index:7;background:#fbfaf7;border-radius:36px;box-shadow:0 30px 60px rgba(0,0,0,.6);color:#14181d;opacity:0;box-sizing:border-box;padding:28px 44px 34px;width:900px}
-.card .lb{font:32px InterB;letter-spacing:2px;color:#0f8f6f}.card .w{white-space:nowrap;font:128px/1.2 Anton;letter-spacing:1px;margin-top:6px}#sd .w{font-size:96px}
+.card .lb{font:32px InterB;letter-spacing:2px;color:#0f8f6f}.card .w{white-space:nowrap;font:128px/1.2 Anton;letter-spacing:1px;margin-top:6px}#sd .w{font-size:86px}#nx .w{font-size:118px}
 .card .w u{text-decoration:none;background:var(--mint);padding:0 14px;border-radius:12px}
 #nx{background:var(--mint)}#nx .lb{color:#0c1016}
 #lab{position:absolute;z-index:8;left:62px;top:1456px;font:29px InterM;color:#dfe6ec;background:rgba(12,16,22,.85);padding:8px 16px;border-radius:12px;white-space:nowrap}
@@ -40,7 +40,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #cap div{display:inline-block;background:rgba(10,13,18,.94);border-radius:24px;padding:8px 30px 10px;font:66px/1.15 InterB;letter-spacing:-.5px;color:#fff;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:var(--mint)}
 .wipe{position:absolute;z-index:10;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-900px}
 </style></head><body>
-<img id="bg"><div id="dim"></div><div id="shade"></div>
+<img id="bg"><div id="dim"></div><div id="top" style="position:absolute;inset:0;background:linear-gradient(rgba(8,11,16,.75) 0,rgba(8,11,16,.62) 590px,rgba(8,11,16,0) 720px)"></div><div id="shade"></div>
 <div class="hdr"><span class="ser" data-nocount>AI SYSTEMS · No. 2</span></div><div id="bot"></div>
 <div class="h" id="h0">Water through<br><u>the ceiling.</u></div>
 <div class="b cu" id="c0"><div class="lb" data-nocount>CUSTOMER · THURSDAY 11:09 PM</div><div class="tx">“Can you come tonight??”</div></div>
@@ -72,17 +72,17 @@ let last='';
 window.seek=async function(t){
  let c=0;CH.forEach((v,k)=>{if(t>=v)c=k});const q=t-CH[c],lp=c==8;
  let sg=SEG[c];if(c==0&&q<HIT.cut0)sg='B';
- let f=Math.floor((c==0&&sg=='A'?q-HIT.cut0:q)*30*.9);const n=N[sg];f=f%(2*n-2);if(f>=n)f=2*n-2-f;if(lp)f=0;
+ let f=Math.floor((c==0&&sg=='A'?q-HIT.cut0:q)*30*.9);const n=N[sg];f=f%(2*n-2);if(f>=n)f=2*n-2-f;if(sg=='B'&&(c==0||lp))f=Math.min(n-1,14+(lp?0:f));
  const src=`bg/${sg}${String(f+1).padStart(3,'0')}.jpg`;const B=$('bg');if(src!=last){B.src=src;await B.decode();last=src}
- B.style.transform=`scale(${1.16+.05*clamp(q/5)+(c==3?.1:c==4?.35:c==7?.5:c%2?.04:0)}) translateY(${c==0||c==5||lp?90:0}px)`;
+ const HB=sg=='B'&&(c==0||lp);$('top').style.opacity=sg=='A'?1:0;B.style.transform=HB?`scale(${1.34+.05*clamp(q/2.2)}) translateY(${170+20*clamp(q/2.2)}px)`:`scale(${1.16+.05*clamp(q/5)+(c==3?.1:c==4?.35:c==7?.5:c%2?.04:0)}) translateY(${c==0||c==5||lp?90:0}px)`;
  $('dim').style.opacity=c==4?.5:c==6||c==7?.2:0;
  $('lab').textContent=LAB[c];
  const t0=lp?CH[8]+.0:-1;
  // hook (also the loop tail)
  head('h0',-1,lp?99:CH[1]-.12,t);if(c!=0&&!lp)$('h0').style.opacity=0;
  const hk=c==0||lp;
- pose('c0',-1,lp?99:CH[1]-.12,t,{x:500,y:760,rot:-2});pose('a0',-1,lp?99:CH[1]-.12,t,{x:570,y:1030,rot:1.5});if(!hk){$('c0').style.opacity=0;$('a0').style.opacity=0}
- pose('s0',c==0?CH[0]+HIT.fri:999,CH[1]-.12,t,{x:530,y:1235,rot:-3,from:2});
+ pose('c0',-1,lp?99:CH[1]-.12,t,{x:500,y:716,rot:-2});pose('a0',-1,lp?99:CH[1]-.12,t,{x:560,y:968,rot:1.5});if(!hk){$('c0').style.opacity=0;$('a0').style.opacity=0}
+ pose('s0',c==0?CH[0]+HIT.fri:999,CH[1]-.12,t,{x:520,y:1204,rot:-3,from:2});
  if(hk)hl('a0',lp?-9:HIT.mon,t);if(c==0&&q>HIT.mon){const z=1+.07*Math.exp(-(q-HIT.mon)*5)*Math.sin((q-HIT.mon)*22);$('a0').style.transform+=` scale(${z})`}
  // setup: five messages land
  {const e=$('big'),a=t-CH[1],o=clamp(a/.12)*(1-clamp((t-CH[2]+.12)/.14));e.style.opacity=o;e.style.transform=`translateY(${Math.sin(t*4)*14}px) scale(${.6+.4*back(a/.4)+.05*Math.abs(Math.sin(t*7.5))}) rotate(${Math.sin(t*2.2)*4}deg)`}
@@ -94,7 +94,7 @@ window.seek=async function(t){
  // rules
  pose('rules',CH[4]+.08,CH[5]-.12,t,{x:520,y:770,rot:-1});document.querySelectorAll('.ru').forEach((e,k)=>{const a=CH[4]+HIT.r[k];e.style.opacity=t<a?.22:1;e.style.transform=`translateX(${t<a?0:(1-out3((t-a)/.3))*-60}px) scale(${t<a?1:1+.1*Math.exp(-(t-a)*8)})`;e.style.transformOrigin='0 50%'});
  // retest: same question, new answer
- if(c==5){head('h0',CH[5]+.02,CH[6]-.12,t);pose('c0',CH[5]+.05,CH[6]-.12,t,{x:500,y:760,rot:-2,dx:-200});pose('a5',CH[5]+HIT.new,CH[6]-.12,t,{x:570,y:1030,rot:1.5,from:1.6})}else $('a5').style.opacity=0;
+ if(c==5){head('h0',CH[5]+.02,CH[6]-.12,t);pose('c0',CH[5]+.05,CH[6]-.12,t,{x:500,y:716,rot:-2,dx:-200});pose('a5',CH[5]+HIT.new,CH[6]-.12,t,{x:560,y:968,rot:1.5,from:1.6})}else $('a5').style.opacity=0;
  pose('sd',CH[6]+.1,CH[7]-.1,t,{x:520,y:700,rot:-2});pose('nx',CH[7]+.08,CH[8]-.1,t,{x:520,y:700,rot:1.5});
  {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const C=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=C[0][0]-.02&&t<Math.min(nx,C[C.length-1][0]+.85);let k=0;C.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+C.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
  let wx=-900;[CH[1],CH[4],CH[6],CH[8]].forEach(v=>{const z=(t-(v-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
