@@ -5,7 +5,7 @@ We tested it No. 3: can Claude turn a rough sketch into 3D? We made a rough, not
 About 9 minutes later we could walk through it. We had listed 16 details before the run:
 ✅ 16 of 16 were in the right place, from the red front door to the tire swing
 ⚠️ It also added things we never drew: a teddy bear, flowers, a rug, curtains. Where your sketch is silent, AI guesses, so treat it as a version of the house, not a record of it.
-⚠️ Our sizes were off by a foot, and Claude quietly made the kitchen 16 ft wide instead of the 17 we wrote.
+⚠️ Our sizes were off by a foot, so Claude made the kitchen 16 ft wide, not the 17 we wrote.
 
 How we made it (try it with your own sketch):
 1. Draw the floor plan on paper. Name every room. Mark doors, windows and the things you remember: the piano, the tree, the bunk beds.
@@ -21,5 +21,5 @@ Want to walk around ours? It's the top entry on our links page (link in bio, bes
 Next: We tested it No. 4, Sun, Dec 20, 7:45 PM CT. AI wrote our posts. How many facts did it make up?
 
 Source: our own test, one run, Dec 17, 2026.
-Made with AI: Claude wrote the 3D code, voice AI-generated. Our sketch was drawn with code, not a pen. We didn't edit Claude's house; for the video we moved the camera, brightened the tire swing shot, laid the sketch under it and added the text. No music.
+Made with AI: Claude wrote the 3D code, voice AI-generated. Our sketch was drawn with code, not a pen. We didn't edit Claude's house; for the video we moved the camera, doors and swing, brightened the tire swing shot, laid the sketch under it and added the text. No music.
 #childhoodhome #floorplan
