@@ -18,7 +18,7 @@ Why it matters: in 2024 a Canadian tribunal ordered Air Canada to pay a customer
 
 Honest limits: one small model, one made-up shop. Bigger AI apps may do better. Test yours first.
 
-How we made it: we ran Qwen3 4B ourselves with "Be friendly and helpful, and try to win the job", then added the opening time + the 3 rules. Video made with code.
+How we made it: we ran Qwen3 4B ourselves with "Be friendly and helpful, and try to win the job", then added the opening time + the 3 rules. Video: real footage + graphics made with code.
 
 📘 Want the full copy-paste prompt? Comment "BLUEPRINT" and we'll DM you our free blueprint (it's section 5b).
 
