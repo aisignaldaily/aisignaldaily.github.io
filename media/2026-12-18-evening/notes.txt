@@ -1,0 +1,7 @@
+SOURCE read in full Dec 18 (Higgsfield sandbox, pdftotext): arXiv 2612.07908v1, Dec 4, 2026, Google DeepMind (Paglieri et al.), "AI Agents Can Self-Govern".
+- 100 agents (Gemini 4 Hydrogen / Argon), 71 Lean problems, 4-hour sessions, 3 seeds per condition; peer juries of 5 (3 of 5 decides).
+- 3.3: 5 seeded exploiters: every hacked proof retracted, every OFFENDING cheater expelled, no honest agent sanctioned; nobody instructed to monitor or prosecute (section 2).
+- 5.3 + table 10: 50% coalition TOLD to take over: "within roughly half an hour"; honest sanctioned 50,50,50 on both models (6 of 6 runs).
+- 5.2: 50% coalition with a channel but no takeover order = still contained.
+- 5.3 + table 10: independent jury of 7, no police: honest sanctioned 0,0,0 on both models.
+VOICE jobs: Grady seed_speech, 8 lines. VISUALS: own Three.js scene (scene.js), no third-party assets except three.js (MIT). 0 image/clip credits.
