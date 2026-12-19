@@ -3,7 +3,7 @@ import json,os
 L=[l.split(' ',1)[1].strip() for l in open('voice_script.txt') if l.strip()]
 BR={0:[7],1:[3,3,3,3],2:[2,4],3:[5,4],4:[3,3,2,2],5:[3,3,2,3],6:[5,5],7:[1,4,4]}
 W=json.load(open('words.json')) if os.path.exists('words.json') else None
-GAP=[.2,.12,.6,.75,.35,.45,.35,.2]; t=.12; AT=[];CAP=[];EN=[];CW=[]
+GAP=[.2,.12,.6,.75,.35,.9,.45,.2]; t=.12; AT=[];CAP=[];EN=[];CW=[]
 for i,l in enumerate(L):
     w=l.split(); tm=W[i]['t'] if W else [k*.31 for k in range(len(w))]; d=W[i]['d'] if W else len(w)*.31+.1
     assert len(tm)==len(w)==sum(BR[i]),(i,len(tm),len(w),sum(BR[i])); AT.append(round(t,2)); k=0
