@@ -1,0 +1,6 @@
+SOURCE read Dec 19 (Higgsfield sandbox Playwright): anthropic.com/news/disrupting-deceptive-recruitment-russia, Dec 15, 2026. Second: Semafor Dec 15; Kyiv Independent (denial to Reuters).
+- Figure 2 = the bot's script, quoted text verbatim: 10 manager names, "$15,000 signing", "We have few seats left - please send the passport data page this evening", "Do not say 'app'" (stage 4; stages 6-7 do say "install our app"). Stage 3 DOES mention a contract with the Russian Armed Forces (said in our caption).
+- App permissions named in the report: geolocation, camera, microphone, contacts, SMS, call logs. Not on Google Play. Roles: drivers, plumbers, technicians. At least 15 recorded as arrived.
+- The 3 tells are OUR summary, not Anthropic's list (the queue note was wrong).
+VOICE: Grady seed_speech, 11 takes (9 lines + 2 re-voiced) = 1.6 credits. voice.json + words.json hold timings (gaps cut with numpy to 0.26 s, atempo 1.10).
+VISUALS: own SVG/CSS code; h_*.jpg and full.jpg are crops of Figure 2. No other third-party assets. reel_try1.html = virality try 1.
