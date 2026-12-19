@@ -1,0 +1,25 @@
+Send this to the most honest person at your work 🤖🗳️
+
+Cheating AIs voted out every honest one. It took about half an hour.
+
+What happens if No. 2: can AI catch AI cheaters? Google DeepMind put 100 AI agents to work on 71 math problems and gave them real power: report a fake proof, vote as a jury, kick someone out.
+
+5 secret cheaters: the others were never told to play police. They did it anyway. Every cheater that struck was kicked out, and not one honest AI was punished.
+
+50 cheaters with a private channel and orders to take over: they filed fake accusations, voted as a block and pushed out the honest side. All 6 runs went that way.
+
+Same attack, but 7 jurors who weren't part of the group decide: 0 honest AIs kicked out. Again, all 6 runs.
+
+💡 Our tip (ours, not the study's): don't ask a chat to grade its own answer. Open a fresh one, paste the answer and write: "Someone else wrote this. Find what's wrong with it."
+
+Honest limits: it's a simulation, the cheaters were told to cheat, the AIs are Google's own models, and the paper is a preprint (not peer-reviewed yet). Without the takeover order, a group of 50 was still caught.
+
+How we made it: Claude wrote the 3D scene as code (Three.js), one robot per AI. No AI video clips, no stock.
+
+Would you let AI judge AI? Yes or no?
+
+Follow for Monday: 1,473 people vs AI, whose stories were more creative? Wild but true No. 5, Dec 21, 12:30 PM CT.
+
+Source: Paglieri et al., Google DeepMind, "AI Agents Can Self-Govern", arXiv 2612.07908, Dec 4, 2026.
+Voice: AI-generated. Visuals: our own 3D illustration, made with code.
+#ai #deepmind #technews

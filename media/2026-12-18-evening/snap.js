@@ -1,0 +1,4 @@
+const { chromium } = require('playwright');const {execSync}=require('child_process');
+(async()=>{const [out,...T]=process.argv.slice(2);const br=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const pg=await br.newPage({viewport:{width:1080,height:1920}});pg.on('pageerror',e=>console.log('ERR',e.message));pg.on('console',e=>console.log(e.text()));
+await pg.goto('http://localhost:8766/media/2026-12-18-evening/reel.html');await pg.waitForFunction('window.READY===true',{timeout:60000});execSync('rm -rf /tmp/sn;mkdir -p /tmp/sn');let i=0;const s=Date.now();
+for(const t of T){await pg.evaluate(`seek(${t})`);await pg.screenshot({path:`/tmp/sn/${String(i++).padStart(2,'0')}.jpg`,type:'jpeg',quality:92})}console.log('ms/frame',(Date.now()-s)/T.length);await br.close();execSync(`montage /tmp/sn/*.jpg -tile 6x -geometry 360x+4+4 ${out}`)})();

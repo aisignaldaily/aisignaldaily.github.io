@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Fri Dec 18, 2026, 7:45 PM: What happens if No. 2 (AI cheaters vote). Voiced, dark, our own Three.js scene (scene.js). await seek(t) is deterministic. Facts: arXiv 2612.07908 (notes.txt). -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mint:#3DF5C8;--red:#ff4d4d}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(rgba(8,11,16,.86) 0,rgba(8,11,16,.7) 420px,rgba(8,11,16,0) 760px,rgba(8,11,16,0) 1260px,rgba(8,11,16,.72) 1480px,rgba(8,11,16,.85) 1920px)}
+.hdr{position:absolute;left:66px;top:252px;z-index:9}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.h{position:absolute;z-index:4;left:62px;top:332px;font:118px/1.13 Anton;letter-spacing:1px;white-space:nowrap;color:var(--ink);opacity:0;text-shadow:0 8px 30px rgba(0,0,0,.9)}
+.h u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;color:#0c1016;padding:0 16px;margin-left:-6px;text-shadow:none}
+.h u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1deg)}
+.h em{font-style:normal;color:#ff6a6a}
+.stamp{position:absolute;z-index:7;font:112px/1.2 Anton;border:10px solid var(--red);color:var(--red);border-radius:22px;padding:4px 32px;opacity:0;letter-spacing:3px;background:rgba(12,16,22,.95);white-space:nowrap;box-shadow:0 0 50px rgba(255,77,77,.35)}
+.stamp.ok{border-color:var(--mint);color:var(--mint);box-shadow:0 0 50px rgba(61,245,200,.35)}
+#cnt{position:absolute;z-index:6;background:#fbfaf7;color:#14181d;border-radius:34px;padding:16px 38px 22px;opacity:0;box-shadow:0 30px 60px rgba(0,0,0,.6);text-align:center}
+#cnt .lb{font:34px InterB;letter-spacing:2px}#cnt .n{font:190px/1.1 Anton}
+.card{position:absolute;z-index:7;background:#fbfaf7;border-radius:36px;box-shadow:0 30px 60px rgba(0,0,0,.6);color:#14181d;opacity:0;box-sizing:border-box;padding:28px 44px 34px;white-space:nowrap}
+.card .lb{font:32px InterB;letter-spacing:2px;color:#0f8f6f}.card .w{font:100px/1.22 Anton;letter-spacing:1px;margin-top:6px}
+.card .w u{text-decoration:none;background:var(--mint);padding:0 14px;border-radius:12px;display:inline-block;line-height:1.16}
+#nx{background:var(--mint)}#nx .lb{color:#0c1016}#nx .w{font-size:132px}
+.tip{display:flex;align-items:center;gap:30px;font:112px/1.2 Anton}.tip i{font:normal 78px/112px InterB;width:112px;height:112px;border-radius:24px;color:#fff;background:var(--red);text-align:center;flex:none}
+#t2{background:var(--mint)}#t2 .lb{color:#0c1016;font-size:38px}#t2 .w{font-size:124px}
+#lab{position:absolute;z-index:8;left:62px;top:1446px;font:28px/1.4 InterM;color:#dfe6ec;background:rgba(12,16,22,.85);padding:8px 16px;border-radius:12px;white-space:nowrap}
+#cap{position:absolute;z-index:8;left:20px;width:930px;top:1326px;text-align:center}
+#cap div{display:inline-block;background:rgba(10,13,18,.94);border-radius:24px;padding:8px 30px 10px;font:66px/1.15 InterB;letter-spacing:-.5px;color:#fff;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:var(--mint)}
+.wipe{position:absolute;z-index:10;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+</style><script type="importmap">{"imports":{"three":"../../builds/old-house/three.module.min.js"}}</script></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas><div id="shade"></div>
+<div class="hdr"><span class="ser" data-nocount>WHAT HAPPENS IF · No. 2</span></div>
+<div class="h" id="h0"><em>Cheating</em> AIs<br>voted out<br><u>every honest one.</u></div>
+<div class="h" id="h1">100 AIs</div>
+<div class="h" id="h3"><em>50 cheaters.</em></div>
+<div class="h" id="h4">Outside <u>jury</u></div>
+<div class="stamp" id="s0">~30 MINUTES</div><div class="stamp" id="s1">5 CHEATERS</div><div class="stamp ok" id="s2">CAUGHT</div><div class="stamp" id="s3">SECRET CHAT</div>
+<div id="cnt"><div class="lb">HONEST AIs LEFT</div><div class="n" id="n" data-nocount>50</div></div>
+<div class="card" id="t1"><div class="tip"><i data-nocount>✕</i>Same chat</div></div><div class="card" id="t2"><div class="lb">PASTE IN A NEW CHAT</div><div class="w">“Find what’s<br>wrong here.”</div></div>
+<div class="card" id="sd"><div class="lb" data-nocount>SEND THIS TO THE</div><div class="w"><u>most honest</u><br>person at work</div></div>
+<div class="card" id="nx"><div class="lb" data-nocount>MON, DEC 21 · WHOSE STORIES WON?</div><div class="w">1,473 people<br>vs AI</div></div>
+<div id="lab" class="credit"></div><div id="cap"></div><div class="wipe" id="wipe"></div>
+<script src="timing.js"></script><script type="module" src="scene.js"></script></body></html>
