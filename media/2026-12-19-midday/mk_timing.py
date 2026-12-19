@@ -9,7 +9,7 @@ S=["This recruiter is a bot.|It has ten names,|and it wants your passport.",
 "See one of these?|Stop. Look up the company yourself.",
 "Send this to someone|who's job hunting.",
 "Tomorrow:|that AI influencer's income, checked."]
-PAUSE=[.25,1.0,1.1,1.1,.8,.8,1.5,.45,.9]
+PAUSE=[.1,.9,.7,.7,.4,.7,1.0,.15,.35]
 N=len(S)
 if os.path.exists('words.json'): W=json.load(open('words.json'))
 else:
