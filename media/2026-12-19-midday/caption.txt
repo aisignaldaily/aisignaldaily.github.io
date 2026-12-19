@@ -7,7 +7,7 @@ On Dec 15, Anthropic published the bot's script. Anthropic, OpenAI and Meta say 
 3 tells that fit any job scam (our summary):
 1️⃣ Big money first. Here: a $15,000 signing bonus. Records show it was never meant to be paid in full.
 2️⃣ Passport before a real interview, plus a rush: "We have few seats left".
-3️⃣ An app that comes by link, not from the official store. This one could read location, calls and texts. An early rule in the script: "Do not say 'app'."
+3️⃣ An app that comes by link, not from the official store. This one could track location, read texts and use the camera and mic. An early rule in the script: "Do not say 'app'."
 
 ✅ The fix: stop the chat. Look up the company yourself, and call a number you found, not one they sent.
 
