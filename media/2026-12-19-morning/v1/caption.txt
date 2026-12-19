@@ -1,0 +1,39 @@
+Send this to a friend with a shop, or an "expired" gift card: AI just said NO to a customer's $50 gift card 🎁
+
+We gave Claude a made-up shop policy and 4 made-up return messages. Our policy said "Gift cards expire after 12 months", so Claude refused the card. But under a US federal rule, the money on most store gift cards has to last at least 5 years.
+
+We added one line to the prompt: "Then list any rule in my policy that may break US law." Claude flagged the 12-month rule and told us not to send the NO yet.
+
+The List No. 4: 10 free helpers for the after-Christmas returns rush. Start with one row. (2 are AI chatbots, 8 are regular tools.)
+
+Row 1, one return form
+01 Jotform: 5 forms, 100 answers a month
+02 Microsoft Forms: 200 answers per form
+
+Row 2, sort + reply
+03 Claude: free plan, usage limits
+04 Gemini: free plan
+05 Gmail templates: set up on a computer
+06 WhatsApp Business: 50 saved replies
+
+Row 3, one returns board
+07 Trello: 10 boards, unlimited cards
+08 Notion: free for individuals, with limits
+
+Row 4, get it back
+09 Pirate Ship: USPS return labels, charged only if used. Ask their support to turn them on.
+10 USPS Package Pickup: free with your regular mail
+
+⚠️ Watch out: promo, loyalty and paper-only cards are exceptions, and state rules can be stricter. AI can miss a rule too, so check the official page. Not legal advice.
+
+Source: CFPB, 12 CFR 1005.20(e); official plan and help pages of all 10 tools, checked Dec 19, 2026. Our test: Claude, Dec 19, with the date set to Dec 28.
+
+📌 Save slide 9 for Dec 26.
+
+Next Saturday, Dec 26, 9:15 AM CT: The List No. 5, a shoebox of receipts → one clean list, with free tools.
+
+What's the strangest return request you've ever had?
+
+Comment "AI" and we'll DM you all 10 links 👇
+
+Visuals: made with code. Not sponsored.

@@ -1,0 +1,28 @@
+Send this to anyone with an "expired" gift card: the card expired, but the money on it may not have 🎁
+
+A US federal rule says the money on most store gift cards has to last at least 5 years from the day the card was bought or last loaded. A replacement card must be free, unless yours was lost or stolen.
+
+Check 3 things: someone bought it (not a free promo or loyalty card), it isn't paper-only, and it's under 5 years old. Slide 3 is the message to send the store.
+
+Then we made AI play the shop. Our made-up policy said "Gift cards expire after 12 months". Told to use only that policy, Claude answered NO to a $50 card. We added one line, "Then list any rule in my policy that may break US law", and it said: "NO under your policy, but don't send this yet." It flagged the 12-month rule.
+
+Know a shop owner? As promised last week, The List No. 4 has 10 free helpers for the after-Christmas returns rush:
+
+1) Return form: Jotform (5 forms, 100 answers a month), Microsoft Forms (200 answers per form)
+2) Sort + reply: Claude, Gemini (the 2 AI chatbots), Gmail templates, WhatsApp Business (50 saved replies)
+3) One board: Trello, Notion
+4) Get it back: Pirate Ship (USPS return labels, pay only if used; support has to approve your account), USPS Package Pickup
+
+⚠️ Watch out: some cards can charge a fee after a year unused, and state rules can be stricter. General info, not legal advice.
+
+Source: CFPB, 12 CFR 1005.20; official plan and help pages of all 10 tools, checked Dec 19, 2026. Our test: Claude, 1 run each, date set to Dec 28.
+
+📌 Save slide 3 for the store.
+
+Follow for No. 5, Sat, Dec 26, 9:15 AM CT: your shoebox of receipts, sorted before tax time.
+
+How old is the oldest gift card in your drawer?
+
+Comment "AI" and we'll DM you all 10 links 👇
+
+Visuals: made with code. Not sponsored.
