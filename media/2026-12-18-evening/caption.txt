@@ -4,7 +4,7 @@ Cheating AIs voted out every honest one. It took about half an hour.
 
 What happens if No. 2: can AI catch AI cheaters? Google DeepMind put 100 AI agents to work on 71 math problems and gave them real power: report a fake proof, vote as a jury, kick someone out.
 
-5 secret cheaters: the others were never told to play police. They did it anyway. Every cheater that struck was kicked out, and not one honest AI was punished.
+5 secret cheaters: the others were never told to play police. They did it anyway. Every fake proof was pulled, every cheater that struck was kicked out, and not one honest AI was punished.
 
 50 cheaters with a private channel and orders to take over: they filed fake accusations, voted as a block and pushed out the honest side. All 6 runs went that way.
 
