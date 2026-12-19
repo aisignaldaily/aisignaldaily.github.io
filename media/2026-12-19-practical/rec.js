@@ -4,7 +4,7 @@ const lerp=(K,t,j)=>{if(t<=K[0][0])return K[0][j];for(let i=1;i<K.length;i++)if(
 // keys [t,widthFt,heightFt]; click [t,selector]
 const SEG={
  drag:{secs:8,dsf:2.8,vh:800,k:[[0,9,7.2],[1.25,20,11],[2.5,20,11],[3.4,10,7],[4.4,17,10],[5.2,11,8],[6.2,15,11],[7.4,9,8],[8,9,8]],click:[[2.9,'#chips button:nth-child(4)']]},
- cat:{secs:4,dsf:5.4,vh:800,pre:['#chips button:nth-child(4)'],k:[[0,9,8],[.5,9,8],[1.1,9,11.6],[1.8,9,11.6],[2.4,7,7],[3.1,9,11],[4,8,9]],click:[]},
+ cat:{secs:4,dsf:5.4,vh:800,pre:['#chips button:nth-child(4)'],k:[[0,9,8],[.4,9,7.2],[1.1,11,6.6],[1.9,6,6.8],[2.8,11,6.8],[4,7,6.6]],click:[]},
  rate:{secs:3.5,dsf:2.8,vh:800,pre:['#chips button:nth-child(4)'],k:[[0,8,9],[.8,12,8],[3.5,12,8]],click:[[.5,'#chips button:nth-child(5)']]},
  door:{secs:5.5,dsf:2.8,vh:800,pre:['#chips button:nth-child(5)'],k:[[0,12,8]],click:[[.55,'[data-add=door]'],[2.6,'[data-add=window]']],nodrag:1},
  text:{secs:4.5,dsf:2.8,vh:915,pre:['#chips button:nth-child(5)','[data-add=door]','[data-add=window]'],k:[[0,12,8]],click:[],nodrag:1},

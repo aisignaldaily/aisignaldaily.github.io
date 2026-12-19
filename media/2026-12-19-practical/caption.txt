@@ -1,4 +1,4 @@
-Send this to a friend who still quotes by hand 🎨
+Send this to a friend who prices jobs by hand 🎨
 
 We made up a house painter with only a phone number. One prompt into Claude, and about 5 minutes later you could grab a wall and stretch it. The roller paints it. The price moves with it.
 
@@ -24,7 +24,7 @@ Give me one HTML file called index.html."
 
 Stretch it yourself: the page is on our links page (link in bio). In the video we moved the price up so you can read it.
 
-What would your customers drag: a wall, a lawn, a fence?
+What would your customers drag: a lawn, a fence, a roof?
 
 Follow + comment START for our filled-in painter prompt.
 📌 Save the template. Follow for No. 3 tomorrow, Sun, Dec 20, 5:45 PM CT: tap a broken bike, see the repair price.

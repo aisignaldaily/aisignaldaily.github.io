@@ -1,8 +1,7 @@
 1 Stretch the wall. Get the painter's price.
 2 AI built this from one prompt, plus something we never asked for.
 3 The cat. It watches the roller.
-4 We gave it the idea, and a painter's rates.
-5 Add a door: sixty dollars off. A window: thirty-six off.
-6 Tap once, and your quote is already typed as a text.
-7 Send this to a friend who still quotes by hand.
-8 Tomorrow: tap the broken bike, see the repair price.
+4 Add a door: sixty dollars off. A window: thirty-six off.
+5 Tap once, and your quote is already typed as a text.
+6 Send this to a friend who prices jobs by hand. The prompt is in the caption.
+7 Tomorrow: tap the broken bike.
