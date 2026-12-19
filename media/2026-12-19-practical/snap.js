@@ -1,0 +1,2 @@
+const { chromium } = require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8766/media/2026-12-19-practical/reel.html');await p.waitForFunction('window.READY===true',{timeout:30000});
+for(const t of process.argv.slice(2)){await p.evaluate(`seek(${t})`);await p.screenshot({path:`/tmp/snap_${t}.jpg`,type:'jpeg',quality:80})}await b.close()})()

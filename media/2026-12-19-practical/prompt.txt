@@ -1,0 +1,19 @@
+Build a one-page instant quote tool for my small business. I have no website, just a phone number, and I don't know how to code.
+
+Business: Second Coat, a one-person house painter. I paint inside walls.
+Where: Boise, Idaho.
+Phone for texts: 208-555-0136
+My price: $3 per square foot of wall, paint and two coats included. I take off 20 square feet for a door and 12 square feet for a window. My smallest job is $180.
+
+What I want:
+1. At the very top: a big drawing of a wall in a room. People grab the corner of the wall and drag it, and the wall really gets wider and taller. A paint roller follows and paints the new part. The size in feet and the price change live, in huge numbers. This is the fun part, make it feel great.
+2. Buttons to pick a paint color and to add a door or a window. They show up on the wall and the price drops.
+3. A "Text me this quote" button that opens a text message to my number, already filled in with the wall size, what's on it, the color and the price.
+4. Show the math under the price in plain words, so nobody feels tricked.
+5. Made for phones first. Bright, playful, not a boring template.
+
+Walls go from 4 to 20 feet wide and 6 to 12 feet tall.
+
+Only use facts I gave you. If something is missing, leave it out and tell me what you still need from me.
+
+Give me one HTML file called index.html.
