@@ -54,10 +54,10 @@ window.seek=async function(t){
  $('bg').style.background=P.bg;ctx.clearRect(0,0,1080,1920);
  // camera over the page: css x, css y, scale, top on screen
  let cx=0,cy=56,sc=S0,top=TOP;
- if(c<=1||lp){sc=S0*(1+.012*Math.sin(t*2))}
- if(c==2){const z=ease((q+.05)/.45);sc=mix(S0,4.5,z)+q*.06;cx=mix(0,6,z);cy=mix(56,132,z);top=566}
+ if(c<=1||lp){sc=S0*(1.013+.012*Math.sin(t*2))}
+ if(c==2){const z=ease((q+.05)/.45);sc=mix(S0,3.65,z)+q*.04;cx=mix(0,4,z);cy=mix(56,74,z);top=566}
  if(c==4){cy=mix(56,104,ease(q/.4))}
- if(c==5){sc=2.3+q*.022+.012*Math.sin(t*2.4);cx=-13;cy=548}
+ if(c==5){sc=2.15+q*.022+.012*Math.sin(t*2.4);cx=-22;cy=548}
  const D=DSF[n];
  ctx.save();ctx.beginPath();ctx.rect(0,top,1080,1920-top);ctx.clip();if(im){const H=c==5?im.height/D:462;ctx.drawImage(im,0,0,im.width,H*D,-cx*sc,top-cy*sc,im.width/D*sc,H*sc)}ctx.restore();
  if(c!=2&&im){const s=2.42,a=P.n;let b=1;ctx.drawImage(im,(a[0]-4)*D,(a[1]-6)*D,370*D,86*D,62-4*s,578-6*s,370*s,86*s)}
@@ -67,7 +67,7 @@ window.seek=async function(t){
  if(n=='text'){const a=W[5][5];r=P.b;o=ease((t-a+.7)/.2)*(1-ease((t-a-.5)/.2));s=t<a?1.35-.35*ease((t-a+.35)/.35):1-.24*Math.exp(-Math.pow((t-a-.07)/.08,2))}
  if(r&&(r[1]+r[3]/2-cy)*sc<60)o=0;f.style.opacity=o;if(r){f.style.left=(r[0]+r[2]/2-cx)*sc+'px';f.style.top=top+(r[1]+r[3]/2-cy)*sc+'px'}f.style.transform=`scale(${s})`}
  pose('p1',CH[3]+.05,CH[4]-.1,t,660,960,3);pose('p2',CH[3]+.55,CH[4]-.1,t,600,1395,-3);
- pose('tx',W[5][6]-.05,CH[6]-.1,t,520,1010,-3);
+ pose('tx',W[5][6]-.28,CH[6]-.1,t,520,1010,-3);
  pose('note',CH[6]+.15,CH[7]-.1,t,650,1260,5);{const z=$('scr').children;for(let i=0;i<z.length;i++){z[i].style.strokeDasharray=1;z[i].style.strokeDashoffset=1-ease((t-CH[6]-.2-i*.24)/.34)}}
  const be=$('bike');be.style.opacity=last?1:0;if(last)be.innerHTML=bike(t,q);
  if(last){const f=$('fin');f.style.opacity=1;f.style.left='840px';f.style.top='1250px';const a=W[7][1]+.15;f.style.transform=`scale(${t<a?1.4-.4*ease((t-a+.4)/.4):1-.24*Math.exp(-Math.pow((t-a-.07)/.08,2))})`}
