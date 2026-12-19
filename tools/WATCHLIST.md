@@ -156,3 +156,10 @@ How: for each account open /reels/, read the 12 newest view counts, open the top
 
 ## Do NOT follow
 Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girlfriend/influencer pages, accounts posting AI likenesses of real people.
+
+### Dec 19, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 7 (news side, view-only; Instagram not read; no PAUSE in Gmail: newest matches are Raheel's own system emails)
+- Searched: OpenAI/ChatGPT, Google Gemini rollouts, free-feature launches, viral AI-claim fact-check feeds (only old/foreign fact-checks of AI videos, nothing viral to check), scams/lawsuits (only Sept antitrust, stale).
+- QUEUED (item 58, Tue Dec 22 12:30 PM AI news): ChatGPT GPT-Live-1.2 live phone-camera video + screen share (Dec 18; TechCrunch, paid tiers only, free get Quip). Needs OpenAI's own page opened by the build run.
+- BANKED: Gemini 4 Helium global rollout (secondary sources only).
+- Skipped: ChatGPT safety-interventions (Dec 9, heavy topic), ChatGPT for Marketing (thin crypto-site source).
+- Cost 0 credits. No email needed.
