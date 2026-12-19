@@ -5,7 +5,7 @@ The recruiter in this story is a bot. It picks one of ten names, sends you an ID
 On Dec 15, Anthropic published the bot's script. Anthropic, OpenAI and Meta say a Russia-based network used fake job ads on Facebook and Instagram, in at least nine countries, to lure people into Russia's war in Ukraine. The jobs on offer: driver, plumber, technician. Later in the chat the script does mention a contract with the Russian Armed Forces. The records point to front-line combat. At least 15 people are recorded as arriving in Russia.
 
 3 tells that fit any job scam (our summary):
-1️⃣ Big money first. Here: a $15,000 one-time payment. Records show it was never meant to be paid in full.
+1️⃣ Big money first. Here: a $15,000 signing bonus. Records show it was never meant to be paid in full.
 2️⃣ Passport before a real interview, plus a rush: "We have few seats left".
 3️⃣ An app that comes by link, not from the official store. This one could read location, calls and texts. An early rule in the script: "Do not say 'app'."
 
@@ -15,7 +15,7 @@ On Dec 15, Anthropic published the bot's script. Anthropic, OpenAI and Meta say 
 
 How we made it: Claude wrote the animation as code. The script strips are cropped from the real report.
 
-Follow for tomorrow, 12:30 PM CT: can an AI influencer really make $12.8K a month, and is it legal?
+Follow for tomorrow's Viral claim, checked (12:30 PM CT): can an AI influencer really make $12.8K a month, and is it legal?
 
 📌 Save the 3 tells. Ever had a recruiter who felt like a bot?
 
