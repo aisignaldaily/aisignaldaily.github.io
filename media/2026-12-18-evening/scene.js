@@ -91,8 +91,8 @@ window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x)c=k});const lp=
  pose('s2',HIT.kick+.35,CH[3]-.12,t,{x:500,y:470,rot:-4,from:2});
  head('h3',CH[3]+.05,CH[4]-.12,t);pose('s3',HIT.secret-.25,HIT.orders+.75,t,{x:500,y:1190,rot:2,from:2});
  pose('cnt',HIT.orders+.8,CH[4]-.1,t,{x:500,y:1120,rot:-2,from:1.5});
- if(c==3){let n=0;for(let i=0;i<N;i++)if(!isB(i)&&t<byeFall(i))n++;$('n').textContent=n;$('n').style.color=n<26?'#d62a2a':'#14181d'}
- head('h4',HIT.jury-.4,CH[5]-.12,t);if(c==4){$('n').textContent='50';$('n').style.color='#0f8f6f';pose('cnt',HIT.lost-.3,CH[5]-.1,t,{x:500,y:1120,rot:-2,from:1.5})}
+ if(c==3){$('cl').textContent='HONEST AIs LEFT';let n=0;for(let i=0;i<N;i++)if(!isB(i)&&t<byeFall(i))n++;$('n').textContent=n;$('n').style.color=n<26?'#d62a2a':'#14181d'}
+ head('h4',HIT.jury-.4,CH[5]-.12,t);if(c==4){$('cl').textContent='HONEST AIs LOST';$('n').textContent='0';$('n').style.color='#0f8f6f';pose('cnt',HIT.lost-.3,CH[5]-.1,t,{x:500,y:1120,rot:-2,from:1.5})}
 pose('t1',CH[5]+.1,CH[6]-.12,t,{x:400,y:425,rot:-2,dx:-200});pose('t2',HIT.open-.45,CH[6]-.12,t,{x:530,y:738,rot:1.5,dx:200});
  pose('sd',CH[6]+.06,CH[7]-.1,t,{x:500,y:530,rot:-2});pose('nx',CH[7]+.06,CH[8]-.1,t,{x:500,y:560,rot:1.5});
  {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const A=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=A[0][0]-.02&&t<Math.min(nx,A[A.length-1][0]+.85);let k=0;A.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+A.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}

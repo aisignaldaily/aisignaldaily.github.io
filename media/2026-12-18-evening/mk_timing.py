@@ -6,9 +6,9 @@ S=["Cheating AIs|voted out|every honest one.|In about|half an hour.",
 "With fifty,|a secret chat,|and orders to take over?|Every honest AI: gone.",
 "The fix?|A jury from outside.|Honest AIs lost:|zero.",
 "So don't let a chat|grade itself.|Open a fresh one.",
-"Send this to the most|honest person at work.",
+"Send this to someone|who's survived|office politics.",
 "Monday:|people versus AI."]
-PAUSE=[.5,.35,.5,1.0,.7,1.7,.85,1.3]
+PAUSE=[.5,.35,.5,1.0,.7,1.7,.6,1.3]
 if os.path.exists('words.json'): W=json.load(open('words.json'))
 else:
   W=[]
