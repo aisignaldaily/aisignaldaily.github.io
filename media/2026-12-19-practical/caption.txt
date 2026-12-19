@@ -4,9 +4,9 @@ We made up a house painter with only a phone number. One prompt into Claude, and
 
 It also added a black cat that follows the roller with its eyes. We never said cat. It stays.
 
-Start it with AI No. 2: we're early, so build with us.
+This is Start it with AI No. 2. We build in the open, and you can copy it.
 
-How we made it (Claude Opus 5.5, one prompt, 0 edits):
+How we made it: one prompt to Claude Opus 5.5, then 0 edits.
 
 1️⃣ Our prompt as a template, fill in the [blanks]:
 
@@ -14,11 +14,10 @@ How we made it (Claude Opus 5.5, one prompt, 0 edits):
 Business: [name + what you do]. Where: [town]. Phone for texts: [number].
 My price: [rate], [what's included]. I take off [amount] for [thing]. My smallest job is [$].
 I want: 1. At the top, a big drawing of [the thing you price]. People grab it and drag it, and the size and price change live. 2. Buttons to add [extras]. 3. A 'Text me this quote' button that opens a text to my number, already filled in. 4. Show the math under the price in plain words. 5. Made for phones first.
-Only use facts I gave you. If something is missing, leave it out and tell me what you still need.
-Give me one HTML file called index.html."
+Use only my facts. If something is missing, tell me, don't guess. Give me one file, index.html."
 
 2️⃣ Check the math before anyone sees it. We ran 1,071 wall, door and window combinations against our own formula: 0 wrong.
-3️⃣ Tap the button on your own phone. It opens the text, the customer still hits send.
+3️⃣ Tap the button on your own phone. It opens a ready text. Your customer presses send.
 
 ⚠️ It prices one wall at a time, and it's a first estimate until you've seen the room. The painter and his $3 rate are made up, not a market price.
 
@@ -29,5 +28,5 @@ What would your customers drag: a lawn, a fence, a roof?
 Follow + comment START for our filled-in painter prompt.
 📌 Save the template. Follow for No. 3 tomorrow, Sun, Dec 20, 5:45 PM CT: tap a broken bike, see the repair price.
 
-Source: our own run, Dec 19, 2026. Made with AI. Voice: AI-generated. No music.
+Source: our own test, Sat, Dec 19, 2026. Made with AI. Voice: AI-generated.
 #smallbusiness #housepainter
