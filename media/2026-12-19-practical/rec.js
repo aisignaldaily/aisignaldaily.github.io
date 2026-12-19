@@ -8,7 +8,7 @@ const SEG={
  rate:{secs:3.5,dsf:2.8,vh:800,pre:['#chips button:nth-child(4)'],k:[[0,8,9],[.8,12,8],[3.5,12,8]],click:[[.5,'#chips button:nth-child(5)']]},
  door:{secs:5.5,dsf:2.8,vh:800,pre:['#chips button:nth-child(5)'],k:[[0,12,8]],click:[[.55,'[data-add=door]'],[2.6,'[data-add=window]']],nodrag:1},
  text:{secs:4.5,dsf:2.8,vh:915,pre:['#chips button:nth-child(5)','[data-add=door]','[data-add=window]'],k:[[0,12,8]],click:[],nodrag:1},
- send:{secs:4,dsf:2.8,vh:800,pre:['#chips button:nth-child(7)'],k:[[0,7,7],[.8,17,10.6],[1.3,17,10.6],[1.9,12,8],[4,12,8]],click:[[1.7,'#chips button:nth-child(1)']]}};
+ send:{secs:4,dsf:2.8,vh:800,pre:['#chips button:nth-child(7)'],k:[[0,9,7.2],[.8,17,10.6],[1.3,17,10.6],[1.9,12,8],[4,12,8]],click:[[1.7,'#chips button:nth-child(1)']]}};
 (async()=>{const br=await chromium.launch();
 await Promise.all((process.argv[2]||Object.keys(SEG).join()).split(',').map(async n=>{const S=SEG[n];fs.rmSync('/tmp/rec/'+n,{recursive:true,force:true});fs.mkdirSync('/tmp/rec/'+n,{recursive:true});
  const c=await br.newContext({viewport:{width:390,height:S.vh},deviceScaleFactor:S.dsf});const p=await c.newPage();p.on('pageerror',e=>console.log(n,e.message));
