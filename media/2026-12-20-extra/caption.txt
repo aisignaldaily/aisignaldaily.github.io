@@ -1,26 +1,26 @@
-Send this to the friend who'd trust it with rent day ⏰
+Send this to whoever runs your family's to-do list 📋
 
-Claude can now build a widget for your phone's Home Screen, so I typed one sentence: "Can you make a widget for reminders, emails etc as I have samsung phone"
+Claude can now build a widget for your phone's Home Screen. I typed one sentence: "Can you make a widget for reminders, emails etc as I have samsung phone"
 
-About 11 minutes later it was done: a to-do counter, a button to add things, and my newest emails underneath. It asked before it read my inbox.
-
-Then it told me the catch in its own reply: "it can't ring or notify you, so use a Clock alarm for a sound."
+About 11 minutes later it was done: a to-do counter, a button to add things, and my newest emails underneath. It asked before it read my inbox. Then, in its own reply, it listed what the widget can't do.
 
 Save this before you make yours:
-🔔 Anything with a deadline goes in your phone's Clock app. The widget only shows the list.
-📝 Keep a copy. What you type into it can disappear if you sign out or switch phones.
-🔄 New info loads about every 15 to 60 minutes, not live.
-💳 It's in beta for paid Claude plans (Pro, Max, Ultra). You need the Claude app on Android 12 or iOS 26.4, or newer.
+1️⃣ It can't ring or notify you. Put anything with a deadline in your Clock app.
+2️⃣ It's not live. Claude said about every 15 minutes; the help page says 15 to 60, and Battery Saver pauses it.
+3️⃣ What you type into it stays on that phone only. Sign out or switch phones and it can vanish, so keep a copy.
 
-Words you can borrow (we haven't run this exact one):
-"Make me a Home Screen widget with my to-do list on top and my next calendar event below. Tell me what it can't do."
+Who can use it: beta, paid Claude plans (Pro, Max, Ultra), in the Claude app on Android 12 or iOS 26.4, or newer.
 
-Honest limits: one try, on one Android phone, in the browser. I haven't added it to the Home Screen yet (that step happens in the Claude app). The preview hides the words in my emails.
+How we made it: one sentence to Claude on claude.ai in a phone browser, one "Yes, read them" tap, then a screen recording, sped up. The bell, clock, phones and robot are our drawings, made with code.
+
+Words you can borrow (we haven't run this exact one): "Make me a Home Screen widget with my to-do list on top and my next calendar event below. Tell me what it can't do."
+
+Honest limits: one try, on one Android phone. I haven't added it to the Home Screen yet (that step happens in the Claude app). The preview hides the words in my emails.
 
 What would you put on yours?
 
 Follow for We tested it No. 4, tonight at 7:45 PM CT: AI wrote our posts. How many facts did it make up?
 
 Sources: Claude changelog, Dec 14, 2026; Claude Help Center; Android Headlines, Dec 15. Our own test, Dec 19.
-Example widgets in the video: Anthropic. Bell, clock and robot: our drawings, made with code. Voice: AI-generated.
+Voice: AI-generated.
 #claudeai #homescreenwidgets #androidtips
