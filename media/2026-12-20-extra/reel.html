@@ -80,12 +80,12 @@ window.seek=function(t){
  $('dots').style.transform=`translate(${-t*22%64}px,${-t*30%64}px)`;
  const warm=c==3||c==0&&t>H.cant||c==6;$('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 62%,${warm?'rgba(255,68,56,.26)':c==0?'rgba(255,200,110,.2)':'rgba(61,245,200,.16)'},transparent)`;
  {const r=$('rob');let o=0,h='',y=0;const S=i=>`<svg width="1080" height="1320" viewBox="0 0 1080 1320">${i}</svg>`,G=(tr,i)=>`<g transform="${tr}">${i}</g>`;
-  if(c==1){o=1;const up=back((t-CH[1]-.1)/.4),cl2=ease((t-H.read)/.3);h=S(G(`translate(115 ${mix(1150,560,up)+10*Math.sin(t*3)}) scale(.86)`,robot(t,{talk:t>H.then?1:0,tilt:4*Math.sin(t*2.4)}))+env(850,mix(1500,1010,back((t-H.read+.1)/.35))+12*Math.sin(t*4),.95,-9+4*Math.sin(t*3)))}
+  if(c==1||c==2&&t<H.yes+.12){o=1;const up=back((t-CH[1]-.1)/.4),cl2=ease((t-H.read)/.3);h=S(G(`translate(115 ${mix(1150,560,up)+10*Math.sin(t*3)}) scale(.86)`,robot(t,{talk:t>H.then?1:0,tilt:4*Math.sin(t*2.4)}))+env(850,mix(1500,1010,back((t-H.read+.1)/.35))+12*Math.sin(t*4),.95,-9+4*Math.sin(t*3)))}
   if(c==6){o=1;h=S(G('translate(20 70) scale(.98)',robot(t,{talk:1,tilt:-5+3*Math.sin(t*5)})));y=mix(900,0,back(q/.4))}
   if(c==7){o=1;h=S(G(`translate(115 ${640+8*Math.sin(t*3)}) scale(.86)`,robot(t,{talk:0,tilt:3*Math.sin(t*5)})));y=mix(700,0,back((q-.3)/.4))}
   r.style.opacity=o;if(o){r.innerHTML=h;r.style.transform=`translateY(${y}px)`}}
  // ch0
- pose('big',-1,cut(1),t,435,1085,-5,1.15);pose('rn',-1,cut(1),t,245,1170,-9,1);
+ pose('big',-1,cut(1),t,435,1085,-5,1.15);pose('rn',-1,cut(1),t,245,1095,-9,1);
  {const z=t<.3?1.22-.22*back(t/.3):1;$('rn').style.transform+=` scale(${z})`}
  pose('bell',-1,cut(1),t,785,905,0,1.2);$('bell').innerHTML=bell(t<H.cant?Math.sin(t*26)*17:Math.sin(t*3)*3,cl((t-H.cant+.05)/.18),t<H.cant,t);
  pose('s0',-1,cut(1),t,500,1355,-5,1.15);{const k=.22*Math.exp(-Math.pow((t-H.cant-.05)/.12,2));$('s0').style.transform+=` scale(${1+k})`}
