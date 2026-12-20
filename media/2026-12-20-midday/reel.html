@@ -45,7 +45,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="o" id="dash"><div class="k">Monthly earnings</div><div class="n" id="num">$0</div><svg id="ch" style="margin-top:20px" width="760" height="230" viewBox="0 0 700 230"></svg></div>
 <div class="o stamp" id="s2">NOT VERIFIED</div>
 <div class="o" id="bars" style="z-index:6;width:1080px;height:1000px"></div>
-<div class="o lbl" id="b1" style="color:var(--mint)">CLAIM: $12,800</div><div class="o lbl" id="b2" style="font-size:58px;color:#ffd35c">ANOTHER AI, 2023: €3,000</div>
+<div class="o lbl" id="b1" style="color:var(--mint)">CLAIM: $12,800</div><div class="o lbl" id="b2" style="text-align:center;line-height:1.12;font-size:60px;color:#ffd35c">ANOTHER AI, 2023<br><span style="font-size:104px">€3,000</span></div>
 <div class="o strip" id="eu"><img src="euro.jpg"><i></i><i></i></div>
 <div class="o card" id="c1"><div class="v"></div><b style="background:var(--mint);color:#06110e">AI INFLUENCER</b></div>
 <div class="o card" id="c2"><div class="v"></div><b style="background:var(--red);color:#fff">FAKE CUSTOMER</b></div>
@@ -99,7 +99,7 @@ window.seek=function(t){
  // ch1
  pose('law',H.fine-.3,cut(2),t,505,770,-1.5);mk('law',0,(t-H.fine-.1)/.25);mk('law',1,(t-H.fine-.35)/.25);
  pose('law2',H.fine-.05,cut(2),t,515,950,1);mk('law2',0,(t-H.fine-.4)/.3);
- pose('s1',H.n53-.5,cut(2),t,505,1228,-5,2);pose('su',H.n53-.3,cut(2),t,180,1092,-9,1.8);pose('pen',H.n53+.1,cut(2),t,505,1475,1.5);mk('pen',0,(t-H.n53-.4)/.25);
+ pose('s1',H.n53-.5,cut(2),t,505,1228,-5,2);pose('su',H.n53-.3,cut(2),t,172,1076,-9,1.8);pose('pen',H.n53+.1,cut(2),t,505,1475,1.5);mk('pen',0,(t-H.n53-.4)/.25);
  // ch2
  {const o=pose('dash',CH[2]+.02,cut(3),t,505,1060,-3,1.2);if(o){const k=ease((t-CH[2]-.15)/1.7);$('num').textContent='$'+Math.round(12800*k).toLocaleString('en-US');const P=[...Array(15)].map((_,i)=>[i*50,200-170*Math.pow(i/14,1.7)-12*Math.sin(i*2.1+t*3)]).filter((_,i)=>i<=14*k+.5);$('ch').innerHTML=P.length>1?`<path d="M${P.map(p=>p.join(' ')).join('L')}L${P.at(-1)[0]} 230L0 230Z" fill="#3DF5C8" opacity=".35"/><path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#12a887" stroke-width="14" stroke-linejoin="round"/><circle cx="${P.at(-1)[0]}" cy="${P.at(-1)[1]}" r="16" fill="#12a887"/>`:''}}
  pose('s2',H.ver-.02,cut(3),t,530,1370,-8,2);
@@ -107,7 +107,7 @@ window.seek=function(t){
  {const e=$('bars'),o=c==3?1:0;e.style.opacity=o;if(o){e.style.left='0px';e.style.top='560px';const stack=(x,n,t0,col,ed)=>[...Array(n)].map((_,i)=>{const k=back((t-t0-i*.055)/.2);if(t<t0+i*.055)return'';const y=880-i*33-mix(500,0,k),dx=Math.sin(i*1.9)*9+Math.sin(t*2+i*.3)*3;return `<g transform="translate(${x+dx} ${y})"><path d="M-145 0v30a145 42 0 0 0 290 0V0z" fill="${ed}"/><ellipse rx="145" ry="42" fill="${col}" stroke="${ed}" stroke-width="5"/><ellipse rx="104" ry="27" fill="none" stroke="${ed}" stroke-width="5"/></g>`}).join('');
   e.innerHTML=`<svg width="1080" height="1000" viewBox="0 0 1080 1000">${stack(270,20,CH[3]-.75,'#8dffe3','#16a98a')}${stack(720,5,H.avg-.35,'#ffe08a','#c98d12')}</svg>`}}
  pose('eu',CH[3]+.1,cut(4),t,505,670,-1);mk('eu',0,0);mk('eu',1,(t-H.avg)/.3);
- pose('b1',CH[3]+.2,cut(4),t,650,880,-3);pose('b2',H.avg-.2,cut(4),t,690,1175,-3);
+ pose('b1',CH[3]+.2,cut(4),t,650,880,-3);pose('b2',H.avg-.2,cut(4),t,722,1125,-3);
  // ch4
  if(c==4){const bot=(m)=>`<svg width="436" height="664" viewBox="0 0 900 1300" preserveAspectRatio="xMidYMin slice">${robot(t+m,m?{mask:1}:{shades:1})}</svg>`;$('c1').querySelector('.v').innerHTML=bot(0)+(t>H.ok+.5?ck(1):'');$('c2').querySelector('.v').innerHTML=bot(1)+(t>H.ban+.5?ck(0):'')}
  pose('c1',CH[4]+.05,cut(5),t,mix(505,255,ease((t-H.ban+.35)/.3)),1070,-3,1.2);pose('c2',H.ban-.15,cut(5),t,742,1080,3,1.5);
