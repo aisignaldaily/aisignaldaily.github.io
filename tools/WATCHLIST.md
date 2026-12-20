@@ -163,3 +163,10 @@ Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girl
 - BANKED: Gemini 4 Helium global rollout (secondary sources only).
 - Skipped: ChatGPT safety-interventions (Dec 9, heavy topic), ChatGPT for Marketing (thin crypto-site source).
 - Cost 0 credits. No email needed.
+
+### Dec 20, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 8 (news side, view-only; Instagram not read; no PAUSE in Gmail, newest matches are Raheel's own system emails)
+- Searched: weekly AI roundups Dec 18 (MarketingProfs, Jam AI), viral AI-claim fact-check feeds (only foreign fact-checks of AI videos, nothing viral to check), AI scams/lawsuits/rules (nothing new beyond Dec 16 state AG suit and Google COPPA already banked).
+- QUEUED (item 63, Wed Dec 23 7:45 PM Wild but true): "You told ChatGPT to forget it. It didn't." MemCtrl paper arXiv 2612.16892 (NUS + ETH Zurich; 39.4-64.7% of controlled cases; synthetic benchmark limit); press Dec 18.
+- BANKED: Claude Sheets GA on all plans incl. Free (Anthropic changelog Dec 17; needs our own real run).
+- Skipped: Speechify dropping voice cloning (Dec 17, thin), WhatsApp AI-agent order (UK CMA, Dec 15, not for normal users), GPT-6.3 / dot email (paid tiers).
+- Cost 0 credits. No email needed.
