@@ -1,0 +1,22 @@
+This product doesn't exist. Send this to someone who shops online ☕
+
+The real thing is my plain white mug. No label, no shop, no coffee. It took one phone photo to get here, so a pretty product picture proves very little now.
+
+How we made it:
+1. One phone photo of a blank mug.
+2. A made-up brand, BIT & BREW. Claude wrote a short script that wraps the label onto the photo.
+3. Nano Banana 3 (Google's image model, out Dec 8), used through Higgsfield. Three scenes, 1.5 credits in total.
+
+The prompt for the marble photo:
+"Professional e-commerce product photo of the exact white mug from the reference image, with its exact printed label kept identical, same shape, handle and glaze. Remove the hand completely; no people. The mug stands on a pale marble surface against a soft warm off-white backdrop, gentle morning window light from the left, soft natural shadow, filled with black coffee and a thin wisp of steam. Clean, minimal, shop-ready, photorealistic."
+
+The other two prompts are on the link in our bio.
+
+Buying from a shop you don't know? Ask for a quick photo of the item in someone's hand. It isn't perfect proof, but it's harder to fake than a studio shot.
+
+Selling your own work? Good for planning a label or a shoot. Show buyers the real thing too: AI guessed the part of the handle my fingers covered, and it changed the font on the shelf photo. (We also wiped a made-up price tag and some background scribbles.)
+
+Normal → AI No. 4. Tomorrow, 7:45 PM CT: we let AI write our posts. How many facts did it make up? Follow to see the count.
+
+Made with AI. Motion and sound: made with code.
+#madewithai #onlineshopping #aiimages

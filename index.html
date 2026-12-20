@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 19, 2026', tag:'Normal → AI', title:'One blank mug, three shop photos: Normal → AI No. 4',
+     note:"How we made it: 1) One phone photo of a plain white mug, hand only. 2) A made-up brand label (BIT & BREW) wrapped onto the photo with a short script Claude wrote. 3) The labelled photo went into Nano Banana 3 on Higgsfield as the reference image, 4:5, three times, 0.5 credits each. PROMPT 1, marble: Professional e-commerce product photo of the exact white mug from the reference image, with its exact printed label (BIT & BREW, small batch, good mornings made slowly, 12 OZ EST. 2026) kept identical, same shape, handle and glaze. Remove the hand completely; no people. The mug stands on a pale marble surface against a soft warm off-white backdrop, gentle morning window light from the left, soft natural shadow, filled with black coffee and a thin wisp of steam. Clean, minimal, shop-ready, photorealistic. PROMPT 2, cafe: Lifestyle product photo of the exact white mug from the reference image with its exact printed label (BIT & BREW) kept identical, same shape and handle. Remove the hand completely; no people. The mug sits on a light oak cafe counter next to a croissant on a small plate and an open notebook, latte with simple foam inside, warm early-morning sunlight through a window, shallow depth of field, cozy small coffee shop in the soft-focus background. Photorealistic, natural colors. PROMPT 3, shelf: Product photo of three identical copies of the exact white mug from the reference image, each with the exact printed label (BIT & BREW) kept identical, standing in a row on a simple wooden shelf in a small independent shop, a handwritten kraft-paper price tag leaning on the first mug, soft warm shop lighting, no people, no hands. Photorealistic, clean and inviting. (Our own run also asked for an $18 price on the tag; we wiped it.) What AI got wrong: it drew the handle rounder and changed the font on the shelf photo. Use these for mock-ups, and show buyers a photo of the real thing too.",
+     links:[
+       {label:'Nano Banana 3', sub:'Google blog (Japanese), Dec 8, 2026', url:'https://blog.google/intl/ja-jp/company-news/technology/nano-banana-3-gemini-app/'},
+       {label:'Higgsfield', sub:'Where we ran it; 0.5 credits a photo on our plan', url:'https://higgsfield.ai'}
+     ]},
     {date:'Dec 19, 2026', tag:'Start it with AI', title:'Start it with AI No. 2: stretch the wall, get the painter\'s price',
      note:"One prompt to Claude (Opus 5.5) with a made-up house painter's rates, about 5 minutes later a working quote page, 0 edits. Drag the corner of the wall, add a door or a window, pick a color, and the price and the math change live. We checked 1,071 size, door and window combinations against our own formula: 0 wrong. Claude also added a cat nobody asked for. Limits: one wall at a time, a first estimate until you have seen the room, and the button only opens a text. The painter, the $3 rate and the phone number are made up, not a market price. Made with AI.",
      links:[
@@ -321,12 +327,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Fireflies free tier', sub:'Fireflies help, checked Dec 8, 2026', url:'https://guide.fireflies.ai/articles/6176608577-free-tier-features'},
        {label:'Otter pricing', sub:'Official page, checked Dec 8, 2026', url:'https://otter.ai/pricing'},
        {label:'tl;dv: the true cost of free AI note tools', sub:'tl;dv blog (updated Dec 1, 2026)', url:'https://tldv.io/blog/true-cost-free-ai-note-tools/'}
-     ]},
-    {date:'Dec 8, 2026', tag:'Wild but true', title:'Wild but true No. 3: AI caught lung spots on 121 chest X-rays that doctors didn\'t flag',
-     note:"RSNA 2026 Daily Bulletin (Dec 2): in a randomized trial at University Hospitals (Ohio), an FDA-cleared AI (qXR-LN) read chest X-rays of 24,751 patients alongside radiologists; 24,770 others got radiologists only. Interim results (data to Apr 30, 2026): the AI flagged nodules in 370 more X-rays, an expert confirmed 121, 41 patients needed follow-up, and so far 20 had more scans, confirming 16 nodules incl. one stage 1 lung cancer. About a third of the spots in the disagreements were benign, so an expert checks every flag; the radiologist makes the final call. News, not medical advice: talk to your doctor.",
-     links:[
-       {label:'RSNA Daily Bulletin: AI found lung nodules radiologists missed', sub:'RSNA 2026 Daily Bulletin (Dec 2, 2026)', url:'https://dailybulletin.rsna.org/en/2026/wed/wed08'},
-       {label:'Next: AI detects bone loss on routine chest X-rays', sub:'RSNA 2026 Daily Bulletin (Dec 2, 2026), our No. 4 on Dec 15', url:'https://dailybulletin.rsna.org/en/2026/wed/wed13'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
