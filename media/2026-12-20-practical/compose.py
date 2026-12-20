@@ -65,7 +65,9 @@ for i in range(N):
     for j,c in enumerate(CH):
         if t>=c[0][0]-.05: k=j
     if t>=END-.45: k=0
-    x=62;f=FB(80)
+    x=62;fs=80
+    while d.textlength(' '.join(w[1] for w in CH[k]),font=FB(fs))>900: fs-=4
+    f=FB(fs)
     for w in CH[k]:
         on=t>=w[0]-.03 or t>=END-.45
         tw=d.textlength(w[1]+' ',font=f)
