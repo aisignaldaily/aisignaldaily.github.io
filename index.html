@@ -111,6 +111,17 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 20, 2026', tag:'Viral claim, checked', title:'Can an AI influencer make $12.8K a month, and is it legal?',
+     note:"We couldn't verify the viral $12.8K figure. One well-known AI model's agency reported about 3,000 euros a month on average in 2023 (its own number). In the US, the FTC's fake-review rule doesn't ban virtual influencers, but a business can't use testimonials that mislead people about whether the person exists or used the product: up to $53,088 per knowing violation. The checklist: let the AI show the product, label it as AI, leave reviews to real customers. A summary, not legal advice.",
+     links:[
+       {label:'The fake-review rule', sub:'16 CFR 465.2, Cornell LII', url:'https://www.law.cornell.edu/cfr/text/16/465.2'},
+       {label:'FTC questions and answers', sub:'Federal Trade Commission', url:'https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers'},
+       {label:'Maximum penalties', sub:'16 CFR 1.98, Cornell LII', url:'https://www.law.cornell.edu/cfr/text/16/1.98'},
+       {label:'AI-generated profile label', sub:'Instagram for Creators, Aug 31, 2026', url:'https://creators.instagram.com/blog/ai-generated-profile-label'},
+       {label:'AI model earnings', sub:'Euronews, Nov 2023', url:'https://www.euronews.com/next/2024/03/22/meet-the-first-spanish-ai-model-earning-up-to-10000-per-month'},
+       {label:'New York AI performer law', sub:'Cooley, Jan 29, 2026', url:'https://www.cooley.com/news/insight/2026/2026-01-29-new-york-enacts-synthetic-performer-disclosure-law-for-advertisements-including-those-using-generative-ai'},
+       {label:'See the post', sub:'@aisignaldaily.news', url:'https://www.instagram.com/reel/DhLjQ2rhqWG/'}
+     ]},
     {date:'Dec 20, 2026', tag:'Today in AI', title:'Today in AI: stores pull AI toys, and 3 more stories',
      note:"Amazon, Walmart and Macy's pulled some AI toys after consumer tests (Amazon and Walmart didn't name them; the consumer group PIRG did). A bipartisan bill would stop insurers from letting AI decide care denials; it isn't law yet. A free add-on blocks AI Overviews on Google and Bing. Be My Eyes is testing live AI video for blind and low-vision people. We read the sources; we didn't test the toys, the add-on or the app.",
      links:[
@@ -319,16 +330,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      note:"Claude built this from one prompt (no edits), we recorded our real run. Type the names, a fair shuffle sets the order, each turn open a gift or steal one; a gift locks after its 3rd steal and you can't steal back the gift that was just taken from you. Works offline on one phone you pass around; the game stays on that phone. Full prompt: \"Build a White Elephant gift swap game as one HTML file I can open on my phone. Let me type everyone's names, then shuffle a fair turn order. On each turn the player either opens a new wrapped gift (I type what it was) or steals an opened gift from someone else. A gift can be stolen at most 3 times, then it's locked. You can't steal back the gift that was just taken from you. Whoever gets stolen from goes next. Always show whose turn it is and every gift with its owner and steal count. Dark theme with mint green, works offline, no sign-up.\"",
      links:[
        {label:'Play the White Elephant game (free)', sub:'aisignaldaily.github.io · free, no sign-up', url:'https://aisignaldaily.github.io/builds/white-elephant/'}
-     ]},
-    {date:'Dec 9, 2026', tag:'Free swaps', title:'Free swaps No. 8: your Mac or browser signs PDFs for $0 (Acrobat Pro is $239.88 a year)',
-     note:"US prices checked Dec 9, 2026, billed yearly: Acrobat Pro $239.88, Acrobat Standard $179.88 (annual prepaid), iLovePDF Premium $60. Free swaps by job: fill + sign on a Mac with Preview (built in); fill + sign on any PC with Adobe's own free online Fill & Sign (sign-in required; asking others to sign may need a paid plan); merge, split and rotate with PDFsam Basic 6.0.11 (free, open source, offline; download Basic, the site also sells paid versions). Paid Acrobat still wins for editing text, turning scans into editable text and redaction. Before cancelling Adobe: annual plan paid monthly = 50% of what's left after 14 days (30% in California); annual prepaid = no refund after 14 days.",
-     links:[
-       {label:'Preview: fill out and sign PDF forms', sub:'Apple Preview User Guide, checked Dec 9, 2026', url:'https://support.apple.com/guide/preview/fill-in-and-sign-pdf-forms-prvw35725/mac'},
-       {label:'Adobe Fill & Sign online (free)', sub:'Official page, checked Dec 9, 2026', url:'https://www.adobe.com/acrobat/online/sign-pdf.html'},
-       {label:'PDFsam Basic (free, open source)', sub:'Official page; v6.0.11, Nov 19, 2026', url:'https://pdfsam.org/pdfsam-basic/'},
-       {label:'Adobe Acrobat plans', sub:'Official pricing, checked Dec 9, 2026', url:'https://www.adobe.com/acrobat/plans.html'},
-       {label:'Adobe Subscription and Cancellation Terms', sub:'Effective Aug 1, 2026', url:'https://www.adobe.com/legal/subscription-terms.html'},
-       {label:'iLovePDF pricing', sub:'Official page, checked Dec 9, 2026', url:'https://www.ilovepdf.com/pricing'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
