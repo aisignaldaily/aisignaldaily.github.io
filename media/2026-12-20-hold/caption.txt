@@ -1,0 +1,33 @@
+Send this to the friend who quotes jobs from bed.
+
+A skill = a short file that teaches Claude one job. We wrote one for a made-up house cleaner and pasted in 3 messy 11 PM texts. Reply 2 caught what we never asked for: the landlord inspection is Fri 9 AM, so it offered Thu 9 AM, "before your Fri 9 AM inspection".
+
+How to make yours (Free plan works too):
+1. Settings > Capabilities: turn on "Code execution and file creation" (or "Create and edit files").
+2. Put your rules in SKILL.md, in a folder named like the skill. Zip it.
+3. Customize > Skills > + > Create skill > Upload a skill (or Plugins > Add > Upload plugin).
+4. Paste a customer text, read the reply, send it yourself.
+No upload? Paste the file at the top of a chat.
+
+Our file (13 lines, made-up business and prices):
+1. Under 60 words. Friendly, plain, no emojis.
+2. Prices: $35 per bedroom + $25 per bathroom. Move-out clean = double. Pets = +$15.
+3. Always show the price math in one line.
+4. Never promise a time. Offer the 2 soonest open slots from: Thu 9 AM, Fri 1 PM, Sat 10 AM.
+5. If a slot asked for is not open, say so and offer the closest one.
+6. Unhappy customer: say sorry first, offer a free re-clean of the missed spots, no price talk.
+7. If bedrooms or bathrooms are missing, ask ONE question before quoting.
+8. Sign every reply "- Shine Crew".
+(+ a 5-line header with the skill's name and description)
+
+Proof: our real run, Dec 20, 2026: 3 fresh runs, $170 each time, inspection caught 3 of 3, 0 edits (wording varies a little).
+Limit: it writes the reply; you still paste and press send.
+
+What rule would yours need first?
+
+Follow + comment START for the exact steps. Save this.
+Follow: Start it with AI, a new build every day at 5:45 PM CT.
+
+How we made it: Claude (fresh helper, only the file + 3 texts), our 13-line file, code-animated video, sounds made in code. Source: Claude Help Center, "Use skills in Claude".
+Made with AI. Voice: AI-generated.
+#claudeai #smallbusiness #aitools

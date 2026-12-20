@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- START gadget-skill Reel (HELD draft, built Sun Dec 20, 2026; queue item 56). Dark console gadget, code-animated, 0 credits.
+     Every text on the gadget screen is the REAL, untouched output of our run (run/replies_run1-3.txt). window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}@font-face{font-family:Mono;src:url(../../tools/fonts/DejaVuSansMono.ttf)}
+:root{--mint:#3DF5C8;--ink:#0b0e1a}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06070d}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 52%,#18203a 0%,#0a0d18 55%,#05060b 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(61,245,200,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(61,245,200,.05) 2px,transparent 2px);background-size:60px 60px}
+.hdr{position:absolute;left:62px;top:250px;z-index:9}.ser{background:var(--mint);color:var(--ink);padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#cap{position:absolute;z-index:8;left:62px;top:326px;width:920px;font:80px/1.16 InterB;letter-spacing:-2.4px;color:#fff;height:190px}
+#cap span{opacity:.25}#cap span.on{opacity:1}#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;margin:0 -6px;color:var(--ink)}
+#cap span:not(.on) u{color:#fff}#cap span:not(.on) u::before{display:none}#cap u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:9;left:64px;top:536px;font:25px InterM;color:#8f9bc0;white-space:nowrap}
+/* the gadget */
+#dev{position:absolute;left:60px;top:592px;width:960px;height:900px;border-radius:58px;background:linear-gradient(160deg,#262c44 0%,#151a2b 45%,#0e1220 100%);box-shadow:0 0 0 4px #333c5c,0 0 0 10px #0d101c,0 40px 90px rgba(0,0,0,.7),inset 0 3px 0 rgba(255,255,255,.08)}
+#led{position:absolute;left:330px;top:22px;width:300px;height:8px;border-radius:4px;background:var(--mint)}
+.screw{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6a7396,#232a42);box-shadow:inset 0 0 0 2px #10131f}
+#scr{position:absolute;left:30px;top:42px;width:900px;height:600px;border-radius:30px;background:#07130f;overflow:hidden;box-shadow:inset 0 0 0 3px #1f4a3e,inset 0 0 60px rgba(61,245,200,.12)}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px);pointer-events:none;z-index:6}
+.pane{position:absolute;inset:0;opacity:0;padding:34px 36px;box-sizing:border-box}
+.ts{font:22px InterM;color:#6f8f85;margin-bottom:10px;letter-spacing:1px}
+.bub{font:36px/1.3 InterM;color:#eaf2ff;border-radius:30px;padding:18px 26px;max-width:760px;box-sizing:border-box;margin-bottom:18px}
+.cu{background:#262d40;border-bottom-left-radius:8px}
+.re{background:#10372e;border:3px solid #2bbf98;border-bottom-right-radius:8px;margin-left:auto;color:#d9fff2}
+.bl{color:transparent;text-shadow:0 0 13px rgba(220,240,255,.75)}
+.re .bl{text-shadow:0 0 13px rgba(150,255,220,.7)}
+.key{color:#fff;font-family:InterB;font-size:40px;background:rgba(61,245,200,.18);border-radius:8px;padding:0 6px}
+.cir{color:#fff;font-family:InterB;font-size:44px}
+#ring{position:absolute;z-index:7;overflow:visible;pointer-events:none}
+#bit{position:absolute;right:46px;top:30px;z-index:7}
+.mini{font:33px/1.3 InterM;color:#d9fff2;background:#10372e;border:3px solid #2bbf98;border-radius:24px;padding:14px 22px;margin:0 0 16px auto;width:660px;box-sizing:border-box;position:relative;margin-right:40px}
+.mini b{position:absolute;left:-74px;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--ink);font:34px/52px InterB;text-align:center}
+/* controls */
+.k{position:absolute;top:672px;width:196px;height:96px;border-radius:24px;background:linear-gradient(#2b3250,#1a1f33);box-shadow:0 10px 0 #0b0e18,inset 0 2px 0 rgba(255,255,255,.12);font:30px InterB;color:#7f8ab0;letter-spacing:2px;display:flex;align-items:center;justify-content:center}
+#knob{position:absolute;left:720px;top:664px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#4a5378,#1a1f33 70%);box-shadow:0 12px 0 #0b0e18,0 0 0 8px #10131f}
+#knob i{position:absolute;left:54px;top:10px;width:12px;height:36px;border-radius:6px;background:var(--mint)}
+.tk{position:absolute;font:30px InterB;color:#5b6588}
+#sl{position:absolute;left:50px;top:800px;width:860px;height:80px;border-radius:40px;background:#0b0e18;box-shadow:inset 0 4px 12px rgba(0,0,0,.6),0 0 0 3px #2a3150}
+#slf{position:absolute;left:0;top:0;height:80px;border-radius:40px;background:linear-gradient(90deg,rgba(61,245,200,.05),rgba(61,245,200,.45))}
+#th{position:absolute;top:5px;width:150px;height:70px;border-radius:40px;background:var(--mint);box-shadow:0 0 30px rgba(61,245,200,.6)}
+#th svg{position:absolute;left:47px;top:13px}
+/* cards */
+.card{position:absolute;z-index:12;opacity:0;white-space:nowrap;box-sizing:border-box}
+#st1,#st3{background:#ff4f6d;color:#fff;font:76px/1 Anton;letter-spacing:2px;padding:18px 34px 14px;border:7px solid #fff;border-radius:18px;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+#tag{background:var(--mint);color:var(--ink);font:150px/1 Anton;padding:26px 54px 18px 96px;border-radius:30px 120px 120px 30px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 7px var(--ink)}
+#tag:before{content:"";position:absolute;left:34px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:var(--ink)}
+#file{background:#fffdf6;border-radius:22px;padding:30px 40px 34px;width:760px;white-space:normal;box-shadow:0 34px 80px rgba(0,0,0,.65);border:6px solid var(--ink)}
+#file .ft{font:46px Anton;color:var(--ink);letter-spacing:1px;margin-bottom:14px}
+#file pre{margin:0;font:23px/1.5 Mono;color:transparent;text-shadow:0 0 9px rgba(20,24,40,.55);white-space:pre-wrap}
+#file pre em{font-style:normal;font:bold 33px Mono;padding:0 6px;color:#0b0e1a;text-shadow:none;background:var(--mint);border-radius:6px}
+#sok{position:absolute;left:340px;top:190px;opacity:0}
+#sbtn{position:absolute;right:60px;bottom:60px;width:120px;height:120px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(61,245,200,.6)}
+#file pre .fb{color:transparent;text-shadow:0 0 9px rgba(20,24,40,.55)}
+#lim{background:#fff3a6;color:var(--ink);font:60px/1.05 Anton;padding:24px 36px;border-radius:10px;border:6px solid var(--ink);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+#endc{background:var(--mint);color:var(--ink);padding:30px 46px;border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 7px var(--ink);text-align:left}
+#endc .a{font:84px/1 Anton;letter-spacing:1px}#endc .b{font:40px InterB;margin-top:10px}
+.wipe{position:absolute;z-index:20;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+
+#xdoc{position:absolute;z-index:12;opacity:0}
+#scr .tag2{position:absolute;left:36px;top:22px;font:22px InterB;color:#3DF5C8;letter-spacing:2px}
+#r1 .m{font-size:37px}
+.mk{position:absolute;right:40px;top:50%;margin-top:-30px;width:60px;height:60px;border-radius:50%;background:#3DF5C8;opacity:0}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div class="hdr"><span class="ser" data-nocount id="ser">START IT WITH AI</span></div>
+<div id="cap" data-nocount></div>
+<div id="lab" class="credit">Real Claude output, untouched · made-up business, texts + prices · AI voice</div>
+<div id="dev"><div id="led"></div>
+ <div class="screw" style="left:18px;top:18px"></div><div class="screw" style="right:18px;top:18px"></div><div class="screw" style="left:18px;bottom:18px"></div><div class="screw" style="right:18px;bottom:18px"></div>
+ <div id="scr"><div id="scan"></div><div id="bit"></div>
+  <div class="pane" id="pa0" style="padding-top:62px"><div class="tag2 credit">HOUSE CLEANER · WED 11:19 PM</div>
+   <div class="bub cu typ"><span class="bl" data-nocount>u guys do move out cleans?</span> <span class="key">landlord inspection fri 9am</span> <span class="bl" data-nocount>PLEASE tell me ur free thurs night</span></div>
+   <div class="bub re typ"><span class="bl" data-nocount>Yes, we do move-out cleans (double our normal rate). Sorry, Thursday night isn't open. The closest slot is Thu 9 AM, which is</span> <span class="cir" id="c1">before your</span> <span class="cir" id="c2">Fri 9 AM inspection;</span> <span class="bl" data-nocount>the next is Fri 1 PM. How many bedrooms and bathrooms is the place? - Shine Crew</span></div></div>
+  <div class="pane" id="pa1" style="padding-top:62px"><div class="tag2 credit">HOUSE CLEANER · WED 11:04 PM</div>
+   <div class="bub cu typ"><span class="bl" data-nocount>hi how much for 3 bed 2 bath?? we have 2 dogs lol. thursday ok</span></div>
+   <div class="bub re typ" id="r1"><span class="bl" data-nocount>Hi! For 3 bed, 2 bath with dogs:</span><br><span class="cir m">3 x $35 +</span> <span class="cir m">2 x $25 +</span> <span class="cir m">$15 pets</span> <span class="cir m">= $170.</span><br><span class="bl" data-nocount>Thursday works: our soonest open slots are Thu 9 AM or Fri 1 PM. Which one should we book? - Shine Crew</span></div></div>
+  <div class="pane" id="pa2" style="padding-top:62px"><div class="tag2 credit">HOUSE CLEANER · WED 11:47 PM</div>
+   <div class="bub cu typ"><span class="bl" data-nocount>last time u missed the oven and the bathroom mirror still had streaks.</span> <span class="key">not happy</span></div>
+   <div class="bub re typ" id="r3"><span class="bl" data-nocount>We're</span> <span class="cir" id="s1">so sorry</span> <span class="bl" data-nocount>we missed the oven and left streaks on the bathroom mirror. We'd like to come back and re-clean those spots</span> <span class="cir" id="s2">for free.</span> <span class="bl" data-nocount>Our soonest open slots are Thu 9 AM or Fri 1 PM. Which works for you? - Shine Crew</span></div></div>
+  <div class="pane" id="pa3" style="padding-top:112px">
+   <div class="mini" id="m1"><b class="credit">1</b><span class="bl" data-nocount>Hi! For 3 bed, 2 bath with dogs: 3 x $35 + 2 x $25 + $15 pets</span> <span class="cir">= $170</span></div>
+   <div class="mini" id="m2"><b class="credit">2</b><span class="bl" data-nocount>Hi! Happy to help. 3 bedrooms x $35 + 2 bathrooms x $25 + $15 pets = $105 + $50 + $15</span> <span class="cir">= $170</span></div>
+   <div class="mini" id="m3"><b class="credit">3</b><span class="bl" data-nocount>Hi! For 3 bed, 2 bath with dogs: 3 x $35 + 2 x $25 + $15 pets</span> <span class="cir">= $170</span></div></div>
+  <div class="pane" id="pa4" style="padding-top:70px"><div class="bub re" id="sb" style="max-width:640px;margin-left:30px"><span class="bl" data-nocount>Yes, we do move-out cleans (double our normal rate). Sorry, Thursday night isn't open. The closest slot is Thu 9 AM, which is before your Fri 9 AM inspection; the next is Fri 1 PM. How many bedrooms and bathrooms is the place? - Shine Crew</span></div><div id="sok"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="none" stroke="#3DF5C8" stroke-width="10"/><path d="M42 78l22 22 46-50" fill="none" stroke="#3DF5C8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="sbtn"><svg width="64" height="64" viewBox="0 0 64 64"><path d="M8 30L56 8 40 56 32 36Z" fill="#0b0e1a"/></svg></div></div>
+ </div>
+ <div class="k" id="k0" style="left:50px"><svg width="70" height="70" viewBox="0 0 70 70"><text x="35" y="56" text-anchor="middle" font-family="Anton" font-size="62" fill="currentColor">$</text></svg></div><div class="k" id="k1" style="left:268px"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><circle cx="35" cy="35" r="27"/><path d="M35 18v18l12 8"/></svg></div><div class="k" id="k2" style="left:486px"><svg width="70" height="70" viewBox="0 0 70 70"><path d="M35 60L10 36a14 14 0 0 1 25-20a14 14 0 0 1 25 20Z" fill="currentColor"/></svg></div>
+ <div id="knob"><i></i></div><div class="tk credit" style="left:690px;top:650px">1</div><div class="tk credit" style="left:771px;top:622px">2</div><div class="tk credit" style="left:852px;top:650px">3</div>
+ <div id="sl"><div id="slf"></div><div id="th"><svg width="56" height="44" viewBox="0 0 56 44"><path d="M4 4l20 18-20 18M30 4l20 18-20 18" fill="none" stroke="#0b0e1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</div>
+<svg id="ring" width="1080" height="1920" style="left:0;top:0"><path id="rp" fill="none" stroke="#3DF5C8" stroke-width="9" stroke-linecap="round"/></svg>
+<div id="xdoc"><svg width="230" height="270" viewBox="0 0 230 270"><g transform="rotate(-8 115 135)"><path d="M40 20h110l50 50v180H40Z" fill="#fffdf6" stroke="#0b0e1a" stroke-width="10" stroke-linejoin="round"/><path d="M150 20v50h50" fill="none" stroke="#0b0e1a" stroke-width="10" stroke-linejoin="round"/><path d="M70 110h100M70 145h100M70 180h70" stroke="#b9bdd6" stroke-width="12" stroke-linecap="round"/><path d="M20 250L215 40" stroke="#ff4f6d" stroke-width="26" stroke-linecap="round"/></g></svg></div>
+<div class="card" id="file"><div class="ft">SKILL.md</div><pre data-nocount>---
+name: shine-crew-replies
+description: Answer customer texts for Shine Crew Cleaning...
+---
+# Shine Crew: how we answer texts
+1. Under 60 words. Friendly, plain, no emojis.
+2. Prices: $35 per bedroom + $25 per bathroom. Move-out clean = double. Pets = +$15.
+3. Always show the price math in one line.
+4. Never promise a time. Offer the 2 soonest open slots from: Thu 9 AM, Fri 1 PM, Sat 10 AM.
+5. If a slot asked for is not open, say so and offer the closest one.
+6. Unhappy customer: say sorry first, offer a free re-clean of the missed spots, no price talk.
+7. If bedrooms or bathrooms are missing, ask ONE question before quoting.
+8. Sign every reply "- Shine Crew".</pre></div>
+<div class="card" id="st3"><svg width="120" height="90" viewBox="0 0 120 90"><path d="M14 46l30 30 62-62" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="card" id="lim">You still paste + send.</div>
+<div class="card" id="endc"><div class="a" id="nxt">NEXT: 5:45 PM</div></div>
+<div class="wipe" id="wipe"></div>
+<script src="timing.js"></script><script>
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const {CH,CAP,END,LOOP,W,EN}=TIMING;
+const HLI=[[1],[4],[0],[1],[1],[1],[1],[1],[0],[2],[1],[0],[2],[0],[0],[1],[3]];
+// episode number: set at post time (e.g. NUM='No. 9'); end card text: edit #nxt in the HTML
+const NUM='';if(NUM)$('ser').textContent+=' · '+NUM;
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let s=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')s.push(`${x*8}px ${y*8}px 0 #3DF5C8`)}));s.push('16px 16px 0 #07130f','40px 16px 0 #07130f');$('bit').style.width=$('bit').style.height='8px';$('bit').style.boxShadow=s.join(',')})();
+document.querySelectorAll('.typ').forEach(b=>{b._w=[];b.querySelectorAll('span').forEach(sp=>{const ws=sp.textContent.split(' ');sp.innerHTML=ws.map(w=>`<i style="font-style:normal">${w}</i>`).join(' ');sp.querySelectorAll('i').forEach(i=>b._w.push(i))})});
+function typed(b,frac){const n=Math.round(b._w.length*clamp(frac));b._w.forEach((w,i)=>w.style.opacity=i<n?1:0)}
+function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32){const e=$(id);let o=t<t0?0:clamp((t-t0)/.07);o*=1-clamp((t-t1)/.12);e.style.opacity=o;if(!o)return;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=(x-e.offsetWidth/2)+'px';e.style.top=(y-e.offsetHeight/2+Math.sin(t*2.6+t0)*6)+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`}
+function pane(id,t0,t1,t){const e=$(id);const o=clamp((t-t0)/.15)*(1-clamp((t-t1)/.15));e.style.opacity=o;e.style.transform=`translateY(${(1-ease((t-t0)/.3))*40}px)`;return o}
+function ring(els,k){const p=$('rp');if(!els||k<=0){p.style.opacity=0;return}let r=null;els.forEach(e=>{const b=e.getBoundingClientRect();r=r?{l:Math.min(r.l,b.left),t:Math.min(r.t,b.top),r:Math.max(r.r,b.right),b:Math.max(r.b,b.bottom)}:{l:b.left,t:b.top,r:b.right,b:b.bottom}});
+ const cx=(r.l+r.r)/2,cy=(r.t+r.b)/2,rx=(r.r-r.l)/2+30,ry=(r.b-r.t)/2+22;let d='';for(let i=0;i<=64;i++){const a=-2.2+i/64*2*Math.PI*1.08,w=1+.04*Math.sin(i*.7);d+=(i?'L':'M')+(cx+rx*w*Math.cos(a)).toFixed(1)+' '+(cy+ry*w*Math.sin(a)).toFixed(1)}
+ p.setAttribute('d',d);p.style.opacity=1;const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-ease(k))}
+window.seek=async function(t){
+ const lp=t>=LOOP;
+ // camera: starts CLOSE on the texts, pulls back wide at "Claude offered", small push-in on the math
+ const zc=ease((t-.15)/.45)*(1-ease((t-W[0][5]+.2)/.5)),zm=t>W[1][6]-.3&&t<CH[2]?ease((t-W[1][6]+.3)/.4)*(1-ease((t-CH[2]+.4)/.3)):0;
+ const sc=1+.12*zc+.14*zm;$('dev').style.transformOrigin='540px 60px';
+ $('lab').style.opacity=1-Math.max(zc,zm);
+ $('dev').style.transform=`translateY(${Math.sin(t*1.6)*5}px) scale(${sc}) rotate(${Math.sin(t*1.1)*.25}deg)`;
+ $('led').style.opacity=.55+.45*Math.abs(Math.sin(t*2.2));$('bit').style.transform=`translateY(${Math.sin(t*4)*4}px)`;
+ pane('pa0',-1,CH[1]-.05,t);pane('pa1',W[1][6]-.35,CH[2]-.05,t);pane('pa2',CH[2]+.05,CH[3]-.05,t);pane('pa3',CH[3]+.05,W[3][5]-.15,t);pane('pa4',W[3][5]-.1,99,t);
+ if(lp)$('pa4').style.opacity=1-clamp((t-LOOP-1.3)/.3);
+ const B=document.querySelectorAll('.typ');typed(B[0],1);typed(B[1],.62+t/1.6);typed(B[2],(t-W[1][6]+.2)/.3);typed(B[3],(t-W[1][6])/.7);typed(B[4],(t-CH[2]-.1)/.35);typed(B[5],(t-CH[2]+.3)/1.0);
+ // circles
+ const r1=[...document.querySelectorAll('#r1 .m')];
+ if(t<CH[1]-.05)ring([$('c1'),$('c2')],(t-.2)/.6);else if(t>W[1][6]&&t<CH[2]-.05)ring(r1,(t-W[1][7])/.5);else if(t>CH[2]&&t<CH[3]-.05)ring([$('s1')],(t-W[2][4]+.1)/.4);else ring(null,0);
+ // "not in the file" icon on "never"
+ pose('xdoc',W[0][12]-.1,CH[1]-.1,t,800,1290,6);
+ // file card (wide), rule keys light with the words
+ pose('file',CH[1]+.05,W[1][6]-.3,t,540,1095,-3,1.25,.4);
+ [0,1,2].forEach(i=>{const at=[W[1][5],W[1][5]+99,W[2][4]][i];const on=(i==0&&t>=at-.05&&t<CH[2]-.1)||(i==2&&t>=at-.05&&t<CH[3]-.1);const k=$('k'+i);k.style.color=on?'#0b0e1a':'#7f8ab0';k.style.background=on?'#3DF5C8':'';k.style.boxShadow=on?'0 4px 0 #0b0e18,0 0 34px rgba(61,245,200,.55)':''});
+ // slider runs once per fresh run
+ let sx=.06+.03*Math.sin(t*3);if(t>=CH[3]&&t<W[3][5]){const j=[0,1,2].filter(i=>t>=W[3][i]-.1).length-1;sx=j<0?0:ease((t-W[3][j]+.1)/.3)}
+ $('th').style.left=(6+sx*698)+'px';$('slf').style.width=(80+sx*700)+'px';
+ let kn=-60;if(t>=CH[3]&&!lp){const j=[0,1,2].filter(i=>t>=W[3][i]-.05).length;kn=[-60,-60,0,60][j]}$('knob').style.transform=`rotate(${kn+Math.sin(t*2)*2}deg)`;
+ ['m1','m2','m3'].forEach((m,i)=>{const at=W[3][i]-.05;const o=clamp((t-at)/.12);$(m).style.opacity=o;$(m).style.transform=`translateX(${(1-ease((t-at)/.3))*80}px)`});
+ pose('st3',W[3][3]-.05,W[3][5]-.2,t,820,1290,-7);
+ {const a=W[3][13];const b=$('sbtn');const pr=t<a?1.25-.25*ease((t-a+.4)/.4):1-.18*Math.exp(-Math.pow((t-a-.07)/.08,2));b.style.transform=`scale(${pr})`;b.style.opacity=clamp((t-W[3][5])/.2);const k=ease((t-a-.1)/.5);$('sb').style.transform=`translate(${k*520}px,${-k*260}px) scale(${1-.7*k}) rotate(${-k*12}deg)`;$('sb').style.opacity=1-clamp((t-a-.35)/.3);$('sok').style.opacity=clamp((t-a-.45)/.15);$('sok').style.transform=`scale(${back((t-a-.45)/.3)})`}
+ pose('lim',LOOP-.1,END+1,t,560,1360,4);
+ pose('endc',LOOP+.3,END+1,t,540,1060,-2,1.3,.35);
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const C=CAP[i];$('cap').innerHTML=lp?'':'<div>'+C.map((w,j)=>{const on=i==0||t>=w[0]-.02;const h=(HLI[i]||[]).includes(j);return `<span class="${on?'on':''}">${h?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
+ let wx=-900;[CH[1],CH[2],CH[3],LOOP].forEach(v=>{const z=(t-(v-.18))/.36;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+(async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM','20px Mono'].map(f=>document.fonts.load(f)));await seek(0);window.READY=true})();
+</script></body></html>
