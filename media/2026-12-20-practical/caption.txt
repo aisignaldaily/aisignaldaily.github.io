@@ -1,0 +1,33 @@
+Send this to a friend who fixes things for a living 🔧🚲
+
+We made up a mobile bike mechanic with only a phone number. One prompt into Claude, and 93 seconds later you could tap the broken part on a drawn bike. The tire goes "psssshhh", the chain drops off, the brakes squeak, and the repair price adds up live.
+
+The surprise: our prompt had a price for bent wheels but forgot to make the wheels tappable. Claude noticed and added two "wheel bent" buttons on its own. Then it listed what it still needed from us: hours, service area, whether parts are included.
+
+This is Start it with AI No. 3. We build in the open, and you can copy it.
+
+How we made it: one prompt to Claude Opus 5.5, then 0 edits. Video: a screen recording of the page, captions made with code.
+
+1️⃣ Our prompt as a template, fill in the [blanks]:
+
+"Build a one-page repair price tool for my small business. I have no website, just a phone number, and I don't know how to code.
+Business: [name + what you fix]. Where: [town]. Phone for texts: [number].
+My prices: [each repair + its price]. [Any fee added once per job.]
+What I want: 1. At the very top: a big drawing of [the thing you fix]. People tap the part that's broken. Show what's wrong with it in a fun animated way, and the price adds up live in huge numbers. Tap it again to fix it. 2. Under it, a short list of what they picked and the math in plain words. 3. A 'Text me this repair' button that opens a text to my number, already filled in. 4. Made for phones first. Bright, playful, not a boring template.
+Only use facts I gave you. If something is missing, leave it out and tell me what you still need from me.
+Give me one HTML file called index.html."
+
+2️⃣ Check the math before anyone sees it. We tapped all 256 combinations of parts: 0 wrong totals.
+3️⃣ Tap the text button on your own phone. It opens a ready text. Your customer presses send.
+
+⚠️ It's a first estimate until you've seen the bike. The shop and its prices are made up, not a market price.
+
+Tap the bike yourself: the page is on our links page (link in bio).
+
+What would your customers tap: a car, a sink, a phone screen?
+
+Follow + comment START for the exact steps.
+📌 Save the template. Follow for No. 4 tomorrow, Mon, Dec 21, 5:45 PM CT: one prompt, a 10-page guide.
+
+Source: our own test, Sun, Dec 20, 2026. Made with AI. Voice: AI-generated.
+#smallbusiness #bikerepair
