@@ -100,9 +100,9 @@ def prompt(t):
     return im
 def photo(img,w,cap,cx=.5):
     h=int(w*1.2); r=Image.fromarray(img).resize((w,h),Image.LANCZOS); im=Image.new('RGBA',(w+130,h+190),(0,0,0,0)); ImageDraw.Draw(im).rectangle([50,62,w+90,h+142],fill=(0,0,0,130)); im=im.filter(ImageFilter.GaussianBlur(16)); d=ImageDraw.Draw(im)
-    d.rectangle([45,45,w+85,h+130],fill=(255,255,255,255)); im.paste(r,(65,65)); c=chip(cap,MINT+(255,) if cap=='AI' else INK+(255,),INK+(255,) if cap=='AI' else (255,255,255,255),40); im.paste(c,(int(65+w*cx-c.width//2),h+42 if cap!='AI' else 85),c); return im
+    d.rectangle([45,45,w+85,h+130],fill=(255,255,255,255)); im.paste(r,(65,65)); c=chip(cap,MINT+(255,) if cap=='AI' else INK+(255,),INK+(255,) if cap=='AI' else (255,255,255,255),40); im.paste(c,(int(65+w*cx-c.width//2),85),c); return im
 def crop(s,x0,y0,w): return s[PAD+y0:PAD+y0+int(w*1.2),PAD+x0:PAD+x0+w]
-PA=photo(crop(marble,40,560,960),430,'AI',.14); PB=photo(crop(cafe,0,620,950),430,'AI',.86); PR=photo(crop(real,30,560,1050),520,'REAL')
+PA=photo(crop(marble,40,560,960),430,'AI',.14); PB=photo(crop(cafe,0,620,950),430,'AI',.86); PR=photo(crop(real,30,560,1050),520,'REAL',.17)
 # --- timeline
 T_WIN,T_HALF,T_FULL=.5,1.1,3.0; B=3.0; C=5.4; D=7.8; DW=9.9; EC=11.1; E1=12.0; E2=13.2; G=14.6; S=18.1; X=21.6; END=24.5
 def zoomH(t): return 1.0+.03*np.clip(t/3,0,1)+.13*io((t-B-.3)/1.8) if t<C else (1.16+.1*io((t-C)/1.9) if t<D else 1.26-.18*io((t-D)/1.5))
@@ -115,7 +115,7 @@ def stamp(p,u,x,y):
     k=1+1.1*(1-ease(u/.16)); im=ST if k<1.01 else ST.resize((int(ST.width*k),int(ST.height*k)),Image.BICUBIC); put(p,im,x,y-im.height/2,min(1,u/.06+.2))
 def divider(fr,x,t):
     x=int(x)
-    if 0<x<W: cv2.rectangle(fr,(x-5,0),(x+5,H),MINT,-1); cv2.circle(fr,(x,1330),46,MINT,-1,cv2.LINE_AA); cv2.arrowedLine(fr,(x-2,1330),(x-28,1330),INK,7,cv2.LINE_AA,tipLength=.5); cv2.arrowedLine(fr,(x+2,1330),(x+28,1330),INK,7,cv2.LINE_AA,tipLength=.5)
+    if 0<x<W: cv2.rectangle(fr,(x-5,0),(x+5,H),MINT,-1); cv2.circle(fr,(x,1380),46,MINT,-1,cv2.LINE_AA); cv2.arrowedLine(fr,(x-2,1380),(x-28,1380),INK,7,cv2.LINE_AA,tipLength=.5); cv2.arrowedLine(fr,(x+2,1380),(x+28,1380),INK,7,cv2.LINE_AA,tipLength=.5)
 def mar(t,z,px): fr=cam(marble,dM,z,px); fr=light(fr,t); steam(fr,t,430,800,420,470,.5); return fr
 def shelf(t,u):
     off=int(170+u*290); z=1.0+.03*u; y=SHW[:1920]; fr=y[:, off:off+W] if y.shape[0]==H else cv2.resize(y[:,off:off+W],(W,H)); return cv2.warpAffine(fr,cv2.getRotationMatrix2D((540,1100),0,z),(W,H),borderMode=cv2.BORDER_REFLECT)
@@ -132,7 +132,7 @@ def frame(t):
             fr=A if R is None else np.where((gx<x)[...,None],A,R).astype(np.uint8)
         else: fr=R
         fr=fr.copy(); divider(fr,x,t); p=Image.fromarray(fr)
-        if T_WIN+.12<t<T_FULL-.05: put(p,AIp,x-130,1300); put(p,REp,x+150,1300)
+        if T_WIN+.12<t<T_FULL-.05: put(p,AIp,x-130,1345); put(p,REp,x+150,1345)
         if t<B+.12: put(p,C1,TX,TY,1-io((t-B+.08)/.2)); chipR=MWA if t<T_WIN+.12 else (None if t>T_WIN+.12 else MWA)
         else: put(p,C2,TX-1000*(1-ease((t-B-.1)/.28)),TY+7*np.sin(t*2.4)); chipR=RP
     elif t<DW+.4:
