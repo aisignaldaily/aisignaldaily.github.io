@@ -1,0 +1,8 @@
+Rent is due. This AI reminder can't ring.
+I asked Claude for a Home Screen widget. One sentence. Then it asked to read my email.
+I said yes. Eleven minutes later: to-dos on top, inbox below.
+But Claude warned me itself: no ring, no alert.
+So let a real alarm make the noise. The widget keeps the list.
+It's in beta, on paid Claude plans.
+Send this to a friend who'd trust it with rent day.
+Tonight: AI wrote our posts. How many facts did it make up?

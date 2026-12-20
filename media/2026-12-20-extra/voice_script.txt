@@ -1,8 +1,6 @@
-Rent is due. This AI reminder can't ring.
-I asked Claude for a Home Screen widget. One sentence. Then it asked to read my email.
-I said yes. Eleven minutes later: to-dos on top, inbox below.
-But Claude warned me itself: no ring, no alert.
-So let a real alarm make the noise. The widget keeps the list.
-It's in beta, on paid Claude plans.
-Send this to a friend who'd trust it with rent day.
+One sentence. Eleven minutes. Claude built my phone a widget. Then it told me three things it can't do.
+One: it can't ring. Use your Clock app.
+Two: it's not live. It updates about every fifteen minutes.
+Three: switch phones, and your list can vanish. Keep a copy.
+Save this. Send it to whoever runs your family's to-do list.
 Tonight: AI wrote our posts. How many facts did it make up?
