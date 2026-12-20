@@ -111,6 +111,16 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 20, 2026', tag:'Today in AI', title:'Today in AI: stores pull AI toys, and 3 more stories',
+     note:"Amazon, Walmart and Macy's pulled some AI toys after consumer tests (Amazon and Walmart didn't name them; the consumer group PIRG did). A bipartisan bill would stop insurers from letting AI decide care denials; it isn't law yet. A free add-on blocks AI Overviews on Google and Bing. Be My Eyes is testing live AI video for blind and low-vision people. We read the sources; we didn't test the toys, the add-on or the app.",
+     links:[
+       {label:'AI toys pulled', sub:'Associated Press, Dec 18, 2026', url:'https://www.1011now.com/2026/12/18/amazon-walmart-among-retailers-pulling-some-ai-toys-heres-what-chatbots-were-suggesting/'},
+       {label:'AI toy guide for parents', sub:'PIRG', url:'https://pirg.org/edfund/resources/ai-toys/'},
+       {label:'Doctors Not AI Act', sub:'Sen. John Curtis, Dec 17, 2026', url:'https://www.curtis.senate.gov/newsroom/press-releases/curtis-kaine-introduce-bill-to-prevent-ai-from-denying-patients-health-care-coverage/'},
+       {label:'Just the Links', sub:'Electronic Frontier Foundation, Dec 14, 2026', url:'https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews'},
+       {label:'Be My Eyes live video', sub:'Be My Eyes, Dec 18, 2026', url:'https://www.bemyeyes.com/news/be-my-eyes-launches-live-ai-visual-assistance/'},
+       {label:'See the post', sub:'@aisignaldaily.news', url:'https://www.instagram.com/p/DhLM38RnFwz/'}
+     ]},
     {date:'Dec 19, 2026', tag:'Normal → AI', title:'One blank mug, three shop photos: Normal → AI No. 4',
      note:"How we made it: 1) One phone photo of a plain white mug, hand only. 2) A made-up brand label (BIT & BREW) wrapped onto the photo with a short script Claude wrote. 3) The labelled photo went into Nano Banana 3 on Higgsfield as the reference image, 4:5, three times, 0.5 credits each. PROMPT 1, marble: Professional e-commerce product photo of the exact white mug from the reference image, with its exact printed label (BIT & BREW, small batch, good mornings made slowly, 12 OZ EST. 2026) kept identical, same shape, handle and glaze. Remove the hand completely; no people. The mug stands on a pale marble surface against a soft warm off-white backdrop, gentle morning window light from the left, soft natural shadow, filled with black coffee and a thin wisp of steam. Clean, minimal, shop-ready, photorealistic. PROMPT 2, cafe: Lifestyle product photo of the exact white mug from the reference image with its exact printed label (BIT & BREW) kept identical, same shape and handle. Remove the hand completely; no people. The mug sits on a light oak cafe counter next to a croissant on a small plate and an open notebook, latte with simple foam inside, warm early-morning sunlight through a window, shallow depth of field, cozy small coffee shop in the soft-focus background. Photorealistic, natural colors. PROMPT 3, shelf: Product photo of three identical copies of the exact white mug from the reference image, each with the exact printed label (BIT & BREW) kept identical, standing in a row on a simple wooden shelf in a small independent shop, a handwritten kraft-paper price tag leaning on the first mug, soft warm shop lighting, no people, no hands. Photorealistic, clean and inviting. (Our own run also asked for an $18 price on the tag; we wiped it.) What AI got wrong: it drew the handle rounder and changed the font on the shelf photo. Use these for mock-ups, and show buyers a photo of the real thing too.",
      links:[
@@ -319,15 +329,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Adobe Acrobat plans', sub:'Official pricing, checked Dec 9, 2026', url:'https://www.adobe.com/acrobat/plans.html'},
        {label:'Adobe Subscription and Cancellation Terms', sub:'Effective Aug 1, 2026', url:'https://www.adobe.com/legal/subscription-terms.html'},
        {label:'iLovePDF pricing', sub:'Official page, checked Dec 9, 2026', url:'https://www.ilovepdf.com/pricing'}
-     ]},
-    {date:'Dec 8, 2026', tag:'Free tool, verified', title:'Free tool, verified No. 1: 4 free AI notetakers quit on you. 1 doesn\'t',
-     note:"Free plans checked on the official pages Dec 8, 2026. Read AI: 5 meetings a month, 1 hour max. Fireflies: 400 minutes of storage per team, 3 transcriptions unless Auto Join is on, 20 one-time AI credits. Otter: 300 minutes a month, 30 minutes per call. tl;dv: unlimited recordings, AI notes on 10 meetings for the life of the account. Fathom: unlimited recordings, transcripts, storage and general AI summaries; 15+ templates on your first 5 calls a month; AI action items limited (Premium $16/mo billed yearly). Ask before you record a call.",
-     links:[
-       {label:'Fathom pricing (free plan)', sub:'Official page, checked Dec 8, 2026', url:'https://www.fathom.ai/pricing'},
-       {label:'Read AI plans', sub:'Official page, checked Dec 8, 2026', url:'https://www.read.ai/plans-pricing'},
-       {label:'Fireflies free tier', sub:'Fireflies help, checked Dec 8, 2026', url:'https://guide.fireflies.ai/articles/6176608577-free-tier-features'},
-       {label:'Otter pricing', sub:'Official page, checked Dec 8, 2026', url:'https://otter.ai/pricing'},
-       {label:'tl;dv: the true cost of free AI note tools', sub:'tl;dv blog (updated Dec 1, 2026)', url:'https://tldv.io/blog/true-cost-free-ai-note-tools/'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
