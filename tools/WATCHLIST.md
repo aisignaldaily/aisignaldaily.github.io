@@ -170,3 +170,11 @@ Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girl
 - BANKED: Claude Sheets GA on all plans incl. Free (Anthropic changelog Dec 17; needs our own real run).
 - Skipped: Speechify dropping voice cloning (Dec 17, thin), WhatsApp AI-agent order (UK CMA, Dec 15, not for normal users), GPT-6.3 / dot email (paid tiers).
 - Cost 0 credits. No email needed.
+
+### Dec 21, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 9 (news side, view-only; Instagram not read; no PAUSE in Gmail)
+- Searched: launches/free features, viral AI-claim fact-checks (only AI fake images/videos of politics and religion: skip), AI scams/rules, AI studies, photo trends (nothing sourced and new).
+- QUEUED: nothing; every feed slot Dec 22-24 already has a queued, promised or approved item.
+- BANKED: (a) holiday AI scams, FBI (KVIA Dec 18) + BBB list; (b) teacher-chatbot test-score study (Hechinger Dec 14, NBER).
+- For item 58 (Tue): the Dec 19 brief (samonai.substack.com) points to https://openai.com/index/introducing-gpt-live-1-2 = camera/screen on paid plans; secondary reading only, build run must open it.
+- Skipped: AI political advice (politics), Google image-editor filter story (sexual content).
+- Cost 0 credits. No email needed.
