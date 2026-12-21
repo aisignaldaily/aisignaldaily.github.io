@@ -38,7 +38,7 @@ def tile(name,crop,hl,w=900):
     d.rounded_rectangle((8,14,w+36,im.height+86),22,fill=(0,0,0,150));d.rounded_rectangle((0,0,w+28,im.height+72),22,fill=WH,outline=MINT,width=5)
     fr.paste(im,(14,14));d.text((18,im.height+26),'Source: The Hechinger Report, Dec 14, 2026',font=FM(26),fill=INK)
     return fr
-T007=tile('p007.png',(0,0,983,902),[(325,455)])   # "achievement had improved almost 0.07 standard deviations"
+T007=tile('p007.png',(0,0,983,902),[(325,455)],w=820)   # "achievement had improved almost 0.07 standard deviations"
 T015=tile('p015.png',(0,0,983,601),[(0,150),(300,375),(450,525)])
 TTK=tile('pturk.png',(0,0,983,827),[(330,470),(485,640)])
 C_SC=card([('ABOUT AS BIG AS',FB(40),(15,127,99)),('SHRINKING CLASSES',FA(88),None)],780,200,-2)
@@ -68,7 +68,7 @@ for i in range(N):
     for y in range(500+off,1500,60): d.line((0,y,1080,y),fill=(20,23,32),width=2)
     if ch==0: bars(fr,t)
     elif ch==1:
-        put(fr,T007,540,960,t,3.45,7.0);put(fr,C_FOOT,700,1430,t,4.6,7.0)
+        put(fr,T007,540,960,t,3.45,7.0);put(fr,C_FOOT,700,1445,t,4.6,7.0)
     elif ch==2:
         put(fr,T015,540,880,t,7.05,10.0);put(fr,C_SC,540,1330,t,7.7,10.0)
     elif ch in (3,4):
