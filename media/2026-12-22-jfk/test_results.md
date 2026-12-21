@@ -20,3 +20,11 @@ What it got right: the pause position (~0.65 s gap = real gap between "ahead," a
 ## Context (sources)
 - Viral claim: AI lip-read of JFK/Jackie in the Dallas motorcade (X, ~Dec 18, 2026); Newsweek: none of the AI lip-read transcripts verified.
 - Outside tests: GPT-6.3 Astra ~8% of words alone, ~72% with specialist lip-reading models (Volkov); maxintel test: only "last year" right.
+
+## Round 3 decision (Raheel, Dec 21, 8:19 AM: "Lets use a free lip reading tool and combine")
+ONE-TIME EXCEPTION to the free-asset rule (commercial-licence models only), told the risk first: every free
+lip-reading model found (Auto-AVSR / AV-HuBERT and their mirrors, e.g. aaahmet/silent-lip-reader-model, Visema-1)
+uses weights trained on LRS3, which is research-only/non-commercial. Used only to produce a test score for this
+one Reel, credited on screen ("lip-reading model: Auto-AVSR, Imperial College London, research model"); not
+redistributed, not used anywhere else. Pipeline: Auto-AVSR gives its guesses -> Fable picks/repairs with context
+(same split as the 72% outside test).
