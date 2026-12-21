@@ -1,0 +1,5 @@
+{"dur":17.8,"bed":"air","bed_db":-20,"foley_db":-8,
+ "cues":[[0.05,"pop"],[0.85,"pop"],[1.55,"pop"],[2.5,"pop"],[3.3,"pop"],
+  [3.35,"whoosh",{"len":0.5}],[6.75,"whoosh",{"len":0.5}],[6.95,"stamp"],[7.5,"chime"],[9.4,"click"],[9.55,"stamp"],
+  [10.55,"whoosh",{"len":0.5}],[11.2,"click"],[11.45,"tick"],[11.75,"tick"],[12.05,"tick"],[12.35,"chime"],
+  [13.95,"whoosh",{"len":0.5}],[14.3,"swell",{"len":1.5}],[16.5,"tick"]]}

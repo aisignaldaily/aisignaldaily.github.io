@@ -1,0 +1,22 @@
+Same AI. Two countries. Opposite results.
+
+In the U.S., 350+ school districts in 36 states bought AI tools that help teachers make lessons, quizzes and worksheets. Two years later, math and reading scores (grades 3-8) were up about 0.07 standard deviations compared with districts without them. Middle-school math gained most: 0.15, about the size of the boost from smaller classes. (New NBER study, Dec 14.)
+
+In Turkey, a randomized trial gave teachers a very similar AI assistant for 10 weeks. Average scores didn't improve. Students of lower-performing teachers scored worse and said they enjoyed class less.
+
+Why so different? Nobody knows yet. Ideas from the researchers and the reporter:
+• Time: 2 years vs 10 weeks.
+• Teachers in the U.S. districts often got training, and in 63% of the chats teachers sent the AI's first draft back to be revised.
+• The U.S. tools were tied to each district's own curriculum.
+
+⚠️ Watch out: the U.S. districts chose to buy the tools and were wealthier on average. The researchers adjusted for that, but it's not a lab trial. It measured districts, not individual teachers.
+
+Source: The Hechinger Report, Dec 14, 2026 (on the NBER working paper and the University of Pennsylvania trial in Turkey).
+
+📤 Send this to a teacher or a parent who's worried about AI in school.
+📌 Save it for the next school-board debate about AI.
+
+Wild but true, bonus. Follow for tonight, 7:45 PM CT: Viral claim, checked No. 5: does one ChatGPT question really drink a bottle of water?
+
+Visuals: made with code + screenshots of the source article. No voice.
+#AIineducation #teachers

@@ -1,0 +1,25 @@
+Tap what's broken. Get a price. 🔧 One AI prompt built this repair page in 93 seconds, and we changed nothing.
+
+Customers tap the broken part on a drawn bike, the tire hisses, the chain drops, and the price adds up live.
+
+The surprise: our prompt listed a price for bent wheels but never asked for a way to pick them. Claude noticed and added two "wheel bent" buttons on its own. Then it told us what it still needed: hours, service area, whether parts are included.
+
+This is Start it with AI No. 3, a day late (it was promised for Sunday). We build in the open, and you can copy it.
+
+1️⃣ Write one prompt: what you fix, your prices, your phone number, and "only use facts I gave you; tell me what's missing." Ask for one HTML file.
+2️⃣ Check the math before anyone sees it. We tapped all 256 combinations of parts: 0 wrong totals.
+3️⃣ Tap "Text me this repair" on your own phone. It opens a ready text with the full list and the total. Your customer presses send.
+
+⚠️ Watch out: it's a first estimate until you've seen the job. The shop (Flat Fix, Tucson) and its prices are made up, not a market price.
+
+How we made it: one prompt to Claude (Opus 5.5) on Dec 20, 2026, then 0 edits. Video: a screen recording of the finished page, captions and sounds made with code. Tap the bike yourself: it's on our links page (link in bio).
+
+Source: our own test, Sun, Dec 20, 2026.
+
+📤 Send this to anyone who fixes things for a living: a plumber, a phone-repair shop, a mobile mechanic.
+📌 Save this for your own price page.
+Follow + comment START and we'll DM you the full prompt template.
+Follow for No. 4 tomorrow, Tue, Dec 22, 5:45 PM CT: one prompt turns into a 10-page winter guide a small business can hand its customers.
+
+Made with AI (page built by Claude). Visuals: screen recording + code. No voice.
+#smallbusiness #AItools
