@@ -63,7 +63,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div id="wipe"></div>
 <script>
 const $=id=>document.getElementById(id);
-const T={clip:2.8,clipEnd:9.25,split:9.3,tells:14.1,t2:16.45,t3:18.8,fix:21.35,r1:23.0,r2:25.2,r3:27.6,end:31.0,dur:35.0};
+const T={clip:2.8,clipEnd:9.25,split:9.3,tells:14.1,t2:17.3,t3:19.35,fix:21.6,r1:23.25,r2:25.45,r3:27.85,end:31.2,dur:35.0};
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 $('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
 const F1=[],F2=[];let n=0;const N=240;
