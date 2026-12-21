@@ -108,13 +108,13 @@ window.seek=function(t){window.T_=t;
  if(img)fctx.drawImage(img,x0,y0,cw,ch,0,0,1080,960);
  $('film').style.transform=(t>=T.rw&&t<T.real?`skewX(${Math.sin(t*90)*3}deg)`:'');
  const gray=t>=T.q?Math.min(1,(t-T.q)/.6):0;$('film').style.filter=`grayscale(${gray*.85}) brightness(${t>=T.q?.5:1})`+(t>=T.rw&&t<T.real?' blur(2px)':'');
- const pp=$('pip'),pon=(t>=T.ch-.2&&t<T.g1)||(t>=T.g3&&t<T.rw);pp.style.opacity=pon?1:0;pp.style.top=(t<T.g1?820:640)+'px';pp.style.transform=`rotate(${Math.sin(t*1.8)*1.2}deg) scale(${pon?back((t<T.g1?(t-T.ch+.2):(t-T.g3))/.4):1})`;if(pon){const pi=t<T.g1?idx:40+Math.floor((t-T.g3)*30)%90;const im2=t<T.g1?img:S1[pi],c2=t<T.g1?cam:TR.s1[pi];if(im2){const pc=$('pipc').getContext('2d');pc.filter='contrast(1.2) saturate(0.75) sepia(0.15)';pc.drawImage(im2,c2[0]-74,c2[1]-34,148,85,0,0,520,300)}}
+ const pp=$('pip'),pon=(t>=T.ch-.2&&t<T.g1)||(t>=T.g3&&t<T.rw);pp.style.opacity=pon?1:0;pp.style.top=(t<T.g1?820:640)+'px';pp.style.transform=`rotate(${Math.sin(t*1.8)*1.2}deg) scale(${pon?back((t<T.g1?(t-T.ch+.2):(t-T.g3))/.4):1})`;if(pon){const pi=t<T.g1?idx:40+Math.floor((t-T.g3)*30)%90;const im2=t<T.g1?img:S1[pi],c2=t<T.g1?cam:TR.s1[pi];if(im2){const pc=$('pipc').getContext('2d');pc.filter='contrast(1.2) saturate(0.75) sepia(0.15)';pc.drawImage(im2,c2[0]-52,c2[1]-22,104,60,0,0,520,300)}}
  /* lip box removed in v2 */
  const z=Z;
  // HUD
  const live2=t>=T.real&&t<T.realEnd;$('dot').style.background=live2?'#3DF5C8':'#ff4438';$('dot').style.opacity=(Math.floor(t*2)%2||live2)?1:.25;
  $('aud').textContent=live2?'AUDIO: ON':'AUDIO: MUTED';$('aud').style.color=live2?'#3DF5C8':'#fff';
- const secs=t<T.rw?302.7+t:t<T.real?302.7+(1-(t-T.rw)/(T.real-T.rw))*17.5:t<T.realEnd?302.85+(t-T.real):302.85+FREEZE/30;
+ const secs=t<T.real?302.7+idx/30:t<T.realEnd?302.85+(t-T.real):302.85+FREEZE/30;
  $('tc').textContent=`${String(Math.floor(secs/60)).padStart(2,'0')}:${String(Math.floor(secs%60)).padStart(2,'0')}.${String(Math.floor(secs*10%10))}`;
  // waveform
  wctx.clearRect(0,0,1000,60);wctx.strokeStyle=live2?'#3DF5C8':'rgba(61,245,200,.75)';wctx.lineWidth=4;wctx.beginPath();
