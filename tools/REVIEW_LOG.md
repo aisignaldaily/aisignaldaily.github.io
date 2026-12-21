@@ -371,7 +371,7 @@ One line per post: date | slot | title | hook/send/save/follow/clarity/readabili
 - credits: 0 | hashtags: 2 | theme: dark | layout: news cards | clip: no | keyword: none | isAiGenerated: false (real page crops + code-made drawing, labelled) | DEPTH post
 - Buffer post 6b29426bda5a92248973d216, PUBLISHED Mon Dec 21, 9:15 AM CT (sentAt 15:15:51Z, status sent, no error/spam flag). PAUSE re-checked 9:13 AM: none. Results: (fill at the Dec 28 report; judge the series Dec 30)
 
-## 2026-12-21 extra (3:15 PM CT, pending Raheel's go): Viral claim, checked bonus "Muted JFK. You vs AI." (v2, Claude + ChatGPT stitched)
+## 2026-12-21 extra (3:15 PM CT, Buffer 6b295b35187740d85a3556a5, approved by Raheel 11:00 AM): Viral claim, checked bonus "Muted JFK. You vs AI." (v2, Claude + ChatGPT stitched)
 - v2 reviews: virality 6.86 w/o save FLEX PASS but READABILITY FAIL; look/honesty check FAIL (stamps over text, mouth box on chin, right safe zone, no on-screen AI-voice label, unfair-comparison wording, unbacked "looser crop" line).
 - Fixes: scoreboard card replaces the 10 s ChatGPT hold; hook "YOU VS AI." + 3-2-1 guess countdown; tool beat 5.1 s with matched words only (raw output in caption), "best of 2 runs (ours 3/25)", "4 s vs 9 s clip, separate tests, different setups" on screen and in caption; film under the AI cards = the tested window (05:03-05:12) with matching timecode; tighter, brighter mouth crop; "Voice: AI-generated" in the credit line; header matches voice; end card one line, 2.9 s.
 - Re-checks (fresh agents): 6.71 w/o save FLEX PASS (readability fail on tool beat) -> fixed -> 6.71 FLEX PASS, triple hook PASS, readability fail only on end card -> fixed (end card 2.9 s, 5 words, matches voice). Word budget 39/45, motion 10.0, -13.9 LUFS, TP -1.7.
