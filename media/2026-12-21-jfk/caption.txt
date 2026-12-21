@@ -1,0 +1,22 @@
+Send this to whoever shared the "AI read JFK's lips" clip.
+
+This week a viral post claimed AI lip-read JFK and Jackie in Dallas. Newsweek says none of these AI lip-reads were verified. So we tested it on JFK footage where we know every word.
+
+The clip: JFK at Rice Stadium, Sept 12, 1962 (NASA film, public domain). Sound off. What he really said: "The exploration of space will go ahead, whether we join in it or not."
+
+What AI "heard":
+1. Fable 5.2 alone, 4-second clip: "ask not what your country can…" 0 of 11 words. That line is from his 1961 inauguration.
+2. A free lip-reading tool (Auto-AVSR, Imperial College London), 9 seconds: "the Bible will go out the way the winds…" 3 of 25 ("will", "go", "the").
+3. Both together: "Why does Rice play Texas? We choose to go to the Moon." 1 of 25. Real lines, from the same speech about 4 minutes later.
+
+It recognised JFK and filled in what it remembered. Its own words: "recall bias, not lip-reading."
+
+Fair warning: one outside test (Alex Volkov, Dec 16) got about 72% with ChatGPT's newest model plus 4 lip-reading tools, on clean modern video. Old, blurry film is much harder. So: today it fails. How long until it doesn't?
+
+How we tested: sound removed, the AI never saw the transcript, real audio and words checked afterwards. Full results on request.
+
+Tonight 7:45 PM: Viral claim, checked No. 5: does one ChatGPT question really drink a bottle of water?
+
+Voice: AI-generated. Film: NASA (1962), public domain. Lip-reading tool: Auto-AVSR (Imperial College London), research model.
+
+#AI #JFK #factcheck

@@ -98,7 +98,7 @@ window.seek=function(t){window.T_=t;
  else if(t<T.real){const k=(t-T.rw)/(T.real-T.rw);idx=Math.max(0,Math.floor((1-k)*(N1-1)));img=S1[idx];cam=TR.s1[idx]}
  else if(t<T.realEnd){idx=Math.min(N2-1,Math.floor((t-T.real)*30));img=S2[idx];cam=TR.s2[idx];live=true}
  else{img=S2[FREEZE];cam=TR.s2[FREEZE]}
- const Z=(t<T.realEnd?1.8+t*0.004:1.9+(t-T.realEnd)*0.03), cw=1080/Z, ch=960/Z;
+ const Z=(t<T.realEnd?1.8+t*0.004:1.9+(t-T.realEnd)*0.045), cw=1080/Z, ch=960/Z;
  let x0=cam[0]-cw/2, y0=cam[1]+120/1.8*1.0-ch/2+ (-120/Z*0) ; y0=cam[1]-(ch/2-150/Z*1.8+0)-0; 
  y0=cam[1]-ch*0.27; x0=Math.max(0,Math.min(1080-cw,x0)); y0=Math.max(0,Math.min(810-ch,y0));
  if(img)fctx.drawImage(img,x0,y0,cw,ch,0,0,1080,960);
@@ -133,14 +133,14 @@ window.seek=function(t){window.T_=t;
  show('rec',T.tw+.3,T.q-.1);
  // big question
  $('dim').style.opacity=t>=T.end?.86*cl((t-T.end)/.4):0;
- const b1=$('big'),b2=$('big2');b1.style.opacity=t>=T.q&&t<T.end?cl((t-T.q)/.2):0;b1.style.transform=`scale(${mix(1.5,1,back((t-T.q)/.4))})`;
- b2.style.opacity=t>=T.q+1.4&&t<T.end?cl((t-T.q-1.4)/.25):0;b2.style.transform=`translateY(${(1-ease((t-T.q-1.4)/.4))*60}px)`;
+ const b1=$('big'),b2=$('big2');b1.style.opacity=t>=T.q&&t<T.end?cl((t-T.q)/.2):0;b1.style.transform=`scale(${mix(1.5,1,back((t-T.q)/.4))*(1+0.035*Math.sin((t-T.q)*2.6))}) rotate(${Math.sin(t*1.9)*1.2}deg)`;
+ b2.style.opacity=t>=T.q+1.4&&t<T.end?cl((t-T.q-1.4)/.25):0;b2.style.transform=`translateY(${(1-ease((t-T.q-1.4)/.4))*60+Math.sin(t*3.1)*10}px) scale(${1+0.04*Math.sin(t*2.3)})`;
  // end card
  const en=$('end');en.style.opacity=t>=T.end?cl((t-T.end-.15)/.3):0;en.style.transform=`translateY(${(1-back((t-T.end-.15)/.5))*120}px)`;
- en.querySelector('.nx').style.transform=`rotate(${Math.sin(t*1.7)*.6}deg)`;
+ en.querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.8}deg) translateY(${Math.sin(t*3.3)*12}px) scale(${1+0.03*Math.sin(t*2.1)})`;en.querySelector('.s').style.transform=`translateX(${Math.sin(t*2.7)*10}px)`;
  // wipes between chapters
  const wp=[T.rw-.05,T.tw-.15,T.end-.2];let w=0;for(const p of wp){const k=(t-p)/.36;if(k>0&&k<1)w=k}
  $('wipe').style.transform=w?`scaleX(${w<.5?ease(w*2):1})`:'scaleX(0)';$('wipe').style.transformOrigin=w<.5?'0 50%':'100% 50%';if(w>=.5)$('wipe').style.transform=`scaleX(${1-ease((w-.5)*2)})`;
- $('bit').style.transform=`translateY(${Math.sin(t*3)*4}px)`;
+ $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
 };
 </script></body></html>
