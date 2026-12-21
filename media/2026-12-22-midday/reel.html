@@ -77,7 +77,7 @@ const TELL=[[150,780,600,300,330,320,260,'TELL 1 · THE CEREAL BOX'],[60,0,640,3
 let t_=0;
 window.seek=function(t){t_=t;const v=$('v').getContext('2d');
  // background video
- let fi=0;if(t<T.clip)fi=0;else if(t<T.clipEnd)fi=Math.min(N-1,Math.floor((t-T.clip)*30));else fi=Math.min(N-1,Math.floor(6.4*30));
+ let fi=0;if(t<T.clip)fi=0;else if(t<T.clipEnd)fi=Math.min(N-1,Math.floor((t-T.clip)*30));else fi=Math.floor((t-T.clipEnd)*24)%N;
  const im=F2[fi];if(im){const z=t<T.clip?1.12-0.05*(t/T.clip):1.0;v.save();v.translate(540,760);v.scale(z,z);v.translate(-540,-760);v.filter=t>=T.clipEnd?'blur(10px) brightness(.55)':'none';v.drawImage(im,0,0,1080,1920);v.restore()}
  $('dim').style.opacity=t>=T.clipEnd?.35:0;
  show('hook',0.1,T.clip-.05,30);
@@ -92,7 +92,7 @@ window.seek=function(t){t_=t;const v=$('v').getContext('2d');
  if(zon){const [f,x,y,s,rx,ry,rd,lb]=TELL[zi];const im3=F2[f];const zz=1+0.06*((t-a0)/2.3);if(im3){const g=$('cz').getContext('2d');g.save();g.translate(430,430);g.scale(zz,zz);g.translate(-430,-430);g.drawImage(im3,x,y,s,s,0,0,860,860);g.restore()}$('zk').textContent=lb;
   const r=$('ring');const rk=cl((t-a0-.45)/.25);r.style.opacity=zon?rk*zk:0;r.style.left=(110+rx-rd/2)+'px';r.style.top=(520+ry-rd/2)+'px';r.style.width=rd+'px';r.style.height=rd+'px';r.style.transform=`rotate(${(t-a0)*20}deg) scale(${.6+.4*back((t-a0-.45)/.3)})`}else $('ring').style.opacity=0;
  // fix
- show('fix',T.fix,T.end-.1,40);
+ show('fix',T.fix,T.end-.1,40);$('fix').style.transform+=` rotate(${Math.sin(t*1.9)*1.1}deg) translateY(${Math.sin(t*2.7)*8}px)`;
  [['r1',T.r1],['r2',T.r2],['r3',T.r3]].forEach(([id,a])=>{const e=$(id);e.style.opacity=cl((t-a)/.25);e.style.transform=`translateX(${(1-ease((t-a)/.35))*-40}px)`});
  show('law',T.r3+.3,T.end-.1,20);
  stamp('st1',T.split+1.4,T.tells,330,1240,-8);
