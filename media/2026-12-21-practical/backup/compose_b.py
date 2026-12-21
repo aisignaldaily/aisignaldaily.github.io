@@ -39,18 +39,18 @@ def tile(name,crop,hl,w=900):
     fr.paste(im,(14,14));d.text((18,im.height+26),'Source: The Hechinger Report, Dec 14, 2026',font=FM(26),fill=INK)
     return fr
 T007=tile('p007.png',(0,0,983,902),[(325,455)])   # "achievement had improved almost 0.07 standard deviations"
-T015=tile('p015.png',(0,0,983,601),[(0,330)])
+T015=tile('p015.png',(0,0,983,601),[(0,150),(300,375),(450,525)])
 TTK=tile('pturk.png',(0,0,983,827),[(330,470),(485,640)])
-C_SC=card([('ABOUT AS BIG AS',FB(40),(15,127,99)),('SHRINKING CLASSES',FA(88),None)],760,170,-2)
-C_DIFF=card([('U.S.: 2 YEARS',FA(92),None),('TURKEY: 10 WEEKS',FA(92),None)],760,230,2,bg=MINT)
-C_NEXT=card([('TONIGHT 7:45 PM · VIRAL CLAIM, CHECKED',FB(34),(15,127,99)),('Does 1 ChatGPT question',FA(70),None),('drink a bottle of water?',FA(70),None)],860,250,-2)
-C_FOOT=card([('Districts chose to buy it.',FB(36),None),('Not a lab trial.',FB(36),None)],560,100,3,bg=MINT)
-def bars(fr,t,cy=1000,h=620):
+C_SC=card([('ABOUT AS BIG AS',FB(40),(15,127,99)),('SHRINKING CLASSES',FA(88),None)],780,200,-2)
+C_DIFF=card([('U.S.: 2 YEARS',FA(88),None),('TURKEY: 10 WEEKS',FA(88),None)],760,260,2,bg=MINT)
+C_NEXT=card([('TONIGHT 7:45 PM · VIRAL CLAIM, CHECKED',FB(34),(15,127,99)),('Does 1 ChatGPT question',FA(70),None),('drink a bottle of water?',FA(70),None)],880,280,-2)
+C_FOOT=card([('Districts chose to buy it.',FB(36),None),('Not a lab trial.',FB(36),None)],560,120,3,bg=MINT)
+def bars(fr,t,cy=1000,h=720):
     d=ImageDraw.Draw(fr);x0=90;w=900
     d.rounded_rectangle((x0,cy-h//2,x0+w,cy+h//2),28,fill=PANEL)
     d.text((x0+40,cy-h//2+30),'TEST SCORES vs. SCHOOLS WITHOUT THE AI',font=FB(30),fill=GREY)
     base=cy+h//2-120;d.line((x0+40,base,x0+w-40,base),fill=GREY,width=4)
-    g=sm((t+.4)/1.6);bh=int(330*g)
+    g=sm((t+1.0)/2.2);bh=int(280*g)
     d.rounded_rectangle((x0+120,base-bh,x0+380,base),16,fill=MINT)
     d.text((x0+250,base-bh-20),'+0.07' if g>0.2 else '',font=FA(84),fill=WH,anchor='md')
     flat=6+int(4*math.sin(t*9))*(1 if t<2.5 else 0)
@@ -68,7 +68,7 @@ for i in range(N):
     for y in range(500+off,1500,60): d.line((0,y,1080,y),fill=(20,23,32),width=2)
     if ch==0: bars(fr,t)
     elif ch==1:
-        put(fr,T007,540,960,t,3.45,7.0);put(fr,C_FOOT,700,1420,t,4.6,7.0)
+        put(fr,T007,540,960,t,3.45,7.0);put(fr,C_FOOT,700,1430,t,4.6,7.0)
     elif ch==2:
         put(fr,T015,540,880,t,7.05,10.0);put(fr,C_SC,540,1330,t,7.7,10.0)
     elif ch in (3,4):
@@ -76,15 +76,16 @@ for i in range(N):
         if ch==4:
             s=sm((t-13.5)/.3);d.rectangle((90,1395,90+int(880*s),1405),fill=RED)
     elif ch==5:
-        bars(fr,t-17.0+2.0,cy=880,h=560);put(fr,C_DIFF,540,1320,t,17.4,20.6)
+        bars(fr,t-17.0+2.0,cy=860,h=600);put(fr,C_DIFF,540,1320,t,17.4,20.6)
     else:
+        bars(fr,3.0,cy=760,h=480) if False else None
         put(fr,C_NEXT,540,1000,t,20.9,END+1)
     # header
     d.rounded_rectangle((62,258,62+400,312),27,fill=MINT);d.text((62+200,285),'WILD BUT TRUE · BONUS',font=FB(28),fill=INK,anchor='mm')
     for j in range(len(HB)):
         cx=500+j*32;d.ellipse((cx-9,276,cx+9,294),fill=MINT if j<=ch else BG,outline=MINT,width=3)
     words=b[2].split();hl=b[3].split();fs=70
-    while fs>58 and d.textlength(b[2],font=FB(fs))>930: fs-=2
+    while fs>54 and d.textlength(b[2],font=FB(fs))>930: fs-=2
     f=FB(fs);lines=[[]]
     for w in words:
         if lines[-1] and d.textlength(' '.join(lines[-1]+[w]),font=f)>930: lines.append([w])
