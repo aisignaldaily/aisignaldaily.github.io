@@ -1,5 +1,5 @@
 import json
-S=["AI gave our taco truck a side dish we don't sell.","We asked for|a week of posts.|5 of 7|made things up.","Then we added|one line.","Only use facts|I give you.|Mark anything else|[CHECK].","0 of 7.|Over three nights,|13 down to 1.","Send this to the friend|who posts|whatever AI writes.","Tuesday:|our robot|runs a shop."]
+S=["AI gave our taco truck a side dish we don't sell.","We asked for|a week of posts.|5 of 7|made things up.","Then we added|one line.","Only use facts|I give you.|Mark anything else|[CHECK].","0 of 7.|Over three nights,|13 down to 1.","Send this to the friend|who posts|whatever AI writes.","Tuesday:|our robot|runs a shop.|Will it make|things up too?"]
 PAUSE=[1.1,.3,.1,.35,.35,.25,.5]
 W=json.load(open('words.json'));N=len(S);V=.1;CH=[0];CAP=[]
 for i,s in enumerate(S):

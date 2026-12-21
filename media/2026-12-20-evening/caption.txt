@@ -19,7 +19,7 @@ How we made it: 2 fresh Claude chats wrote the posts (the text on screen is copi
 
 Would you have caught the made-up consommé?
 
-Next: We tested it No. 5, Tue Dec 22, 7:45 PM CT. Bit runs a shop: our robot runs a made-up online shop for a week, with play money. Will it give everything away? Follow to see Day 1.
+Next: We tested it No. 5, Tue Dec 22, 7:45 PM CT. Bit runs a shop: our robot runs a made-up online shop for a week, with play money. Will it make things up too? Follow to see Day 1.
 
 Comment "AI" and we'll DM you today's tools + our free AI toolkit 👇
 
