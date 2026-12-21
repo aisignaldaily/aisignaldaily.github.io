@@ -17,7 +17,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #ai u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;color:#06110e}
 #ai u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1deg)}
 #lab{position:absolute;z-index:21;left:62px;top:1408px;background:rgba(7,11,19,.82);border:2px solid var(--mint);color:var(--mint);font:24px InterB;letter-spacing:2px;padding:8px 18px;border-radius:12px;white-space:nowrap}
-#cap{left:62px;top:330px;z-index:18;color:#fff;font:84px/1.05 InterB;letter-spacing:-2.6px;white-space:nowrap}
+#cap{left:62px;top:330px;z-index:18;color:#fff;font:72px/1.05 InterB;letter-spacing:-2.2px;white-space:nowrap}
 #cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 12px;margin:0 -6px;color:#06110e}
 #cap u::before{content:"";position:absolute;inset:10px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1.2deg)}
 .tk{position:absolute;z-index:10;width:470px;height:836px;border-radius:26px;overflow:hidden;border:6px solid #fffdf6;box-shadow:0 30px 70px rgba(0,0,0,.7);background:#000}
@@ -73,7 +73,7 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const ease=x=>1-Math.pow(1-cl(x)
 function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.3)*cl((b-t_)/.25);e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t_-a)/.35))*dy}px)`}
 function stamp(id,a,b,x,y,rot){const e=$(id);const on=t_>=a&&t_<b;e.style.opacity=on?1:0;e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`rotate(${rot}deg) scale(${on?(1+1.6*(1-ease((t_-a)/.25))):1})`}
 // tells: [source frame index (take 2), crop x,y,size in 1080x1920 frame space, ring x,y,d on the 860 zoom, label]
-const TELL=[[150,780,600,300,330,320,260,'TELL 1 · THE CEREAL BOX'],[60,0,640,380,150,330,330,'TELL 2 · THE SINK'],[200,200,1380,700,150,180,560,'TELL 3 · HIS HANDS']];
+const TELL=[[150,780,600,300,330,320,260,'TELL 1 · THE CEREAL BOX'],[60,0,640,380,150,330,330,'TELL 2 · THE DISH RACK'],[200,120,1240,680,430,740,300,'TELL 3 · HIS HANDS']];
 let t_=0;
 window.seek=function(t){t_=t;const v=$('v').getContext('2d');
  // background video
@@ -83,7 +83,7 @@ window.seek=function(t){t_=t;const v=$('v').getContext('2d');
  show('hook',0.1,T.clip-.05,30);
  show('ai',T.clip+.3,T.clipEnd-.05,20);
  // captions
- let cap='';if(t>=T.split&&t<T.tells)cap='Same prompt. <u>Two Daniels.</u>';else if(t>=T.tells&&t<T.t2)cap='This brand <u>doesn\'t exist.</u>';else if(t>=T.t2&&t<T.t3)cap='The sink <u>melts.</u>';else if(t>=T.t3&&t<T.fix)cap='His hands <u>never show.</u>';
+ let cap='';if(t>=T.split&&t<T.tells)cap='Same prompt. <u>Two Daniels.</u>';else if(t>=T.tells&&t<T.t2)cap='This brand <u>doesn\'t exist.</u>';else if(t>=T.t2&&t<T.t3)cap='The dish rack <u>melts.</u>';else if(t>=T.t3&&t<T.fix)cap='His hands <u>never show.</u>';
  const c=$('cap');if(c.innerHTML!==cap)c.innerHTML=cap;c.style.opacity=cap?1:0;
  // split takes
  for(const [id,cid,F,rot,d] of [['tA','cA',F1,-3,0],['tB','cB',F2,3,.15]]){const e=$(id);const k=cl((t-T.split-d)/.3)*cl((T.tells-t)/.2);e.style.opacity=k;e.style.transform=`rotate(${rot+Math.sin(t*1.7+d*9)*0.8}deg) scale(${.85+.15*back((t-T.split-d)/.4)})`;if(k>0){const i2=F[Math.min(N-1,Math.floor((t-T.split)*30+20)%N)];if(i2)$(cid).getContext('2d').drawImage(i2,0,0,470,836)}}
