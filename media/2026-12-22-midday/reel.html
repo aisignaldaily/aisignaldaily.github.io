@@ -10,13 +10,13 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 .ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
 #bit{position:absolute;z-index:20;left:950px;top:246px}
 .o{position:absolute;opacity:0}
-#hook{left:62px;top:330px;z-index:18;color:#fff;font:150px/0.98 Anton;letter-spacing:2px;text-shadow:0 10px 40px rgba(0,0,0,.7);white-space:nowrap}
+#hook{left:62px;top:1080px;z-index:18;color:#fff;font:150px/0.98 Anton;letter-spacing:2px;text-shadow:0 10px 40px rgba(0,0,0,.7);white-space:nowrap}
 #hook u{text-decoration:none;position:relative;isolation:isolate;padding:0 14px;color:#06110e}
 #hook u::before{content:"";position:absolute;inset:8px -2px 6px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
 #ai{left:62px;top:330px;z-index:18;color:#fff;font:76px/1.05 InterB;letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,0,.85);white-space:nowrap}
 #ai u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;color:#06110e}
 #ai u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1deg)}
-#lab{position:absolute;z-index:21;left:62px;top:1408px;background:rgba(7,11,19,.82);border:2px solid var(--mint);color:var(--mint);font:24px InterB;letter-spacing:2px;padding:8px 18px;border-radius:12px;white-space:nowrap}
+#lab{position:absolute;z-index:21;left:62px;top:1386px;background:rgba(7,11,19,.82);border:2px solid var(--mint);color:var(--mint);font:24px InterB;letter-spacing:2px;padding:8px 18px;border-radius:12px;white-space:nowrap}
 #cap{left:62px;top:330px;z-index:18;color:#fff;font:72px/1.05 InterB;letter-spacing:-2.2px;white-space:nowrap}
 #cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 12px;margin:0 -6px;color:#06110e}
 #cap u::before{content:"";position:absolute;inset:10px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1.2deg)}
@@ -39,7 +39,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #end .nx .k{font:26px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:14px}
 #end .nx .w{font:76px/1.1 InterB;letter-spacing:-1.8px;color:#fff}
 .stamp{font:120px/1.12 Anton;letter-spacing:2px;color:var(--red);border:11px solid var(--red);border-radius:22px;padding:2px 30px;background:rgba(10,14,22,.94);z-index:15;box-shadow:0 22px 50px rgba(0,0,0,.6);white-space:nowrap}
-#cred{position:absolute;z-index:20;left:62px;top:1458px;width:900px;font:21px/1.35 InterM;color:#8b98a5}
+#cred{position:absolute;z-index:20;left:62px;top:1436px;width:900px;font:21px/1.35 InterM;color:#8b98a5}
 #wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
 </style></head><body>
 <canvas id="v" width="1080" height="1920"></canvas><div id="dim"></div><div id="grad"></div>
@@ -53,17 +53,16 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="o" id="ring"></div>
 <div class="o" id="fix"><div class="k" data-nocount>BEFORE YOU TRUST A FACE</div>
 <div class="r" id="r1"><i data-nocount>1</i>Check account history</div>
-<div class="r" id="r2"><i data-nocount>2</i>Look for "AI info"</div>
+<div class="r" id="r2"><i data-nocount>2</i>Look for an AI label</div>
 <div class="r no" id="r3"><i data-nocount>!</i>No label ≠ real</div></div>
-<div class="o" id="law" data-nocount>US: the FTC bans reviews from people who don't exist, AI-made ones included (rule in force since Oct 21, 2024).</div>
 <div class="o stamp" id="st1">NOT REAL</div>
 <div class="o" id="end"><div class="s">Send to a trusting friend.</div><div class="nx"><div class="k" data-nocount>TONIGHT 7:45 PM · WE TESTED IT No. 5</div><div class="w">Bit runs a shop.</div></div></div>
 <div id="lab" data-nocount>MADE WITH AI · VOICES: AI-GENERATED</div>
-<div id="cred" data-nocount>Daniel is fictional: Meta Muse Video 2.0 (via Higgsfield), one prompt, two takes. Narrator voice AI-generated. Law: FTC Rule on Consumer Reviews and Testimonials.</div>
+<div id="cred" data-nocount>Daniel is fictional: Meta Muse Video 2.0 (via Higgsfield), one prompt, two takes (same man, new kitchen). Narrator voice AI-generated. Law: FTC Rule on Consumer Reviews and Testimonials.</div>
 <div id="wipe"></div>
 <script>
 const $=id=>document.getElementById(id);
-const T={clip:2.8,clipEnd:9.25,split:9.3,tells:14.1,t2:17.3,t3:19.35,fix:21.6,r1:23.25,r2:25.45,r3:27.85,end:31.2,dur:35.0};
+const T={clip:2.8,clipEnd:9.25,split:9.3,tells:13.0,t2:16.4,t3:18.65,fix:23.0,r1:23.3,r2:25.3,r3:26.5,end:30.0,dur:35.0};
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 $('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
 const F1=[],F2=[];let n=0;const N=240;
@@ -73,17 +72,17 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const ease=x=>1-Math.pow(1-cl(x)
 function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.3)*cl((b-t_)/.25);e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t_-a)/.35))*dy}px)`}
 function stamp(id,a,b,x,y,rot){const e=$(id);const on=t_>=a&&t_<b;e.style.opacity=on?1:0;e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`rotate(${rot}deg) scale(${on?(1+1.6*(1-ease((t_-a)/.25))):1})`}
 // tells: [source frame index (take 2), crop x,y,size in 1080x1920 frame space, ring x,y,d on the 860 zoom, label]
-const TELL=[[150,780,600,300,330,320,260,'TELL 1 · THE CEREAL BOX'],[60,0,640,380,150,330,330,'TELL 2 · THE DISH RACK'],[200,120,1240,680,430,740,300,'TELL 3 · HIS HANDS']];
+const TELL=[[150,780,600,300,330,320,260,'TELL 1 · THE CEREAL BOX'],[60,0,740,200,300,280,520,'TELL 2 · THE DISH RACK'],[200,0,1240,680,140,760,280,'TELL 3 · A HINT, NOT PROOF']];
 let t_=0;
 window.seek=function(t){t_=t;const v=$('v').getContext('2d');
  // background video
- let fi=0;if(t<T.clip)fi=0;else if(t<T.clipEnd)fi=Math.min(N-1,Math.floor((t-T.clip)*30));else fi=Math.floor((t-T.clipEnd)*24)%N;
- const im=F2[fi];if(im){const z=t<T.clip?1.12-0.05*(t/T.clip):1.0;v.save();v.translate(540,760);v.scale(z,z);v.translate(-540,-760);v.filter=t>=T.clipEnd?'blur(10px) brightness(.55)':'none';v.drawImage(im,0,0,1080,1920);v.restore()}
+ let fi=0;if(t<T.clip)fi=90+Math.floor(t*30);else if(t<T.clipEnd)fi=Math.min(N-1,Math.floor((t-T.clip)*30));else fi=Math.floor((t-T.clipEnd)*24)%N;
+ const im=F2[fi];if(im){const z=t<T.clip?1.06-0.04*(t/T.clip):1.0;v.save();v.translate(540,760);v.scale(z,z);v.translate(-540,-760);v.filter=t>=T.clipEnd?'blur(10px) brightness(.55)':'none';v.drawImage(im,0,0,1080,1920);v.restore()}
  $('dim').style.opacity=t>=T.clipEnd?.35:0;
  show('hook',0.1,T.clip-.05,30);
  show('ai',T.clip+.3,T.clipEnd-.05,20);
  // captions
- let cap='';if(t>=T.split&&t<T.tells)cap='Same prompt. <u>Two Daniels.</u>';else if(t>=T.tells&&t<T.t2)cap='This brand <u>doesn\'t exist.</u>';else if(t>=T.t2&&t<T.t3)cap='The dish rack <u>melts.</u>';else if(t>=T.t3&&t<T.fix)cap='His hands <u>never show.</u>';
+ let cap='';if(t>=T.split&&t<T.tells)cap='Same man. <u>New kitchen.</u>';else if(t>=T.tells&&t<T.t2)cap='This brand <u>isn\'t real.</u>';else if(t>=T.t2&&t<T.t3)cap='Dish rack <u>melts.</u>';else if(t>=T.t3&&t<T.fix)cap='No hands <u>in shot.</u>';
  const c=$('cap');if(c.innerHTML!==cap)c.innerHTML=cap;c.style.opacity=cap?1:0;
  // split takes
  for(const [id,cid,F,rot,d] of [['tA','cA',F1,-3,0],['tB','cB',F2,3,.15]]){const e=$(id);const k=cl((t-T.split-d)/.3)*cl((T.tells-t)/.2);e.style.opacity=k;e.style.transform=`rotate(${rot+Math.sin(t*1.7+d*9)*0.8}deg) scale(${.85+.15*back((t-T.split-d)/.4)})`;if(k>0){const i2=F[Math.min(N-1,Math.floor((t-T.split)*30+20)%N)];if(i2)$(cid).getContext('2d').drawImage(i2,0,0,470,836)}}
@@ -94,8 +93,7 @@ window.seek=function(t){t_=t;const v=$('v').getContext('2d');
  // fix
  show('fix',T.fix,T.end-.1,40);$('fix').style.transform+=` rotate(${Math.sin(t*1.9)*1.1}deg) translateY(${Math.sin(t*2.7)*8}px)`;
  [['r1',T.r1],['r2',T.r2],['r3',T.r3]].forEach(([id,a])=>{const e=$(id);e.style.opacity=cl((t-a)/.25);e.style.transform=`translateX(${(1-ease((t-a)/.35))*-40}px)`});
- show('law',T.r3+.3,T.end-.1,20);
- stamp('st1',T.split+1.4,T.tells,330,1240,-8);
+ stamp('st1',T.split+1.4,T.tells,330,450,-8);
  // end
  show('end',T.end+.15,T.dur+1,40);
  $('end').querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.6}deg) translateY(${Math.sin(t*3.3)*10}px)`;
