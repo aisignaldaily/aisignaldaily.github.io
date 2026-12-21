@@ -384,3 +384,9 @@ One line per post: date | slot | title | hook/send/save/follow/clarity/readabili
 - Gates on all cuts: motion 9.7-9.9 PASS, word budget PASS, audio -14 LUFS.
 - credits: 3.6 (Grady: 8 + 4 + 7 lines) | balance 35.71 | REACH posts | voice: yes | hashtags: n/a | isAiGenerated: would be true (AI voice)
 - Lesson (also in KNOWN MISTAKES): cute code illustration + a soft takeaway caps stop/attention at 6; a fix that is 'not live yet' caps payoff 5 / save 4.
+
+## 2026-12-22 midday (Tue 12:30 PM CT, Buffer 6b2975ba559f09b033cc7c93): "He doesn't exist." (item 64, built Mon Dec 21 in chat, Raheel approved)
+- Virality (draft 1): MEDIUM-HIGH 7.29 w/o save (stop 8, hook 8, attention 7, payoff 7, send 8, save 5, look 7, follow 6); triple hook PASS; readability marginal fail on the FTC line (removed from screen, kept in caption).
+- Full review + look/honesty (draft 1): medium, look FAIL (held first frame with eyes shut, short tell beats, empty card 1.65 s, stamp over TAKE 2, FTC line too long); honesty: tell 3 overstated, "two different Daniels" misleading, label name. ALL fixed in draft 2: moving eyes-open opener, "Same man. New kitchen.", "No hands in shot" + "a hint, not proof", "Look for an AI label", tells 2.25-4.3 s, card filled at once, end card 5 s, stamp moved, credit line up.
+- Draft 2: motion 9.9 PASS, word budget 29/45 PASS, -14.2 LUFS, TP -1.4. No re-run of the reviewers on draft 2 (all must-fixes applied; Raheel said schedule).
+- credits: 16 (Muse Video 2.0, 2 takes) + ~1.9 voice | hashtags: 3 | theme: dark | clip: yes (Muse) | isAiGenerated: true | REACH post | source: own test

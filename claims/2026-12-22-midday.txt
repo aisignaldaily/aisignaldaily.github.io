@@ -1,1 +1,2 @@
 Tue Dec 22 12:30 PM CT: item 64 "He doesn't exist" (Muse Video 2 AI man lesson). Claimed Mon Dec 21 12:35 PM by chat session (Raheel: build now, preview before scheduling). Midday run: this slot is taken; do not build AI news.
+SCHEDULED Mon 12:54 PM (Raheel: 'schedule this one'): Buffer 6b2975ba559f09b033cc7c93, Tue Dec 22 12:30 PM CT, Reel, isAiGenerated true. Credits: 16 video + ~1.9 voice (balance 35.71 -> 17.81).
