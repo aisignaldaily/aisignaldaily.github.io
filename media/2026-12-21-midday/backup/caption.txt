@@ -1,0 +1,21 @@
+Send this to a parent whose kid uses Google 👀
+
+Google turned AI on for kids. Parents can switch it off soon.
+
+Google's own blog (Dec 16) says that "in the coming months" parents will be able to choose, in Family Link, a version of Search for their kids' accounts without AI Overviews, AI Mode or Lens. K-12 schools can choose the same version. Web, Images, Videos, News and Books stay.
+
+Why now? The FTC alleges Google switched on Gemini and AI search features for kids by default, without clearly telling parents or asking for their consent. Google agreed to a $1 billion settlement, which the FTC calls the largest ever under the kids' privacy law (COPPA). Gemini also stays off by default for schools.
+
+The catch: it's not live yet. Google gave no date.
+
+Honest limits: this is a settlement, and the sources we read don't say Google admitted wrongdoing. We haven't tested the new switch, because it isn't out yet.
+
+How we made it: the page crops are from Google's real blog post. Claude drew the toggle and every card as code. No AI images.
+
+Would you turn it off?
+
+Follow for tomorrow's AI news: Tuesday, 12:30 PM CT.
+
+Sources: Google blog "Providing schools and parents controls for AI products", Dec 16, 2026; FTC statement via CNY Central / Sinclair, Dec 16, 2026.
+Voice: AI-generated.
+#parenting #familylink #googleai
