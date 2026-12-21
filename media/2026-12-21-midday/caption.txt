@@ -1,0 +1,28 @@
+Send this to the friend who lets AI write everything 🐶🤖
+
+Five AIs retold one story. The dog became a robot.
+
+We started with one line: "A dog waited at the bus stop every evening for a boy who never came home." Then we passed it through 5 fresh Claude chats. Each one saw only the line before it and was told: make it a bit more creative.
+
+Chat 2: the dog is a robot.
+Chat 3: a secret password shows up.
+Chat 5: a girl steps off the bus, carrying a sleeping comet.
+
+One run, not a study. But scientists just tested the same game for real. In a study published in PNAS on Dec 8, 1,473 people and 8,590 AI agents picked stories, changed them and passed them on.
+🤖 AI-only groups: the most creative stories, but they drifted fast from the original and lost variety.
+🙂 People-only groups: kept the story and more variety, but were rated less creative.
+🤝 Mixed groups: the best of both.
+
+Our takeaway (ours, not the study's): let AI add ideas, and keep a person holding the plot.
+
+Honest limit: our test was one run on one model. The study used GPT-4o, with extra tests on Claude.
+
+How we made it: 5 separate Claude chats (Claude Haiku 5.5), each given only the line before it + this prompt: "Pass it on, but make it a bit more creative. Change at least one thing. Reply with only your new one-line story." Then Claude drew the dog, the bus stop and every scene as code. No AI images.
+
+What would your story turn into after 5 AIs?
+
+Follow for Wild but true No. 6: another AI study that sounds fake but isn't. Wednesday, 7:45 PM CT.
+
+Source: PNAS, "Hybrid Human-AI Societies Balance Creativity and Diversity", Dec 8, 2026 (Cornell + Goldsmiths, University of London).
+Voice: AI-generated.
+#aistudy #creativewriting #chatgpt
