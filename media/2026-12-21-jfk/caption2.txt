@@ -1,0 +1,21 @@
+Send this to whoever shared the "AI read JFK's lips" clip.
+
+This week viral posts claimed AI can lip-read anyone, even JFK in old silent film. Newsweek says none of those AI lip-reads were verified. So we tested it on JFK footage where we know every word.
+
+The clip: JFK at Rice Stadium, Sept 12, 1962 (NASA film, public domain). Sound off. What he really said: "The exploration of space will go ahead, whether we join in it or not, and it is one of the great adventures of all time."
+
+What each AI "heard" (face visible, same 4-second piece, AI alone):
+• Claude (Fable 5.2): "And so, my fellow Americans… ask not what your country can…" 0 of 11 words. That line is from his 1961 inauguration. It first refused to guess; this was its forced best guess.
+• ChatGPT (GPT-6.3 Astra): "One that we are willing to accept, one we are unwilling to postpone." 1 of 11 ("we"). A real line from later in the same speech.
+Both recognised JFK and filled in from memory.
+
+The free lip-reading tool (Auto-AVSR, Imperial College London), mouth only, 9 seconds, raw output: "RAT OF SPACE WILL GO AHEAD WHETHER WE GOING NEED OR NOT EXPLAIN." 9 of 25 words. On a looser crop the same tool got 3 of 25, so setup matters.
+When ChatGPT was given the tool's output, it kept the same 9 words and added none. With only the mouth and no help, its whole answer was "my."
+
+One clip, one experiment, so no winner is proven. Can you catch more than nine?
+
+Tonight 7:45 PM: Viral claim, checked No. 5: does one ChatGPT question really drink a bottle of water?
+
+Voice: AI-generated. Film: NASA (1962), public domain. Lip-reading tool: Auto-AVSR (Imperial College London), research model. ChatGPT tests run by our team in a separate chat.
+
+#AI #JFK #factcheck
