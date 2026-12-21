@@ -22,7 +22,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #bit{position:absolute;z-index:20;left:950px;top:246px}
 #cap{position:absolute;z-index:18;left:62px;top:322px;width:960px;color:#fff;white-space:nowrap}
 #cap .big{font:168px/1 Anton;letter-spacing:2px;text-transform:uppercase}
-#cap .mid{font:92px/1.05 InterB;letter-spacing:-2.8px}
+#cap .mid{font:84px/1.05 InterB;letter-spacing:-2.6px}
 #cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 12px;margin:0 -6px;color:#06110e}
 #cap u::before{content:"";position:absolute;inset:10px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1.2deg)}
 #sub{position:absolute;z-index:18;left:66px;top:500px;font:44px InterB;color:#c9d4e4;letter-spacing:1px;white-space:nowrap}
@@ -40,7 +40,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #real .q span{opacity:.18}#real .q span.on{opacity:1}#real .q span.now{color:var(--mint)}
 #rec{left:60px;top:1150px;width:880px;background:#fffdf6;border-radius:30px;padding:28px 40px 34px;z-index:9;box-shadow:0 30px 70px rgba(0,0,0,.65)}
 #rec .q{font:52px/1.15 InterB;letter-spacing:-1.4px;color:#0b1018}#rec .k{font:24px InterB;letter-spacing:2px;color:#5b6577;margin-bottom:10px}
-#big{left:0;width:1080px;top:760px;text-align:center;z-index:14;color:#fff;font:124px/1 Anton;white-space:nowrap;letter-spacing:2px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#big{left:0;width:1080px;top:760px;text-align:center;z-index:14;color:#fff;font:108px/1 Anton;white-space:nowrap;letter-spacing:2px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
 #big2{left:0;width:1080px;top:930px;text-align:center;z-index:14;color:#fff;font:84px/1.08 InterB;letter-spacing:-2.4px;text-shadow:0 10px 40px rgba(0,0,0,.9)}
 #dim{position:absolute;inset:0;background:#070b13;z-index:13;opacity:0}
 #end{left:60px;top:640px;width:960px;z-index:16;text-align:left}
@@ -48,8 +48,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #end .nx{background:#101b2c;border:3px solid var(--mint);border-radius:30px;padding:30px 40px}
 #end .nx .k{font:26px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:14px}
 #end .nx .w{font:76px/1.1 InterB;letter-spacing:-1.8px;color:#fff}
-#cred{position:absolute;z-index:20;left:62px;top:1432px;width:960px;font:23px/1.35 InterM;color:#8b98a5}
+#cred{position:absolute;z-index:20;left:62px;top:1418px;width:900px;font:21px/1.35 InterM;color:#8b98a5}
 #pip{left:280px;top:820px;width:520px;z-index:8;border:5px solid var(--mint);border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7);background:#000}#pip canvas{display:block}#pip b{position:absolute;left:18px;top:14px;font:22px InterB;letter-spacing:2px;color:var(--mint);text-shadow:0 2px 8px #000}
+#sb .row{display:flex;justify-content:space-between;font:60px/1.25 InterB;color:#0b1018;letter-spacing:-1.5px}#sb .row b{font:64px/1.2 Anton;color:#ff4438;letter-spacing:2px}#sb .row b.g{color:#00a383}
 #wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
 </style></head><body>
 <div id="bg"></div>
@@ -59,27 +60,27 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="ser" data-nocount>VIRAL CLAIM, CHECKED · BONUS</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
 <div id="cap"></div><div id="sub"></div>
 <div class="o" id="pip"><canvas id="pipc" width="520" height="300"></canvas><b data-nocount>MOUTH CLOSE-UP · NO SOUND</b></div>
-<div class="o card" id="g0"><div class="k" data-nocount>YOUR TURN · NO SOUND</div><div class="q" id="g0q" style="font:96px/1 Anton;letter-spacing:4px">WHAT'S HE SAYING?</div></div>
-<div class="o card" id="g1"><div class="k" data-nocount>CLAUDE · FABLE 5.2 · AI ALONE · 4 SEC</div><div class="q">“…ask not what your country…”</div></div>
+<div class="o card" id="g0"><div class="k" data-nocount id="g0k">YOU VS AI · NO SOUND</div><div class="q" id="g0q" style="font:96px/1 Anton;letter-spacing:4px">YOU VS AI.</div></div>
+<div class="o card" id="g1"><div class="k" data-nocount>CLAUDE · FABLE 5.2 · 4 SEC · MOUTH CROP</div><div class="q">“…ask not what your country…”</div></div>
 <div class="o stamp" id="s1">0/11</div>
-<div class="o card" id="g2"><div class="k" data-nocount>CHATGPT · GPT-6.3 ASTRA · AI ALONE · 4 SEC</div><div class="q">“…we are unwilling to postpone.”</div></div>
+<div class="o card" id="g2"><div class="k" data-nocount>CHATGPT · GPT-6.3 ASTRA · 4 SEC · FULL FACE</div><div class="q">“…we are unwilling to postpone.”</div></div>
 <div class="o stamp" id="s2">1/11</div>
-<div class="o stamp" id="s2b" style="font-size:84px">FROM MEMORY</div>
-<div class="o card" id="g3"><div class="k" data-nocount>FREE LIP-READING TOOL · MOUTH ONLY · 9 SEC</div><div class="q">“…<u>of space will go</u> <u>ahead, whether we</u> … <u>or not</u>…”</div></div>
+<div class="o card" id="sb"><div class="k" data-nocount>SCOREBOARD · WORDS RIGHT</div><div class="row"><span>Claude</span><b>0/11</b></div><div class="row"><span>ChatGPT</span><b>1/11</b></div></div>
+<div class="o card" id="g3"><div class="k" data-nocount>FREE LIP-READING TOOL · RAW · BEST OF 2 RUNS</div><div class="q" style="font-size:50px">“rat <u>of space will go</u><br><u>ahead whether we</u> going need <u>or not</u> explain”</div></div>
 <div class="o stamp" id="s3" style="color:#3DF5C8;border-color:#3DF5C8">9/25</div>
 <div class="o" id="real"><div class="k" data-nocount>THE REAL SOUND</div><div class="q" id="rq" data-nocount></div></div>
 <div id="dim"></div>
 <div class="o" id="big">CHATBOTS: MEMORY.</div>
-<div class="o" id="big2">A free tool got closest.</div>
-<div class="o" id="end"><div class="s">Caught more than nine?</div><div class="nx"><div class="k" data-nocount>TONIGHT 7:45 PM · VIRAL CLAIM, CHECKED No. 5</div><div class="w">One question, one water bottle?</div></div></div>
-<div id="cred" data-nocount>Film: NASA, 1962 (public domain) · Lip-reading tool: Auto-AVSR, Imperial College London (research model) · Chatbots: Claude Fable 5.2, ChatGPT GPT-6.3 Astra (separate tests)</div>
+<div class="o" id="big2">Free tool: closest.</div>
+<div class="o" id="end"><div class="s">Beat nine?</div><div class="nx"><div class="k" data-nocount>TONIGHT 7:45 PM · VIRAL CLAIM, CHECKED No. 5</div><div class="w">One question, one water bottle?</div></div></div>
+<div id="cred" data-nocount>NASA film, 1962 (public domain) · Tool: Auto-AVSR, Imperial College London (research model) · Separate tests, different setups · Voice: AI-generated</div>
 <div id="wipe"></div>
 <script>
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 $('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
 // timeline (seconds)
-const T={ch:3.9,g1:6.5,s1:9.5,g2:10.0,s2:13.9,tw:14.5,g3:19.0,s3:21.3,rw:21.9,real:22.3,realEnd:27.5,q:27.6,end:31.9,dur:35.0};
+const T={ch:3.9,g1:5.5,s1:8.4,g2:9.0,s2:12.8,tw:13.5,g3:17.9,s3:20.2,rw:23.0,real:23.1,realEnd:28.3,q:28.4,end:32.6,dur:35.0};
 const N1=528,N2=156,FREEZE=40;
 // JFK's real words (whisper word timestamps on the NASA audio, minus 302.85 s)
 const W=[["The",0],["exploration",0.13],["of",0.79],["space",1.09],["will",1.43],["go",1.73],["ahead,",1.93],["whether",3.19],["we",3.43],["join",3.73],["in",4.15],["it",4.43],["or",4.55],["not.",4.69]];
@@ -97,7 +98,7 @@ function stamp(id,t0,t1,x,y,r){const e=$(id),on=window.T_>=t0&&window.T_<t1;cons
 window.seek=function(t){window.T_=t;
  // film source
  let img=null,cam=null,idx=0,live=false;
- if(t<T.rw){idx=Math.min(N1-1,t<T.g1?Math.floor(t*18)+18:Math.floor(T.g1*18+18+(t-T.g1)*30));img=S1[idx];cam=TR.s1[idx];live=true}
+ if(t<T.rw){idx=18+Math.floor(t*22)%264;img=S1[idx];cam=TR.s1[idx];live=true}
  else if(t<T.real){const k=(t-T.rw)/(T.real-T.rw);idx=Math.max(0,Math.floor((1-k)*(N1-1)));img=S1[idx];cam=TR.s1[idx]}
  else if(t<T.realEnd){idx=Math.min(N2-1,Math.floor((t-T.real)*30));img=S2[idx];cam=TR.s2[idx];live=true}
  else{img=S2[FREEZE];cam=TR.s2[FREEZE]}
@@ -107,7 +108,7 @@ window.seek=function(t){window.T_=t;
  if(img)fctx.drawImage(img,x0,y0,cw,ch,0,0,1080,960);
  $('film').style.transform=(t>=T.rw&&t<T.real?`skewX(${Math.sin(t*90)*3}deg)`:'');
  const gray=t>=T.q?Math.min(1,(t-T.q)/.6):0;$('film').style.filter=`grayscale(${gray*.85}) brightness(${t>=T.q?.5:1})`+(t>=T.rw&&t<T.real?' blur(2px)':'');
- const pp=$('pip'),pon=(t>=T.ch-.2&&t<T.g1)||(t>=T.g3&&t<T.rw);pp.style.opacity=pon?1:0;pp.style.top=(t<T.g1?820:560)+'px';pp.style.transform=`rotate(${Math.sin(t*1.8)*1.2}deg) scale(${pon?back((t<T.g1?(t-T.ch+.2):(t-T.g3))/.4):1})`;if(pon&&img){const pc=$('pipc').getContext('2d');pc.filter='contrast(1.15) saturate(1.1)';pc.drawImage(img,cam[0]-74,cam[1]-22,148,85,0,0,520,300)}
+ const pp=$('pip'),pon=(t>=T.ch-.2&&t<T.g1)||(t>=T.g3&&t<T.rw);pp.style.opacity=pon?1:0;pp.style.top=(t<T.g1?820:640)+'px';pp.style.transform=`rotate(${Math.sin(t*1.8)*1.2}deg) scale(${pon?back((t<T.g1?(t-T.ch+.2):(t-T.g3))/.4):1})`;if(pon){const pi=t<T.g1?idx:40+Math.floor((t-T.g3)*30)%90;const im2=t<T.g1?img:S1[pi],c2=t<T.g1?cam:TR.s1[pi];if(im2){const pc=$('pipc').getContext('2d');pc.filter='contrast(1.2) saturate(0.75) sepia(0.15)';pc.drawImage(im2,c2[0]-74,c2[1]-34,148,85,0,0,520,300)}}
  /* lip box removed in v2 */
  const z=Z;
  // HUD
@@ -128,10 +129,10 @@ window.seek=function(t){window.T_=t;
  else if(t<T.realEnd){cap=`<div class="mid">What he <u>said</u>:</div>`}
  $('cap').innerHTML=cap;$('cap').style.opacity=t<T.end?1:0;$('cap').style.transform=`translateY(${Math.sin(t*1.3)*3}px)`;$('sub').innerHTML=sub;
  // guess cards + stamps
- show('g0',0.25,T.g1-.1);
- show('g1',T.g1,T.g2-.1);stamp('s1',T.s1,T.g2,620,1060,-7);
- show('g2',T.g2,T.g3-.1);stamp('s2',T.s2,T.tw+.35,600,1060,6);stamp('s2b',T.tw+.45,T.g3,300,1000,-5);
- show('g3',T.g3,T.rw);stamp('s3',T.s3,T.rw,640,985,-6);
+ show('g0',0.25,T.g1-.1);if(t>=T.ch){const n=3-Math.floor((t-T.ch)/((T.g1-T.ch)/3));$('g0q').textContent='WHAT\'S HE SAYING? '+Math.max(1,n);$('g0k').textContent='YOUR TURN · NO SOUND'}else{$('g0q').textContent='YOU VS AI.';$('g0k').textContent='YOU VS AI · NO SOUND'}
+ show('g1',T.g1,T.g2-.1);stamp('s1',T.s1,T.g2,560,1000,-7);
+ show('g2',T.g2,T.tw-.1);stamp('s2',T.s2,T.tw,560,1000,6);show('sb',T.tw,T.g3-.1);
+ show('g3',T.g3,T.rw);stamp('s3',T.s3,T.rw,560,985,-6);
  // real words
  const re=$('real');const ron=t>=T.real-.3&&t<T.q;re.style.opacity=ron?cl((t-T.real+.3)/.3)*(1-cl((t-T.q+.35)/.35)):0;re.style.transform=`translateY(${(1-back((t-T.real+.3)/.45))*160}px)`;
  const rt=t-T.real;re.querySelectorAll('span').forEach((s,i)=>{const on=rt>=W[i][1];const nx=i+1<W.length?W[i+1][1]:9;s.className=on?(rt<nx?'on now':'on'):''});
