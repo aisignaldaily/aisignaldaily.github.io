@@ -124,7 +124,7 @@ window.seek=function(t){window.T_=t;
  let cap='',sub='';
  if(t<T.g1){cap=`<div class="big"><u>MUTED</u> JFK.</div>`}
  else if(t<T.tw){cap=`<div class="mid">What AI <u>heard</u>:</div>`}
- else if(t<T.g3){cap=`<div class="mid">Not reading. <u>Remembering.</u></div>`}
+ else if(t<T.g3){cap=`<div class="mid">Not reading. <u>Memory.</u></div>`}
  else if(t<T.rw){cap=`<div class="mid">What a <u>tool</u> read:</div>`}
  else if(t<T.realEnd){cap=`<div class="mid">What he <u>said</u>:</div>`}
  $('cap').innerHTML=cap;$('cap').style.opacity=t<T.end?1:0;$('cap').style.transform=`translateY(${Math.sin(t*1.3)*3}px)`;$('sub').innerHTML=sub;

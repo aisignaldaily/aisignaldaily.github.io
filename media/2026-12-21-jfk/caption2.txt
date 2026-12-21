@@ -9,7 +9,7 @@ What each chatbot "heard" from a 4-second clip, AI alone (separate tests, differ
 • ChatGPT (GPT-6.3 Astra), full face visible: "One that we are willing to accept, one we are unwilling to postpone." 1 of 11 ("we"). A real line from later in the same speech.
 Both recognised JFK and filled in from memory.
 
-The free lip-reading tool (Auto-AVSR, Imperial College London), mouth only, 9 seconds, raw output from the best run: "RAT OF SPACE WILL GO AHEAD WHETHER WE GOING NEED OR NOT EXPLAIN." 9 of 25 words. That's the better of 2 runs: our own run of the same tool got 3 of 25, so setup matters a lot.
+The free lip-reading tool (Auto-AVSR, Imperial College London), mouth only, 9 seconds, raw output from the best run: "RAT OF SPACE WILL GO AHEAD WHETHER WE GOING NEED OR NOT EXPLAIN." 9 of 25 words (the video shows only the matched words). Not a like-for-like race: the chatbots got 4 seconds, the tool 9. It's the better of 2 runs: our own run of the same tool got 3 of 25, so setup matters a lot.
 When ChatGPT was given the tool's output, it kept the same 9 words and added none. With only the mouth and no help, its whole answer was "my."
 
 One clip, one experiment, so no winner is proven. Can you catch more than nine?
