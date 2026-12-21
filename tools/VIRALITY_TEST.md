@@ -43,3 +43,19 @@ Week 2 verdict (Dec 7): Reels, Spearman between final score and reach is about -
 | Dec 7-13 | 6 carousels (Free swaps 7-8, Make an app 2, tax checkup, Fine print 2, The List 3) | 6.9-7.25 | 4-8 each | n/a | 0 | 0 | no relation |
 
 Week 3 verdict (Dec 14): Reels Spearman +0.65 (p 0.04, n=10): the three 7.1-7.25 scores were the three stranger-tested Reels, all broad stories. Weeks 1-2 were -1.0 and about -0.5. FINAL CALL after 3 weeks: the checker is NOT a reliable reach predictor (sign flips week to week, n tiny, topic stake confounds it); KEEP it as the quality gate, never chase decimals. Re-check at the Dec 28 report only if 10+ Reels pass 50 views.
+
+## Week Dec 14-20 (logged Dec 21; Buffer metrics as of Dec 21, 4:15 AM CT; final posted-version score)
+
+| Week | Post | Our virality score | Real reach | Avg watch | Saves | Sends | Notes |
+|---|---|---|---|---|---|---|---|
+| Dec 14-20 | START No. 2 wall quote (Sat 5:46 PM, voiced) | 7.00 flex | 153 | 7.9 s | 0 | 0 | how-to, tested |
+| Dec 14-20 | We tested it No. 3 childhood home (Thu 7:46 PM) | 7.13 | 137 | 8.0 s | 0 | 0 | tested |
+| Dec 14-20 | Build it No. 3 couch (Thu 5:45 PM) | 7.00 flex | 117 (views 24) | 5.8 s | 0 | 0 | how-to, tested |
+| Dec 14-20 | What happens if No. 2 (Fri 7:48 PM, voiced) | 7.00 | 115 | 12.1 s | 0 | 0 | best watch |
+| Dec 14-20 | Normal -> AI fridge chick (Thu 12:33 PM) | 6.6 flex | 109 | 3.8 s | 0 | 0 | only tested 12:30 |
+| Dec 14-20 | Viral claim No. 4 (Mon 7:48 PM, voiced) | 6.88 | 55 | 7.5 s | 0 | 0 | |
+| Dec 14-20 | Wild but true dwarf planet (Wed 7:45 PM) | 6.71 | 49 | 7.1 s | 0 | 0 | |
+| Dec 14-20 | We tested it illusion (Tue 7:45 PM, voiced) | 6.63 | 34 | 5.6 s | 0 | 0 | |
+| Dec 14-20 | 10 other Reels (6.6-7.0; mug 5.25 owner draft) | 5.25-7.00 | 2-9 | 3.0-15.9 s | 0 | 0 | 6 of 10 at 12:30 |
+
+Week 4 verdict (Dec 21): Spearman score vs reach on 18 Reels = +0.30 (p 0.22): weak, not significant. Posting time explains far more (7:45 PM tested 5 of 6, 12:30 PM 1 of 7). FINAL CALL after 4 weeks: our checker is a QUALITY FLOOR, not a reach predictor; keep it as the gate, never rank ideas by it. Higgsfield predictor stays removed (0 credits spent).
