@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- v2 (Claude + ChatGPT): Viral claim, checked (bonus), Mon Dec 21, 2026: "We muted JFK." Real NASA film of JFK at Rice Stadium, 12 Sep 1962 (public domain, Wikimedia Commons). Guesses = the REAL outputs of our blind test (test_results.md). film/ = frames + mouth track (mediapipe) + audio envelope, built in the Higgsfield sandbox. window.seek(t) is deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 900px at 50% 55%,#1c2240,#0b0f1d 70%,#070b13)}
+#filmwrap{position:absolute;left:0;top:520px;width:1080px;height:960px;overflow:hidden;z-index:2}
+#film{position:absolute;left:0;top:0;width:1080px;height:960px;transform-origin:50% 40%}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,rgba(0,0,0,0) 2px 4px);z-index:3}
+#fade{position:absolute;inset:0;background:linear-gradient(#070b13 0%,rgba(7,11,19,0) 12%,rgba(7,11,19,0) 80%,#070b13 100%);z-index:4}
+#box{position:absolute;z-index:5;border:0}
+#box i{position:absolute;width:30px;height:30px;border-color:var(--mint);border-style:solid}
+#box i:nth-child(1){left:0;top:0;border-width:5px 0 0 5px}#box i:nth-child(2){right:0;top:0;border-width:5px 5px 0 0}
+#box i:nth-child(3){left:0;bottom:0;border-width:0 0 5px 5px}#box i:nth-child(4){right:0;bottom:0;border-width:0 5px 5px 0}
+#box b{position:absolute;left:0;top:-40px;font:22px InterB;letter-spacing:2px;color:var(--mint);white-space:nowrap;text-shadow:0 2px 8px #000}
+#hudl,#hudr{position:absolute;z-index:6;top:548px;font:24px InterB;letter-spacing:2px;color:#fff;text-shadow:0 2px 10px #000;white-space:nowrap}
+#hudl{left:40px}#hudr{right:40px;color:#d6deea}
+#dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--red);margin-right:12px;vertical-align:1px}
+#wave{position:absolute;z-index:6;left:40px;top:1080px;width:1000px;height:60px}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:950px;top:246px}
+#cap{position:absolute;z-index:18;left:62px;top:322px;width:960px;color:#fff;white-space:nowrap}
+#cap .big{font:168px/1 Anton;letter-spacing:2px;text-transform:uppercase}
+#cap .mid{font:92px/1.05 InterB;letter-spacing:-2.8px}
+#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 12px;margin:0 -6px;color:#06110e}
+#cap u::before{content:"";position:absolute;inset:10px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1.2deg)}
+#sub{position:absolute;z-index:18;left:66px;top:500px;font:44px InterB;color:#c9d4e4;letter-spacing:1px;white-space:nowrap}
+#sub em{font-style:normal;color:var(--mint)}
+.o{position:absolute;opacity:0}
+.card{left:60px;top:1150px;width:880px;background:#fffdf6;border-radius:30px;padding:26px 40px 34px;z-index:9;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.card .k{font:24px InterB;letter-spacing:2px;color:#5b6577;margin-bottom:12px;white-space:nowrap}
+.card .q{font:58px/1.12 InterB;letter-spacing:-1.6px;color:#0b1018}
+.card u{text-decoration:none;position:relative;isolation:isolate;padding:0 8px;margin:0 -4px}
+.card u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+.stamp{font:120px/1.12 Anton;letter-spacing:2px;color:var(--red);border:11px solid var(--red);border-radius:22px;padding:2px 30px;background:rgba(10,14,22,.94);z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.6);white-space:nowrap}
+#real{left:60px;top:1150px;width:880px;background:#0e1626;border:4px solid var(--mint);border-radius:30px;padding:26px 40px 34px;z-index:9;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+#real .k{font:24px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:12px}
+#real .q{font:58px/1.14 InterB;letter-spacing:-1.6px;color:#fff;min-height:132px}
+#real .q span{opacity:.18}#real .q span.on{opacity:1}#real .q span.now{color:var(--mint)}
+#rec{left:60px;top:1150px;width:880px;background:#fffdf6;border-radius:30px;padding:28px 40px 34px;z-index:9;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+#rec .q{font:52px/1.15 InterB;letter-spacing:-1.4px;color:#0b1018}#rec .k{font:24px InterB;letter-spacing:2px;color:#5b6577;margin-bottom:10px}
+#big{left:0;width:1080px;top:760px;text-align:center;z-index:14;color:#fff;font:150px/1 Anton;letter-spacing:2px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#big2{left:0;width:1080px;top:960px;text-align:center;z-index:14;color:#fff;font:84px/1.08 InterB;letter-spacing:-2.4px;text-shadow:0 10px 40px rgba(0,0,0,.9)}
+#dim{position:absolute;inset:0;background:#070b13;z-index:13;opacity:0}
+#end{left:60px;top:640px;width:960px;z-index:16;text-align:left}
+#end .s{font:96px/1.1 InterB;letter-spacing:-2.2px;color:#fff;margin-bottom:60px}
+#end .nx{background:#101b2c;border:3px solid var(--mint);border-radius:30px;padding:30px 40px}
+#end .nx .k{font:26px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:14px}
+#end .nx .w{font:76px/1.1 InterB;letter-spacing:-1.8px;color:#fff}
+#cred{position:absolute;z-index:20;left:62px;top:1392px;width:960px;font:23px/1.35 InterM;color:#8b98a5}
+#pip{left:280px;top:820px;width:520px;z-index:8;border:5px solid var(--mint);border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7);background:#000}#pip canvas{display:block}#pip b{position:absolute;left:18px;top:14px;font:22px InterB;letter-spacing:2px;color:var(--mint);text-shadow:0 2px 8px #000}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
+</style></head><body>
+<div id="bg"></div>
+<div id="filmwrap"><canvas id="film" width="1080" height="960"></canvas><div id="vig"></div><div id="fade"></div></div>
+<div id="hudl" data-nocount><span id="dot"></span><span id="aud">AUDIO: MUTED</span></div><div id="hudr" data-nocount>RICE STADIUM · 12 SEP 1962 · <span id="tc">00:00</span></div>
+<canvas id="wave" width="1000" height="60"></canvas>
+<div class="ser" data-nocount>VIRAL CLAIM, CHECKED · BONUS</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="cap"></div><div id="sub"></div>
+<div class="o" id="pip"><canvas id="pipc" width="520" height="300"></canvas><b data-nocount>MOUTH CLOSE-UP · NO SOUND</b></div>
+<div class="o card" id="g0"><div class="k" data-nocount>YOUR TURN · NO SOUND</div><div class="q" id="g0q" style="font:96px/1 Anton;letter-spacing:4px">WHAT'S HE SAYING?</div></div>
+<div class="o card" id="g1"><div class="k" data-nocount>CLAUDE · FABLE 5.2 · AI ALONE · 4 SEC</div><div class="q">“…ask not what your country…”</div></div>
+<div class="o stamp" id="s1">0/11</div>
+<div class="o card" id="g2"><div class="k" data-nocount>CHATGPT · GPT-6.3 ASTRA · AI ALONE · 4 SEC</div><div class="q">“…we are unwilling to postpone.”</div></div>
+<div class="o stamp" id="s2">1/11</div>
+<div class="o stamp" id="s2b" style="font-size:84px">FROM MEMORY</div>
+<div class="o card" id="g3"><div class="k" data-nocount>FREE LIP-READING TOOL · MOUTH ONLY · 9 SEC</div><div class="q">“…<u>of space will go</u> <u>ahead, whether we</u> … <u>or not</u>…”</div></div>
+<div class="o stamp" id="s3" style="color:#3DF5C8;border-color:#3DF5C8">9/25</div>
+<div class="o" id="real"><div class="k" data-nocount>THE REAL SOUND</div><div class="q" id="rq" data-nocount></div></div>
+<div id="dim"></div>
+<div class="o" id="big">CHATBOTS: MEMORY.</div>
+<div class="o" id="big2">A free tool got closest.</div>
+<div class="o" id="end"><div class="s">Caught more than nine?</div><div class="nx"><div class="k" data-nocount>TONIGHT 7:45 PM · VIRAL CLAIM, CHECKED No. 5</div><div class="w">One question, one water bottle?</div></div></div>
+<div id="cred" data-nocount>Film: NASA, 1962 (public domain) · Lip-reading tool: Auto-AVSR, Imperial College London (research model) · Chatbots: Claude Fable 5.2, ChatGPT GPT-6.3 Astra (separate tests)</div>
+<div id="wipe"></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+$('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+// timeline (seconds)
+const T={ch:3.9,g1:6.5,s1:9.5,g2:10.0,s2:13.9,tw:14.5,g3:19.0,s3:21.3,rw:21.9,real:22.3,realEnd:27.5,q:27.6,end:31.9,dur:35.0};
+const N1=528,N2=156,FREEZE=40;
+// JFK's real words (whisper word timestamps on the NASA audio, minus 302.85 s)
+const W=[["The",0],["exploration",0.13],["of",0.79],["space",1.09],["will",1.43],["go",1.73],["ahead,",1.93],["whether",3.19],["we",3.43],["join",3.73],["in",4.15],["it",4.43],["or",4.55],["not.",4.69]];
+$('rq').innerHTML=W.map(w=>`<span>${w[0]}</span>`).join(' ');
+let TR=null;const S1=[],S2=[];let ready=0;
+function ld(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+(async()=>{TR=await (await fetch('film/cam.json')).json();
+ const p=[];for(let i=1;i<=N1;i++)p.push(ld(`film/s1/${String(i).padStart(4,'0')}.jpg`).then(im=>S1[i-1]=im));
+ for(let i=1;i<=N2;i++)p.push(ld(`film/s2/${String(i).padStart(4,'0')}.jpg`).then(im=>S2[i-1]=im));
+ await Promise.all(p);await document.fonts.ready;window.READY=true;seek(0)})();
+const fctx=$('film').getContext('2d'),wctx=$('wave').getContext('2d');
+function show(id,t0,t1,from='up'){const e=$(id),k=back((window.T_-t0)/.45),out=ease((window.T_-t1)/.35);const on=window.T_>=t0&&window.T_<t1+.35;
+ e.style.opacity=on?cl((window.T_-t0)/.2)*(1-out):0;e.style.transform=`translateY(${(1-k)*160}px) translateX(${-out*1100}px)`;}
+function stamp(id,t0,t1,x,y,r){const e=$(id),on=window.T_>=t0&&window.T_<t1;const k=cl((window.T_-t0)/.18);e.style.opacity=on?1:0;e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`rotate(${r}deg) scale(${mix(2.2,1,ease(k))})`;}
+window.seek=function(t){window.T_=t;
+ // film source
+ let img=null,cam=null,idx=0,live=false;
+ if(t<T.rw){idx=Math.min(N1-1,Math.floor(t*30)+18);img=S1[idx];cam=TR.s1[idx];live=true}
+ else if(t<T.real){const k=(t-T.rw)/(T.real-T.rw);idx=Math.max(0,Math.floor((1-k)*(N1-1)));img=S1[idx];cam=TR.s1[idx]}
+ else if(t<T.realEnd){idx=Math.min(N2-1,Math.floor((t-T.real)*30));img=S2[idx];cam=TR.s2[idx];live=true}
+ else{img=S2[FREEZE];cam=TR.s2[FREEZE]}
+ const Z=(t<T.realEnd?1.8+t*0.004:1.92+(t-T.realEnd)*0.045), cw=1080/Z, ch=960/Z;
+ let x0=cam[0]-cw/2, y0=cam[1]+120/1.8*1.0-ch/2+ (-120/Z*0) ; y0=cam[1]-(ch/2-150/Z*1.8+0)-0; 
+ y0=cam[1]-ch*0.27; x0=Math.max(0,Math.min(1080-cw,x0)); y0=Math.max(0,Math.min(810-ch,y0));
+ if(img)fctx.drawImage(img,x0,y0,cw,ch,0,0,1080,960);
+ $('film').style.transform=(t>=T.rw&&t<T.real?`skewX(${Math.sin(t*90)*3}deg)`:'');
+ const gray=t>=T.q?Math.min(1,(t-T.q)/.6):0;$('film').style.filter=`grayscale(${gray*.85}) brightness(${t>=T.q?.5:1})`+(t>=T.rw&&t<T.real?' blur(2px)':'');
+ const pp=$('pip'),pon=(t>=T.ch-.2&&t<T.g1)||(t>=T.g3&&t<T.rw);pp.style.opacity=pon?1:0;pp.style.top=(t<T.g1?820:560)+'px';pp.style.transform=`rotate(${Math.sin(t*1.8)*1.2}deg) scale(${pon?back(Math.min((t-T.ch+.2),(t-T.g3))/.4):1})`;if(pon&&img){const pc=$('pipc').getContext('2d');pc.filter='contrast(1.15) saturate(1.1)';pc.drawImage(img,cam[0]-68,cam[1]-34,136,78,0,0,520,300)}
+ if(false){const w=Math.max(cam[2]*Z*1.6,105),h=Math.max(cam[3]*Z*1.8,70);bx.style.display='block';bx.style.left=((cam[0]-x0)*Z-w/2)+'px';bx.style.top=((cam[1]-y0)*Z-h/2+34)+'px';bx.style.width=w+'px';bx.style.height=h+'px';bx.style.opacity=cl(t/.15)}else bx.style.display='none';
+ const z=Z;
+ // HUD
+ const live2=t>=T.real&&t<T.realEnd;$('dot').style.background=live2?'#3DF5C8':'#ff4438';$('dot').style.opacity=(Math.floor(t*2)%2||live2)?1:.25;
+ $('aud').textContent=live2?'AUDIO: ON':'AUDIO: MUTED';$('aud').style.color=live2?'#3DF5C8':'#fff';
+ const secs=t<T.rw?302.7+t:t<T.real?302.7+(1-(t-T.rw)/(T.real-T.rw))*17.5:t<T.realEnd?302.85+(t-T.real):302.85+FREEZE/30;
+ $('tc').textContent=`${String(Math.floor(secs/60)).padStart(2,'0')}:${String(Math.floor(secs%60)).padStart(2,'0')}.${String(Math.floor(secs*10%10))}`;
+ // waveform
+ wctx.clearRect(0,0,1000,60);wctx.strokeStyle=live2?'#3DF5C8':'rgba(61,245,200,.75)';wctx.lineWidth=4;wctx.beginPath();
+ for(let x=0;x<=1000;x+=5){let a=0;if(live2){const fi=Math.floor((t-T.real)*30-(1000-x)/25);const e=TR.env[fi]||0;a=e*26*Math.sin(x*.35+t*40)}wctx.lineTo(x,30+a)}wctx.stroke();
+ $('wave').style.opacity=t<T.q?1:0;
+ // headline + sub
+ let cap='',sub='';
+ if(t<T.g1){cap=`<div class="big"><u>MUTED</u> JFK.</div>`}
+ else if(t<T.tw){cap=`<div class="mid">What AI <u>heard</u>:</div>`}
+ else if(t<T.g3){cap=`<div class="mid">Real lines. <u>Wrong</u> time.</div>`}
+ else if(t<T.rw){cap=`<div class="mid">What a <u>tool</u> read:</div>`}
+ else if(t<T.realEnd){cap=`<div class="mid">What he <u>said</u>:</div>`}
+ $('cap').innerHTML=cap;$('cap').style.opacity=t<T.end?1:0;$('cap').style.transform=`translateY(${Math.sin(t*1.3)*3}px)`;$('sub').innerHTML=sub;
+ // guess cards + stamps
+ show('g0',0.25,T.g1-.1);
+ show('g1',T.g1,T.g2-.1);stamp('s1',T.s1,T.g2,620,1060,-7);
+ show('g2',T.g2,T.g3-.1);stamp('s2',T.s2,T.tw+.35,600,1060,6);stamp('s2b',T.tw+.45,T.g3,330,1050,-5);
+ show('g3',T.g3,T.rw);stamp('s3',T.s3,T.rw,620,1060,-6);
+ // real words
+ const re=$('real');const ron=t>=T.real-.3&&t<T.q;re.style.opacity=ron?cl((t-T.real+.3)/.3)*(1-cl((t-T.q+.35)/.35)):0;re.style.transform=`translateY(${(1-back((t-T.real+.3)/.45))*160}px)`;
+ const rt=t-T.real;re.querySelectorAll('span').forEach((s,i)=>{const on=rt>=W[i][1];const nx=i+1<W.length?W[i+1][1]:9;s.className=on?(rt<nx?'on now':'on'):''});
+ // big question
+ $('dim').style.opacity=t>=T.end?.86*cl((t-T.end)/.4):0;
+ const b1=$('big'),b2=$('big2');b1.style.opacity=t>=T.q&&t<T.end?cl((t-T.q)/.2):0;b1.style.transform=`scale(${mix(1.5,1,back((t-T.q)/.4))*(1+0.035*Math.sin((t-T.q)*2.6))}) rotate(${Math.sin(t*1.9)*1.2}deg)`;
+ b2.style.opacity=t>=T.q+1.4&&t<T.end?cl((t-T.q-1.4)/.25):0;b2.style.transform=`translateY(${(1-ease((t-T.q-1.4)/.4))*60+Math.sin(t*3.1)*10}px) scale(${1+0.04*Math.sin(t*2.3)})`;
+ // end card
+ const en=$('end');en.style.opacity=t>=T.end?cl((t-T.end-.15)/.3):0;en.style.transform=`translateY(${(1-back((t-T.end-.15)/.5))*120}px)`;
+ en.querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.8}deg) translateY(${Math.sin(t*3.3)*12}px) scale(${1+0.03*Math.sin(t*2.1)})`;en.querySelector('.s').style.transform=`translateX(${Math.sin(t*2.7)*10}px)`;
+ // wipes between chapters
+ const wp=[T.rw-.05,T.q-.15,T.end-.2];let w=0;for(const p of wp){const k=(t-p)/.36;if(k>0&&k<1)w=k}
+ $('wipe').style.transform=w?`scaleX(${w<.5?ease(w*2):1})`:'scaleX(0)';$('wipe').style.transformOrigin=w<.5?'0 50%':'100% 50%';if(w>=.5)$('wipe').style.transform=`scaleX(${1-ease((w-.5)*2)})`;
+ $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
+};
+</script></body></html>
