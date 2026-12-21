@@ -6,8 +6,8 @@
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
 #bg,#glow,#dots{position:absolute;inset:0}#bg{background:radial-gradient(1000px 900px at 50% 62%,#23284e,#0c1020 70%,#070b13)}
 #dots{inset:-120px;background-image:radial-gradient(#8fb4ff 2.4px,transparent 3px);background-size:64px 64px;opacity:.16}
-#vid{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1;filter:brightness(.62) saturate(1.15)}
-#shade{position:absolute;inset:0;z-index:2;background:linear-gradient(#070b13 0%,rgba(7,11,19,.55) 32%,rgba(7,11,19,.15) 60%,rgba(7,11,19,.7) 100%)}
+#vid{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1;filter:brightness(.82) saturate(1.2)}
+#shade{position:absolute;inset:0;z-index:2;background:linear-gradient(#070b13 0%,rgba(7,11,19,.5) 30%,rgba(7,11,19,0) 52%,rgba(7,11,19,.35) 100%)}
 .ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
 #bit{position:absolute;z-index:20;left:880px;top:246px}
 #cap.one{font-size:76px;letter-spacing:-2.2px}#cap{position:absolute;z-index:18;left:62px;top:322px;width:930px;font:88px/1.16 InterB;letter-spacing:-2.8px;color:#fff;height:215px;text-shadow:0 6px 24px rgba(0,0,0,.5)}
@@ -26,7 +26,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #days{z-index:7;width:920px;height:560px}
 .day{position:absolute;width:200px;height:240px;border-radius:34px;background:#fffdf6;box-shadow:0 30px 60px rgba(0,0,0,.55);font:64px/1 Anton;color:#0b1018;text-align:center;box-sizing:border-box;padding-top:26px}
 .day svg{position:absolute;left:40px;top:100px}
-#big{font:300px/1 Anton;color:#fff;z-index:10;text-shadow:0 18px 50px rgba(0,0,0,.7);letter-spacing:4px}
+#big{font:260px/1 Anton;color:#fff;z-index:10;text-shadow:0 18px 50px rgba(0,0,0,.7);letter-spacing:4px}
 #line{z-index:9;width:940px;background:#fffdf6;border-radius:44px;box-shadow:0 50px 110px rgba(0,0,0,.65);color:#0b1018;padding:40px 54px 48px;box-sizing:border-box;white-space:normal}
 #line .l{font:86px/1.14 InterB;letter-spacing:-2.6px;opacity:0}#line .l b{background:var(--mint);border-radius:12px;padding:0 12px;font-weight:400}
 #line .t{font:30px InterB;letter-spacing:2px;color:#6d7787;margin-bottom:18px}
@@ -34,7 +34,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #tot{font:84px/1.1 Anton;color:#fff;z-index:10;background:rgba(16,27,44,.92);border:4px solid #37506f;border-radius:30px;padding:16px 40px}
 #tot em{font-style:normal;color:var(--mint)}
 #menu{z-index:10;background:#fffdf6;color:#0b1018;border-radius:30px;padding:20px 40px 26px;font:54px/1.2 InterB;letter-spacing:-1.5px;box-shadow:0 30px 70px rgba(0,0,0,.6);text-align:center}#menu .mk{font:28px InterB;letter-spacing:2px;color:#6d7787}
-#pl{z-index:10;background:#fffdf6;color:#0b1018;border-radius:36px;padding:26px 44px 32px;font:60px/1.25 InterB;letter-spacing:-1.8px;box-shadow:0 30px 70px rgba(0,0,0,.6);border:6px solid var(--mint)}#pl .t{font:28px InterB;letter-spacing:2px;color:#6d7787}
+#pl{z-index:10;background:#fffdf6;color:#0b1018;border-radius:36px;padding:26px 44px 32px;font:54px/1.25 InterB;letter-spacing:-1.6px;box-shadow:0 30px 70px rgba(0,0,0,.6);border:6px solid var(--mint)}#pl .t{font:28px InterB;letter-spacing:2px;color:#6d7787}
 .wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
 </style></head><body>
 <div id="bg"></div><div id="dots"></div><div id="glow"></div>
@@ -52,10 +52,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="o" id="line"><div class="t" data-nocount>THE SAME REQUEST, PLUS ONE LINE:</div><div class="l">Only use facts</div><div class="l">I give you.</div><div class="l">Mark anything else</div><div class="l"><b>[CHECK].</b></div></div>
 <div class="o strip" id="d"><img src="d.jpg"></div>
 <div class="o strip" id="e"><img src="e.jpg"></div>
-<div class="o stamp g" id="z" style="font-size:200px;border-width:16px">0/7</div>
+<div class="o stamp g" id="z" style="font-size:160px;border-width:14px">0/7</div>
 <div class="o mc" id="sd"><div class="w" style="font-size:100px;white-space:normal;width:780px;text-align:center">POSTS WHATEVER<br>AI WRITES?</div></div>
 <div class="o" id="pl"><div class="t" data-nocount>SAVE THE LINE:</div><div><span>Only use facts</span> <span>I give you.</span></div><div>Mark anything else [CHECK].</div></div>
-<div class="o mc" id="nx"><div class="k" data-nocount>TUE, 7:45 PM CT · WE TESTED IT No. 5</div><div class="w" style="font-size:120px">BIT RUNS A SHOP</div></div>
+<div class="o mc" id="nx"><div class="k" data-nocount style="font-size:36px">TUE, 7:45 PM CT · WE TESTED IT No. 5</div><div class="w" style="font-size:120px">BIT RUNS A SHOP</div></div>
 <div class="wipe" id="wipe"></div>
 <script src="timing.js"></script><script>
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
@@ -78,7 +78,7 @@ function robot(t,o={}){const bl=((t+1)*1.3%1.7)<.1?.12:1,ey=o.eye||'#3DF5C8',tk=
  <rect x="380" y="${420-tk*16}" width="140" height="${10+tk*32}" rx="12" fill="${ey}"/>${o.q?`<text x="760" y="150" font-family="Anton" font-size="${190+10*Math.sin(t*6)}" fill="#ffd35c" transform="rotate(12 760 150)">?</text>`:''}</g>`}
 function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
  e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
-const HL=['dish','none.','5','up.','line.','[CHECK].”','0','1.','writes.','shop.'];
+const HL=['dish','none.','5','up.','line.','[CHECK].','0','1.','writes.','shop.'];
 const BAD=[1,1,0,1,0,1,1];
 const xm=(ok)=>`<svg width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${ok?'#3DF5C8':'#ff4438'}"/>${ok?'<path d="M28 52l16 16 30-34" fill="none" stroke="#06110e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M33 33L67 67M67 33L33 67" stroke="#fff" stroke-width="13" stroke-linecap="round"/>'}</svg>`;
 window.seek=async function(t){
@@ -92,23 +92,23 @@ window.seek=async function(t){
   if(c==6){o=1;h=S(`<g transform="translate(200 330) scale(.78)">${robot(t,{talk:t<CH[6]+2.5})}</g>`);y=mix(900,0,back(q/.4))}
   r.style.opacity=o;if(o){r.innerHTML=h;r.style.transform=`translate(0px,${y}px)`}}
  // ch0: real run-1 line on the clip from frame 1
- pose('a',-1,cut(1),t,540,960,-1.5,1.06,.25);mk('a',.15,t);
- pose('s0',H.side+.75,cut(1),t,520,1330,-6,1.9);
+ pose('a',-1,cut(1),t,540,840,-1.5,1.06,.25);mk('a',.15,t);
+ pose('s0',H.side+.75,cut(1),t,520,1150,-6,1.9);
  // ch1
- pose('menu',-1,cut(1),t,540,1660,2,1.0);
+ pose('menu',-1,cut(1),t,540,1400,2,1.0);
  // ch2: 7 days
- {const e=$('days');const o=pose('days',CH[1]+.02,cut(2),t,540,1070,0,1,.3,3);if(o){const L=['MON','TUE','WED','THU','FRI','SAT','SUN'];e.innerHTML=L.map((d,i)=>{const col=i<4?i:i-4,row=i<4?0:1,x=(row?120:10)+col*230,y=row*300;const k=back((t-CH[1]-.1-i*.06)/.3),mark=t>H.five-.3+.12*i;return `<div class="day" style="left:${x}px;top:${y+(1-k)*400}px;opacity:${cl(k*3)};transform:rotate(${(i%2?2:-2)+Math.sin(t*2+i)}deg)">${d}${mark?xm(!BAD[i]):''}</div>`}).join('')}}
- pose('big',H.five-.2,H.made+.55,t,540,1560,-3,1.8);
- pose('b',H.made+.7,cut(2),t,540,1460,-2,1.3);mk('b',H.made+.9,t);pose('c',H.made+1.55,cut(2),t,540,1690,1.5,1.3);mk('c',H.made+1.75,t);
+ {const e=$('days');const o=pose('days',CH[1]+.02,cut(2),t,540,950,0,1,.3,3);if(o){const L=['MON','TUE','WED','THU','FRI','SAT','SUN'];e.innerHTML=L.map((d,i)=>{const col=i<4?i:i-4,row=i<4?0:1,x=(row?120:10)+col*230,y=row*300;const k=back((t-CH[1]-.1-i*.06)/.3),mark=t>H.five-.3+.12*i;return `<div class="day" style="left:${x}px;top:${y+(1-k)*400}px;opacity:${cl(k*3)};transform:rotate(${(i%2?2:-2)+Math.sin(t*2+i)}deg)">${d}${mark?xm(!BAD[i]):''}</div>`}).join('')}}
+ pose('big',H.five-.2,H.made+.55,t,540,1345,-3,1.8);
+ pose('b',H.made+.2,cut(2),t,540,1080,-2,1.3);mk('b',H.made+.35,t);pose('c',H.made+.65,cut(2),t,540,1330,1.5,1.3);mk('c',H.made+.8,t);
  // ch3-4: the line
  {const o=pose('line',CH[2]+.05,cut(4),t,540,1080,-1.2,1.15,.3,4);if(o)$('line').querySelectorAll('.l').forEach((l,i)=>{const t0=[CH[3]+.05,CH[3]+.9,H.mark-.1,H.chk-.15][i];const pre=cl((t-CH[2]-.3-i*.15)/.15)*.28;l.style.opacity=Math.max(pre,cl((t-t0)/.15));const k=t<t0?1:back((t-t0)/.3);l.style.transform=`scale(${t<t0?1:mix(1.12,1,k)})`;l.style.transformOrigin='0 50%'})}
  // ch5: run 2
- pose('d',CH[4]+.05,cut(5),t,540,930,-1.5,1.2);mk('d',CH[4]+.3,t);pose('e',CH[4]+.6,cut(5),t,540,1230,1.2,1.2);mk('e',CH[4]+.85,t);
- pose('z',CH[4]+.1,cut(5),t,540,1600,-5,2);
+ pose('d',CH[4]+.05,cut(5),t,540,840,-1.5,1.2);mk('d',CH[4]+.3,t);pose('e',CH[4]+.6,cut(5),t,540,1130,1.2,1.2);mk('e',CH[4]+.85,t);
+ pose('z',CH[4]+.1,cut(5),t,540,1370,-5,2);
  // ch6-7
  pose('sd',H.who-.15,cut(6),t,540,820,-3,1.4);
  if(c==6){/* idle robot hint */}
- pose('nx',CH[6]+.15,END+1,t,540,1640,-2,1.3);pose('pl',CH[6]+.05,END+1,t,540,720,-1.5,1.2);
+ pose('nx',CH[6]+.15,END+1,t,520,1350,-2,1.3);pose('pl',CH[6]+.05,END+1,t,520,720,-1.5,1.2);
  {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];$('cap').className=i==0?'one':'';$('cap').innerHTML='<div>'+C.map(w=>{const on=i==0||t>=w[0]-.02;return `<span class="${on?'on':''}">${HL.includes(w[1])?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
  $('lab').textContent=c==0?'Our test, Dec 20 · made-up truck · real AI text · clip: Mixkit':c==1?'Run 1: 5 of 7 posts with facts we never gave':c<4?'Run 2: same request + this line':c==4?'Run 2: 0 of 7 · our 3 test nights: 13 of 21 → 1 of 21':'Our illustration, made with code · Voice: AI-generated';
  let wx=-900;CH.slice(1,7).forEach(v=>{const z=(t-(v-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
