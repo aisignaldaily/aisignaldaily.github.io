@@ -30,7 +30,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="ser" data-nocount>AI NEWS · DEC 21</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
 <div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
 <div class="o" id="tg"><svg width="868" height="628" viewBox="0 0 868 628" id="tgs"></svg></div>
-<div class="o stamp g" id="s0" style="font-size:104px">OFF SOON</div>
+<div class="o stamp" id="sdf" style="font-size:96px">ON BY DEFAULT</div><div class="o stamp g" id="s0" style="font-size:104px">OFF SOON</div>
 <div class="o strip" id="pa"><img src="pA.jpg"><i></i></div>
 <div class="o strip" id="pc"><img src="pC.jpg"><i></i></div>
 <div class="o strip" id="pb"><img src="pB.jpg"><i></i></div>
@@ -70,7 +70,7 @@ window.seek=function(t){
   if(c==2){on=ease((t-H.sw+.1)/.35);lab='OUR ILLUSTRATION';col='#9fb0ca'}
   if(c>=5){on=0;lab='PARENT SWITCHES IT OFF';col='#ffe27a'}
   const o=c>=5?pose('tg',CH[5]+.05,END+1,t,540,1175,-2,1.2,.32,4):pose('tg',c==0?-1:CH[2]+.02,c==0?cut(1):cut(3),t,540,c==0?980:1030,c==0?-2:2,1.15,.32,4);if(o)$('tgs').innerHTML=toggle(t,on,lab,col)}
- pose('s0',H.off-.05,cut(1),t,540,1380,-5,1.8);
+ pose('sdf',H.on-.1,H.off-.1,t,540,1380,4,1.8);pose('s0',H.off-.05,cut(1),t,540,1380,-5,1.8);
  // ch1: the real paragraph
  pose('pa',CH[1]+.02,cut(2),t,540,700,-1.5,1.3);mk('pa',0,(t-H.ov+.3)/.3);
  pose('pc',H.mode-.45,cut(2),t,540,875,1,1.3);mk('pc',0,(t-H.mode+.1)/.35);
