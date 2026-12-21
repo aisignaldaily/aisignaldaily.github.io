@@ -28,3 +28,19 @@ uses weights trained on LRS3, which is research-only/non-commercial. Used only t
 one Reel, credited on screen ("lip-reading model: Auto-AVSR, Imperial College London, research model"); not
 redistributed, not used anywhere else. Pipeline: Auto-AVSR gives its guesses -> Fable picks/repairs with context
 (same split as the 72% outside test).
+
+## Round 2b: Auto-AVSR alone (9.4 s, 302.7-312.1 s, 25 fps, upscaled 2x, mediapipe mouth crop; 213/235 frames detected)
+TRUE: "The exploration of space will go ahead, whether we join in it or not. And it is one of the great adventures of all time." (25 words)
+TOOL top-1: "you know the bible will go out the way the winds are killing our people and the winds are killing our people"
+Score: 3 of 25 (will, go, the); "will go" in the right place = real lip signal. Top-10 all variants of the same line.
+
+## Round 3: Fable 5.2 + Auto-AVSR combined (same 9.4 s clip; Fable saw the tool's top-10 + the frames)
+FABLE+TOOL: "Why, thirty-five years ago, fly the Atlantic? Why does Rice play Texas? We choose to go to the moon."
+Score: 1 of 25 (the). Worse than the tool alone.
+Why: Fable recognised the setting (presidential seal, 1960s stadium, folder name) and fitted lines it REMEMBERED from
+the same Rice speech (said ~4 min later) onto the tool's syllable rhythm; it said so itself: "every actual word choice"
+came from memory. Confidence it gave: ~35%.
+
+## Headline result
+Fable alone: 0 of 11 (put in a famous 1961 line). Tool alone: 3 of 25 (caught "will go"). Fable + tool: 1 of 25
+(swapped in the speech's famous lines). Outside test for comparison: Astra + 4 tools ~72% on clean modern footage.
