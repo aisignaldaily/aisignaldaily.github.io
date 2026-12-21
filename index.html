@@ -111,6 +111,14 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 21, 2026', tag:'Today in AI', title:'Today in AI: homework AI and teen test scores, an AI tool suggests U.S. flight routes, and 2 more',
+     note:"Teens who used homework AI apps scored about 9 points lower on a thinking test, but the study can't show AI caused it. The FAA's SMART tool suggests flight routes nationwide and a controller warned Congress. Google's Flow agent makes 60-second videos (Ultra only). Gemini Helium rolls out in the Gemini app.",
+     links:[
+       {label:'Teen chatbot study', sub:'BMC Medicine, Dec 15, 2026', url:'https://doi.org/10.1186/s12916-026-05464-w'},
+       {label:'FAA AI tool whistleblower', sub:'NPR via OPB, Dec 18, 2026', url:'https://www.opb.org/article/2026/12/18/whistleblower-warns-faas-hasty-rollout-of-ai-tool-puts-flying-public-at-risk/'},
+       {label:'Google Flow agent', sub:'Google, Dec 15, 2026', url:'https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/'},
+       {label:'Gemini Helium', sub:'Google, Dec 18, 2026', url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/'}
+     ]},
     {date:'Dec 20, 2026', tag:'We tested it', title:'AI gave our taco truck a side dish we don\'t sell. One line fixed it.',
      note:"We asked 2 fresh Claude chats for 7 Instagram posts for a made-up food truck. Chat 1: 5 of 7 posts had facts we never gave (a consommé side, \"sometimes sells out\", call-ahead orders). Chat 2, same request plus \"Only use facts I give you. Mark anything else [CHECK].\": 0 of 7. Over our 3 test nights: 13 of 21 posts with made-up facts, then 1 of 21. You still read every post before it goes live.",
      links:[
@@ -322,16 +330,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Read the study: AI Deactivation Reduces Loneliness and Increases Social Interaction', sub:'arXiv 2611.25263, Nov 18, 2026 (preprint)', url:'https://arxiv.org/abs/2611.25263'},
        {label:'Upworthy: people who took a 2-week break from ChatGPT', sub:'Coverage with the lead author, Dec 8, 2026', url:'https://www.upworthy.com/a-new-study-finds-that-people-who-took-a-2-week-break-from-chatgpt-saw-their-lives-measurably-improve/'}
-     ]},
-    {date:'Dec 10, 2026', tag:'The fine print', title:'The fine print No. 2: Google\'s free promo-video maker (Pomelli) has 4 catches',
-     note:"Google Labs added promo videos to Pomelli on Dec 7, 2026: a few shop photos in, a vertical video out, at no cost (English, ages 18+). Checked on Google's pages Dec 10: 1) free for now (\"currently\", several hundred image + video generations, caps can change); 2) you build a Business Profile first, and Google's own screenshot shows the Google Business Profile box ticked (untick to opt out); 3) a Google Workspace work account may need your admin; a personal Gmail account always works; 4) Google warns AI can change product colors, logos or textures, so watch every scene and label it as AI.",
-     links:[
-       {label:'Google: Pomelli can now turn your photos and video clips into short promo videos', sub:'blog.google, Dec 7, 2026', url:'https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/'},
-       {label:'Try Pomelli (Google Labs)', sub:'Official page, free experiment', url:'https://labs.google.com/pomelli/about/'},
-       {label:'Get started with Pomelli', sub:'Google Labs Help: limits, Workspace, review your images', url:'https://support.google.com/labs/answer/16715058'},
-       {label:'Create & manage Promo Videos in Pomelli', sub:'Google Labs Help', url:'https://support.google.com/labs/answer/19039819'},
-       {label:'Build your Business Profile in Pomelli', sub:'Google Labs Help (opt-out box)', url:'https://support.google.com/labs/answer/17090488'},
-       {label:'Where you can use Pomelli', sub:'Google Labs Help: countries', url:'https://support.google.com/labs/answer/16945066'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
