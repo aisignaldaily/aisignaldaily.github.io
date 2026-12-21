@@ -94,7 +94,7 @@ function stamp(id,t0,t1,x,y,r){const e=$(id),on=window.T_>=t0&&window.T_<t1;cons
 window.seek=function(t){window.T_=t;
  // film source
  let img=null,cam=null,idx=0,live=false;
- if(t<T.rw){idx=Math.min(N1-1,Math.floor(t*30));img=S1[idx];cam=TR.s1[idx];live=true}
+ if(t<T.rw){idx=Math.min(N1-1,Math.floor(t*30)+18);img=S1[idx];cam=TR.s1[idx];live=true}
  else if(t<T.real){const k=(t-T.rw)/(T.real-T.rw);idx=Math.max(0,Math.floor((1-k)*(N1-1)));img=S1[idx];cam=TR.s1[idx]}
  else if(t<T.realEnd){idx=Math.min(N2-1,Math.floor((t-T.real)*30));img=S2[idx];cam=TR.s2[idx];live=true}
  else{img=S2[FREEZE];cam=TR.s2[FREEZE]}
