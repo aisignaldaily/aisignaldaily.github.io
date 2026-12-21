@@ -131,7 +131,7 @@ window.seek=function(t){window.T_=t;
  show('g0',0.25,T.g1-.1);
  show('g1',T.g1,T.g2-.1);stamp('s1',T.s1,T.g2,620,1060,-7);
  show('g2',T.g2,T.g3-.1);stamp('s2',T.s2,T.tw+.35,600,1060,6);stamp('s2b',T.tw+.45,T.g3,300,1000,-5);
- show('g3',T.g3,T.rw);stamp('s3',T.s3,T.rw,620,1060,-6);
+ show('g3',T.g3,T.rw);stamp('s3',T.s3,T.rw,640,985,-6);
  // real words
  const re=$('real');const ron=t>=T.real-.3&&t<T.q;re.style.opacity=ron?cl((t-T.real+.3)/.3)*(1-cl((t-T.q+.35)/.35)):0;re.style.transform=`translateY(${(1-back((t-T.real+.3)/.45))*160}px)`;
  const rt=t-T.real;re.querySelectorAll('span').forEach((s,i)=>{const on=rt>=W[i][1];const nx=i+1<W.length?W[i+1][1]:9;s.className=on?(rt<nx?'on now':'on'):''});
