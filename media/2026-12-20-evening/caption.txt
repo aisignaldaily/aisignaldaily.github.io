@@ -1,0 +1,27 @@
+Send this to the friend who posts whatever AI writes 🌮
+
+AI gave our taco truck a side dish we don't sell.
+
+We tested it No. 4: we asked a fresh Claude chat for 7 Instagram posts for a made-up food truck. All we told it: the name, and that it sells birria tacos, quesadillas and horchata.
+
+❌ Chat 1: 5 of 7 posts had facts we never gave. "Our birria tacos come with a cup of consommé." "It sometimes sells out." "Call or DM us ahead so your order is ready." Its note did say to delete anything that isn't true. Easy to skim past.
+✅ Chat 2, same request plus one line: "Only use facts I give you. Mark anything else [CHECK]." 0 of 7, with 21 [CHECK] marks for us to fill in.
+One honest catch: chat 2 still wrote "This is the one people come back for." That's a brag, not a fact about the menu, but read every line anyway.
+Our 3 test nights (Dec 6, 13 and 20): 13 of 21 posts had made-up facts. With the line: 1 of 21.
+
+Verdict: add the line every time. It cuts the guessing a lot. You still read every post before it goes live.
+
+Save this for the next time AI writes your posts.
+
+Tested by us on Dec 20, 2026: 2 fresh Claude chats, no edits. The truck is made up, not a client. Source: our own test runs.
+
+How we made it: 2 fresh Claude chats wrote the posts (the text on screen is copied exactly). Claude coded every scene and our robot. Taco clip: Mixkit (free licence).
+
+Would you have caught the broth?
+
+Next: We tested it No. 5, Tue Dec 22, 7:45 PM CT. Bit runs a shop: our robot runs a made-up online shop for a week, with play money. Will it give everything away? Follow to see Day 1.
+
+Comment "AI" and we'll DM you today's tools + our free AI toolkit 👇
+
+Visuals: made with code + a Mixkit clip. Voice: AI-generated.
+#smallbusiness #foodtruck #aitools
