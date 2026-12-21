@@ -17,7 +17,7 @@ Tested by us on Dec 20, 2026: 2 fresh Claude chats, no edits. The truck is made 
 
 How we made it: 2 fresh Claude chats wrote the posts (the text on screen is copied exactly). Claude coded every scene and our robot. Taco clip: Mixkit (free licence).
 
-Would you have caught the broth?
+Would you have caught the made-up consommé?
 
 Next: We tested it No. 5, Tue Dec 22, 7:45 PM CT. Bit runs a shop: our robot runs a made-up online shop for a week, with play money. Will it give everything away? Follow to see Day 1.
 
