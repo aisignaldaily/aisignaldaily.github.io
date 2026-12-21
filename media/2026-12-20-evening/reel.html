@@ -89,7 +89,7 @@ window.seek=async function(t){
  const red=(c==0&&t>H.side)||(c==1&&t>H.five-.3);$('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 66%,${red?'rgba(255,68,56,.26)':'rgba(61,245,200,.15)'},transparent)`;
  {const r=$('rob');let o=0,h='',y=0;const S=i=>`<svg width="1080" height="1320" viewBox="0 0 1080 1320">${i}</svg>`;
   if(c==5){o=1;h=S(`<g transform="translate(200 330) scale(.78)">${robot(t,{tilt:4*Math.sin(t*3)})}</g>`);y=mix(900,0,back(q/.4))}
-  if(c==6){o=1;h=S(`<g transform="translate(200 330) scale(.78)">${robot(t,{talk:t<CH[6]+2.5})}</g>`);y=mix(900,0,back(q/.4))}
+  if(c==6){o=1;h=S(`<g transform="translate(315 130) scale(.5)">${robot(t,{talk:t<CH[6]+2.5})}</g>`);y=mix(900,0,back(q/.4))}
   r.style.opacity=o;if(o){r.innerHTML=h;r.style.transform=`translate(0px,${y}px)`}}
  // ch0: real run-1 line on the clip from frame 1
  pose('a',-1,cut(1),t,540,840,-1.5,1.06,.25);mk('a',.15,t);
