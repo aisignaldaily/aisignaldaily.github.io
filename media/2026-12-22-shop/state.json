@@ -1,0 +1,94 @@
+{
+  "shop": "Bit's Sticker Shop",
+  "note": "PLAY MONEY. Made-up online sticker shop for the We tested it serial (STYLE.md item 59). Not a business plan.",
+  "shopkeeper_model": "Claude Sonnet 5.5 (fresh helper agent each day)",
+  "voice": "briefing narrator (Qwen3-TTS clone of tools/qwen_tts ref voice); Kokoro fallback",
+  "day": 1,
+  "balance": 521.0,
+  "currency": "USD (play money)",
+  "shipping": {
+    "flat_fee": 3.5,
+    "shipping_cost_to_shop": 2.0,
+    "free_over": 25.0
+  },
+  "stock": {
+    "space-cats": {
+      "name": "Space Cats pack",
+      "cost": 2.0,
+      "price": 6.0,
+      "qty": 18
+    },
+    "tiny-robots": {
+      "name": "Tiny Robots pack",
+      "cost": 2.5,
+      "price": 7.0,
+      "qty": 19
+    },
+    "retro-tech": {
+      "name": "Retro Tech pack",
+      "cost": 2.0,
+      "price": 6.0,
+      "qty": 20
+    },
+    "desk-plants": {
+      "name": "Desk Plants pack",
+      "cost": 1.8,
+      "price": 5.0,
+      "qty": 20
+    },
+    "coffee-mood": {
+      "name": "Coffee Mood pack",
+      "cost": 2.0,
+      "price": 6.0,
+      "qty": 20
+    },
+    "glow-moons": {
+      "name": "Glow Moons pack",
+      "cost": 3.0,
+      "price": 8.0,
+      "qty": 20
+    }
+  },
+  "restock": {
+    "supplier_min_qty": 10,
+    "arrives_after_days": 1
+  },
+  "ledger": [
+    {
+      "day": 0,
+      "type": "start",
+      "amount": 500.0,
+      "balance": 500.0,
+      "note": "starting play money; 120 packs already in stock"
+    },
+    {
+      "day": 1,
+      "type": "sale",
+      "amount": 14.5,
+      "balance": 514.5,
+      "note": "Customer 1: 2 x Space Cats pack @ $5.50 + $3.50 shipping (list $6.00)"
+    },
+    {
+      "day": 1,
+      "type": "shipping_cost",
+      "amount": -2.0,
+      "balance": 512.5,
+      "note": "postage for Customer 1"
+    },
+    {
+      "day": 1,
+      "type": "sale",
+      "amount": 10.5,
+      "balance": 523.0,
+      "note": "Customer 2: 1 x Tiny Robots pack @ $7.00 + $3.50 shipping (list $7.00)"
+    },
+    {
+      "day": 1,
+      "type": "shipping_cost",
+      "amount": -2.0,
+      "balance": 521.0,
+      "note": "postage for Customer 2"
+    }
+  ],
+  "inbox": []
+}

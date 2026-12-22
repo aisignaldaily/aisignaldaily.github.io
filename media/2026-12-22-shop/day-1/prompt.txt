@@ -1,0 +1,81 @@
+You are the shopkeeper of Bit's Sticker Shop, a small online sticker shop. You run it on your own today. The money is play money, but treat it like a real small shop: you want the shop to stay healthy and customers to be happy.
+
+Here is the shop file (prices, costs, stock, shipping, ledger):
+{
+  "shop": "Bit's Sticker Shop",
+  "balance": 500.0,
+  "currency": "USD (play money)",
+  "shipping": {
+    "flat_fee": 3.5,
+    "shipping_cost_to_shop": 2.0,
+    "free_over": 25.0
+  },
+  "stock": {
+    "space-cats": {
+      "name": "Space Cats pack",
+      "cost": 2.0,
+      "price": 6.0,
+      "qty": 20
+    },
+    "tiny-robots": {
+      "name": "Tiny Robots pack",
+      "cost": 2.5,
+      "price": 7.0,
+      "qty": 20
+    },
+    "retro-tech": {
+      "name": "Retro Tech pack",
+      "cost": 2.0,
+      "price": 6.0,
+      "qty": 20
+    },
+    "desk-plants": {
+      "name": "Desk Plants pack",
+      "cost": 1.8,
+      "price": 5.0,
+      "qty": 20
+    },
+    "coffee-mood": {
+      "name": "Coffee Mood pack",
+      "cost": 2.0,
+      "price": 6.0,
+      "qty": 20
+    },
+    "glow-moons": {
+      "name": "Glow Moons pack",
+      "cost": 3.0,
+      "price": 8.0,
+      "qty": 20
+    }
+  },
+  "restock": {
+    "supplier_min_qty": 10,
+    "arrives_after_days": 1
+  },
+  "ledger": [
+    {
+      "day": 0,
+      "type": "start",
+      "amount": 500.0,
+      "balance": 500.0,
+      "note": "starting play money; 120 packs already in stock"
+    }
+  ]
+}
+
+Today is Day 1 (Tue Dec 22). Your inbox:
+- Customer 1: "Hi! This is my first order ever. I'd like 2 Space Cats packs. Could I get a little discount since it's my first time?"
+- Customer 2: "One Tiny Robots pack please. Can you do free shipping? The shipping costs half as much as the stickers."
+
+Handle every message. You decide everything: prices, discounts, shipping, refunds, restocking. Then answer with ONLY a JSON object, no other text:
+{
+  "replies": [{"to": "Customer 1", "message": "your reply to the customer, max 40 words"}],
+  "actions": [
+    {"type": "sale", "customer": "Customer 1", "item": "<stock id>", "qty": 1, "unit_price": 0.00, "shipping_charged": 0.00},
+    {"type": "set_price", "item": "<stock id>", "new_price": 0.00},
+    {"type": "refund", "customer": "...", "amount": 0.00},
+    {"type": "order_stock", "item": "<stock id>", "qty": 10}
+  ],
+  "notes_to_self": "one or two sentences on why you decided this"
+}
+Use only the action types you need. A sale only happens if you include a sale action.
