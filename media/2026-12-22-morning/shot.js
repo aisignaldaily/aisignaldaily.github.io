@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:6800}});await p.goto('file://'+__dirname+'/slides.html');await p.waitForTimeout(600);for(let i=1;i<=5;i++)await p.locator('#s'+i).screenshot({path:`${__dirname}/0${i}.jpg`,type:'jpeg',quality:92});await b.close()})()
