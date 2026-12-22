@@ -44,6 +44,8 @@ This file is the short brief. The full playbook is `tools/STYLE.md` (read it ful
 
 - **HYPERREAL AI MAN LESSON (Raheel Dec 21):** one-off Reel Tue Dec 22, 12:30 PM "He doesn't exist": fictional, fully dressed AI man made with Meta Muse Video 2 (16 credits, 2 takes; Raheel allowed going below 20 credits for it), revealed as AI with real tells + how to check. Not a new series; AI women rule unchanged. STYLE.md Planned queue item 64.
 
+- **PROFILE FIX (Raheel Dec 22):** 487 profile visits in 30 days but followers stuck at 93 (Account Status all clear): pins = proven picture-led Reels, never a 'do not follow' cover; bio line 1 = one clear promise; new 0-credit intro carousel for pin 1 after Raheel's look; no mass deleting/archiving. Banner at the top of STYLE.md.
+
 - **NO BAKERY ANGLE (Raheel Dec 15):** no bakery/baker/cake as story, example business or 'send this to' person; rotate other small businesses (plumber, salon, cleaner, Etsy seller, food truck, trainer ...), never the same two posts in a row. Banner at the top of STYLE.md; queued items that mention a bakery swap it first.
 
 - **TODAY IN AI daily news carousel (Raheel Dec 15, live from Wed Dec 16):** 9:15 AM Sun-Fri by the morning task (Sat stays The List), 3-5 verified AI stories of the last 24-72 h, dark theme, 0 credits, ONE light independent reviewer (sources, dates, typos, labels; avg 6.5+), no Reel pre-flight. A habit/likes play for current followers, not growth (carousels ~3% of views); revert to Saturday-only if by Dec 30 median reach <10 and likes ~0. Banner at the top of STYLE.md.
