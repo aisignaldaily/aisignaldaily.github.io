@@ -8,7 +8,7 @@ OpenAI's own numbers (Dec 9): a typical ChatGPT question uses 0.002 mL of water 
 
 Where did "a bottle" come from? It traces to a 2023 UC Riverside study: GPT-3 used about a 500 mL bottle for roughly 10 to 50 medium-length answers. Not one.
 
-One catch: OpenAI's AVERAGE request is much heavier, about 12 mL (0.97 mL at the data center + 11 mL at U.S. power plants), because long, heavy jobs pull it up. That's about 40 per bottle, close to the old estimate. But that average is pulled up by long, heavy jobs; a typical question is far smaller.
+One catch: OpenAI's AVERAGE request is much heavier, about 12 mL (0.97 mL at the data center + 11 mL at U.S. power plants), because long, heavy jobs pull it up. That's about 40 per bottle, close to the old estimate. A typical question is far smaller.
 
 The honest limit: these are OpenAI's own figures, one month (July 2026), about a quarter of its computing, training not counted. They say nothing about water in your town.
 

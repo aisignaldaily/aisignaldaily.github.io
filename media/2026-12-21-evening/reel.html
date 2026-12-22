@@ -80,21 +80,21 @@ window.seek=function(t){window.T_=t;
  // film: clip A (bottle pour) for hook + OpenAI chapter, clip B (ice glass filling) for the myth + twist chapters, frozen full glass under save/end
  let img=null,z=1;
  if(t<T.cnt){img=A[Math.min(NA-1,Math.floor(t*30*0.95))];z=1.05+t*0.012}
- else if(t<T.c3){img=B[Math.min(NB-1,Math.floor((t-T.cnt)*30*1.55))];z=1.05+(t-T.cnt)*0.01}
+ else if(t<T.c3){img=A[60+Math.floor((t-T.cnt)*30*0.9)];z=1.2+(t-T.cnt)*0.01}
  else{img=A[Math.min(NA-1,Math.floor(150+(t-T.c3)*24))];z=1.15+(t-T.c3)*0.01}
  if(img){fctx.drawImage(img,0,0,1080,960)}
  $('film').style.transform=`scale(${z})`;
- const dimv=t>=T.save?.82*cl((t-T.save)/.4):(t>=T.c3)?.45:(t>=T.cnt)?.6:.18;$('dim').style.opacity=dimv;
+ const dimv=t>=T.save?.82*cl((t-T.save)/.4):(t>=T.c3)?.45:(t>=T.cnt)?.5:.18;$('dim').style.opacity=dimv;
  // headline
  let cap='';
  if(t<T.cnt)cap=`<div class="mid">"1 ChatGPT question<br>= <u>1 bottle</u> of water"</div>`;
- else if(t<T.c3)cap=t<T.cnt+3.4?`<div class="mid"><u>1 bottle</u> =</div>`:`<div class="mid">Who said <u>1 bottle</u>?</div>`;
+ else if(t<T.c3)cap=t<T.cnt+2.7?`<div class="mid"><u>1 bottle</u> =</div>`:`<div class="mid">Who said <u>1 bottle</u>?</div>`;
  else if(t<T.save)cap=`<div class="mid">Where it <u>came from</u>:</div>`;
  else if(t<T.end)cap=`<div class="mid"><u>Real</u> numbers:</div>`;
  else cap='';
  $('cap').innerHTML=cap;$('cap').style.transform=`translateY(${Math.sin(t*1.3)*3}px)`;
  const ce=t-[0,T.cnt,T.c3,T.save,T.end].filter(x=>x<=t).pop();$('cap').style.opacity=t<T.cnt?1:cl(ce/.25);
- stamp('s0',T.s0,T.cnt,560,t<T.c1?1150:1235,-8);
+ stamp('s0',T.s0,T.cnt,560,t<T.c1?1150:1185,-8);
  show('c1',T.c1,T.cnt-.1);show('c3',T.c3,T.save-.1);stamp('s3',T.s3,T.save,560,1215,7);
  // counter + bottle
  const cn=t>=T.cnt&&t<T.c3;const ck=ease((t-T.cnt-.2)/1.6);
