@@ -16,3 +16,9 @@
 - Shorter: 8-15 s Reels with the payoff in the first 3 s; 35 s only when watch time proves it.
 - Recalibrate the virality check on OUR real numbers (sends/likes = 0 means fail), not on rubric opinion.
 - Profile: check Account Status > recommendations; bio = one-line promise; pin the 3 Reels with most reach.
+
+## Live check in Raheel's Chrome, Dec 22, 12:20 PM
+- Account Status: all clear. "Limits to your reach": "You don't have limits to your account reach"; recommendable to non-followers (green); no removed content, no feature limits.
+- Insights, last 30 days: 2,984 views, 1,746 viewers (71.7% non-followers), 30 accounts engaged, 92 interactions, **487 profile visits**, 3 link taps, 93 followers.
+- So strangers DO reach the profile (487 visits) but almost none follow: the profile itself does not convert. Pinned posts: (1) fridge chick cover = a plain fridge photo, (2) "DO NOT FOLLOW THIS PAGE." (reverse-psychology who-we-are post: literally tells profile visitors not to follow), (3) POV bathroom break. Grid = mostly dense dark text news cards with different series names; no clear "follow for X" promise at a glance.
+- Deleting old low-view posts: no gain (Mosseri: no real downside in leaving them up); archive (reversible) only off-brand ones if we tidy the grid.
