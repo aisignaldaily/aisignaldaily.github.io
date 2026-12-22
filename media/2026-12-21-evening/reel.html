@@ -49,18 +49,16 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="ser" data-nocount>VIRAL CLAIM, CHECKED · No. 5</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
 <div id="cap"></div>
 <div class="o stamp" id="s0">FALSE</div>
-<div class="o card" id="c1"><div class="k" data-nocount>OPENAI'S OWN NUMBERS · DEC 9, 2026</div><div class="q">Typical question: <u>0.002 mL</u></div><div class="s">"A drop about the size of a sesame seed." But there's a catch.</div></div>
-<div class="o card" id="c2"><div class="k" data-nocount>+ WATER FOR THE POWER PLANT · U.S. ONLY</div><div class="q">About <u>1 mL.</u></div><div class="s">About 550 typical questions per bottle.</div></div>
-<div class="o card" id="c3"><div class="k" data-nocount>ONE SOURCE · 2023 UC RIVERSIDE STUDY · GPT-3</div><div class="q">1 bottle per <u>10 to 50</u> answers.</div><div class="s">Not one. And about an older model.</div></div>
+<div class="o card" id="c1"><div class="k" data-nocount>OPENAI'S OWN NUMBERS · DEC 9, 2026</div><div class="q">Typical question: <u>0.002 mL</u></div><div class="s">"A drop about the size of a sesame seed."</div></div>
+<div class="o card" id="c3"><div class="k" data-nocount>UC RIVERSIDE STUDY · 2023 · GPT-3</div><div class="q">1 bottle per <u>10 to 50</u> answers.</div></div>
 <div class="o stamp g" id="s3">NOT 1</div>
-<div class="o" id="cnt">0</div><div class="o" id="cntl">average requests ≈ 1 bottle</div>
+<div class="o" id="cnt">0</div><div class="o" id="cntl">typical questions<br><span style="font:30px InterM;color:#8b98a5">counting U.S. power-plant water</span></div>
 <svg class="o" id="bottle" width="260" height="440" viewBox="0 0 130 220"><defs><clipPath id="bc"><path d="M45 6h40v26c0 10 30 16 30 40v136c0 6-4 10-10 10H25c-6 0-10-4-10-10V72c0-24 30-30 30-40z"/></clipPath></defs><rect id="lvl" x="0" y="220" width="130" height="220" fill="#3DF5C8" opacity=".85" clip-path="url(#bc)"/><path d="M45 6h40v26c0 10 30 16 30 40v136c0 6-4 10-10 10H25c-6 0-10-4-10-10V72c0-24 30-30 30-40z" fill="none" stroke="#e9f1ff" stroke-width="5"/></svg>
-<div class="o card" id="c4"><div class="k" data-nocount>OPENAI · AVERAGE · DATA CENTER + POWER PLANT</div><div class="q">Average request: <u>~12 mL</u></div><div class="s">Heavy jobs pull it up, into the old "10 to 50" range. One question? Nowhere near.</div></div>
 <div class="o" id="save"><div class="k" data-nocount>SCREENSHOT FOR THE NEXT ARGUMENT</div>
 <div class="r x"><span>1 question = 1 bottle</span><b>FALSE</b></div>
-<div class="r"><span>Typical question</span><b>~1 mL</b></div>
-<div class="r"><span>Average request</span><b>~12 mL</b></div></div>
-<div class="o" id="end"><div class="nx"><div class="k" data-nocount>TOMORROW 7:45 PM · WE TESTED IT No. 5</div><div class="w">AI runs a shop. <span style="color:#3DF5C8">Day 1.</span></div></div></div>
+<div class="r"><span>Typical question</span><b>~0.9 mL</b></div>
+<div class="r"><span>Average (long jobs)</span><b>~12 mL</b></div></div>
+<div class="o" id="end"><div class="sl" style="font:64px/1.1 InterB;letter-spacing:-1.6px;color:#fff;margin-bottom:50px">Send this to the <span style="color:#3DF5C8">bottle-claim</span> friend.</div><div class="nx"><div class="k" data-nocount>TOMORROW 7:45 PM · WE TESTED IT No. 5</div><div class="w">AI runs a shop. <span style="color:#3DF5C8">Day 1.</span></div></div></div>
 <div id="dots" data-nocount><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="cred" data-nocount></div>
 <div id="wipe"></div>
@@ -69,7 +67,7 @@ const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 $('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
 // timeline (s). Silent reading time: 0.4 s/word + 1 s, hook/payoff 2.5 s+
-const T={s0:1.2,c1:3.6,c2:8.4,c3:13.0,s3:15.2,cnt:18.4,c4:18.6,save:24.4,end:29.2,dur:31.8};
+const T={s0:0.5,c1:2.8,cnt:8.6,c3:14.0,s3:15.0,save:19.8,end:25.6,dur:31.4};
 const NA=300,NB=260;const A=[],B=[];
 function ld(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 (async()=>{const p=[];for(let i=1;i<=NA;i++)p.push(ld(`film/a/${String(i).padStart(4,'0')}.jpg`).then(im=>A[i-1]=im));
@@ -82,31 +80,29 @@ function stamp(id,t0,t1,x,y,r){const e=$(id),t=window.T_,on=t>=t0&&t<t1;const k=
 window.seek=function(t){window.T_=t;
  // film: clip A (bottle pour) for hook + OpenAI chapter, clip B (ice glass filling) for the myth + twist chapters, frozen full glass under save/end
  let img=null,z=1;
- if(t<T.c3){img=A[Math.min(NA-1,Math.floor(t*30*0.85))];z=1.05+t*0.012}
- else if(t<T.save){img=B[Math.min(NB-1,Math.floor((t-T.c3)*30*0.6))];z=1.1+(t-T.c3)*0.01}
- else{img=B[NB-1];z=1.25+(t-T.save)*0.02}
+ if(t<T.cnt){img=A[Math.min(NA-1,Math.floor(t*30*0.95))];z=1.05+t*0.012}
+ else if(t<T.c3){img=B[Math.min(NB-1,Math.floor((t-T.cnt)*30*1.55))];z=1.05+(t-T.cnt)*0.01}
+ else{img=A[Math.min(NA-1,Math.floor(150+(t-T.c3)*24))];z=1.15+(t-T.c3)*0.01}
  if(img){fctx.drawImage(img,0,0,1080,960)}
  $('film').style.transform=`scale(${z})`;
- const dimv=t>=T.save?.82*cl((t-T.save)/.4):(t>=T.cnt&&t<T.c4)?.55:.18;$('dim').style.opacity=dimv;
+ const dimv=t>=T.save?.82*cl((t-T.save)/.4):(t>=T.c3)?.6:(t>=T.cnt)?.3:.18;$('dim').style.opacity=dimv;
  // headline
  let cap='';
- if(t<T.c1)cap=`<div class="mid">1 ChatGPT question<br>= <u>1 bottle</u> of water?</div>`;
- else if(t<T.c3)cap=`<div class="mid">OpenAI <u>measured</u> it.</div>`;
- else if(t<T.cnt)cap=`<div class="mid">Where the <u>myth</u> began:</div>`;
- else if(t<T.save)cap=`<div class="mid">The twist: the <u>average</u>.</div>`;
+ if(t<T.cnt)cap=`<div class="mid">"1 ChatGPT question<br>= <u>1 bottle</u> of water"</div>`;
+ else if(t<T.c3)cap=`<div class="mid"><u>1 bottle</u> =</div>`;
+ else if(t<T.save)cap=`<div class="mid">Where the <u>bottle</u> came from:</div>`;
  else if(t<T.end)cap=`<div class="mid">Keep the <u>real</u> numbers:</div>`;
- else cap=`<div class="mid">Next:</div>`;
+ else cap=`<div class="mid">Verdict: <u>FALSE.</u></div>`;
  $('cap').innerHTML=cap;$('cap').style.transform=`translateY(${Math.sin(t*1.3)*3}px)`;
- const ce=t-[0,T.c1,T.c3,T.cnt,T.save,T.end].filter(x=>x<=t).pop();$('cap').style.opacity=cl(ce/.25);
- stamp('s0',T.s0,T.c1,560,1150,-8);
- show('c1',T.c1,T.c2-.1);show('c2',T.c2,T.c3-.1);show('c3',T.c3,T.cnt-.1);stamp('s3',T.s3,T.cnt,600,1380,7);
+ const ce=t-[0,T.cnt,T.c3,T.save,T.end].filter(x=>x<=t).pop();$('cap').style.opacity=cl(ce/.25);
+ stamp('s0',T.s0,T.cnt,560,t<T.c1?1150:1330,-8);
+ show('c1',T.c1,T.cnt-.1);show('c3',T.c3,T.save-.1);stamp('s3',T.s3,T.save,600,1300,7);
  // counter + bottle
- const cn=t>=T.cnt&&t<T.c4+.3;const ck=ease((t-T.cnt-.2)/1.6);
- $('cnt').style.opacity=cn?cl((t-T.cnt)/.2):0;$('cnt').textContent=Math.round(40*ck);$('cnt').style.transform=`scale(${1+0.03*Math.sin(t*2.6)})`;
+ const cn=t>=T.cnt&&t<T.c3;const ck=ease((t-T.cnt-.2)/1.6);
+ $('cnt').style.opacity=cn?cl((t-T.cnt)/.2):0;$('cnt').textContent=Math.round(550*ck);$('cnt').style.transform=`scale(${1+0.03*Math.sin(t*2.6)})`;
  $('cntl').style.opacity=cn?cl((t-T.cnt-.3)/.3):0;
- const bo=$('bottle');bo.style.opacity=t>=T.cnt&&t<T.save?cl((t-T.cnt)/.25):0;bo.style.transform=`translateY(${t>=T.c4?-40:0}px) rotate(${Math.sin(t*1.8)*4}deg) scale(.7)`;bo.style.left='770px';bo.style.top='560px';
+ const bo=$('bottle');bo.style.opacity=t>=T.cnt&&t<T.c3?cl((t-T.cnt)/.25):0;bo.style.transform=`translateY(0px) rotate(${Math.sin(t*1.8)*4}deg) scale(.7)`;bo.style.left='770px';bo.style.top='560px';
  $('lvl').setAttribute('y',String(220-206*ck));
- show('c4',T.c4+.6,T.save-.1);
  // save card
  const sv=$('save');sv.style.opacity=t>=T.save&&t<T.end+.3?cl((t-T.save)/.25)*(1-ease((t-T.end)/.3)):0;sv.style.transform=`translateY(${(1-back((t-T.save)/.5))*140+Math.sin(t*2.1)*6}px) rotate(${Math.sin(t*1.5)*.6}deg)`;
  sv.querySelectorAll('.r').forEach((r,i)=>{const k=back((t-T.save-.35-i*.35)/.4);r.style.opacity=cl((t-T.save-.35-i*.35)/.2);r.style.transform=`translateX(${(1-k)*80}px)`});
@@ -114,10 +110,10 @@ window.seek=function(t){window.T_=t;
  const en=$('end');en.style.opacity=t>=T.end?cl((t-T.end-.1)/.3):0;en.style.transform=`translateY(${(1-back((t-T.end-.1)/.5))*120}px)`;
  en.querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.8}deg) translateY(${Math.sin(t*3.3)*12}px) scale(${1+0.03*Math.sin(t*2.1)})`;
  // progress dots + credit line
- const ch=[0,T.c1,T.c3,T.cnt,T.save,T.end].filter(x=>x<=t).length;$('dots').querySelectorAll('i').forEach((d,i)=>d.className=i<ch?'on':'');
- $('cred').textContent=t<T.c1?'The viral claim · Clips: Mixkit (free licence)':t<T.c3?"Source: OpenAI, Dec 9, 2026 · July 2026, ~1/4 of capacity, training not counted · power-plant water U.S. only":t<T.cnt?'Source: Li et al., "Making AI Less Thirsty", 2023 (arXiv 2304.03271)':t<T.save?'Source: OpenAI, Dec 9, 2026 · average 0.97 mL + 11 mL (U.S. power plants) · 500 mL / 12 mL ≈ 40':t<T.end?"OpenAI's own study · one month · training not counted · Visuals: made with code":'';
+ const ch=[0,T.c1,T.cnt,T.c3,T.save,T.end].filter(x=>x<=t).length;$('dots').querySelectorAll('i').forEach((d,i)=>d.className=i<ch?'on':'');
+ $('cred').textContent=t<T.c1?'The viral claim · Clips: Mixkit (free licence)':t<T.cnt?"Source: OpenAI, Dec 9, 2026 · July 2026, ~1/4 of capacity, training not counted · power-plant water U.S. only":t<T.c3?'OpenAI, Dec 9, 2026 · median 0.002 mL + 0.91 mL (U.S. power plants) · 500 mL / 0.91 mL ≈ 550':t<T.save?'Source: Li et al., "Making AI Less Thirsty", 2023 (arXiv 2304.03271)':t<T.end?"OpenAI average: 0.97 mL + 11 mL (U.S. power plants) · own study, one month, training not counted · Visuals: made with code":'';
  // wipes between chapters
- const wp=[T.c3-.15,T.cnt-.15,T.save-.2,T.end-.2];let w=0;for(const p of wp){const k=(t-p)/.36;if(k>0&&k<1)w=k}
+ const wp=[T.cnt-.15,T.c3-.15,T.save-.2,T.end-.2];let w=0;for(const p of wp){const k=(t-p)/.36;if(k>0&&k<1)w=k}
  const wi=$('wipe');if(!w){wi.style.transform='scaleX(0)'}else if(w<.5){wi.style.transformOrigin='0 50%';wi.style.transform=`scaleX(${ease(w*2)})`}else{wi.style.transformOrigin='100% 50%';wi.style.transform=`scaleX(${1-ease((w-.5)*2)})`}
  $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
 };

@@ -1,0 +1,26 @@
+One ChatGPT question = one bottle of water? FALSE.
+
+Send this to the friend who says one AI question drinks a whole bottle 💧
+
+Viral claim, checked No. 5. Verdict: FALSE for a typical question.
+
+OpenAI's own numbers (Dec 9): a typical ChatGPT question uses 0.002 mL of water at the data center, "a drop about the size of a sesame seed". Add the water used by the power plants (U.S. only) and it's about 0.9 mL. So one 500 mL bottle covers roughly 550 typical questions.
+
+Where did "a bottle" come from? It traces to a 2023 UC Riverside study: GPT-3 used about a 500 mL bottle for roughly 10 to 50 medium-length answers. Not one.
+
+One catch: OpenAI's AVERAGE request is much heavier, about 12 mL (0.97 mL at the data center + 11 mL at U.S. power plants), because long, heavy jobs pull it up. That's about 40 per bottle: close to the old estimate, but per long job, not per question.
+
+The honest limit: these are OpenAI's own figures, one month (July 2026), about a quarter of its computing, training not counted. They say nothing about water in your town.
+
+Sources: OpenAI, "How much water and electricity does AI use?" (Dec 9, 2026) · Li, Yang, Islam & Ren, "Making AI Less 'Thirsty'" (arXiv 2304.03271, 2023)
+
+Tomorrow 7:45 PM: We tested it No. 5. We let AI run a pretend shop for a week. Day 1.
+
+Comment "AI" and we'll DM you today's tools + our free AI toolkit 👇
+
+Did you believe the bottle claim?
+
+Visuals: made with code. Water clips: Mixkit (free licence).
+How we made it: numbers from the two sources above, animated in code (HTML + Playwright), our own synthesized sound (no music), 0 credits.
+
+#AI #ChatGPT #factcheck
