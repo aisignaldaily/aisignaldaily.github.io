@@ -49,15 +49,15 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="ser" data-nocount>VIRAL CLAIM, CHECKED · No. 5</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
 <div id="cap"></div>
 <div class="o stamp" id="s0">FALSE</div>
-<div class="o card" id="c1"><div class="k" data-nocount>OPENAI'S OWN NUMBERS · DEC 9, 2026</div><div class="q">At the data center: <u>0.002 mL</u></div><div class="s">A sesame-seed drop.</div></div>
-<div class="o card" id="c3"><div class="k" data-nocount>UC RIVERSIDE STUDY · 2023 · GPT-3</div><div class="q">1 bottle per <u>10 to 50</u> answers.</div></div>
+<div class="o card" id="c1"><div class="k" data-nocount>OPENAI'S OWN NUMBERS · DEC 9, 2026</div><div class="q">At the data center: <u>0.002 mL</u></div></div>
+<div class="o card" id="c3"><div class="k" data-nocount>UC RIVERSIDE STUDY · 2023 · GPT-3</div><div class="q">1 bottle per <u>10–50</u> answers.</div></div>
 <div class="o stamp g" id="s3">NOT 1</div>
-<div class="o" id="cnt">0</div><div class="o" id="cntl">typical questions<br><span style="font:40px InterM;color:#fff">0.002 + 0.91 mL (U.S. power plants) each</span></div>
+<div class="o" id="cnt">0</div><div class="o" id="cntl">typical questions<br><span style="font:40px InterM;color:#fff">0.002 + 0.91 mL each</span></div>
 <svg class="o" id="bottle" width="260" height="440" viewBox="0 0 130 220"><defs><clipPath id="bc"><path d="M45 6h40v26c0 10 30 16 30 40v136c0 6-4 10-10 10H25c-6 0-10-4-10-10V72c0-24 30-30 30-40z"/></clipPath></defs><rect id="lvl" x="0" y="220" width="130" height="220" fill="#3DF5C8" opacity=".85" clip-path="url(#bc)"/><path d="M45 6h40v26c0 10 30 16 30 40v136c0 6-4 10-10 10H25c-6 0-10-4-10-10V72c0-24 30-30 30-40z" fill="none" stroke="#e9f1ff" stroke-width="5"/></svg>
 <div class="o" id="save"><div class="k" data-nocount>SCREENSHOT FOR THE NEXT ARGUMENT</div>
 <div class="r"><span>Typical question</span><b>~0.9 mL</b></div>
 <div class="r"><span>Average (all requests)</span><b>~12 mL</b></div></div>
-<div class="o" id="end"><div class="sl" style="font:64px/1.1 InterB;letter-spacing:-1.6px;color:#fff;margin-bottom:50px">Send this to the <span style="color:#3DF5C8">bottle-claim</span> friend.</div><div class="nx"><div class="k" data-nocount>TOMORROW 7:45 PM · WE TESTED IT No. 5</div><div class="w">AI runs a shop. <span style="color:#3DF5C8">Day 1.</span></div></div></div>
+<div class="o" id="end"><div class="sl" style="font:64px/1.1 InterB;letter-spacing:-1.6px;color:#fff;margin-bottom:50px">Send to the <span style="color:#3DF5C8">bottle-claim</span> friend.</div><div class="nx"><div class="k" data-nocount>TOMORROW 7:45 PM · WE TESTED IT No. 5</div><div class="w">AI runs a shop. <span style="color:#3DF5C8">Day 1.</span></div></div></div>
 <div id="dots" data-nocount><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="cred" data-nocount></div>
 <div id="wipe"></div>
@@ -88,7 +88,7 @@ window.seek=function(t){window.T_=t;
  // headline
  let cap='';
  if(t<T.cnt)cap=`<div class="mid">"1 ChatGPT question<br>= <u>1 bottle</u> of water"</div>`;
- else if(t<T.c3)cap=t<T.cnt+3.4?`<div class="mid"><u>1 bottle</u> =</div>`:`<div class="mid">So who said <u>1 bottle</u>?</div>`;
+ else if(t<T.c3)cap=t<T.cnt+3.4?`<div class="mid"><u>1 bottle</u> =</div>`:`<div class="mid">Who said <u>1 bottle</u>?</div>`;
  else if(t<T.save)cap=`<div class="mid">Where it <u>came from</u>:</div>`;
  else if(t<T.end)cap=`<div class="mid"><u>Real</u> numbers:</div>`;
  else cap='';
@@ -110,7 +110,7 @@ window.seek=function(t){window.T_=t;
  en.querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.8}deg) translateY(${Math.sin(t*3.3)*12}px) scale(${1+0.03*Math.sin(t*2.1)})`;
  // progress dots + credit line
  const ch=[0,T.c1,T.cnt,T.c3,T.save,T.end].filter(x=>x<=t).length;$('dots').querySelectorAll('i').forEach((d,i)=>d.className=i<ch?'on':'');
- $('cred').textContent=t<T.c1?'The viral claim · Clips: Mixkit (free licence)':t<T.cnt?"OpenAI, Dec 9, 2026 · July 2026 data · training not counted":t<T.c3?'OpenAI, Dec 9, 2026 · 500 mL / 0.91 mL ≈ 550':t<T.save?'Li et al., "Making AI Less Thirsty", 2023':t<T.end?"OpenAI average: 0.97 + 11 mL · OpenAI's own study":'Visuals: made with code';
+ $('cred').textContent=t<T.c1?'The viral claim · Clips: Mixkit (free licence)':t<T.cnt?"OpenAI, Dec 9, 2026 · "a drop the size of a sesame seed" · training not counted":t<T.c3?'OpenAI, Dec 9, 2026 · 0.91 mL = U.S. power-plant water · 500 / 0.91 ≈ 550':t<T.save?'Li et al., "Making AI Less Thirsty", 2023':t<T.end?"OpenAI average: 0.97 + 11 mL · OpenAI's own study":'Visuals: made with code';
  // wipes between chapters
  const wp=[T.cnt-.15,T.c3-.15,T.save-.2,T.end-.2];let w=0;for(const p of wp){const k=(t-p)/.36;if(k>0&&k<1)w=k}
  const wi=$('wipe');if(!w){wi.style.transform='scaleX(0)'}else if(w<.5){wi.style.transformOrigin='0 50%';wi.style.transform=`scaleX(${ease(w*2)})`}else{wi.style.transformOrigin='100% 50%';wi.style.transform=`scaleX(${1-ease((w-.5)*2)})`}
