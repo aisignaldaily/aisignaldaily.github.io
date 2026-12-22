@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- Viral claim, checked No. 5, Mon Dec 21, 2026, 7:45 PM: "1 ChatGPT question = 1 bottle of water? FALSE." SILENT (zero-spend mode: credits 17.81 < 20).
+ Sources: OpenAI, "How much water and electricity does AI use?", Dec 9, 2026 (July 2026 data, ~1/4 of inference capacity, training excluded): median 0.002 mL direct water, 0.91 mL indirect (U.S. only); average 0.97 mL direct, 11 mL indirect; "a drop about the size of a sesame seed".
+ Li, Yang, Islam, Ren (UC Riverside / UT Arlington), "Making AI Less Thirsty", arXiv 2304.03271 (v1 Apr 6, 2023; v5 Mar 26, 2025): "GPT-3 needs to drink a 500ml bottle of water for roughly 10-50 medium-length responses".
+ Clips: Mixkit free licence (21031 bottle pour, 48093 glass with ice) as supporting beats only. film/ frames extracted in the Higgsfield sandbox. window.seek(t) is deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 900px at 50% 55%,#16203a,#0b0f1d 70%,#070b13)}
+#filmwrap{position:absolute;left:0;top:560px;width:1080px;height:960px;overflow:hidden;z-index:2}
+#film{position:absolute;left:0;top:0;width:1080px;height:960px;transform-origin:50% 50%}
+#fade{position:absolute;inset:0;background:linear-gradient(#070b13 0%,rgba(7,11,19,0) 14%,rgba(7,11,19,0) 78%,#070b13 100%);z-index:4}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px;white-space:nowrap}
+#bit{position:absolute;z-index:20;left:950px;top:246px}
+#dots{position:absolute;z-index:20;left:62px;top:1560px;display:flex;gap:14px}#dots i{width:44px;height:10px;border-radius:6px;background:#2a3a52}#dots i.on{background:var(--mint)}
+#cap{position:absolute;z-index:18;left:62px;top:330px;width:960px;color:#fff;white-space:nowrap}
+#cap .mid{font:84px/1.08 InterB;letter-spacing:-2.6px}
+#cap u,.card u{text-decoration:none;position:relative;isolation:isolate;padding:0 12px;margin:0 -6px;color:#06110e}
+#cap u::before{content:"";position:absolute;inset:10px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1.2deg)}
+.o{position:absolute;opacity:0}
+.card{left:60px;top:1060px;width:880px;background:#fffdf6;border-radius:30px;padding:26px 40px 34px;z-index:9;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.card .k{font:24px InterB;letter-spacing:2px;color:#5b6577;margin-bottom:12px;white-space:nowrap}
+.card .q{font:64px/1.1 InterB;letter-spacing:-1.8px;color:#0b1018}
+.card .s{font:36px/1.25 InterM;color:#3a4452;margin-top:14px}
+.card u{padding:0 8px;margin:0 -4px}
+.card u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+.stamp{font:130px/1.12 Anton;letter-spacing:3px;color:var(--red);border:12px solid var(--red);border-radius:24px;padding:2px 34px;background:rgba(10,14,22,.94);z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.6);white-space:nowrap}
+.stamp.g{color:var(--mint);border-color:var(--mint)}
+#save{left:60px;top:560px;width:880px;background:#0e1626;border:4px solid var(--mint);border-radius:30px;padding:30px 40px 30px;z-index:9;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+#save .k{font:26px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:18px;white-space:nowrap}
+#save .r{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #24344c;padding:22px 0;font:52px/1.1 InterB;color:#fff;letter-spacing:-1.4px}
+#save .r b{font:64px/1 Anton;color:var(--mint);letter-spacing:2px}
+#save .r.x{color:#8b98a5}#save .r.x b{color:var(--red)}
+#bottle{left:700px;top:600px;z-index:7}
+#cnt{left:0;width:1080px;top:760px;text-align:center;z-index:8;color:#fff;font:200px/1 Anton;letter-spacing:4px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#cntl{left:0;width:1080px;top:975px;text-align:center;z-index:8;color:#c9d4e4;font:44px InterB;white-space:nowrap}
+#dim{position:absolute;inset:0;background:#070b13;z-index:5;opacity:0}
+#end{left:60px;top:700px;width:960px;z-index:16}
+#end .nx{background:#101b2c;border:3px solid var(--mint);border-radius:30px;padding:30px 40px}
+#end .nx .k{font:28px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:14px;white-space:nowrap}
+#end .nx .w{font:80px/1.1 InterB;letter-spacing:-1.8px;color:#fff}
+#cred{position:absolute;z-index:20;left:62px;top:1620px;width:900px;font:22px/1.35 InterM;color:#8b98a5}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
+</style></head><body>
+<div id="bg"></div>
+<div id="filmwrap"><canvas id="film" width="1080" height="960"></canvas><div id="fade"></div></div>
+<div id="dim"></div>
+<div class="ser" data-nocount>VIRAL CLAIM, CHECKED · No. 5</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="cap"></div>
+<div class="o stamp" id="s0">FALSE</div>
+<div class="o card" id="c1"><div class="k" data-nocount>OPENAI'S OWN NUMBERS · DEC 9, 2026</div><div class="q">Typical question: <u>0.002 mL</u></div><div class="s">"A drop about the size of a sesame seed."</div></div>
+<div class="o card" id="c2"><div class="k" data-nocount>+ WATER FOR THE POWER PLANT · U.S. ONLY</div><div class="q">About <u>1 mL.</u></div><div class="s">One bottle = about 550 typical questions.</div></div>
+<div class="o card" id="c3"><div class="k" data-nocount>THE 2023 STUDY · UC RIVERSIDE · GPT-3</div><div class="q">1 bottle per <u>10 to 50</u> answers.</div><div class="s">Not one. And a 2020 model.</div></div>
+<div class="o stamp g" id="s3">NOT 1</div>
+<div class="o" id="cnt">0</div><div class="o" id="cntl">average requests fill one bottle</div>
+<svg class="o" id="bottle" width="260" height="440" viewBox="0 0 130 220"><defs><clipPath id="bc"><path d="M45 6h40v26c0 10 30 16 30 40v136c0 6-4 10-10 10H25c-6 0-10-4-10-10V72c0-24 30-30 30-40z"/></clipPath></defs><rect id="lvl" x="0" y="220" width="130" height="220" fill="#3DF5C8" opacity=".85" clip-path="url(#bc)"/><path d="M45 6h40v26c0 10 30 16 30 40v136c0 6-4 10-10 10H25c-6 0-10-4-10-10V72c0-24 30-30 30-40z" fill="none" stroke="#e9f1ff" stroke-width="5"/></svg>
+<div class="o card" id="c4"><div class="k" data-nocount>OPENAI · AVERAGE REQUEST · POWER-PLANT WATER</div><div class="q">Average request: <u>11 mL</u></div><div class="s">Long, heavy jobs pull it up. "10 to 50" holds up. "One" doesn't.</div></div>
+<div class="o" id="save"><div class="k" data-nocount>SCREENSHOT FOR THE NEXT ARGUMENT</div>
+<div class="r x"><span>1 question = 1 bottle</span><b>FALSE</b></div>
+<div class="r"><span>Typical question</span><b>~1 mL</b></div>
+<div class="r"><span>Average request</span><b>~11 mL</b></div></div>
+<div class="o" id="end"><div class="nx"><div class="k" data-nocount>TOMORROW 7:45 PM · WE TESTED IT No. 5</div><div class="w">AI runs a shop. <span style="color:#3DF5C8">Day 1.</span></div></div></div>
+<div id="dots" data-nocount><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="cred" data-nocount></div>
+<div id="wipe"></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+$('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+// timeline (s). Silent reading time: 0.4 s/word + 1 s, hook/payoff 2.5 s+
+const T={s0:1.2,c1:3.8,c2:8.6,c3:13.2,s3:16.2,cnt:19.0,c4:21.6,save:26.6,end:31.6,dur:34.4};
+const NA=300,NB=260;const A=[],B=[];
+function ld(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+(async()=>{const p=[];for(let i=1;i<=NA;i++)p.push(ld(`film/a/${String(i).padStart(4,'0')}.jpg`).then(im=>A[i-1]=im));
+ for(let i=1;i<=NB;i++)p.push(ld(`film/b/${String(i).padStart(4,'0')}.jpg`).then(im=>B[i-1]=im));
+ await Promise.all(p);await document.fonts.ready;window.READY=true;seek(0)})();
+const fctx=$('film').getContext('2d');
+function show(id,t0,t1){const e=$(id),t=window.T_,k=back((t-t0)/.45),out=ease((t-t1)/.35);const on=t>=t0&&t<t1+.35;
+ e.style.opacity=on?cl((t-t0)/.2)*(1-out):0;e.style.transform=`translateY(${(1-k)*160+Math.sin(t*2.2)*5}px) translateX(${-out*1100}px) rotate(${Math.sin(t*1.7)*.6}deg)`;}
+function stamp(id,t0,t1,x,y,r){const e=$(id),t=window.T_,on=t>=t0&&t<t1;const k=cl((t-t0)/.18);e.style.opacity=on?1:0;e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`rotate(${r+Math.sin(t*2)*.8}deg) scale(${mix(2.2,1,ease(k))*(1+0.02*Math.sin(t*3))})`;}
+window.seek=function(t){window.T_=t;
+ // film: clip A (bottle pour) for hook + OpenAI chapter, clip B (ice glass filling) for the myth + twist chapters, frozen full glass under save/end
+ let img=null,z=1;
+ if(t<T.c3){img=A[Math.min(NA-1,Math.floor(t*30*0.85))];z=1.05+t*0.012}
+ else if(t<T.save){img=B[Math.min(NB-1,Math.floor((t-T.c3)*30*0.6))];z=1.1+(t-T.c3)*0.01}
+ else{img=B[NB-1];z=1.25+(t-T.save)*0.02}
+ if(img){fctx.drawImage(img,0,0,1080,960)}
+ $('film').style.transform=`scale(${z})`;
+ const dimv=t>=T.save?.82*cl((t-T.save)/.4):(t>=T.cnt&&t<T.c4)?.55:.18;$('dim').style.opacity=dimv;
+ // headline
+ let cap='';
+ if(t<T.c1)cap=`<div class="mid">1 ChatGPT question<br>= <u>1 bottle</u> of water?</div>`;
+ else if(t<T.c3)cap=`<div class="mid">OpenAI <u>measured</u> it.</div>`;
+ else if(t<T.cnt)cap=`<div class="mid">Where the <u>myth</u> began:</div>`;
+ else if(t<T.save)cap=`<div class="mid">The twist: the <u>average</u>.</div>`;
+ else if(t<T.end)cap=`<div class="mid">Keep the <u>real</u> numbers:</div>`;
+ else cap=`<div class="mid">Next:</div>`;
+ $('cap').innerHTML=cap;$('cap').style.transform=`translateY(${Math.sin(t*1.3)*3}px)`;
+ const ce=t-[0,T.c1,T.c3,T.cnt,T.save,T.end].filter(x=>x<=t).pop();$('cap').style.opacity=cl(ce/.25);
+ stamp('s0',T.s0,T.c1,560,1150,-8);
+ show('c1',T.c1,T.c2-.1);show('c2',T.c2,T.c3-.1);show('c3',T.c3,T.cnt-.1);stamp('s3',T.s3,T.cnt,600,1380,7);
+ // counter + bottle
+ const cn=t>=T.cnt&&t<T.c4+.3;const ck=ease((t-T.cnt-.2)/1.6);
+ $('cnt').style.opacity=cn?cl((t-T.cnt)/.2):0;$('cnt').textContent=Math.round(45*ck);$('cnt').style.transform=`scale(${1+0.03*Math.sin(t*2.6)})`;
+ $('cntl').style.opacity=cn?cl((t-T.cnt-.3)/.3):0;
+ const bo=$('bottle');bo.style.opacity=t>=T.cnt&&t<T.save?cl((t-T.cnt)/.25):0;bo.style.transform=`translateY(${t>=T.c4?-40:0}px) rotate(${Math.sin(t*1.8)*4}deg) scale(.7)`;bo.style.left='770px';bo.style.top='560px';
+ $('lvl').setAttribute('y',String(220-206*ck));
+ show('c4',T.c4,T.save-.1);
+ // save card
+ const sv=$('save');sv.style.opacity=t>=T.save&&t<T.end+.3?cl((t-T.save)/.25)*(1-ease((t-T.end)/.3)):0;sv.style.transform=`translateY(${(1-back((t-T.save)/.5))*140+Math.sin(t*2.1)*6}px) rotate(${Math.sin(t*1.5)*.6}deg)`;
+ sv.querySelectorAll('.r').forEach((r,i)=>{const k=back((t-T.save-.35-i*.35)/.4);r.style.opacity=cl((t-T.save-.35-i*.35)/.2);r.style.transform=`translateX(${(1-k)*80}px)`});
+ // end
+ const en=$('end');en.style.opacity=t>=T.end?cl((t-T.end-.1)/.3):0;en.style.transform=`translateY(${(1-back((t-T.end-.1)/.5))*120}px)`;
+ en.querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.8}deg) translateY(${Math.sin(t*3.3)*12}px) scale(${1+0.03*Math.sin(t*2.1)})`;
+ // progress dots + credit line
+ const ch=[0,T.c1,T.c3,T.cnt,T.save,T.end].filter(x=>x<=t).length;$('dots').querySelectorAll('i').forEach((d,i)=>d.className=i<ch?'on':'');
+ $('cred').textContent=t<T.c1?'The viral claim · Clips: Mixkit (free licence)':t<T.c3?"Source: OpenAI, Dec 9, 2026 · July 2026 data, ~1/4 of its capacity, training not counted":t<T.cnt?'Source: Li et al., "Making AI Less Thirsty", 2023 (arXiv 2304.03271)':t<T.save?'Source: OpenAI, Dec 9, 2026 · average, U.S. power-plant water · 500 mL / 11 mL ≈ 45':t<T.end?"OpenAI's own study · one month · training not counted · Visuals: made with code":'';
+ // wipes between chapters
+ const wp=[T.c3-.15,T.cnt-.15,T.save-.2,T.end-.2];let w=0;for(const p of wp){const k=(t-p)/.36;if(k>0&&k<1)w=k}
+ const wi=$('wipe');if(!w){wi.style.transform='scaleX(0)'}else if(w<.5){wi.style.transformOrigin='0 50%';wi.style.transform=`scaleX(${ease(w*2)})`}else{wi.style.transformOrigin='100% 50%';wi.style.transform=`scaleX(${1-ease((w-.5)*2)})`}
+ $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
+};
+</script></body></html>
