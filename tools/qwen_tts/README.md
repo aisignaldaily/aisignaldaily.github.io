@@ -12,3 +12,6 @@ Runs on CPU in the Higgsfield sandbox (0 credits). Setup that works (Dec 21):
 - Voice design prompt: "A low, slightly gravelly American male voice in his forties. Tense and controlled, quiet intensity, like a late-night intelligence briefing. Deliberate pace with suspenseful pauses, studio-quality recording."
 - Reference text: "Someone on the inside had warned him. Someone knew the plan. And when the door finally came down, the room was empty, except for one thing left on the table. A single photograph. And on the back, three words."
 - Rule: a designed synthetic voice, never a clone of a real person's voice (FREE ASSET LIBRARIES rule).
+
+## Canonical reference voice (approved Dec 21)
+https://d2ol7oe51mr4n9.cloudfront.net/user_3MbUidJFDKMQU4i1XB1MVHYKxMH/c4f4eedd-1ee5-41b5-b741-88353efa021e.mp3 (15.7 s, the reference text above). Download it as ref.wav and run only `gen.py clone`; never re-run `design` for posts.
