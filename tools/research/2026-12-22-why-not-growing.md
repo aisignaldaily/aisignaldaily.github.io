@@ -25,3 +25,26 @@
 
 ## Decision
 Raheel Dec 22, 1:23 PM: keep volume and schedule as is (no switch to one Reel a day). Pins + bio fixed instead; intro carousel on hold until the Dec 29 profile-conversion check.
+
+## Archive list (Raheel Dec 22, 1:45 PM: "ok you can archive")
+Archive is app-only (instagram.com shows only Delete; no Instagram desktop app on his PC), so Raheel archives these in the phone app. 20 posts, Nov 24-Dec 5, outdated or reach <=5. Kept: Allyzent AI / Latis AI blueprint posts and every older post with real reach.
+- 2026-11-24 (reach 9): Welcome to AI Signal Daily 📡
+- 2026-11-25 (reach 8): Let AI make your Thanksgiving photo album 🦃📸
+- 2026-11-25 (reach 7): Stop overpaying this Black Friday 🛒
+- 2026-11-25 (reach 5): Plan Thanksgiving in one free ChatGPT group chat 🦃💬
+- 2026-11-26 (reach 6): Black Friday tip: ask Instagram's AI to find the deal 🛍️
+- 2026-11-26 (reach 7): New York just banned AI chatbot toys for 5 years 🧸🚫
+- 2026-11-26 (reach 7): The US just approved up to 1 million AI satellites 🛰️
+- 2026-11-27 (reach 5): Snap your fridge, and AI plans 3 leftover meals 🦃📸
+- 2026-11-27 (reach 10): An AI ad sold this Christmas market. Visitors found an empty hall 🎄➡️🪣
+- 2026-11-27 (reach 3): $558 a year on 5 apps. Here are the free swaps 💸
+- 2026-11-27 (reach 4): Gemini will call the mechanic for you. Free 📞
+- 2026-11-28 (reach 4): A 30-second AI video ad: $17.07 → $2.40. We tested it 🎬💸
+- 2026-11-28 (reach 5): 43% of AI shopping tries failed in Visa's test of 22 AIs 🛒🤖
+- 2026-11-29 (reach 10): 43% of new tracks sent to Tidal were 100% AI. From Dec 9, Tidal removes them 🎵🤖
+- 2026-11-29 (reach 4): Still paying for Grammarly? These 5 apps cost $732 a year, and each has a free t
+- 2026-11-30 (reach 4): Photoshop costs $276 a year. Its free swap costs $0 💸
+- 2026-12-01 (reach 5): AI shopping scams: 42% of Gen Z say they've had one in the past year. Boomers: 9
+- 2026-12-02 (reach 4): Paying for Final Cut, Descript, Camtasia or Filmora? That's up to $550.87 a year
+- 2026-12-04 (reach 3): You already have a free password manager. Dashlane Premium is $65.04 a year, Kee
+- 2026-12-05 (reach 4): 4 scribbled lines → a ready shop post. Your small business already has 9 stories
