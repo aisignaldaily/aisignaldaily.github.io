@@ -34,7 +34,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #save .r.x{color:#8b98a5}#save .r.x b{color:var(--red)}
 #bottle{left:700px;top:600px;z-index:7}
 #cnt{left:0;width:1080px;top:760px;text-align:center;z-index:8;color:#fff;font:200px/1 Anton;letter-spacing:4px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
-#cntl{left:0;width:1080px;top:975px;text-align:center;z-index:8;color:#c9d4e4;font:44px InterB;white-space:nowrap}
+#cntl{left:0;width:1080px;top:975px;text-align:center;z-index:8;color:#fff;font:56px InterB;white-space:nowrap;text-shadow:0 6px 24px rgba(0,0,0,.9)}
 #dim{position:absolute;inset:0;background:#070b13;z-index:5;opacity:0}
 #end{left:60px;top:700px;width:960px;z-index:16}
 #end .nx{background:#101b2c;border:3px solid var(--mint);border-radius:30px;padding:30px 40px}
@@ -52,7 +52,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="o card" id="c1"><div class="k" data-nocount>OPENAI'S OWN NUMBERS · DEC 9, 2026</div><div class="q">Typical question: <u>0.002 mL</u></div><div class="s">"A drop about the size of a sesame seed."</div></div>
 <div class="o card" id="c3"><div class="k" data-nocount>UC RIVERSIDE STUDY · 2023 · GPT-3</div><div class="q">1 bottle per <u>10 to 50</u> answers.</div></div>
 <div class="o stamp g" id="s3">NOT 1</div>
-<div class="o" id="cnt">0</div><div class="o" id="cntl">typical questions<br><span style="font:30px InterM;color:#8b98a5">counting U.S. power-plant water</span></div>
+<div class="o" id="cnt">0</div><div class="o" id="cntl">typical questions<br><span style="font:34px InterM;color:#dfe7f2">counting U.S. power-plant water</span></div>
 <svg class="o" id="bottle" width="260" height="440" viewBox="0 0 130 220"><defs><clipPath id="bc"><path d="M45 6h40v26c0 10 30 16 30 40v136c0 6-4 10-10 10H25c-6 0-10-4-10-10V72c0-24 30-30 30-40z"/></clipPath></defs><rect id="lvl" x="0" y="220" width="130" height="220" fill="#3DF5C8" opacity=".85" clip-path="url(#bc)"/><path d="M45 6h40v26c0 10 30 16 30 40v136c0 6-4 10-10 10H25c-6 0-10-4-10-10V72c0-24 30-30 30-40z" fill="none" stroke="#e9f1ff" stroke-width="5"/></svg>
 <div class="o" id="save"><div class="k" data-nocount>SCREENSHOT FOR THE NEXT ARGUMENT</div>
 <div class="r x"><span>1 question = 1 bottle</span><b>FALSE</b></div>
@@ -90,11 +90,11 @@ window.seek=function(t){window.T_=t;
  let cap='';
  if(t<T.cnt)cap=`<div class="mid">"1 ChatGPT question<br>= <u>1 bottle</u> of water"</div>`;
  else if(t<T.c3)cap=`<div class="mid"><u>1 bottle</u> =</div>`;
- else if(t<T.save)cap=`<div class="mid">Where the <u>bottle</u> came from:</div>`;
+ else if(t<T.save)cap=`<div class="mid">Where it <u>came from</u>:</div>`;
  else if(t<T.end)cap=`<div class="mid">Keep the <u>real</u> numbers:</div>`;
  else cap=`<div class="mid">Verdict: <u>FALSE.</u></div>`;
  $('cap').innerHTML=cap;$('cap').style.transform=`translateY(${Math.sin(t*1.3)*3}px)`;
- const ce=t-[0,T.cnt,T.c3,T.save,T.end].filter(x=>x<=t).pop();$('cap').style.opacity=cl(ce/.25);
+ const ce=t-[0,T.cnt,T.c3,T.save,T.end].filter(x=>x<=t).pop();$('cap').style.opacity=t<T.cnt?1:cl(ce/.25);
  stamp('s0',T.s0,T.cnt,560,t<T.c1?1150:1330,-8);
  show('c1',T.c1,T.cnt-.1);show('c3',T.c3,T.save-.1);stamp('s3',T.s3,T.save,600,1300,7);
  // counter + bottle

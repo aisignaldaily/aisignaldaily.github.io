@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 21, 2026', tag:'Viral claim, checked', title:'One ChatGPT question = one bottle of water? FALSE.',
+     note:"OpenAI's own numbers (Dec 9): a typical question uses 0.002 mL of water at the data center (a sesame-seed drop), about 0.9 mL counting U.S. power-plant water, so roughly 550 typical questions per 500 mL bottle. The bottle traces to a 2023 UC Riverside estimate for GPT-3: 10 to 50 answers per bottle. OpenAI's average request is heavier, about 12 mL (~40 per bottle). OpenAI's own study, one month, training not counted.",
+     links:[
+       {label:'How much water and electricity does AI use?', sub:'OpenAI, Dec 9, 2026', url:'https://openai.com/index/how-much-water-and-electricity-does-ai-use/'},
+       {label:'Making AI Less "Thirsty"', sub:'Li, Yang, Islam & Ren, arXiv 2304.03271 (2023)', url:'https://arxiv.org/abs/2304.03271'}
+     ]},
     {date:'Dec 21, 2026', tag:'Today in AI', title:'Today in AI: homework AI and teen test scores, an AI tool suggests U.S. flight routes, and 2 more',
      note:"Teens who used homework AI apps scored about 9 points lower on a thinking test, but the study can't show AI caused it. The FAA's SMART tool suggests flight routes nationwide and a controller warned Congress. Google's Flow agent makes 60-second videos (Ultra only). Gemini Helium rolls out in the Gemini app.",
      links:[
@@ -325,12 +331,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Open Claude', sub:'Paste the prompt above (free plan)', url:'https://claude.ai'},
        {label:'What are artifacts (Claude Help)', sub:'How Claude shows and lets you download what it builds', url:'https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them'}
      ]},
-    {date:'Dec 10, 2026', tag:'What happens if', title:'What happens if No. 1: ChatGPT users quit AI for 2 weeks. Loneliness dropped.',
-     note:"A Stanford-led randomized test (with Oxford and Carnegie Mellon; arXiv preprint, Nov 18, 2026, not peer-reviewed): 625 active U.S. ChatGPT users, about half blocked from ChatGPT and other AI assistants for 14 days (36 AI sites), the rest for 1 day. Compared with the 1-day group: a little less lonely, still a little less lonely 2 weeks after going back to AI, more people seen in person; hours worked and overall mood did not change. Open answers: 41.5% better social contact, 42.3% little or no change, 8.8% worse. A participant: \"because I could not ask the AI, I found myself messaging my mother-in-law instead.\" Small effect; the lead author says the takeaway is to be more intentional, not to stop using AI.",
-     links:[
-       {label:'Read the study: AI Deactivation Reduces Loneliness and Increases Social Interaction', sub:'arXiv 2611.25263, Nov 18, 2026 (preprint)', url:'https://arxiv.org/abs/2611.25263'},
-       {label:'Upworthy: people who took a 2-week break from ChatGPT', sub:'Coverage with the lead author, Dec 8, 2026', url:'https://www.upworthy.com/a-new-study-finds-that-people-who-took-a-2-week-break-from-chatgpt-saw-their-lives-measurably-improve/'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
