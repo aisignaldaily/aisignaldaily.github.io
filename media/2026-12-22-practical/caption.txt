@@ -1,0 +1,26 @@
+AI wrote this frozen-pipes guide in 78 seconds. It flagged the 2 lines it wasn't sure of ❄️
+
+Send this to someone who runs a business: one line in your prompt stops AI from guessing quietly.
+
+It marked 2 lines [CHECK]. Page 5: "Start when the forecast drops to about 20°F or below." Good flag: Indiana's utility office says to run a pencil-size stream of water when it drops to 0°F or below. (The other: page 6, boilers and wells.)
+
+Start it with AI No. 4, made-up plumber. Copy it:
+
+1️⃣ Our prompt, slightly shortened (full text on our links page): "I run a small plumbing business: Northside Pipe Co., phone (555) 014-2290. Make me a 10-page printable winter guide my customers can keep on the fridge, title: 'Frozen pipes: before, during, after.' One idea per page, a big headline, 3-5 short plain-English steps per page, one simple drawn icon per page. My name and phone on every page. Only use safe, widely accepted advice. Mark anything you're not sure of with [CHECK]. Don't invent facts about my business. One self-contained HTML file, each page 5.5 x 8.5 in."
+2️⃣ Check every [CHECK] line against an official source. Then delete the tag.
+3️⃣ Print at half-letter size with background graphics on.
+
+⚠️ Watch out: AI safety advice is a draft until a person checks it. Page 8 (never thaw with a flame) matches Indiana's advice, but Indiana also says to talk to a plumber before thawing a pipe yourself. Our page didn't say that: add it before you print.
+
+What would your business put in a 10-page guide?
+
+How we made it: the prompt above, Claude (Opus 5.5), Dec 22, 2026, one pass, 0 edits. Video: screenshots of the real pages, moved with code. Full guide: links page (link in bio).
+
+Source: Indiana Office of Utility Consumer Counselor, "Preventing frozen pipes" (in.gov/oucc); our own build, Tue, Dec 22, 2026.
+
+📌 Save this before the next cold snap.
+Follow + comment START and we'll DM you the free step-by-step.
+Follow: No. 5, Wed, Dec 23, 5:45 PM CT, builds a salon's snow-day kit from one prompt: the closed sign, the client text, the post.
+
+Made with AI (guide written by Claude). Visuals: screenshots + code. No voice.
+#frozenpipes #smallbusiness #AItools

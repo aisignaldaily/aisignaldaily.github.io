@@ -1,0 +1,28 @@
+Send this to anyone whose pipes freeze ❄️
+
+One AI prompt wrote a 10-page frozen-pipes guide in 78 seconds, and we changed nothing.
+
+We made up a plumber (Northside Pipe Co.) and asked for a fridge guide: before, during and after a freeze. One idea per page, big type, a drawn icon, the phone number on every page.
+
+The part we liked most: we told it to mark anything it wasn't sure of with [CHECK]. It flagged 2 lines. One was "start the cold-night steps at about 20°F." Good flag: sources differ. Indiana's utility office says to let a pencil-size stream of water run when it drops to 0°F or below.
+
+This is Start it with AI No. 4. We build in the open, and you can copy it.
+
+1️⃣ Write one prompt: your business name, your phone, the topic, "10 pages, one idea per page, printable."
+2️⃣ Add the line: "Only use safe, widely accepted advice. Mark anything you're not sure of with [CHECK]."
+3️⃣ Check every [CHECK] line against an official source before you print. Then delete the tag.
+
+⚠️ Watch out: AI safety advice is a draft until a person checks it. We checked ours against the Indiana utility office's frozen-pipe page: no torch or open flame, never set the heat below 55, open the cabinet doors under sinks, unhook garden hoses.
+
+What would your business put in a 10-page guide?
+
+How we made it: one prompt to Claude (Opus 5.5) on Dec 22, 2026, one pass, 0 edits. Video: screenshots of the real pages, moved with code. Flip through the guide yourself: it's on our links page (link in bio).
+
+Source: Indiana Office of Utility Consumer Counselor, "Preventing frozen pipes" (in.gov/oucc); our own build, Tue, Dec 22, 2026.
+
+📌 Save this before the next cold snap.
+Follow + comment START and we'll DM you the exact prompt.
+Follow: Start it with AI No. 5, Wed, Dec 23, 5:45 PM CT, builds a salon's snow-day kit: one prompt, the closed sign, the text to clients and the post.
+
+Made with AI (guide written by Claude). Visuals: screenshots + code. No voice.
+#frozenpipes #smallbusiness #AItools

@@ -1,0 +1,5 @@
+I run a small plumbing business: Northside Pipe Co., phone (555) 014-2290. Make me a 10-page printable winter guide my customers can keep on the fridge, title: "Frozen pipes: before, during, after."
+- One idea per page, a big headline, 3-5 short plain-English steps per page, one simple drawn icon per page (inline SVG, no images, no emoji).
+- Warm, friendly look, big readable type, my name and phone on every page footer.
+- Only use safe, widely accepted advice. Mark anything you're not sure of with [CHECK]. Don't invent facts about my business (no prices, hours or guarantees).
+- One self-contained HTML file. Each page is a <section class="page"> sized 5.5in x 8.5in, pages stacked vertically with a gap on screen, page breaks when printed.
