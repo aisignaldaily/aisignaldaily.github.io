@@ -110,7 +110,7 @@ window.seek=function(t){window.T_=t;
  en.querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.8}deg) translateY(${Math.sin(t*3.3)*12}px) scale(${1+0.03*Math.sin(t*2.1)})`;
  // progress dots + credit line
  const ch=[0,T.c1,T.cnt,T.c3,T.save,T.end].filter(x=>x<=t).length;$('dots').querySelectorAll('i').forEach((d,i)=>d.className=i<ch?'on':'');
- $('cred').textContent=t<T.c1?'The viral claim · Clips: Mixkit (free licence)':t<T.cnt?"OpenAI, Dec 9, 2026 · "a drop the size of a sesame seed" · training not counted":t<T.c3?'OpenAI, Dec 9, 2026 · 0.91 mL = U.S. power-plant water · 500 / 0.91 ≈ 550':t<T.save?'Li et al., "Making AI Less Thirsty", 2023':t<T.end?"OpenAI average: 0.97 + 11 mL · OpenAI's own study":'Visuals: made with code';
+ $('cred').textContent=t<T.c1?'The viral claim · Clips: Mixkit (free licence)':t<T.cnt?'OpenAI, Dec 9, 2026 · "a drop the size of a sesame seed" · training not counted':t<T.c3?'OpenAI, Dec 9, 2026 · 0.91 mL = U.S. power-plant water · 500 / 0.91 ≈ 550':t<T.save?'Li et al., "Making AI Less Thirsty", 2023':t<T.end?"OpenAI average: 0.97 + 11 mL · OpenAI's own study":'Visuals: made with code';
  // wipes between chapters
  const wp=[T.cnt-.15,T.c3-.15,T.save-.2,T.end-.2];let w=0;for(const p of wp){const k=(t-p)/.36;if(k>0&&k<1)w=k}
  const wi=$('wipe');if(!w){wi.style.transform='scaleX(0)'}else if(w<.5){wi.style.transformOrigin='0 50%';wi.style.transform=`scaleX(${ease(w*2)})`}else{wi.style.transformOrigin='100% 50%';wi.style.transform=`scaleX(${1-ease((w-.5)*2)})`}
