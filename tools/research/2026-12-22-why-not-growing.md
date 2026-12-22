@@ -48,3 +48,9 @@ Archive is app-only (instagram.com shows only Delete; no Instagram desktop app o
 - 2026-12-02 (reach 4): Paying for Final Cut, Descript, Camtasia or Filmora? That's up to $550.87 a year
 - 2026-12-04 (reach 3): You already have a free password manager. Dashlane Premium is $65.04 a year, Kee
 - 2026-12-05 (reach 4): 4 scribbled lines → a ready shop post. Your small business already has 9 stories
+
+## RESULT (Dec 22, 1:50-2:15 PM CT, instagram.com in Chrome, Raheel: "delete it then")
+DELETED 17 (restorable for 30 days: app > Profile > menu > Your activity > Recently deleted): Welcome; Thanksgiving photo album; Stop overpaying this Black Friday; Thanksgiving group chat; NY AI toys ban; 1 million AI satellites; fridge leftovers; Christmas market AI ad; 30-second AI video ad; Visa 43%; Tidal 43%; Grammarly swaps; Photoshop swap; Gen Z scams; Final Cut swaps; password manager swaps; The List No. 2 (4 scribbled lines).
+KEPT on Raheel's word (Dec 22, 1:47 PM): $558 free swaps; Gemini will call the mechanic. Also kept: Allyzent AI + Latis AI blueprint posts.
+COULD NOT DELETE: "Black Friday tip: ask Instagram's AI" (was boosted as an ad; the web returns "Your request couldn't be processed" twice). Raheel can delete it in the app if he wants.
+Lesson: delete one post at a time ~1/min; a post with ad history can't be deleted from the web. Profile showed 75 posts afterwards.
