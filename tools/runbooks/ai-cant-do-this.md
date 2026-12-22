@@ -4,7 +4,7 @@ Approved by Raheel Dec 19, 2026 ("1 and 2 I like and we can add", then "Yes"). P
 
 ## Start
 1. Claim `claims/2026-12-26-midday.txt` (stop if it exists; the regular midday run is the AI news slot and stops when it sees this claim). Gmail PAUSE check; Buffer isDisconnected check as in the shop runbook.
-2. Credits: check the Higgsfield balance. Grady voice (page voice, text2speech_v2 / seed_speech, 0.3 credits per line, ~2 credits total) only if balance is 20 or more; under 20 use Kokoro (free) and send the one zero-spend email.
+2. Voice: the briefing narrator (Qwen3-TTS, free; STYLE.md NEW NARRATOR VOICE banner), Kokoro fallback. Old note: Credits: check the Higgsfield balance. Grady voice (page voice, text2speech_v2 / seed_speech, 0.3 credits per line, ~2 credits total) only if balance is 20 or more; under 20 use Kokoro (free) and send the one zero-spend email.
 
 ## The test (real, ours)
 - Pick 4-5 kid-easy tasks from: count the letters in a word, draw an analog clock at 10:10 (ask for SVG, render it), say what day of the week a date falls on, repeat "A" exactly 100 times, say the third word of a given sentence backwards, a trick riddle. Run each on 2 real models (e.g. Claude Sonnet 5.5 and Claude Haiku 5.5 as fresh helper agents; say the exact model names on screen), twice (re-run once to confirm). Save every raw prompt + output in `media/2026-12-26-cant/log.json`. Judge pass/fail with plain code or by eye against the known answer. Never invent a failure, never stage one. Never use anyone else's video or a real person's likeness.
