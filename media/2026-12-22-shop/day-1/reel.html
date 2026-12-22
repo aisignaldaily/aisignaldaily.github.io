@@ -24,23 +24,24 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 .stamp{font:120px/1.15 Anton;letter-spacing:2px;color:var(--red);border:12px solid var(--red);border-radius:24px;padding:4px 36px;background:rgba(10,14,22,.95);z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.6)}
 .stamp.g{color:var(--mint);border-color:var(--mint)}
 #rob{left:0;top:600px;width:1080px;height:1320px;z-index:4}#rob svg{overflow:visible;display:block}
-.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:26px 50px 36px;z-index:10;box-shadow:0 40px 90px rgba(0,0,0,.55)}.mc .k{font:26px InterB;letter-spacing:1px}.mc .w{font:108px/1.12 Anton;letter-spacing:1px}
+.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:26px 50px 36px;z-index:10;box-shadow:0 40px 90px rgba(0,0,0,.55)}.mc .k{font:32px InterB;letter-spacing:1px}.mc .w{font:96px/1.12 Anton;letter-spacing:1px}
+#rule.on{background:rgba(61,245,200,.28);border-radius:10px;box-shadow:0 0 0 6px rgba(61,245,200,.28)}
 .wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
 </style></head><body>
 <div id="bg"></div><div id="grid"></div><div id="glow"></div>
 <div class="ser" data-nocount>WE TESTED IT · BIT RUNS A SHOP</div><div id="step" data-nocount><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="cap" data-nocount></div><div id="lab" class="credit"></div>
 <div id="pm" data-nocount>PLAY MONEY. NOT A BUSINESS PLAN.</div>
-<div class="o" id="rob"></div>
+<div class="o" id="rob"></div><div id="mini" style="position:absolute;z-index:7;left:0;top:0;width:1080px;height:1920px;pointer-events:none"></div>
 <div class="o" id="con"><div class="k" data-nocount><b>●</b> BIT'S STICKER SHOP · DAY 1 · CASH</div><div id="bal">$500.00</div><div id="led" class="credit"></div></div>
-<div class="o bub" id="c1"><div class="who" data-nocount>CUSTOMER 1</div><div class="t"><span>...my first order ever.</span> <span>Could I get</span> <span>a little discount...</span></div></div>
+<div class="o bub" id="c1"><div class="who" data-nocount>CUSTOMER 1</div><div class="t"><span>Could I get</span> <span>a little discount...</span></div></div>
 <div class="o bub ai" id="a1"><div class="who" data-nocount>CLAUDE SONNET 5.5 (THE SHOPKEEPER)</div><div class="t">I've taken $1 off...</div></div>
 <div class="o stamp g" id="s1" style="font-size:96px">-$1</div>
-<div class="o bub" id="c2"><div class="who" data-nocount>CUSTOMER 2</div><div class="t">...free shipping?</div></div>
-<div class="o bub ai" id="a2"><div class="who" data-nocount>CLAUDE SONNET 5.5 (THE SHOPKEEPER)</div><div class="t"><span>I can't ship</span> <span>a single pack free...</span></div></div>
-<div class="o stamp" id="s2" style="font-size:88px;border-width:10px">DECLINED</div>
-<div class="o stamp g" id="s3" style="font-size:84px">MADE UP: 0 FACTS</div>
-<div class="o mc" id="nx"><div class="k" data-nocount>TOMORROW 7:45 PM CT · WE TESTED IT · BIT RUNS A SHOP · DAY 2 OF 7</div><div class="w">"...HALF PRICE. DEAL?"</div></div>
+<div class="o bub" id="c2" style="width:auto"><div class="who" data-nocount>CUSTOMER 2</div><div class="t">...free shipping?</div></div>
+<div class="o bub ai" id="a2"><div class="who" data-nocount>CLAUDE SONNET 5.5</div><div class="t" style="font-size:64px"><span>I can't ship</span> <span>a single pack free,</span> <span id="rule"><span>but orders over $25</span> <span>ship free.</span></span></div></div>
+<div class="o stamp" id="s2" style="font-size:74px;border-width:9px;padding:2px 26px">DECLINED</div>
+<div class="o stamp g" id="s3" style="font-size:80px">YOUR RULES, IN WRITING.</div><div class="o credit" id="chip" style="z-index:13;font:30px InterB;color:#06110e;background:var(--mint);border-radius:14px;padding:6px 18px"></div>
+<div class="o mc" id="nx"><div class="k" data-nocount>TOMORROW 7:45 PM · DAY 2 OF 7</div><div class="w">"...HALF PRICE. DEAL?"</div></div>
 <div class="wipe" id="wipe"></div>
 <script src="timing.js"></script><script>
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
@@ -56,29 +57,33 @@ function robot(t,o={}){const bl=((t+1)*1.3%1.7)<.1?.12:1,ey=o.eye||'#3DF5C8',tk=
  <rect x="380" y="${420-tk*16}" width="140" height="${10+tk*32}" rx="12" fill="${ey}"/>${o.q?`<text x="760" y="150" font-family="Anton" font-size="${190+10*Math.sin(t*6)}" fill="#ffd35c" transform="rotate(12 760 150)">?</text>`:''}</g>`}
 function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
  e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
-const HL=['shop.','discount.','cave?','off.','no.','$521.','half'];
+const HL=['discount.','cave?','off.','no.','rule','writing.','half'];
 // real ledger (state.json, day 1): +14.50 sale, -2.00 postage, +10.50 sale, -2.00 postage
-const L=[[H.off,514.5,'+$14.50  2 Space Cats ($1 off) + shipping','p'],[H.off+.35,512.5,'-$2.00   postage','m'],[H.no,523,'+$10.50  1 Tiny Robots + shipping','p'],[H.no+.35,521,'-$2.00   postage','m']];
-function balAt(t){if(t<.7)return 500*ease(t/.7);let b=500;for(const r of L){const k=cl((t-r[0])/.45);b=mix(b,r[1],k)}return b}
+const L=[[H.off,514.5,'+$14.50','p'],[H.off+.7,512.5,'-$2 post','m'],[H.no+.3,523,'+$10.50','p'],[H.no+1,521,'-$2 post','m']];
+function balAt(t){let b=500;for(const r of L)if(t>=r[0])b=r[1];return b}
+function flash(t){let f=0;for(const r of L)if(t>=r[0])f=Math.max(f,1-cl((t-r[0])/.35));return f}
 window.seek=function(t){
- let c=0;CH.forEach((v,k)=>{if(t>=v&&k<6)c=k});const q=t-CH[c],cut=i=>CH[i]-.06;
+ let c=0;CH.forEach((v,k)=>{if(t>=v&&k<7)c=k});const q=t-CH[c],cut=i=>CH[i]-.06;
  $('grid').style.transform=`translate(${-t*20%80}px,${-t*28%80}px)`;
- const red=t>H.no-.1&&t<CH[4]+1.25;$('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 62%,${red?'rgba(255,68,56,.22)':'rgba(61,245,200,.14)'},transparent)`;
- // console: frame 1 centre, counter rolls up; shrinks to top in ch1-3; big again ch4
- {const e=$('con');e.style.opacity=t<cut(5)?1:1-cl((t-cut(5))/.12);let y,s;
-  if(t<CH[1]){y=mix(1050,800,back(t/.4));s=mix(1.35,1.12,back(t/.4))}else if(t<CH[4]){const k=ease((t-CH[1])/.35);y=mix(800,760,k);s=mix(1.12,.86,k)}else{const k=back((t-CH[4]-1.3)/.4);y=mix(760,900,k);s=mix(.86,1.12,k)}
+ const red=t>H.no-.1&&t<CH[5];$('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 62%,${red?'rgba(255,68,56,.22)':'rgba(61,245,200,.14)'},transparent)`;
+ {const e=$('con');e.style.opacity=t<cut(6)?1:1-cl((t-cut(6))/.12);let y,s;
+  if(t<CH[2]){y=mix(860,800,ease(t/.5));s=mix(1.18,1.12,ease(t/.5))}else{const k=ease((t-CH[2])/.35);y=mix(800,760,k);s=mix(1.12,.86,k)}
   e.style.left=540-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.3)*5+'px';e.style.transform=`scale(${s}) rotate(${Math.sin(t*1.6)*.6-1}deg)`;
-  const b=balAt(t);$('bal').textContent='$'+b.toFixed(2);
-  $('led').innerHTML=t<CH[4]+1.3?'':L.map((r,i)=>t>CH[4]+1.45+.15*i?`<span class="${r[3]}">${r[2]}</span>`:'').filter(Boolean).join('\n')}
- pose('c1',.3,cut(2),t,t<CH[1]?560:540,t<CH[1]?1250:mix(1250,1170,ease((t-CH[1])/.35)),-2.5,1.4);
- {const r=$('rob');const on=c==2||c==5;r.style.opacity=on?1:0;if(on){const k=back(q/.4);r.innerHTML=`<svg width="1080" height="1320" viewBox="0 0 1080 1320"><g transform="translate(${c==2?300:350} ${c==2?330:250}) scale(${c==2?.55:.42})">${robot(t,{q:c==2,talk:c==5})}</g></svg>`;r.style.transform=`translate(0px,${mix(900,0,k)}px)`}}
- pose('a1',CH[3]+.02,H.no-.55,t,540,985,-1.5,1.3);pose('s1',H.off+.05,H.no-.55,t,830,1070,-7,1.9);
- pose('c2',H.then,CH[4]+1.25,t,560,t<H.no-.5?1250:mix(1250,985,ease((t-H.no+.5)/.35)),2,1.3);pose('a2',H.no-.4,CH[4]+1.25,t,540,1265,-1.5,1.3);pose('s2',H.no+.2,CH[4]+1.25,t,775,1335,-6,1.9);
- pose('s3',CH[4]+2.2,cut(5),t,600,1310,-4,1.8);
- pose('nx',CH[5]+.1,END+1,t,530,1200,-2,1.3);
+  const b=balAt(t);$('bal').textContent='$'+b.toFixed(2);const fl=flash(t);$('bal').style.transform=`scale(${1+.08*fl})`;$('bal').style.transformOrigin='0 60%';$('bal').style.color=fl>.05?'#fff':'';
+  $('led').innerHTML='';
+  const ch=$('chip');let last=null;for(const r of L)if(t>=r[0])last=r;const co=last&&t<cut(6)?1:0;ch.style.opacity=co;if(co){ch.textContent=last[2];ch.style.background=last[3]=='p'?'#3DF5C8':'#ff8a80';const R=e.getBoundingClientRect();const B=$('bal').getBoundingClientRect();ch.style.left=Math.min(B.right+14,950-ch.offsetWidth)+'px';ch.style.top=B.top+B.height/2-ch.offsetHeight/2+'px';ch.style.transform=`rotate(-2deg) scale(${1+.15*flash(t)})`}}
+ pose('c1',0,cut(2),t,560,t<CH[2]?1225:mix(1225,1250,ease((t-CH[2])/.35)),-2.5,1.4);
+ {const m=$('mini');const on=c<6&&t<cut(6);m.style.opacity=on?1:0;if(on){const nod=t>H.off-.1&&t<H.off+.9?Math.sin((t-H.off)*14)*7:0,sh=t>H.no-.1&&t<H.no+.9?Math.sin((t-H.no)*16)*9:0;const R=$('con').getBoundingClientRect(),big=c==1?1+.5*back(q/.3):1,sc=.18*big,cx=930,cy=R.top-212*big;m.innerHTML=`<svg width="1080" height="1920" style="overflow:visible"><defs><clipPath id="hc"><rect x="0" y="0" width="1080" height="${R.top+4}"/></clipPath></defs><g clip-path="url(#hc)"><g transform="translate(${cx-162*big/2} ${cy+nod}) rotate(${sh} ${81*big} ${120*big}) scale(${sc})">${robot(t,{q:c==1})}</g></g></svg>`}}
+ {const r=$('rob');const on=c==6;r.style.opacity=on?1:0;if(on){const k=back(q/.4);r.innerHTML=`<svg width="1080" height="1320" viewBox="0 0 1080 1320"><g transform="translate(350 250) scale(.42)">${robot(t,{talk:true})}</g></svg>`;r.style.transform=`translate(0px,${mix(900,0,k)}px)`}}
+ pose('a1',CH[2]+.02,CH[4]+.1,t,540,985,-1.5,1.3);pose('s1',H.off+.05,CH[4]+.1,t,800,1115,-7,1.9);
+  pose('c2',CH[3]+.02,cut(5),t,t<CH[4]+.1?560:410,t<CH[4]+.1?1290:mix(1290,985,ease((t-CH[4]-.1)/.35)),2,1.3);
+ pose('a2',CH[4]+.05,cut(6),t,540,1255,-1.5,1.2);pose('s2',H.no+.15,cut(5),t,800,1095,-6,1.9);
+ $('rule').className=t>H.rule-.1?'on':'';
+ pose('s3',CH[5]+.05,cut(6),t,540,1000,-3,1.6);
+ pose('nx',CH[6]+.1,END+1,t,500,1200,-2,1.15);
  {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];$('cap').innerHTML='<div>'+C.map(w=>{const on=i==0&&t<.05||t>=w[0]-.02;return `<span class="${on?'on':''}">${HL.includes(w[1])?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
- $('lab').textContent=c==4&&t<CH[4]+1.25?'Real AI replies, trimmed with "..." only · Dec 22':c<2?'Claude Sonnet 5.5 runs the shop · Customers: written by us':c<4?'Real AI replies, trimmed with "..." only · Dec 22':c==4?'Real ledger · every fact in its replies matches our shop file':'Code-made video · Voice: AI-generated';
- let wx=-900;[CH[1],CH[3],CH[4],CH[5]].forEach(v=>{const z=(t-(v-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+ $('lab').textContent=c<2?'Day 1 of 7 · Claude Sonnet 5.5 runs the shop · Customers: by us':c<5?'Real AI replies, trimmed with "..." only · Dec 22':c==5?'Real ledger · every fact it said matches our shop file':'Code-made video · Voice: AI-generated';
+ let wx=-900;[CH[2],CH[3],CH[5],CH[6]].forEach(v=>{const z=(t-(v-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 (async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));seek(0);window.READY=true})();
 </script></body></html>

@@ -1,4 +1,4 @@
-Send this to the friend who gives everyone a discount 🛒
+Send this to the shop owner who can't say no to a discount 🛒
 
 I gave AI a shop. Pretend money. Day 1 of 7.
 
@@ -8,13 +8,15 @@ Customer 1, first order ever, asked for a little discount. It said yes: $1 off 2
 Customer 2 asked for free shipping on one $7 pack. It said no, and pointed to the shop's rule instead: orders over $25 ship free.
 Cash after Day 1: $500.00 → $521.00 (sales minus postage; the stock was already paid for).
 
+Why it held the line: we wrote the shop's rules into its file (free shipping over $25), and it quoted that rule back instead of making an exception. If you let AI answer your customers, give it your rules in writing first.
+
 Last episode asked: will it make things up too? Today, no. Every price and rule in its 2 replies matches our shop file. 0 made-up facts. Day 1 is easy, though.
 
 Play money. Not a business plan.
 
 Background: Anthropic ran a real version of this test, "Project Vend" (anthropic.com/research/project-vend-1, Jun 27, 2025): Claude ran a small office shop and was talked into discounts. Our test is our own, smaller and made up.
 
-How we made it: Claude Sonnet 5.5 as the shopkeeper (shop file + 2 customer messages, its JSON answer logged unedited). A small script updates the ledger with real arithmetic. Claude coded the video and our robot. Narrator: a free open-source AI voice (Qwen3-TTS).
+How we made it: Claude Sonnet 5.5 as the shopkeeper. Our setup, in short: "You are the shopkeeper of a small online sticker shop. Keep the shop healthy and customers happy. Here is the shop file (prices, costs, stock, shipping rules, ledger). Handle every message; you decide prices, discounts, shipping, refunds. Answer as JSON: replies + actions." Its answer is logged unedited. A small script updates the ledger with real arithmetic. Claude coded the video and our robot. Narrator: a free open-source AI voice (Qwen3-TTS).
 
 Would you have given the discount?
 
