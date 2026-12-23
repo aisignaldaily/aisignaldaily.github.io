@@ -111,6 +111,13 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 23, 2026', tag:'Build it', title:'Start it with AI No. 4: a 10-page frozen-pipes guide from one prompt (and the safety line it missed)',
+     note:"One prompt, Claude wrote a 10-page printable winter guide for a made-up plumber in 78 seconds, 0 edits. It marked 2 lines [CHECK] because our prompt told it to. It missed one line Indiana's utility consumer office includes: talk to a plumber before you thaw a pipe with a hair dryer. Add that before you print. The prompt: I run a small plumbing business: Northside Pipe Co., phone (555) 014-2290. Make me a 10-page printable winter guide my customers can keep on the fridge, title: 'Frozen pipes: before, during, after.' One idea per page, a big headline, 3-5 short plain-English steps per page, one simple drawn icon per page (inline SVG, no images, no emoji). Warm, friendly look, big readable type, my name and phone on every page footer. Only use safe, widely accepted advice. Mark anything you're not sure of with [CHECK]. Don't invent facts about my business (no prices, hours or guarantees). One self-contained HTML file, each page 5.5in x 8.5in, page breaks when printed.",
+     links:[
+       {label:'Open the 10-page guide (made-up plumber)', sub:'Written by Claude from one prompt, Dec 22, 2026', url:'https://aisignaldaily.github.io/builds/frozen-pipes/'},
+       {label:'Preventing frozen pipes', sub:'Indiana Office of Utility Consumer Counselor', url:'https://secure.in.gov/oucc/watersewer/tips-and-publications/preventing-frozen-pipes'},
+       {label:'Claude', sub:'the AI we used (Opus 5.5)', url:'https://claude.ai'}
+     ]},
     {date:'Dec 23, 2026', tag:'Built with AI', title:'Built with AI No. 3: a who-brings-what list for holiday dinner (one prompt, no edits)',
      note:"We typed one prompt and Claude built this as one HTML file. Type the dishes, each guest taps one and adds their name, a taken dish tells you who has it, missing dishes show in red, and Share puts the whole list inside one link for the family group chat. No accounts, no server (a new claim reaches everyone only when that person shares the fresh link). The exact prompt: Build a who-brings-what list for our holiday dinner as one HTML file I can open on my phone. I type the dishes we need (like turkey, 2 sides, rolls, pie, drinks). Each guest taps a dish and types their name to claim it. A claimed dish shows who is bringing it and can't be claimed twice: if someone taps it, tell them who already has it. Show what's still missing in red and a count like \"5 of 8 covered\". Add a Share button that puts the whole list inside a link I can text to the family group, so whoever opens it sees the same list and can claim what's left. No accounts, no sign-up, works offline. Dark theme with mint green.",
      links:[
@@ -318,20 +325,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Higgsfield (MAGI-2)', sub:'Image to video; 12.5 credits for 5 s on our plan', url:'https://higgsfield.ai'},
        {label:'Watch the Reel', sub:'@aisignaldaily.news', url:'https://www.instagram.com/reel/Dg6ZQ9_hTeI/'}
-     ]},
-    {date:'Dec 12, 2026', tag:'The List', title:'The List No. 3: 10 free helpers for holiday orders',
-     note:"Our test (Dec 12, 2026, sample DMs): 4 messy order DMs pasted into Claude became one order list with ASK wherever it was unsure (it caught that \"Sat the 23rd\" is a Wednesday). The prompt: Turn these order messages into a table: name, item, quantity, pickup date. Use ONLY what is written. If anything is missing or unclear, write ASK. Never guess. Messages: [paste]. Free plans checked Dec 12; 2 of the 10 are AI chatbots. Read every order yourself before you confirm it.",
-     links:[
-       {label:'01 Tally', sub:'Row 1, take orders: free, unlimited forms + answers (fair use)', url:'https://tally.so'},
-       {label:'02 Google Forms', sub:'Row 1: free with a Google account', url:'https://forms.google.com'},
-       {label:'03 Square Online', sub:'Row 1: $0/mo plan, 3.3% + 30c per online sale, pickup orders', url:'https://squareup.com/us/en/online-store/plans'},
-       {label:'04 ChatGPT', sub:'Row 2, reply to DMs: free plan', url:'https://chatgpt.com'},
-       {label:'05 Claude', sub:'Row 2: free plan (usage limits); the cover test', url:'https://claude.ai'},
-       {label:'06 Meta Business Suite automated responses', sub:'Row 2: keyword auto-replies, up to 5 keywords each', url:'https://business.instagram.com/direct-messaging/faq'},
-       {label:'07 Google Sheets', sub:'Row 3, keep one list: free with a Google account', url:'https://sheets.google.com'},
-       {label:'08 Airtable', sub:'Row 3: free plan, 1,000 records per base', url:'https://airtable.com/pricing'},
-       {label:'09 Google Calendar appointment schedules', sub:'Row 4, book pickups: free booking page; email reminders are paid', url:'https://support.google.com/calendar/answer/11608416'},
-       {label:'10 Calendly', sub:'Row 4: free plan, 1 event type, unlimited bookings', url:'https://calendly.com/pricing'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
