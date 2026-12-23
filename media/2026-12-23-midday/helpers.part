@@ -1,0 +1,22 @@
+
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+__CFG__
+function capAt(t){for(const [s,d,tx] of VO){if(t>=s-0.05&&t<s+d+0.25){const w=tx.split(' ');const L=w.map(x=>x.length+2);const tot=L.reduce((a,b)=>a+b,0);let acc=0,k=0;for(let i=0;i<w.length;i++){acc+=L[i];if((t-s)/d*tot<acc){k=i;break}k=i}const g=Math.floor(k/3)*3;return w.slice(g,g+3).map((x,i)=>g+i==k?'<b>'+x+'</b>':x).join(' ')}}return ''}
+for(let i=0;i<46;i++){const s=document.createElement('i');s.className='snow';s.id='sn'+i;$('snow').appendChild(s)}
+(function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
+function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
+ const e=$(el);const w=e.offsetWidth,h=e.offsetHeight;
+ let o=clamp((t-t0)/0.18),s=from+(1-from)*back((t-t0)/dur);
+ if(out!==null){const k=clamp((t-out)/0.3);o*=1-k;s*=1-0.12*k}
+ if(t<t0)o=0;
+ const bob=Math.sin(t*2.2+t0)*7, wob=Math.sin(t*1.6+t0*3)*0.7;
+ e.style.opacity=o;e.style.left=(x-w/2)+'px';e.style.top=(y-h/2+bob)+'px';e.style.transform=`scale(${s}) rotate(${rot+wob}deg)`;}
+function stamp(el,t0,t,x,y,rot,out){const e=$(el);const k=clamp((t-t0)/0.1)*(out?1-clamp((t-out)/0.3):1);e.style.opacity=t<t0?0:k;const w=e.offsetWidth;e.style.left=(x-w/2)+'px';e.style.top=(y+Math.sin(t*2+t0)*4)+'px';e.style.transform=`rotate(${rot}deg) scale(${1+1.0*(1-back((t-t0)/0.35))})`}
+function fade(el,t0,t1,t,x,y,rot=0){const e=$(el);const o=clamp((t-t0)/0.2)*(1-clamp((t-t1)/0.25));e.style.opacity=o;const w=e.offsetWidth;e.style.left=(x-w/2+(1-ease((t-t0)/0.35))*-80)+'px';e.style.top=(y+Math.sin(t*2.3+t0)*5)+'px';e.style.transform=`rotate(${rot}deg)`}
+function lead(el,t0,t1,t,x,y1,y2){const e=$(el);const g=ease((t-t0)/0.3)*(1-clamp((t-t1)/0.25));e.style.opacity=t<t0?0:g;e.style.left=x+'px';e.style.top=y1+'px';e.style.height=((y2-y1)*ease((t-t0)/0.3))+'px'}
+let popDrawn={};
+function drawPop(cv,fi,sx,sy,sw,sh){if(popDrawn[cv])return;const im=FR[fi-1];if(!im||!im.complete)return;const c=$(cv).getContext('2d');c.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);popDrawn[cv]=1}

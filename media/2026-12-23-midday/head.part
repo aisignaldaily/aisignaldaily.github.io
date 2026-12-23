@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Midday Reel Wed Dec 23, 2026: Built with AI No. 3, who-brings-what dinner list. Voiced (Qwen3 briefing voice, free), dark, FLOW v2.
+Phone card = OUR real Playwright screen recording (recording.webm -> rec/f0001.jpg... at 25 fps) of the file Claude built from prompt.txt.
+Pop-out cards = crops of the same real frames. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mut:#8a96a3;--card:#161d27;--line:#263140;--mint:#3DF5C8;--amb:#ffc542;--red:#ff7a8a}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,#13202a 0%,#06090f 70%)}
+#grid{position:absolute;left:-200px;top:-200px;width:1480px;height:2320px;background-image:linear-gradient(rgba(61,245,200,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(61,245,200,.06) 2px,transparent 2px);background-size:80px 80px}
+.snow{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(243,245,247,.18)}
+.hdr{position:absolute;left:70px;top:250px;z-index:6}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+.kick{position:absolute;z-index:6;left:70px;top:338px;font:24px InterB;color:var(--mut);letter-spacing:2px}
+.dots{position:absolute;z-index:6;left:700px;top:346px;display:flex;gap:10px}
+.dots i{width:34px;height:8px;border-radius:4px;background:#2a3441;display:block}
+.dots i.on{background:var(--mint)}
+#ph{position:absolute;z-index:2;width:640px;height:1120px;border-radius:46px;border:10px solid #1f2935;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px #2d3a49;overflow:hidden;background:#0d1117}
+#ph canvas{width:100%;height:100%;display:block}
+#ph .notch{position:absolute;left:50%;top:10px;width:120px;height:26px;margin-left:-60px;border-radius:14px;background:#06090f;z-index:2}
+#hk{position:absolute;z-index:4;left:70px;top:398px;font:70px/1.02 InterB;white-space:nowrap;color:var(--ink);letter-spacing:-1.5px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+#hk u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;color:#0c1016;padding:0 12px}
+#hk u::before{content:"";position:absolute;inset:6px -2px 0;background:var(--mint);z-index:-1;border-radius:8px}
+.pop{position:absolute;z-index:5;border-radius:24px;border:5px solid var(--mint);box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 40px rgba(61,245,200,.25);overflow:hidden;opacity:0;background:#0d1117}
+.pop canvas{width:100%;height:100%;display:block}
+.call{position:absolute;z-index:6;font:46px InterB;color:#0c1016;background:var(--mint);border-radius:18px;padding:10px 26px;opacity:0;white-space:nowrap;box-shadow:0 16px 30px rgba(0,0,0,.5)}
+.call.r{background:var(--red)}
+.lead{position:absolute;z-index:5;width:6px;background:var(--mint);opacity:0;border-radius:3px}
+.stamp{position:absolute;z-index:5;font:84px Anton;border:9px solid;border-radius:20px;padding:0 28px;opacity:0;letter-spacing:4px;background:rgba(12,16,22,.9);white-space:nowrap}
+.stamp.k{color:var(--mint);border-color:var(--mint)}.stamp.a{color:var(--amb);border-color:var(--amb)}
+.card{position:absolute;z-index:4;background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--ink);opacity:0}
+#pr{width:860px;padding:34px 40px;border-color:var(--mint)}
+#pr .lb{font:28px InterB;letter-spacing:2px;color:var(--mint)}
+#pr .tx{font:84px/1.08 InterB;letter-spacing:-1.5px}
+#pr .tx i{display:inline-block;width:5px;height:58px;background:var(--mint);vertical-align:-8px;margin-left:4px}
+#pr .ft{font:36px InterB;color:var(--mint);margin-top:16px}
+.act{width:860px;padding:36px 44px;border-color:var(--mint);z-index:7}
+.act .lb{font:30px InterB;letter-spacing:2px;color:var(--mint)}.act .who{font:78px/1.02 Anton;margin-top:10px;letter-spacing:1px}
+.nxt{width:860px;padding:34px 44px;background:var(--mint);color:#0c1016;border-color:var(--mint);z-index:7}
+.nxt .lb{font:30px InterB;letter-spacing:2px;color:#0b4e40}.nxt .who{font:70px/1.04 Anton;margin-top:10px;letter-spacing:1px}
+#lab{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:1515px;font-size:21px!important;white-space:nowrap;background:rgba(6,9,15,.85);padding:6px 16px;border-radius:12px}
+.credit{font:22px InterM;color:var(--mut);letter-spacing:.5px}
+#bot{position:absolute;z-index:6;left:960px;top:258px;width:8px;height:8px}
+.wipe{position:absolute;z-index:8;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-700px}
+#capbg{position:absolute;z-index:3;left:0;right:0;top:1340px;height:140px;background:linear-gradient(180deg,rgba(6,9,15,0),rgba(6,9,15,.85) 25%,rgba(6,9,15,.85) 75%,rgba(6,9,15,0));opacity:0}
+#cap{position:absolute;z-index:6;left:0;right:0;top:1368px;text-align:center;font:66px InterB;color:var(--ink);letter-spacing:-1px;text-shadow:0 4px 18px rgba(0,0,0,.95)}
+#cap b{color:var(--mint);font-weight:normal}
+#dim{position:absolute;inset:0;z-index:6;background:rgba(6,9,15,0)}
+#nx .lb{font:30px InterB;letter-spacing:2px;color:#0b4e40}
+</style></head><body><div id="st">
+<div id="grid"></div><div id="snow"></div>
+<div class="hdr"><span class="ser">BUILT WITH AI · No. 3</span></div>
+<div class="kick" id="kick" data-nocount></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="hk">Nobody brings<br><u>4 PIES</u> this year</div>
+<div id="ph"><div class="notch"></div><canvas id="cv" width="960" height="1680"></canvas></div>
+<div class="pop" id="popT" style="width:720px;height:210px"><canvas id="cvT" width="480" height="140"></canvas></div>
+<div class="pop" id="popC" style="width:940px;height:204px"><canvas id="cvC" width="896" height="194"></canvas></div>
+<div id="capbg"></div>
+<div id="cap" data-nocount></div>
+<div class="stamp k" id="s1">ONE PROMPT</div>
+<div class="stamp a" id="s2">ALREADY TAKEN</div>
+<div class="stamp k" id="s3">ONE LINK</div>
+<div id="dim"></div>
+<div class="card act" id="ac"><div class="lb">SEND TO</div><div class="who">whoever's hosting dinner</div></div>
+<div class="card nxt" id="nx"><div class="lb">TONIGHT · 5:45 PM CT</div><div class="who">Start it with AI:<br>a new build</div></div>
+<div id="lab" class="credit">Built by Claude from one prompt · recorded by us · Made with AI · Voice: AI-generated</div>
+<div id="bot"></div>
+<div class="wipe" id="wipe"></div>
+</div>
+<script>

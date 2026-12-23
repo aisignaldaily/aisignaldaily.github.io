@@ -1,0 +1,31 @@
+Send this to whoever's hosting dinner this week 🥧🦃
+
+Nobody brings 4 pies this year.
+
+Built with AI No. 3: we typed one prompt, and Claude built a who-brings-what list for holiday dinner as one HTML file. We screen-recorded our real run (no edits to the app):
+• Type the dishes you need: "turkey, 2 sides, rolls, pie, drinks" (it split "2 sides" into Side 1 and Side 2 on its own)
+• Each guest taps a dish and adds their name
+• Tap a dish that's taken and it tells you who has it: "Pie is already taken: Uncle Omar is bringing it."
+• Still missing shows in red, with a count like "3 of 6 covered"
+• Share puts the whole list inside one link you text to the family group
+
+No accounts, no sign-up, works offline.
+
+Honest limit: there's no server, so a new claim only reaches everyone when that person taps Share again and sends the fresh link. Two people claiming from the same old link won't see each other.
+
+📌 The exact prompt we typed: "Build a who-brings-what list for our holiday dinner as one HTML file I can open on my phone. I type the dishes we need (like turkey, 2 sides, rolls, pie, drinks). Each guest taps a dish and types their name to claim it. A claimed dish shows who is bringing it and can't be claimed twice: if someone taps it, tell them who already has it. Show what's still missing in red and a count like "5 of 8 covered". Add a Share button that puts the whole list inside a link I can text to the family group, so whoever opens it sees the same list and can claim what's left. No accounts, no sign-up, works offline. Dark theme with mint green."
+
+Use ours free: it's on our links page (link in bio).
+
+How we made it: Claude (one prompt, one HTML file) → Playwright screen recording of our run → our own code-made Reel layout → free Qwen3-TTS narrator voice.
+
+Source: our own build with Claude on Dec 23, 2026, recorded by us
+
+📌 Save this before the family group chat starts.
+Follow: Start it with AI, tonight at 5:45 PM CT, we build another real thing with AI on screen.
+
+Comment "AI" and we'll DM you today's tools + our free AI toolkit (follow first) 👇
+Who always brings too much dessert in your family?
+
+Made with AI (the app was built by Claude) · Voice: AI-generated
+#ChristmasDinner #HolidayHosting #AItools

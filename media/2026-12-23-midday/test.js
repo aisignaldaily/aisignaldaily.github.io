@@ -1,0 +1,13 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:480,height:900}});
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file:///home/claude/aisignaldaily.github.io/builds/who-brings-what/index.html');
+await p.fill('#dish-input','Turkey, 2 sides, rolls, pie, drinks');await p.click('#add-dish-btn');await p.waitForTimeout(300);
+console.log(await p.locator('#covered-count').innerText());
+const claim=async(i,n)=>{await p.locator('li.dish .dish-btn').nth(i).click();await p.waitForTimeout(300);await p.fill('#claim-name',n);await p.click('#claim-confirm');await p.waitForTimeout(300);};
+await claim(0,'Maya');await claim(4,'Uncle Omar');
+await p.locator('li.dish .dish-btn').nth(4).click();await p.waitForTimeout(300);
+console.log('toast:',await p.locator('#toast').innerText());
+console.log(await p.locator('#covered-count').innerText(),'|',await p.locator('#missing-summary').innerText());
+console.log(p.url().slice(0,140));
+await p.screenshot({path:'test.png'});await b.close();})();
