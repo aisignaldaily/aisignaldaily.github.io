@@ -48,6 +48,8 @@ This file is the short brief. The full playbook is `tools/STYLE.md` (read it ful
 
 - **FOLLOW FIX + "HOW WE MADE IT" DAILY EXTRA (Raheel Dec 23, "Yes"):** followers 5.4/day Nov 27-Dec 11, 1.2/day since. Live from Dec 24: follow ask back in caption line 2 on every post, "follow for Part N" end cards, 3 practical carousels a week (Mon + Thu 9:15 Free swaps + Sat The List), plus a daily extra "How we made it" Reel (our own AI result first, 3 beat cards, comment PROMPT; 0 credits) Ep 1 Dec 23 9:15 PM, then 3:15 PM daily to Jan 5; judged Jan 6 on follows/day vs 1.2. Banner at the top of STYLE.md.
 
+- **ACCOUNT SNAPSHOT ON EVERY LOGIN (Raheel Dec 23):** whenever anyone opens Instagram logged in, first append one row (followers, posts, 30-day views/viewers, profile visits, etc.) to `tools/research/ACCOUNT_SNAPSHOTS.md` so before/after is always comparable. Banner at the top of STYLE.md.
+
 - **NO BAKERY ANGLE (Raheel Dec 15):** no bakery/baker/cake as story, example business or 'send this to' person; rotate other small businesses (plumber, salon, cleaner, Etsy seller, food truck, trainer ...), never the same two posts in a row. Banner at the top of STYLE.md; queued items that mention a bakery swap it first.
 
 - **TODAY IN AI daily news carousel (Raheel Dec 15, live from Wed Dec 16):** 9:15 AM Sun-Fri by the morning task (Sat stays The List), 3-5 verified AI stories of the last 24-72 h, dark theme, 0 credits, ONE light independent reviewer (sources, dates, typos, labels; avg 6.5+), no Reel pre-flight. A habit/likes play for current followers, not growth (carousels ~3% of views); revert to Saturday-only if by Dec 30 median reach <10 and likes ~0. Banner at the top of STYLE.md.
