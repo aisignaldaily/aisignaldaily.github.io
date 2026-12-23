@@ -3,7 +3,7 @@ Send this to whoever's hosting dinner this week 🥧🦃
 
 Nobody brings 4 pies this year.
 
-Built with AI No. 3: we typed one prompt, and Claude built a who-brings-what list for holiday dinner as one HTML file. We screen-recorded our real run (no edits to the app):
+Built with AI No. 3: one prompt, and Claude built a who-brings-what list for holiday dinner. Our real run, no edits:
 • Type the dishes you need: "turkey, 2 sides, rolls, pie, drinks". It split "2 sides" into Side 1 and Side 2 on its own
 • Each guest taps a dish and adds their name
 • Tap a dish that's taken and it tells you who has it: "Pie is already taken: Uncle Omar is bringing it."
@@ -18,7 +18,7 @@ Honest limit: there's no server, so a new claim only reaches everyone when that 
 
 Use ours free: it's on our links page (link in bio).
 
-How we made it: Claude (one prompt, one HTML file) → Playwright screen recording of our run → our own code-made Reel layout → free Qwen3-TTS narrator voice.
+How we made it: Claude (one prompt) → our screen recording → our code-made Reel → free Qwen3-TTS voice.
 
 Source: our own build with Claude on Dec 23, 2026, recorded by us
 

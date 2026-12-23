@@ -111,6 +111,11 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 23, 2026', tag:'Built with AI', title:'Built with AI No. 3: a who-brings-what list for holiday dinner (one prompt, no edits)',
+     note:"We typed one prompt and Claude built this as one HTML file. Type the dishes, each guest taps one and adds their name, a taken dish tells you who has it, missing dishes show in red, and Share puts the whole list inside one link for the family group chat. No accounts, no server (a new claim reaches everyone only when that person shares the fresh link). The exact prompt: Build a who-brings-what list for our holiday dinner as one HTML file I can open on my phone. I type the dishes we need (like turkey, 2 sides, rolls, pie, drinks). Each guest taps a dish and types their name to claim it. A claimed dish shows who is bringing it and can't be claimed twice: if someone taps it, tell them who already has it. Show what's still missing in red and a count like \"5 of 8 covered\". Add a Share button that puts the whole list inside a link I can text to the family group, so whoever opens it sees the same list and can claim what's left. No accounts, no sign-up, works offline. Dark theme with mint green.",
+     links:[
+       {label:'Open the who-brings-what list (free)', sub:'Built by Claude from one prompt, Dec 23, 2026', url:'https://aisignaldaily.github.io/builds/who-brings-what/'}
+     ]},
     {date:'Dec 23, 2026', tag:'Today in AI', title:'Today in AI: 25,000 nurses strike over AI, an AI that finds things on Amazon, paid Claude gets 2x usage',
      note:"About 25,000 Kaiser nurses in California held a 2-day strike over AI in patient care, asking for an opt-out from AI they believe is unsafe. The Instinct AI assistant can now suggest Amazon products in iMessage and RCS (you buy in Amazon's app). Paid Claude plans get 2x usage until Jan 3, 6 PM CT plus one limit reset to use by Dec 25, 1:59 AM CT; the Free plan now gets Sonnet 5.6.",
      links:[
@@ -327,12 +332,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'08 Airtable', sub:'Row 3: free plan, 1,000 records per base', url:'https://airtable.com/pricing'},
        {label:'09 Google Calendar appointment schedules', sub:'Row 4, book pickups: free booking page; email reminders are paid', url:'https://support.google.com/calendar/answer/11608416'},
        {label:'10 Calendly', sub:'Row 4: free plan, 1 event type, unlimited bookings', url:'https://calendly.com/pricing'}
-     ]},
-    {date:'Dec 11, 2026', tag:'Blueprint', title:'AI SYSTEMS No. 1: AI wrote my 1-star reply. Don\'t post it.',
-     note:"Our test (Dec 11, 2026, with a sample review): Claude wrote the owner's reply to a 1-star bakery review. A NEW chat that didn't write it scored the reply 6/10 and flagged the riskiest line: a public promise that \"pre-orders are ready at the pickup time\" (the next late cake proves you broke it). Claude rewrote it twice with the notes; both rewrites scored 7/10, but each added a new public promise (\"your next cake is on me\", \"no waiting at the counter\"). The rule: say sorry in public, make offers in a private message, and never tie an offer to changing the review. Google posts owner replies publicly (Business Profile Help, checked Dec 11). The critic prompt for posts and for review replies is in the free blueprint (section 2b). Next: AI SYSTEMS No. 2, the AI front desk that answers DMs at 11 PM, Fri Dec 18, 12:30 PM CT. Full disclosure: Allyzent AI and Latis AI are our team.",
-     links:[
-       {label:'Free blueprint: your AI marketing team + the critic prompts', sub:'Section 2b has both critic prompts', url:'https://aisignaldaily.github.io/blueprints/sales-marketing/#critic'},
-       {label:'Want it built? Book a demo', sub:'Allyzent AI / Latis AI (our team)', url:'https://aisignaldaily.github.io/demo/'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
