@@ -5,7 +5,7 @@ const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const lerp=(a,b,k)=>a+(b-a)*k;
 __CFG__
-function capAt(t){for(const [s,d,tx] of VO){if(t>=s-0.05&&t<s+d+0.25){const w=tx.split(' ');const L=w.map(x=>x.length+2);const tot=L.reduce((a,b)=>a+b,0);let acc=0,k=0;for(let i=0;i<w.length;i++){acc+=L[i];if((t-s)/d*tot<acc){k=i;break}k=i}const g=Math.floor(k/3)*3;return w.slice(g,g+3).map((x,i)=>g+i==k?'<b>'+x+'</b>':x).join(' ')}}return ''}
+function capAt(t){for(const [s,d,tx] of VO){if(t>=s-0.05&&t<s+d+0.25){const w=tx.split(' ');const L=w.map(x=>x.length+2);const tot=L.reduce((a,b)=>a+b,0);let acc=0,k=0;for(let i=0;i<w.length;i++){acc+=L[i];if((t-s)/d*tot<acc){k=i;break}k=i}const G=[];let cur=[];w.forEach((x,i)=>{cur.push(i);if(cur.length==3||/[.?!,:]$/.test(x)){G.push(cur);cur=[]}});if(cur.length)G.push(cur);const g=G.find(a=>a.includes(k));return g.map(i=>i==k?'<b>'+w[i]+'</b>':w[i]).join(' ')}}return ''}
 for(let i=0;i<46;i++){const s=document.createElement('i');s.className='snow';s.id='sn'+i;$('snow').appendChild(s)}
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){

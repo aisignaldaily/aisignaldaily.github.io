@@ -62,12 +62,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="pop" id="popG" style="width:940px;height:153px"><canvas id="cvG" width="896" height="146"></canvas></div>
 <div id="capbg"></div>
 <div id="cap" data-nocount></div>
-<div class="stamp k" id="s1">1 PROMPT · 0 EDITS</div><div class="stamp a" id="s4">IT SPLIT "2 SIDES"</div>
+<div class="stamp k" id="s1">0 EDITS</div><div class="stamp a" id="s4">IT SPLIT "2 SIDES"</div>
 <div class="stamp a" id="s2">ALREADY TAKEN</div>
 <div class="stamp k" id="s3">ONE LINK</div>
 <div id="dim"></div>
 <div class="card act" id="ac"><div class="lb">SEND TO</div><div class="who">whoever's hosting dinner</div></div>
-<div class="card nxt" id="nx"><div class="lb">TONIGHT · 5:45 PM CT</div><div class="who">A frozen-pipes guide</div></div>
+<div class="card nxt" id="nx"><div class="lb">TONIGHT 5:45 PM CT · START IT WITH AI</div><div class="who">A frozen-pipes guide</div></div>
 <div id="lab" class="credit">Built by Claude from one prompt · recorded by us · Made with AI · Voice: AI-generated</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>
@@ -80,14 +80,14 @@ const ease=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const lerp=(a,b,k)=>a+(b-a)*k;
 const L1=2.98, L5=3.539;
-const CH=[0,3.0,6.8,11.6,16.4]; const T5=19.4; const END=T5+L5+0.7;
-const KICK=["01 / 05 · THE PIE PROBLEM","02 / 05 · THE BUILD","03 / 05 · CLAIM A DISH","04 / 05 · SHARE THE LIST","05 / 05 · PASS IT ON"];
+const CH=[0,3.0,7.0,11.8,16.6]; const T5=19.6; const END=T5+L5+0.7;
+const KICK=["01 / 05 · HOLIDAY DINNER","02 / 05 · THE BUILD","03 / 05 · CLAIM A DISH","04 / 05 · SHARE THE LIST","05 / 05 · PASS IT ON"];
 // reel time -> recording time (s), our real Playwright recording of the file Claude built from prompt.txt (cuts between real moments)
-const SEG=[[0,3.0,17.6,19.4],[3.0,4.8,0.4,2.6],[4.8,6.8,2.7,3.3],[6.8,8.0,3.3,4.3],[8.0,9.7,7.6,8.0],[9.7,11.6,17.4,19.3],[11.6,13.6,16.7,17.4],[13.6,16.4,21.2,23.6],[16.4,99,23.6,24.2]];
+const SEG=[[0,3.0,17.6,19.4],[3.0,4.8,0.4,2.6],[4.8,7.0,2.7,3.3],[7.0,8.2,3.3,4.3],[8.2,9.9,7.7,8.1],[9.9,11.8,17.4,19.3],[11.8,13.8,16.8,17.4],[13.8,16.6,21.2,23.6],[16.6,99,23.6,24.2]];
 function recT(t){for(const [a,b,r0,r1] of SEG){if(t>=a&&t<b)return r0+(r1-r0)*Math.min(1,(t-a)/(b-a))}return 24.2}
-let VO=[[0.15, 2.075, "Nobody brings four pies this year."], [3.1, 2.98, "One prompt. Claude built this dinner list."], [6.9, 4.713, "Tap a dish, add your name. Already taken? It tells you who."], [11.7, 4.509, "Red means still missing. Share puts the whole list in one link."], [16.5, 1.707, "Send this to whoever's hosting dinner."], [19.45, 3.539, "Tonight at five forty-five, we start another one with AI."]];
+let VO=[[0.15, 2.075, "Nobody brings four pies this year."], [3.1, 2.98, "One prompt. Claude built this dinner list."], [7.1, 4.713, "Tap a dish, add your name. Already taken? It tells you who."], [11.9, 4.509, "Red means still missing. Share puts the whole list in one link."], [16.7, 1.707, "Send this to whoever's hosting dinner."], [19.65, 3.539, "Tonight at five forty-five, we start another one with AI."]];
 
-function capAt(t){for(const [s,d,tx] of VO){if(t>=s-0.05&&t<s+d+0.25){const w=tx.split(' ');const L=w.map(x=>x.length+2);const tot=L.reduce((a,b)=>a+b,0);let acc=0,k=0;for(let i=0;i<w.length;i++){acc+=L[i];if((t-s)/d*tot<acc){k=i;break}k=i}const g=Math.floor(k/3)*3;return w.slice(g,g+3).map((x,i)=>g+i==k?'<b>'+x+'</b>':x).join(' ')}}return ''}
+function capAt(t){for(const [s,d,tx] of VO){if(t>=s-0.05&&t<s+d+0.25){const w=tx.split(' ');const L=w.map(x=>x.length+2);const tot=L.reduce((a,b)=>a+b,0);let acc=0,k=0;for(let i=0;i<w.length;i++){acc+=L[i];if((t-s)/d*tot<acc){k=i;break}k=i}const G=[];let cur=[];w.forEach((x,i)=>{cur.push(i);if(cur.length==3||/[.?!,:]$/.test(x)){G.push(cur);cur=[]}});if(cur.length)G.push(cur);const g=G.find(a=>a.includes(k));return g.map(i=>i==k?'<b>'+w[i]+'</b>':w[i]).join(' ')}}return ''}
 for(let i=0;i<46;i++){const s=document.createElement('i');s.className='snow';s.id='sn'+i;$('snow').appendChild(s)}
 (function(){const P=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];let sh=[];P.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='X')sh.push(`${x*8}px ${y*8}px 0 #f3f5f7`)}));sh.push('16px 16px 0 #3DF5C8','40px 16px 0 #3DF5C8');$('bot').style.boxShadow=sh.join(',')})();
 function show(el,t0,t,{x=540,y=1000,rot=0,from=1.25,dur=.45,out=null}={}){
@@ -118,30 +118,31 @@ window.seek=function(t){
  // pop T: real "Pie is already taken" toast (rec 18.4 s)
  drawPop('cvT',460,240,1360,480,140);
  const pT=$('popT');let oT=0,t0T=-1;
- if(t<3.0){oT=1-clamp((t-2.85)/0.15)}else if(t>=9.8&&t<11.6){oT=clamp((t-9.8)/0.15)*(1-clamp((t-11.45)/0.15));t0T=9.8}else if(loop){oT=1}
+ if(t<3.0){oT=1-clamp((t-2.85)/0.15)}else if(t>=10.0&&t<11.8){oT=clamp((t-10.0)/0.15)*(1-clamp((t-11.65)/0.15));t0T=10.0}else if(loop){oT=1}
  pT.style.opacity=oT;pT.style.left='180px';pT.style.top=(1080+Math.sin(t*2.1)*6)+'px';pT.style.transform=`rotate(-2.5deg) scale(${t0T<0?1+0.03*Math.sin(t*3):1+0.35*(1-back((t-t0T)/0.4))})`;
  // pop S: the real Side 1 / Side 2 rows it made from "2 sides" (rec 3.04 s)
  drawPop('cvS',76,32,750,896,310);
- const pS=$('popS');const oS=clamp((t-4.85)/0.15)*(1-clamp((t-6.65)/0.15));pS.style.opacity=oS;pS.style.left='70px';pS.style.top=(900+Math.sin(t*2.1)*6)+'px';pS.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-4.85)/0.4))})`;
+ const pS=$('popS');const oS=clamp((t-4.85)/0.15)*(1-clamp((t-6.9)/0.15));pS.style.opacity=oS;pS.style.left='70px';pS.style.top=(900+Math.sin(t*2.1)*6)+'px';pS.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-4.85)/0.4))})`;
  // pop G: Turkey row flips to "Maya is bringing it" (rec 7.84 s)
  drawPop('cvG',196,32,590,896,146);
- const pG=$('popG');const oG=clamp((t-8.05)/0.15)*(1-clamp((t-9.6)/0.15));pG.style.opacity=oG;pG.style.left='70px';pG.style.top=(1000+Math.sin(t*2.1)*6)+'px';pG.style.transform=`rotate(-2deg) scale(${1+0.35*(1-back((t-8.05)/0.4))})`;
+ const pG=$('popG');const oG=clamp((t-8.25)/0.15)*(1-clamp((t-9.85)/0.15));pG.style.opacity=oG;pG.style.left='70px';pG.style.top=(1000+Math.sin(t*2.1)*6)+'px';pG.style.transform=`rotate(-2deg) scale(${1+0.35*(1-back((t-8.25)/0.4))})`;
  // pop C: real "3 of 6 covered / still missing" box (rec 17.0 s)
  drawPop('cvC',425,32,190,896,194);
- const pC=$('popC');const oC=clamp((t-11.7)/0.15)*(1-clamp((t-13.5)/0.2));pC.style.opacity=oC;pC.style.left='70px';pC.style.top=(700+Math.sin(t*2.1)*6)+'px';pC.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-11.7)/0.4))})`;
- stamp('s1',3.2,t,540,430,-3,4.75);
- stamp('s4',4.85,t,540,430,3,6.7);
- stamp('s2',9.85,t,540,430,3,11.5);
- stamp('s3',13.7,t,540,430,-3,16.3);
- $('capbg').style.opacity=clamp((t-3.0)/0.2)*(1-clamp((t-16.3)/0.2));
- $('cap').innerHTML=(t>=3.0&&t<16.4)?capAt(t):'';
- $('dim').style.background=`rgba(6,9,15,${loop?0:0.6*clamp((t-16.4)/0.4)})`;
- show('ac',16.45,t,{x:540,y:950,rot:-1.5,from:1.3,out:19.25});
+ const pC=$('popC');const oC=clamp((t-11.9)/0.15)*(1-clamp((t-13.7)/0.2));pC.style.opacity=oC;pC.style.left='70px';pC.style.top=(700+Math.sin(t*2.1)*6)+'px';pC.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-11.9)/0.4))})`;
+ stamp('s1',3.1,t,540,430,-3,4.75);
+ stamp('s4',4.85,t,540,430,3,6.95);
+ stamp('s2',10.05,t,540,430,3,11.7);
+ stamp('s3',13.9,t,540,430,-3,16.5);
+ const popOn=(t>=4.85&&t<6.95)||(t>=8.25&&t<9.9)||(t>=10.0&&t<11.8)||(t>=11.9&&t<13.8);
+ $('capbg').style.opacity=popOn?0:clamp((t-3.0)/0.2)*(1-clamp((t-16.5)/0.2));
+ $('cap').innerHTML=(t>=3.0&&t<16.6&&!popOn)?capAt(t):'';
+ $('dim').style.background=`rgba(6,9,15,${loop?0:0.6*clamp((t-16.6)/0.4)})`;
+ show('ac',16.65,t,{x:540,y:950,rot:-1.5,from:1.3,out:19.45});
  if(loop){$('ac').style.opacity=0}
- show('nx',19.35,t,{x:540,y:950+Math.sin(t*1.1)*14,rot:1.5,from:1.3,out:99});
+ show('nx',19.55,t,{x:540,y:950+Math.sin(t*1.1)*14,rot:1.5,from:1.3,out:99});
  if(loop){$('nx').style.opacity=0}
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;
- const W=$('wipe');let wx=-700;[3.0,6.8,11.6,16.4].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+ const W=$('wipe');let wx=-700;[3.0,7.0,11.8,16.6].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 const NF=638, FR=[];
 for(let i=1;i<=NF;i++){const im=new Image();im.src='rec/f'+String(i).padStart(4,'0')+'.jpg';FR.push(im)}

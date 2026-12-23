@@ -14,7 +14,7 @@ No accounts, no sign-up, no server.
 
 Honest limit: there's no server, so a new claim only reaches everyone when that person taps Share again and sends the fresh link. Two people claiming from the same old link won't see each other.
 
-📌 The exact prompt we typed: "Build a who-brings-what list for our holiday dinner as one HTML file I can open on my phone. I type the dishes we need (like turkey, 2 sides, rolls, pie, drinks). Each guest taps a dish and types their name to claim it. A claimed dish shows who is bringing it and can't be claimed twice: if someone taps it, tell them who already has it. Show what's still missing in red and a count like "5 of 8 covered". Add a Share button that puts the whole list inside a link I can text to the family group, so whoever opens it sees the same list and can claim what's left. No accounts, no sign-up, no server. Dark theme with mint green."
+📌 The exact prompt we typed: "Build a who-brings-what list for our holiday dinner as one HTML file I can open on my phone. I type the dishes we need (like turkey, 2 sides, rolls, pie, drinks). Each guest taps a dish and types their name to claim it. A claimed dish shows who is bringing it and can't be claimed twice: if someone taps it, tell them who already has it. Show what's still missing in red and a count like "5 of 8 covered". Add a Share button that puts the whole list inside a link I can text to the family group, so whoever opens it sees the same list and can claim what's left. No accounts, no sign-up, works offline. Dark theme with mint green."
 
 Use ours free: it's on our links page (link in bio).
 

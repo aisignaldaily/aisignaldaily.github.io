@@ -62,12 +62,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="pop" id="popG" style="width:940px;height:153px"><canvas id="cvG" width="896" height="146"></canvas></div>
 <div id="capbg"></div>
 <div id="cap" data-nocount></div>
-<div class="stamp k" id="s1">1 PROMPT · 0 EDITS</div><div class="stamp a" id="s4">IT SPLIT "2 SIDES"</div>
+<div class="stamp k" id="s1">0 EDITS</div><div class="stamp a" id="s4">IT SPLIT "2 SIDES"</div>
 <div class="stamp a" id="s2">ALREADY TAKEN</div>
 <div class="stamp k" id="s3">ONE LINK</div>
 <div id="dim"></div>
 <div class="card act" id="ac"><div class="lb">SEND TO</div><div class="who">whoever's hosting dinner</div></div>
-<div class="card nxt" id="nx"><div class="lb">TONIGHT · 5:45 PM CT</div><div class="who">A frozen-pipes guide</div></div>
+<div class="card nxt" id="nx"><div class="lb">TONIGHT 5:45 PM CT · START IT WITH AI</div><div class="who">A frozen-pipes guide</div></div>
 <div id="lab" class="credit">Built by Claude from one prompt · recorded by us · Made with AI · Voice: AI-generated</div>
 <div id="bot"></div>
 <div class="wipe" id="wipe"></div>

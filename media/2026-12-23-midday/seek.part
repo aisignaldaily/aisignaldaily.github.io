@@ -14,30 +14,31 @@ window.seek=function(t){
  // pop T: real "Pie is already taken" toast (rec 18.4 s)
  drawPop('cvT',460,240,1360,480,140);
  const pT=$('popT');let oT=0,t0T=-1;
- if(t<3.0){oT=1-clamp((t-2.85)/0.15)}else if(t>=9.8&&t<11.6){oT=clamp((t-9.8)/0.15)*(1-clamp((t-11.45)/0.15));t0T=9.8}else if(loop){oT=1}
+ if(t<3.0){oT=1-clamp((t-2.85)/0.15)}else if(t>=10.0&&t<11.8){oT=clamp((t-10.0)/0.15)*(1-clamp((t-11.65)/0.15));t0T=10.0}else if(loop){oT=1}
  pT.style.opacity=oT;pT.style.left='180px';pT.style.top=(1080+Math.sin(t*2.1)*6)+'px';pT.style.transform=`rotate(-2.5deg) scale(${t0T<0?1+0.03*Math.sin(t*3):1+0.35*(1-back((t-t0T)/0.4))})`;
  // pop S: the real Side 1 / Side 2 rows it made from "2 sides" (rec 3.04 s)
  drawPop('cvS',76,32,750,896,310);
- const pS=$('popS');const oS=clamp((t-4.85)/0.15)*(1-clamp((t-6.65)/0.15));pS.style.opacity=oS;pS.style.left='70px';pS.style.top=(900+Math.sin(t*2.1)*6)+'px';pS.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-4.85)/0.4))})`;
+ const pS=$('popS');const oS=clamp((t-4.85)/0.15)*(1-clamp((t-6.9)/0.15));pS.style.opacity=oS;pS.style.left='70px';pS.style.top=(900+Math.sin(t*2.1)*6)+'px';pS.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-4.85)/0.4))})`;
  // pop G: Turkey row flips to "Maya is bringing it" (rec 7.84 s)
  drawPop('cvG',196,32,590,896,146);
- const pG=$('popG');const oG=clamp((t-8.05)/0.15)*(1-clamp((t-9.6)/0.15));pG.style.opacity=oG;pG.style.left='70px';pG.style.top=(1000+Math.sin(t*2.1)*6)+'px';pG.style.transform=`rotate(-2deg) scale(${1+0.35*(1-back((t-8.05)/0.4))})`;
+ const pG=$('popG');const oG=clamp((t-8.25)/0.15)*(1-clamp((t-9.85)/0.15));pG.style.opacity=oG;pG.style.left='70px';pG.style.top=(1000+Math.sin(t*2.1)*6)+'px';pG.style.transform=`rotate(-2deg) scale(${1+0.35*(1-back((t-8.25)/0.4))})`;
  // pop C: real "3 of 6 covered / still missing" box (rec 17.0 s)
  drawPop('cvC',425,32,190,896,194);
- const pC=$('popC');const oC=clamp((t-11.7)/0.15)*(1-clamp((t-13.5)/0.2));pC.style.opacity=oC;pC.style.left='70px';pC.style.top=(700+Math.sin(t*2.1)*6)+'px';pC.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-11.7)/0.4))})`;
- stamp('s1',3.2,t,540,430,-3,4.75);
- stamp('s4',4.85,t,540,430,3,6.7);
- stamp('s2',9.85,t,540,430,3,11.5);
- stamp('s3',13.7,t,540,430,-3,16.3);
- $('capbg').style.opacity=clamp((t-3.0)/0.2)*(1-clamp((t-16.3)/0.2));
- $('cap').innerHTML=(t>=3.0&&t<16.4)?capAt(t):'';
- $('dim').style.background=`rgba(6,9,15,${loop?0:0.6*clamp((t-16.4)/0.4)})`;
- show('ac',16.45,t,{x:540,y:950,rot:-1.5,from:1.3,out:19.25});
+ const pC=$('popC');const oC=clamp((t-11.9)/0.15)*(1-clamp((t-13.7)/0.2));pC.style.opacity=oC;pC.style.left='70px';pC.style.top=(700+Math.sin(t*2.1)*6)+'px';pC.style.transform=`rotate(2deg) scale(${1+0.35*(1-back((t-11.9)/0.4))})`;
+ stamp('s1',3.1,t,540,430,-3,4.75);
+ stamp('s4',4.85,t,540,430,3,6.95);
+ stamp('s2',10.05,t,540,430,3,11.7);
+ stamp('s3',13.9,t,540,430,-3,16.5);
+ const popOn=(t>=4.85&&t<6.95)||(t>=8.25&&t<9.9)||(t>=10.0&&t<11.8)||(t>=11.9&&t<13.8);
+ $('capbg').style.opacity=popOn?0:clamp((t-3.0)/0.2)*(1-clamp((t-16.5)/0.2));
+ $('cap').innerHTML=(t>=3.0&&t<16.6&&!popOn)?capAt(t):'';
+ $('dim').style.background=`rgba(6,9,15,${loop?0:0.6*clamp((t-16.6)/0.4)})`;
+ show('ac',16.65,t,{x:540,y:950,rot:-1.5,from:1.3,out:19.45});
  if(loop){$('ac').style.opacity=0}
- show('nx',19.35,t,{x:540,y:950+Math.sin(t*1.1)*14,rot:1.5,from:1.3,out:99});
+ show('nx',19.55,t,{x:540,y:950+Math.sin(t*1.1)*14,rot:1.5,from:1.3,out:99});
  if(loop){$('nx').style.opacity=0}
  $('bot').style.transform=`translateY(${Math.sin(t*3)*6}px)`;
- const W=$('wipe');let wx=-700;[3.0,6.8,11.6,16.4].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
+ const W=$('wipe');let wx=-700;[3.0,7.0,11.8,16.6].forEach(c=>{const q=(t-(c-0.22))/0.44;if(q>=0&&q<=1)wx=-700+2400*q});W.style.left=wx+'px';
 };
 const NF=638, FR=[];
 for(let i=1;i<=NF;i++){const im=new Image();im.src='rec/f'+String(i).padStart(4,'0')+'.jpg';FR.push(im)}
