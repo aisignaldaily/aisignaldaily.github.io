@@ -17,6 +17,7 @@ Approved by Raheel Dec 23, 2026, 3:35 PM ("Yes"). Plan = the banner "FOLLOW FIX 
 Never reuse one of the 6 above.
 
 ## The Reel (15-25 s, 9:16, voiced)
+LESSONS FROM EP 1 (Dec 23, two review rounds): v1 (recipe first) scored 6.5 and failed; v2 passed only after (1) the most surprising/sendable beat (the glitch, the tell, the 'it added X we never asked for') landed by ~8 s, before or right after one short recipe beat; (2) proof cards were MOVING crops of the real clip, never stills; (3) the narrator never spoke over a talking AI mouth (use mouth-closed frames); (4) the end card said FOLLOW + the named next episode; (5) on-screen words stayed under the budget (cut labels, the voice carries detail). Copy media/2026-12-23-extra/reel.html, not the v1 idea.
 - 0-2 s: OUR result already moving (the real AI clip/build, not a text card), hook text max 5 words, the narrator says the same idea (triple hook). Small pill "How we made him/it ↓".
 - 3 numbered beats (mint number disc + 2-4-word caption + one proof card each: the prompt's key phrases, the takes/split, the zoomed tell or result). Every claim on screen must be true for that post (re-check the post's caption + REVIEW_LOG entry).
 - End card: "COMMENT PROMPT" / "Template + our settings" / "HOW WE MADE IT · DAILY" / "Follow: No. N+1 tomorrow." (last episode: "Follow for what we make next.").
