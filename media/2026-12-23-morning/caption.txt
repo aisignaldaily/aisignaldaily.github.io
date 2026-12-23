@@ -1,0 +1,17 @@
+Send this to the friend who asks you what's new in AI 🏥🛍️
+
+Today in AI, Wed, Dec 23:
+
+1️⃣ About 25,000 Kaiser Permanente nurses in California went on a 2-day strike over AI in patient care (Mon Dec 21 to this morning). They want an opt-out from AI they believe is unsafe, plus data and liability protections. Kaiser says AI "does not deliver nursing care or replace clinical judgment." (KTVU + Fierce Healthcare, Dec 21)
+2️⃣ The Instinct AI assistant (in iMessage and RCS) can now suggest products from Amazon's store. You still buy in Amazon's app or website. All U.S. Instinct users, no Amazon account linking needed. (Amazon News, Dec 21)
+3️⃣ Paid Claude plans (Pro, Max, Ultra, Team, seat-based Enterprise) on accounts created before Dec 21, 12 PM CT get 2x usage until Jan 3, 6 PM CT, plus one limit reset if the paid plan also started before then: use it in Settings > Usage by Dec 25, 1:59 AM CT. Free plan not included, but it now gets Sonnet 5.6. (Claude Help Center + changelog, Dec 21)
+
+⚠️ The honest limit: the AI examples in the strike come from striking nurses, as reported by KTVU; we didn't test Instinct today. Anthropic makes Claude, the AI we use to build this page.
+
+Source: ktvu.com, fiercehealthcare.com, aboutamazon.com, support.claude.com, claude.com/changelog
+
+Follow for Today in AI. Next one: tomorrow, 9:15 AM CT.
+
+Would you want to know if AI was used in your care? Yes or no 👇
+
+#AInews
