@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- Wed Dec 23, 2026 9:15 PM: HOW WE MADE IT No. 1 (STYLE.md banner FOLLOW FIX + HOW WE MADE IT). Footage = the Dec 22 Daniel Reel takes. Daniel = fictional AI man made with Meta Muse Video 2.0 on Higgsfield (jobs 90610ef8 = take 2 used, 943072c9 = take 1). frames2/ frames1/ = 30 fps JPG frames of the two takes (1080x1920), linked in the Higgsfield sandbox. window.seek(t) is deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1}
+#dim{position:absolute;inset:0;background:#070b13;z-index:2;opacity:0}
+#grad{position:absolute;inset:0;z-index:3;background:linear-gradient(rgba(7,11,19,.78) 0%,rgba(7,11,19,0) 26%,rgba(7,11,19,0) 66%,rgba(7,11,19,.85) 100%)}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:950px;top:246px}
+.o{position:absolute;opacity:0}
+#hook{left:62px;top:1080px;z-index:18;color:#fff;font:150px/0.98 Anton;letter-spacing:2px;text-shadow:0 10px 40px rgba(0,0,0,.7);white-space:nowrap}
+#hook u{text-decoration:none;position:relative;isolation:isolate;padding:0 14px;color:#06110e}
+#hook u::before{content:"";position:absolute;inset:8px -2px 6px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
+#ai{left:62px;top:330px;z-index:18;color:#fff;font:76px/1.05 InterB;letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,0,.85);white-space:nowrap}
+#ai u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;color:#06110e}
+#ai u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:21;left:62px;top:1386px;background:rgba(7,11,19,.82);border:2px solid var(--mint);color:var(--mint);font:24px InterB;letter-spacing:2px;padding:8px 18px;border-radius:12px;white-space:nowrap}
+#cap{left:62px;top:330px;z-index:18;color:#fff;font:72px/1.05 InterB;letter-spacing:-2.2px;white-space:nowrap}
+#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 12px;margin:0 -6px;color:#06110e}
+#cap u::before{content:"";position:absolute;inset:10px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1.2deg)}
+.tk{position:absolute;z-index:10;width:470px;height:836px;border-radius:26px;overflow:hidden;border:6px solid #fffdf6;box-shadow:0 30px 70px rgba(0,0,0,.7);background:#000}
+.tk canvas{display:block;width:470px;height:836px}
+.tk b{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:rgba(7,11,19,.85);font:30px InterB;letter-spacing:2px;color:var(--mint)}
+#zoom{left:110px;top:520px;width:860px;height:860px;z-index:10;border-radius:30px;overflow:hidden;border:6px solid #fffdf6;box-shadow:0 30px 70px rgba(0,0,0,.7);background:#000}
+#zoom canvas{display:block}
+#zk{position:absolute;left:24px;top:20px;font:26px InterB;letter-spacing:2px;color:#fff;background:rgba(7,11,19,.8);padding:8px 16px;border-radius:12px}
+#ring{position:absolute;z-index:11;border:9px solid var(--mint);border-radius:50%;box-shadow:0 0 0 4px rgba(0,0,0,.35)}
+#fix{left:60px;top:560px;width:880px;background:#fffdf6;border-radius:30px;padding:30px 40px 36px;z-index:12;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+#fix .k{font:26px InterB;letter-spacing:2px;color:#5b6577;margin-bottom:18px;white-space:nowrap}
+#fix .r{display:flex;align-items:center;gap:26px;font:62px/1.2 InterB;letter-spacing:-1.6px;color:#0b1018;margin:18px 0;opacity:0}
+#fix .r i{font-style:normal;flex:0 0 78px;height:78px;border-radius:50%;background:var(--mint);color:#06110e;font:46px/78px Anton;text-align:center}
+#fix .r.no i{background:var(--red);color:#fff}
+#law{left:60px;top:1210px;width:880px;z-index:12;font:30px/1.3 InterM;color:#c9d4e4}
+#end{left:60px;top:640px;width:960px;z-index:16}
+#end .s{font:92px/1.1 InterB;letter-spacing:-2.2px;color:#fff;margin-bottom:60px}
+#end .nx{background:#101b2c;border:3px solid var(--mint);border-radius:30px;padding:30px 40px}
+#end .nx .k{font:26px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:14px}
+#end .nx .w{font:76px/1.1 InterB;letter-spacing:-1.8px;color:#fff}
+.stamp{font:120px/1.12 Anton;letter-spacing:2px;color:var(--red);border:11px solid var(--red);border-radius:22px;padding:2px 30px;background:rgba(10,14,22,.94);z-index:15;box-shadow:0 22px 50px rgba(0,0,0,.6);white-space:nowrap}
+#cred{position:absolute;z-index:20;left:62px;top:1436px;width:900px;font:21px/1.35 InterM;color:#8b98a5}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
+
+.num{position:absolute;z-index:19;left:62px;top:430px;width:118px;height:118px;border-radius:50%;background:var(--mint);color:#06110e;font:84px/118px Anton;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+#cap2{left:200px;top:440px;z-index:18;color:#fff;font:86px/1.05 InterB;letter-spacing:-2.4px;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.85)}
+#hk2{left:66px;top:1330px;z-index:18;color:#06110e;background:var(--mint);font:40px InterB;letter-spacing:1px;padding:12px 26px;border-radius:16px;white-space:nowrap}
+#pc{left:70px;top:640px;width:860px;background:#fffdf6;border-radius:30px;padding:34px 40px 40px;z-index:12;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+#pc .k{font:26px InterB;letter-spacing:2px;color:#5b6577;margin-bottom:10px;white-space:nowrap}
+#pc .q{font:30px/1.4 InterM;color:#8a93a3}
+#pc .p{font:56px/1.25 InterB;letter-spacing:-1.4px;color:#0b1018;margin:22px 0;opacity:0;white-space:nowrap}
+#pc .p u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px}
+#pc .p u::before{content:"";position:absolute;inset:6px -2px 4px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#tl{left:62px;top:1420px;z-index:18;color:#e9f1ff;font:34px InterB;letter-spacing:1px;white-space:nowrap}
+#end .big{font:120px/1 Anton;letter-spacing:2px;color:#fff;margin-bottom:20px}
+#end .big u{text-decoration:none;position:relative;isolation:isolate;padding:0 16px;color:#06110e}
+#end .big u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.5deg)}
+#end .sub{font:56px/1.15 InterB;letter-spacing:-1.4px;color:#e9f1ff;margin-bottom:60px}
+</style></head><body>
+<canvas id="v" width="1080" height="1920"></canvas><div id="dim"></div><div id="grad"></div>
+<div class="ser" data-nocount>HOW WE MADE IT · No. 1</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div class="o" id="hook">HE DOESN'T<br><u>EXIST.</u></div>
+<div class="o" id="hk2">How we made him ↓</div>
+<div class="o num" id="n1" data-nocount>1</div><div class="o num" id="n2" data-nocount>2</div><div class="o num" id="n3" data-nocount>3</div>
+<div class="o" id="cap2"></div>
+<div class="o" id="pc"><div class="k" data-nocount>THE PROMPT, KEY PARTS</div>
+<div class="p" id="p1"><u>Phone</u> leaned on a counter</div>
+<div class="p" id="p2"><u>Flat HDR,</u> slight noise</div>
+<div class="p" id="p3">Blinks, <u>uneven pacing</u></div></div>
+<div class="o tk" id="tA" style="left:52px;top:600px"><canvas id="cA" width="470" height="836"></canvas><b data-nocount>TAKE 1</b></div>
+<div class="o tk" id="tB" style="left:558px;top:600px"><canvas id="cB" width="470" height="836"></canvas><b data-nocount>TAKE 2</b></div>
+<div class="o" id="tl" data-nocount>MUSE VIDEO 2 · 8 S EACH · 16 CREDITS</div>
+<div class="o" id="zoom" style="top:600px"><canvas id="cz" width="860" height="860"></canvas><div id="zk" data-nocount>THE CEREAL BOX: NOT A REAL BRAND</div></div>
+<div class="o" id="ring"></div>
+<div class="o" id="end"><div class="big">COMMENT <u>PROMPT</u></div><div class="sub">Template + our settings</div><div class="nx"><div class="k" data-nocount>HOW WE MADE IT · DAILY</div><div class="w">Follow: No. 2 tomorrow.</div></div></div>
+<div id="lab" data-nocount>MADE WITH AI · VOICE: AI-GENERATED</div>
+<div id="cred" data-nocount>Daniel is fictional, made with Meta Muse Video 2.0 (via Higgsfield): one prompt, two takes. Any likeness to a real person is accidental.</div>
+<div id="wipe"></div>
+<script>
+const $=id=>document.getElementById(id);
+const T={b1:3.4,b2:8.3,b3:12.3,end:16.5,dur:22.5};
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+$('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const F1=[],F2=[];const N=240;
+function ld(s){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s})}
+(async()=>{const p=[];for(let i=1;i<=N;i++){p.push(ld(`frames2/${String(i).padStart(4,'0')}.jpg`).then(im=>F2[i-1]=im));p.push(ld(`frames1/${String(i).padStart(4,'0')}.jpg`).then(im=>F1[i-1]=im))}await Promise.all(p);await document.fonts.ready;window.READY=true})();
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const ease=x=>1-Math.pow(1-cl(x),3);const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let t_=0;
+function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.3)*cl((b-t_)/.25);e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t_-a)/.35))*dy}px)`;return k}
+window.seek=function(t){t_=t;const v=$('v').getContext('2d');
+ let fi;if(t<T.b1)fi=90+Math.floor(t*30);else fi=(90+Math.floor(T.b1*30)+Math.floor((t-T.b1)*24))%N;
+ const im=F2[Math.min(N-1,fi)];if(im){const z=t<T.b1?1.08-0.06*(t/T.b1):1.0;v.save();v.translate(540,760);v.scale(z,z);v.translate(-540,-760);v.filter=t>=T.b1?'blur(10px) brightness(.5)':'none';v.drawImage(im,0,0,1080,1920);v.restore()}
+ $('dim').style.opacity=t>=T.b1?.3:0;
+ show('hook',0.05,T.b1-.05,30);show('hk2',0.9,T.b1-.05,20);
+ let cap='';if(t>=T.b1&&t<T.b2)cap='One <u>prompt.</u>';else if(t>=T.b2&&t<T.b3)cap='Ran it <u>twice.</u>';else if(t>=T.b3&&t<T.end)cap='Mistakes <u>left in.</u>';
+ const c=$('cap2');if(c.innerHTML!==cap)c.innerHTML=cap;c.style.opacity=cap?1:0;
+ [['n1',T.b1,T.b2],['n2',T.b2,T.b3],['n3',T.b3,T.end]].forEach(([id,a,b])=>{const e=$(id);const on=t>=a&&t<b;e.style.opacity=on?1:0;e.style.transform=`scale(${on?back((t-a)/.3):1}) rotate(${Math.sin(t*2.2)*5}deg)`});
+ show('pc',T.b1+.2,T.b2-.05,40);$('pc').style.transform+=` rotate(${Math.sin(t*1.9)*1.1}deg) translateY(${Math.sin(t*2.7)*8}px)`;
+ [['p1',T.b1+.6],['p2',T.b1+1.9],['p3',T.b1+3.0]].forEach(([id,a])=>{const e=$(id);e.style.opacity=cl((t-a)/.25);e.style.transform=`translateX(${(1-ease((t-a)/.35))*-40}px)`});
+ for(const [id,cid,F,rot,d] of [['tA','cA',F1,-3,0],['tB','cB',F2,3,.15]]){const e=$(id);const k=cl((t-T.b2-d)/.3)*cl((T.b3-t)/.2);e.style.opacity=k;e.style.transform=`rotate(${rot+Math.sin(t*1.7+d*9)*0.8}deg) scale(${.85+.15*back((t-T.b2-d)/.4)})`;if(k>0){const i2=F[Math.min(N-1,Math.floor((t-T.b2)*30+40)%N)];if(i2)$(cid).getContext('2d').drawImage(i2,0,0,470,836)}}
+ show('tl',T.b2+.6,T.b3-.05,20);
+ const zon=t>=T.b3&&t<T.end;const zk=cl((t-T.b3)/.25)*cl((T.end-t)/.2);const z=$('zoom');z.style.opacity=zon?zk:0;z.style.transform=`rotate(${-2+Math.sin(t*1.5)*0.7}deg) scale(${zon?.9+.1*back((t-T.b3)/.35):1})`;
+ if(zon){const zz=1+0.07*((t-T.b3)/4);const im3=F2[150];if(im3){const g=$('cz').getContext('2d');g.save();g.translate(430,430);g.scale(zz,zz);g.translate(-430,-430);g.drawImage(im3,780,600,300,300,0,0,860,860);g.restore()}
+  const r=$('ring');const rk=cl((t-T.b3-.5)/.25);r.style.opacity=rk*zk;const rx=330,ry=320,rd=260;r.style.left=(110+rx-rd/2)+'px';r.style.top=(600+ry-rd/2)+'px';r.style.width=rd+'px';r.style.height=rd+'px';r.style.transform=`rotate(${(t-T.b3)*20}deg) scale(${.6+.4*back((t-T.b3-.5)/.3)})`}else $('ring').style.opacity=0;
+ show('end',T.end+.15,T.dur+1,40);
+ $('end').querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.6}deg) translateY(${Math.sin(t*3.3)*10}px)`;
+ $('end').querySelector('.big').style.transform=`scale(${1+0.02*Math.sin(t*4)})`;
+ $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
+ const w=$('wipe');let wk=0;for(const a of [T.b1,T.b2,T.b3,T.end]){const d=t-a+.18;if(d>0&&d<.36)wk=d<.18?d/.18:1-(d-.18)/.18}w.style.transform=`scaleX(${wk})`;
+};
+</script></body></html>
