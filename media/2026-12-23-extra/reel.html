@@ -72,7 +72,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="p" id="p3"><u>Uneven</u> pacing</div></div>
 <div class="o" id="zoom" style="left:180px;top:580px;width:720px;height:720px"><canvas id="cz" width="720" height="720"></canvas></div>
 <div class="o" id="ring"></div>
-<div class="o" id="end"><div class="big">COMMENT <u>PROMPT</u></div><div class="nx"><div class="k" data-nocount>No. 2 · TOMORROW 3:15 PM</div><div class="w">The storm in our mug.</div></div></div>
+<div class="o" id="end"><div class="big">COMMENT <u>PROMPT</u></div><div class="nx"><div class="k" data-nocount>FOLLOW · No. 2 TOMORROW 3:15 PM</div><div class="w">The storm in our mug.</div></div></div>
 <div id="lab" data-nocount>MADE WITH AI · VOICE: AI-GENERATED</div>
 <div id="cred" data-nocount>Daniel is fictional, made with Meta Muse Video 2.0 (via Higgsfield): one text prompt, two takes. Never use AI people as fake reviews.</div>
 <div id="wipe"></div>
@@ -92,11 +92,11 @@ function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.3)*cl((b-t_)/.25);e
 const TELL=[[135,175,780,600,300,276,268,218,'FAKE BRAND'],[45,85,0,680,340,148,299,256,'DISH RACK MELTS']];
 window.seek=function(t){t_=t;const v=$('v').getContext('2d');
  // opener: take 1, mouth-closed tail (frames 182-239) ping-ponged; later: blurred take 1 tail loop
- const fi=pp(t,182,239);const im=F1[fi];
+ const fi=pp(t,192,239);const im=F1[fi];
  if(im){const z=t<T.b1?1.08-0.06*(t/T.b1):1.0;v.save();v.translate(540,760);v.scale(z,z);v.translate(-540,-760);v.filter=t>=T.b1?'blur(10px) brightness(.5)':'none';v.drawImage(im,0,0,1080,1920);v.restore()}
  $('dim').style.opacity=t>=T.b1?.3:0;
  show('hook',0.05,T.b1-.05,30);
- let cap='';if(t>=T.b1&&t<T.b2)cap='One <u>prompt.</u>';else if(t>=T.b2&&t<T.b3)cap='Spot it: <u>the box.</u>';else if(t>=T.b3&&t<T.end)cap='The rack <u>melts.</u>';
+ let cap='';if(t>=T.b1&&t<T.b2)cap='One <u>prompt.</u>';else if(t>=T.b2&&t<T.b3)cap='Spot it: <u>fake cereal.</u>';else if(t>=T.b3&&t<T.end)cap='The rack <u>melts.</u>';
  const c=$('cap2');if(c.innerHTML!==cap)c.innerHTML=cap;c.style.opacity=cap?1:0;
  [['n1',T.b1,T.b2],['n2',T.b2,T.b3],['n3',T.b3,T.end]].forEach(([id,a,b])=>{const e=$(id);const on=t>=a&&t<b;e.style.opacity=on?1:0;e.style.transform=`scale(${on?back((t-a)/.3):1}) rotate(${Math.sin(t*2.2)*5}deg)`});
  show('pc',T.b1+.2,T.b2-.05,40);$('pc').style.transform+=` rotate(${Math.sin(t*1.9)*1.1}deg) translateY(${Math.sin(t*2.7)*8}px)`;

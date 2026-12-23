@@ -5,9 +5,9 @@ How we made it No. 1: we made a man who doesn't exist. Here's the recipe, and ho
 
 1. One prompt. We asked for a cheap phone camera, not a movie: a phone leaned on a counter, flat HDR, slight noise, natural blinking, uneven pacing. We ran it twice and got the same man in a different kitchen.
 2. Spot the fake: the cereal brand behind him isn't real.
-3. Watch the dish rack: it melts into a shape no real object has. And you never see his hands, which is a hint, never proof.
+3. Watch the dish rack behind him turn see-through and dissolve. Also: his hands never show up. That one only hints at AI; it doesn't prove it.
 
-Never use an AI person as a fake review or testimonial. In the US, the FTC rule on reviews (in force since Oct 21, 2024) bans reviews from people who don't exist, AI ones included.
+Our honest limit: don't use an AI person to sell anything as a "real customer." Fake testimonials from people who don't exist are illegal in the US under the FTC's 2024 reviews rule, AI ones included.
 
 How we made it: Meta Muse Video 2.0 (through Higgsfield), text prompt only, 2 takes of 8 seconds, 16 credits. Daniel is invented; he isn't based on anyone real.
 
