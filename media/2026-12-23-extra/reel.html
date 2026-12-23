@@ -61,11 +61,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <canvas id="v" width="1080" height="1920"></canvas><div id="dim"></div><div id="grad"></div>
 <div class="ser" data-nocount>HOW WE MADE IT · No. 1</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
 <div class="o" id="hook">HE DOESN'T<br><u>EXIST.</u></div>
-<div class="o" id="hk2">How we made him ↓</div>
+
 <div class="o num" id="n1" data-nocount>1</div><div class="o num" id="n2" data-nocount>2</div><div class="o num" id="n3" data-nocount>3</div>
 <div class="o" id="cap2"></div>
 <div class="o" id="pc"><div class="k" data-nocount>THE PROMPT, KEY PARTS</div>
-<div class="p" id="p1"><u>Phone</u> leaned on a counter</div>
+<div class="p" id="p1"><u>Phone</u> on a counter</div>
 <div class="p" id="p2"><u>Flat HDR,</u> slight noise</div>
 <div class="p" id="p3">Blinks, <u>uneven pacing</u></div></div>
 <div class="o tk" id="tA" style="left:100px;top:580px"><canvas id="cA" width="400" height="712"></canvas><b data-nocount>TAKE 1</b></div>
@@ -79,7 +79,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div id="wipe"></div>
 <script>
 const $=id=>document.getElementById(id);
-const T={b1:3.4,b2:8.3,b3:12.3,end:16.5,dur:22.5};
+const T={b1:3.6,b2:7.95,b3:12.05,end:15.7,dur:21.5};
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 $('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
 const F1=[],F2=[];const N=240;
@@ -92,7 +92,7 @@ window.seek=function(t){t_=t;const v=$('v').getContext('2d');
  let fi;if(t<T.b1)fi=90+Math.floor(t*30);else fi=(90+Math.floor(T.b1*30)+Math.floor((t-T.b1)*24))%N;
  const im=F2[Math.min(N-1,fi)];if(im){const z=t<T.b1?1.08-0.06*(t/T.b1):1.0;v.save();v.translate(540,760);v.scale(z,z);v.translate(-540,-760);v.filter=t>=T.b1?'blur(10px) brightness(.5)':'none';v.drawImage(im,0,0,1080,1920);v.restore()}
  $('dim').style.opacity=t>=T.b1?.3:0;
- show('hook',0.05,T.b1-.05,30);show('hk2',0.9,T.b1-.05,20);
+ show('hook',0.05,T.b1-.05,30);
  let cap='';if(t>=T.b1&&t<T.b2)cap='One <u>prompt.</u>';else if(t>=T.b2&&t<T.b3)cap='Ran it <u>twice.</u>';else if(t>=T.b3&&t<T.end)cap='Mistakes <u>left in.</u>';
  const c=$('cap2');if(c.innerHTML!==cap)c.innerHTML=cap;c.style.opacity=cap?1:0;
  [['n1',T.b1,T.b2],['n2',T.b2,T.b3],['n3',T.b3,T.end]].forEach(([id,a,b])=>{const e=$(id);const on=t>=a&&t<b;e.style.opacity=on?1:0;e.style.transform=`scale(${on?back((t-a)/.3):1}) rotate(${Math.sin(t*2.2)*5}deg)`});

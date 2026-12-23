@@ -1,0 +1,37 @@
+# Runbook: "How we made it" daily extra Reel, 3:15 PM CT, Thu Dec 24, 2026 - Mon Jan 5, 2027
+
+Approved by Raheel Dec 23, 2026, 3:35 PM ("Yes"). Plan = the banner "FOLLOW FIX + HOW WE MADE IT DAILY EXTRA" at the top of tools/STYLE.md. Read CLAUDE.md, that banner, tools/STYLE.md PRE-FLIGHT + KNOWN MISTAKES + the DEC 11 / DEC 14 banners, and tools/slots/midday.md first. Episode 1 (the AI man, Dec 23 9:15 PM) is the reference build: `media/2026-12-23-extra/` (reel.html, render.js, sound.json, mix.sh, caption.txt).
+
+## Start
+1. Claim `claims/YYYY-MM-DD-extra.txt` (stop if it exists). Gmail PAUSE check (stop on PAUSE until RESUME). Buffer `list_channels`: stop and email Raheel if the Instagram channel isDisconnected.
+2. Quiet windows: nothing within 30 min of a feed post. 3:15 PM sits between 12:30 and 5:45; if a late 12:30 post landed after 2:45 PM, move this one to 3:45 PM.
+3. Credits: 0 spend. This series uses footage we already made. Never generate new video or images for it unless Raheel says so in chat.
+
+## Episode order (the next one not yet posted; check REVIEW_LOG.md for "How we made it No.")
+2. "There's a storm inside my mug." (Normal -> AI No. 3, Dec 16; media/ folder of that post) beats: 1 Raheel's real mug clip, 2 the prompt (one action, camera still, name what must not change), 3 the glitch we kept. Hook text: "My mug. Then AI."
+3. "Close the fridge!" (Normal -> AI No. 2, Dec 17; MAGI-2 lip-sync) beats: 1 the real fridge clip, 2 one sharp frame + prompt, 3 the model's own voice (never an overlaid voice).
+4. "Draw your childhood home. Walk back in." (We tested it No. 3, Dec 17; builds/old-house/) beats: 1 the sketch, 2 the one prompt to Claude, 3 the teddy it added that we never drew.
+5. "POV: bathroom break." (Normal -> AI No. 1, Dec 7) beats: 1 the real door clip, 2 the start/end frame trick, 3 cost.
+6. "One prompt built this website." (START IT WITH AI No. 1, Dec 18; builds/dog-groomer/) beats: 1 the prompt, 2 4 min 47 s, 0 edits, 3 how to put it online free.
+7+. New material only: a new hand-only clip/photo from Raheel or a new 0-credit build. If none, SKIP the day quietly (no email; this is an extra slot) and log "skipped: no new material".
+Never reuse one of the 6 above.
+
+## The Reel (15-25 s, 9:16, voiced)
+- 0-2 s: OUR result already moving (the real AI clip/build, not a text card), hook text max 5 words, the narrator says the same idea (triple hook). Small pill "How we made him/it ↓".
+- 3 numbered beats (mint number disc + 2-4-word caption + one proof card each: the prompt's key phrases, the takes/split, the zoomed tell or result). Every claim on screen must be true for that post (re-check the post's caption + REVIEW_LOG entry).
+- End card: "COMMENT PROMPT" / "Template + our settings" / "HOW WE MADE IT · DAILY" / "Follow: No. N+1 tomorrow." (last episode: "Follow for what we make next.").
+- Voice: Qwen3 briefing narrator (tools/qwen_tts/, ~/qtts/venv/bin/python, `unset PYTHONPATH`, model ~/qtts/m/base, ref.wav = canonical reference), lines like Ep 1 (~5 lines). Kokoro fallback. Sound: sound.py foley + air bed, ducked under the voice, -14 LUFS, no music.
+- Gates: word_budget.py (max 45, 5 per element), motion_score.py, reading time, safe zones (nothing under y 1500 except the AI label line), Earshot.
+- Label line "MADE WITH AI · VOICE: AI-GENERATED" when any AI visual or voice is used; isAiGenerated true when any AI visual is used.
+
+## Caption
+Line 1: send line ("Send this to the friend who ___"). Line 2: "Follow + comment PROMPT for the copy-paste template and our settings." Then "How we made it No. N:" + the 3 beats in plain words + the ungated "How we made it:" list (tools, takes, credits). Next-episode line with day + 3:15 PM CT. "Made with AI. Voice: AI-generated." Max 2-3 hashtags. Never repeat a caption sentence from the last 7 days (check Buffer sent posts).
+
+## Payoff (must exist before posting)
+Add a card for the episode to toolkit/index.html, section PROMPTS FROM OUR AI VIDEOS (#vidprompts): How (tool, length, takes, credits), Template (fill-in-the-blank, honest that it is the template version), what made it work, one honest limit. The PROMPT keyword is live in ManyChat (AI automation). If PROMPT comments pass ~20 in a day, switch the end card + caption line 2 to "Follow + comment PROMPT" so DMs go to followers (ManyChat drops to free ~Jan 9).
+
+## Checks + posting
+Four checks as usual (topic, full review, look check, independent virality check; flex pass 6.6, max 2 tries then skip quietly). Buffer Reel at 3:15 PM CT (customScheduled), shouldShareToFeed true, isAiGenerated as above. Log scores in tools/REVIEW_LOG.md with "series: How we made it No. N", reach/depth tag REACH. Commit as "AI Signal Daily", pull --rebase, build_slots, push. Email Raheel only if something went wrong (post failed, disconnect, spam flag).
+
+## Judge (Jan 6)
+Follows/day Dec 24 - Jan 5 vs the 1.2/day baseline (Dec 11-23), PROMPT comments and sends per episode. Ask Raheel for the app's Followers chart (follows vs unfollows). Keep, change or drop; record in STYLE.md.
