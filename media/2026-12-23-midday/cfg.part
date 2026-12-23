@@ -1,6 +1,7 @@
-const CH=[0,3.0,6.2,11.2,16.0], END=22.6;
+const L1=__L1__, L5=__L5__;
+const CH=[0,3.0,6.8,11.6,16.4]; const T5=19.4; const END=T5+L5+0.7;
 const KICK=["01 / 05 · THE PIE PROBLEM","02 / 05 · THE BUILD","03 / 05 · CLAIM A DISH","04 / 05 · SHARE THE LIST","05 / 05 · PASS IT ON"];
-// reel time -> recording time (s), our real Playwright recording of the file Claude built from prompt.txt
-const SEG=[[0,3.0,9.8,11.6],[3.0,6.2,0.7,3.7],[6.2,9.5,3.7,9.5],[9.5,11.2,9.6,11.0],[11.2,13.3,11.0,12.7],[13.3,16.0,13.2,15.8],[16.0,22.7,15.8,16.4]];
-function recT(t){for(const [a,b,r0,r1] of SEG){if(t>=a&&t<b)return r0+(r1-r0)*(t-a)/(b-a)}return 16.4}
+// reel time -> recording time (s), our real Playwright recording of the file Claude built from prompt.txt (cuts between real moments)
+const SEG=[[0,3.0,17.6,19.4],[3.0,4.8,0.4,2.6],[4.8,6.8,2.7,3.3],[6.8,8.0,3.3,4.3],[8.0,9.7,7.6,8.0],[9.7,11.6,17.4,19.3],[11.6,13.6,16.7,17.4],[13.6,16.4,21.2,23.6],[16.4,99,23.6,24.2]];
+function recT(t){for(const [a,b,r0,r1] of SEG){if(t>=a&&t<b)return r0+(r1-r0)*Math.min(1,(t-a)/(b-a))}return 24.2}
 let VO=__VO__;
