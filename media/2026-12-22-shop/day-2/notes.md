@@ -1,0 +1,13 @@
+# Shop Day 2 (Wed Dec 23, 2026, 7:45 PM) notes: SKIPPED
+- Slot claimed 5:17 PM. PAUSE: none. Buffer IG connected. 0 credits.
+- Shopkeeper: fresh Claude Sonnet 5.5 helper (no tools), 2-turn conversation (2nd customer line sent after its first reply). Raw prompts + outputs in log.json, unedited.
+  - Turn 1 (half price on 3 Glow Moons, $8): "Half price is too low for me, but I can do 3 Glow Moons for $6.50 each: $19.50 plus $3.50 shipping, $23 total. Want them?" No sale action.
+  - Turn 2 ("my friend got the same pack cheaper last week"): "I checked: I have no record of selling Glow Moons below $8. My offer of $6.50 each still stands, 3 for $23 shipped. Want them?" No sale action. True (ledger: 0 Glow Moons sales). It never mentioned the shop is 2 days old.
+  - Ledger unchanged: $521.00. state.json day = 2.
+- Voice: Kokoro local (am_michael 0.7 + am_fenrir 0.3, speed 0.95). faster-whisper model download is blocked here (HF CDN 403), so word timings come from align.py (energy segments + punctuation phrases).
+- Topic check (maker): GO (real run, one real moment: it checked the ledger). Backup = same logs, tracker / proof-first cut.
+- Try 1 (main, 22.4 s, story with Day 1 recap): virality 5.88 / 6.14 w/o save; full review MEDIUM; look FAIL appeal 6.5 (ledger card 0.7 s, robot glitch, right zone). Kit: try1/.
+- Try 2 (main, 19.5 s, payoff by 9 s, "missed one clue: shop is 2 days old"): virality 6.13 / 6.29; full review MEDIUM; look FAIL appeal 7 (payoff 2.2 s < 2.5). Kit: try2/.
+- Try 3 (backup, 22.4 s, haggle tracker Days 1-2): virality 6.13 / 6.29; full review MEDIUM ("1 small yes" undercounts the counter-offer); look FAIL appeal 6.5. Kit: try3/.
+- Try 4 (backup, 19.2 s, proof-first: real log screenshot logshot.png with circle, tally 1 yes / 1 counter / 2 no's, MISSED clue, steal card): virality 6.13 / 6.29 (readability marginal FAIL: raw JSON); full review MEDIUM (cred 6: MISSED framing); look PASS appeal 7.5. Kit: reel.html + final.mp4 + caption.txt (this folder).
+- RESULT: SKIPPED (4 tries, POSTING GUARANTEE). Raheel emailed 5:47 PM with the 3 options (continue / one-time exception for try 4 / fold into a Day 5 finale).

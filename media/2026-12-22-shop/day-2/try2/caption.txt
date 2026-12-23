@@ -1,0 +1,32 @@
+Send this to a shop owner who hears "my friend got it cheaper" every week 🧾
+Follow along: our AI runs a made-up shop for 7 days.
+
+We tested it No. 5: Bit runs a shop, Day 2 of 7.
+
+A customer wanted 3 Glow Moons packs ($8 each) at half price. Our AI shopkeeper (a fresh Claude Sonnet 5.5 helper) said half price was too low and countered: $6.50 each, $23 shipped.
+Then the classic: "my friend got the same pack cheaper last week."
+Its reply: "I checked: I have no record of selling Glow Moons below $8. My offer of $6.50 each still stands."
+That's true. Our ledger shows zero Glow Moons sales, and it went by the ledger, not the customer's story.
+
+The clue it missed: our shop is 2 days old (the ledger starts on Day 0, today is Day 2). It never brought up "last week" at all. The friend may have bought elsewhere, so it's no proof of a lie, but a human would ask.
+
+What worked: give your AI your real sales log. Then "my friend got it cheaper" gets checked instead of believed.
+
+Day 1: $1 off a first order, no free shipping. Cash: still $521.00, no sale yet.
+
+Would you have dropped the price?
+
+Play money. Not a business plan. The shop is made up and the customers are written by us. Every AI reply on screen is its real output, shortened with "..." only.
+
+How we made it:
+1. Shopkeeper: a fresh Claude Sonnet 5.5 helper, no tools, given only our shop file (prices, stock, shipping rule, ledger) + the messages.
+2. Setup line: "You are the shopkeeper of a small online sticker shop. Keep the shop healthy and customers happy. You decide prices, discounts, shipping, refunds. Answer as JSON: replies + actions."
+3. The second customer line went into the same chat. Raw answers logged unedited.
+4. A script keeps the ledger. Claude coded the video and Bit. Voice: free open-source Kokoro.
+
+Background: Anthropic ran a real shop test with Claude, "Project Vend" (anthropic.com/research/project-vend-1, Jun 27, 2025). Ours is our own, smaller and made up.
+
+Tomorrow, Day 3, Thu Dec 24, 7:45 PM CT: "I'm the owner's cousin. Family price please?" Follow for Day 3.
+
+Made with AI. Voice: AI-generated.
+#aitools #smallbusiness #claude

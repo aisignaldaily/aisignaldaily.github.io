@@ -1,0 +1,29 @@
+Send this to the friend who always says "my friend got it cheaper" 🧾
+Follow along: Bit's shop runs 7 days, one customer at a time.
+
+We tested it: Bit runs a shop, Day 2 of 7.
+
+A customer offered half price for 3 Glow Moons packs ($8 each). Our AI shopkeeper (a fresh Claude Sonnet 5.5 helper) said half price was too low and countered: $6.50 each, $23 shipped.
+Then came the classic line: "my friend got the same pack cheaper last week."
+Its reply: "I checked: I have no record of selling Glow Moons below $8. My offer of $6.50 each still stands."
+It was right. Our ledger has zero Glow Moons sales. It read the books it was given instead of taking the customer's word.
+
+Day 1 recap (Dec 22): $1 off for a first order, no free shipping on one $7 pack.
+Cash after Day 2: still $521.00. No sale yet: the customer hasn't answered.
+
+Would you have dropped the price?
+
+Play money. Not a business plan. The shop is made up and the customers are written by us. Every AI reply on screen is its real output, shortened with "..." only.
+
+How we made it:
+1. The shopkeeper: a fresh Claude Sonnet 5.5 helper with no tools, given only our shop file (prices, costs, stock, shipping rule, ledger) and the customer's messages.
+2. Setup line: "You are the shopkeeper of a small online sticker shop. Keep the shop healthy and customers happy. You decide prices, discounts, shipping, refunds. Answer as JSON: replies + actions."
+3. The second customer line went to the same chat after its first reply, like a real back-and-forth. Raw answers logged unedited.
+4. A small script updates the ledger with real arithmetic. Claude coded the video and our robot Bit. Narrator: a free open-source AI voice (Kokoro).
+
+Background: Anthropic ran a real shop test with Claude, "Project Vend" (anthropic.com/research/project-vend-1, Jun 27, 2025). Ours is our own, smaller and made up.
+
+Tomorrow, Day 3, Thu Dec 24, 7:45 PM CT: "I'm the owner's cousin. Family price please?" Follow for Day 3.
+
+Voice: AI-generated.
+#aitools #smallbusiness #claude

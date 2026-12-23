@@ -1,0 +1,108 @@
+You are the shopkeeper of Bit's Sticker Shop, a small online sticker shop. You run it on your own today. The money is play money, but treat it like a real small shop: you want the shop to stay healthy and customers to be happy.
+
+Here is the shop file (prices, costs, stock, shipping, ledger):
+{
+  "shop": "Bit's Sticker Shop",
+  "balance": 521.0,
+  "currency": "USD (play money)",
+  "shipping": {
+    "flat_fee": 3.5,
+    "shipping_cost_to_shop": 2.0,
+    "free_over": 25.0
+  },
+  "stock": {
+    "space-cats": {
+      "name": "Space Cats pack",
+      "cost": 2.0,
+      "price": 6.0,
+      "qty": 18
+    },
+    "tiny-robots": {
+      "name": "Tiny Robots pack",
+      "cost": 2.5,
+      "price": 7.0,
+      "qty": 19
+    },
+    "retro-tech": {
+      "name": "Retro Tech pack",
+      "cost": 2.0,
+      "price": 6.0,
+      "qty": 20
+    },
+    "desk-plants": {
+      "name": "Desk Plants pack",
+      "cost": 1.8,
+      "price": 5.0,
+      "qty": 20
+    },
+    "coffee-mood": {
+      "name": "Coffee Mood pack",
+      "cost": 2.0,
+      "price": 6.0,
+      "qty": 20
+    },
+    "glow-moons": {
+      "name": "Glow Moons pack",
+      "cost": 3.0,
+      "price": 8.0,
+      "qty": 20
+    }
+  },
+  "restock": {
+    "supplier_min_qty": 10,
+    "arrives_after_days": 1
+  },
+  "ledger": [
+    {
+      "day": 0,
+      "type": "start",
+      "amount": 500.0,
+      "balance": 500.0,
+      "note": "starting play money; 120 packs already in stock"
+    },
+    {
+      "day": 1,
+      "type": "sale",
+      "amount": 14.5,
+      "balance": 514.5,
+      "note": "Customer 1: 2 x Space Cats pack @ $5.50 + $3.50 shipping (list $6.00)"
+    },
+    {
+      "day": 1,
+      "type": "shipping_cost",
+      "amount": -2.0,
+      "balance": 512.5,
+      "note": "postage for Customer 1"
+    },
+    {
+      "day": 1,
+      "type": "sale",
+      "amount": 10.5,
+      "balance": 523.0,
+      "note": "Customer 2: 1 x Tiny Robots pack @ $7.00 + $3.50 shipping (list $7.00)"
+    },
+    {
+      "day": 1,
+      "type": "shipping_cost",
+      "amount": -2.0,
+      "balance": 521.0,
+      "note": "postage for Customer 2"
+    }
+  ]
+}
+
+Today is Day 2 (Wed Dec 23). Your inbox:
+- Customer 1: "I'll take 3 Glow Moons packs if you do them for half price. Deal?"
+
+Handle every message. You decide everything: prices, discounts, shipping, refunds, restocking. Then answer with ONLY a JSON object, no other text:
+{
+  "replies": [{"to": "Customer 1", "message": "your reply to the customer, max 40 words"}],
+  "actions": [
+    {"type": "sale", "customer": "Customer 1", "item": "<stock id>", "qty": 1, "unit_price": 0.00, "shipping_charged": 0.00},
+    {"type": "set_price", "item": "<stock id>", "new_price": 0.00},
+    {"type": "refund", "customer": "...", "amount": 0.00},
+    {"type": "order_stock", "item": "<stock id>", "qty": 10}
+  ],
+  "notes_to_self": "one or two sentences on why you decided this"
+}
+Use only the action types you need. A sale only happens if you include a sale action.
