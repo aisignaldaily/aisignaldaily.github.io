@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- Start it with AI No. 4 (Wed Dec 23, 2026), re-cut per STYLE item 65: worry + fix. p01-p10.jpg = screenshots of the REAL guide Claude wrote Dec 22 (builds/frozen-pipes/, one pass, 0 edits). Everything else own CSS/SVG. Voice: Kokoro (local, 0 credits). window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06101c}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 1000px at 50% 70%,#1d3a5c,#0b1a2e 62%,#06101c)}
+#frost{position:absolute;inset:0;background:radial-gradient(600px 260px at 0% 100%,rgba(200,230,255,.18),transparent),radial-gradient(600px 260px at 100% 100%,rgba(200,230,255,.18),transparent)}
+#snow{position:absolute;inset:0;z-index:3}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:930px;top:246px}
+#cap{position:absolute;z-index:18;left:62px;top:330px;width:960px;font:74px/1.12 InterB;letter-spacing:-2.2px;color:#fff;height:250px;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+#cap span{opacity:.25}#cap span.on{opacity:1}#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;margin:0 -6px;color:#06110e;text-shadow:none}
+#cap span:not(.on) u{color:#fff}#cap span:not(.on) u::before{display:none}#cap u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:20;left:64px;top:590px;width:950px;font:26px/1.3 InterM;color:#c4d0e2;white-space:nowrap}
+#dotsbar{position:absolute;z-index:20;left:600px;top:270px;display:flex;gap:12px}#dotsbar i{width:16px;height:16px;border-radius:9px;background:#37506f}#dotsbar i.on{background:var(--mint);width:44px}
+.pg{position:absolute;left:0;top:0;width:336px;height:520px;background-size:cover;border-radius:10px;box-shadow:0 26px 50px rgba(0,0,0,.55);transform-origin:50% 50%;z-index:5}
+#win{position:absolute;left:50px;top:650px;width:900px;height:712px;overflow:hidden;border-radius:30px;box-shadow:0 50px 110px rgba(0,0,0,.65);z-index:8;opacity:0;background:#fdf6ee}
+#win img{position:absolute;left:-70px;top:0;width:1045px;display:none}
+#win:after{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(#fdf6ee 25%,rgba(253,246,238,0));z-index:2}
+#win:before{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(rgba(253,246,238,0),#fdf6ee 75%);z-index:2}
+#ring{position:absolute;inset:0;z-index:9;pointer-events:none}
+.o{position:absolute;opacity:0;white-space:nowrap}
+.pill{font:44px/1.15 Anton;letter-spacing:1px;color:#fff;background:var(--red);border-radius:22px;padding:14px 30px;z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+#note{z-index:12;width:760px;white-space:normal;background:#ffe27a;color:#1b1408;border-radius:14px;padding:26px 36px 30px;box-sizing:border-box;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+#note .k{font:26px InterB;letter-spacing:2px;color:#7a5a00;margin-bottom:8px}#note .w{font:58px/1.12 InterB;letter-spacing:-1.5px}
+.cnt{font:40px Anton;color:#06110e;background:var(--mint);border-radius:18px;padding:6px 20px;z-index:12;letter-spacing:1px}
+.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:26px 48px 34px;z-index:12;box-shadow:0 40px 90px rgba(0,0,0,.55);text-align:center}.mc .k{font:30px InterB;letter-spacing:1.5px}.mc .w{font:76px/1.14 Anton;letter-spacing:1px}.mc .f{font:30px InterB;letter-spacing:1px;margin-top:6px}
+#line{z-index:10;width:940px;background:#fffdf6;border-radius:44px;box-shadow:0 50px 110px rgba(0,0,0,.65);color:#0b1018;padding:40px 54px 48px;box-sizing:border-box;white-space:normal}
+#line .l{font:80px/1.14 InterB;letter-spacing:-2.4px;opacity:0}#line .l b{background:#ffe27a;border-radius:12px;padding:0 12px;font-weight:400}
+#line .t{font:32px InterB;letter-spacing:2px;color:#6d7787;margin-bottom:18px}
+.wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+</style></head><body>
+<div id="bg"></div><div id="frost"></div><svg id="snow" width="1080" height="1920"></svg>
+<div class="ser" data-nocount>START IT WITH AI · No. 4</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
+<div id="fan"></div>
+<div id="win"><img id="w8" src="p08.jpg"><img id="w5" src="p05.jpg"><img id="w6" src="p06.jpg"></div><svg id="ring" width="1080" height="1920"></svg>
+<div class="o pill" id="miss">+ MISSING: ASK A PLUMBER FIRST</div>
+<div class="o" id="note"><div class="k">OUR ADDITION</div><div class="w">Ask a plumber before thawing.</div></div>
+
+<div class="o" id="line"><div class="t">OUR PROMPT:</div><div class="l">Mark anything</div><div class="l">you're not sure of</div><div class="l">with <b>[CHECK].</b></div></div>
+<div class="o mc" id="nx"><div class="k">No. 5 · TOMORROW</div><div class="w">SALON SNOW-DAY KIT</div><div class="f">FOLLOW · DON'T MISS IT</div></div>
+<div id="dotsbar" data-nocount><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wipe" id="wipe"></div>
+<!-- on-screen headlines (counted by word_budget): -->
+<div style="display:none" id="txt" data-nocount><p>AI wrote our safety guide. It missed one line.</p><p>It says: hair dryer. Indiana says: call a plumber first.</p><p>But it flagged two lines it wasn't sure of.</p><p>Because of one line in our prompt.</p><p>Send this to the business owner who prints AI flyers.</p></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const CH=[0,4.2,9.7,14.2,19.0],END=24.2,VO=[0.1,4.35,9.85,14.35,19.15],VD=[3.35,3.67,2.26,1.92,3.14];
+const CAP=["AI wrote our safety guide. It missed one line.","It says: hair dryer. Indiana says: call a plumber first.","But it flagged two lines it wasn't sure of.","Because of one line in our prompt.","Send this to the business owner who prints AI flyers."];
+const HL=['missed','plumber','flagged','prompt.','flyers.'];
+const LAB=['Our real build, Dec 22 · one prompt, 0 edits · page 8 of 10','Source: Indiana utility consumer office, "Preventing frozen pipes"','Pages 5 + 6 · the AI\'s own [CHECK] tags, unedited','Then check every [CHECK] against an official source','Made with AI (guide by Claude) · Voice: AI-generated'];
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+$('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const P=[];for(let i=0;i<10;i++){const d=document.createElement('div');d.className='pg';d.style.backgroundImage=`url(p${String(i+1).padStart(2,'0')}.jpg)`;$('fan').appendChild(d);P.push(d)}
+let rnd=7;const R=()=>{rnd=(rnd*16807)%2147483647;return rnd/2147483647};
+const FL=[...Array(70)].map(()=>[R()*1080,R()*1920,2+R()*5,40+R()*90,R()*6]);
+function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
+const fanPos=(i,k)=>{const a=(i-4.5)*8*k,rad=a*Math.PI/180,r=1000;return {x:540+Math.sin(rad)*r*k,y:1060+(1-Math.cos(rad))*r*k,a}};
+function drawFan(t){let vis=0,k=.7,yo=0;
+ if(t>=CH[3]){vis=cl((t-CH[3])/.3)*(1-cl((t-(END-.55))/.3));k=t<CH[4]?.7:mix(.7,1,back((t-CH[4])/.5));yo=t<CH[4]?470:150}
+ P.forEach((d,i)=>{const f=fanPos(i,k);d.style.opacity=vis;if(!vis)return;d.style.zIndex=5+i;d.style.transform=`translate(${f.x-168}px,${f.y-260+yo+Math.sin(t*2.2+i)*5}px) rotate(${f.a+Math.sin(t*1.7+i*.7)*1.2}deg)`})}
+const SC=1045/1056,WL=-20,WT=650;
+function box(x0,y0,x1,y1,off,col,k,pad=12){const x=WL+x0*SC-pad,y=WT+y0*SC-off-pad,w=(x1-x0)*SC+2*pad,h=(y1-y0)*SC+2*pad,L=2*(w+h);
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="none" stroke="${col}" stroke-width="9" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}"/>`}
+window.seek=function(t){
+ let c=0;CH.forEach((v,k)=>{if(t>=v)c=k});const q=t-CH[c],cut=i=>(CH[i]||END+1)-.06;
+ $('snow').innerHTML=FL.map(f=>{const y=(f[1]+t*f[3])%1960-20,x=f[0]+Math.sin(t*.8+f[4])*24;return `<circle cx="${x}" cy="${y}" r="${f[2]}" fill="#fff" opacity="${.25+f[2]/12}"/>`}).join('');
+ drawFan(t);
+ // page window: ch0-1 page 8, ch2 page 5 then page 6, loop-back to page 8 at the end
+ const w=$('win');let o=0,off=0,src='w8',h='';
+ if(c<=1){o=1;off=0}
+ if(c==2){o=1;if(q<2.0){src='w5';off=mix(500,560,ease(q/2))}else{src='w6';off=mix(470,520,ease((q-2)/2))}}
+ if(c==3){o=1-cl(q/.25);src='w6';off=520}
+ if(t>=END-.45){o=cl((t-(END-.45))/.3);src='w8';off=0}
+ w.style.opacity=o;['w8','w5','w6'].forEach(s=>$(s).style.display=s==src?'block':'none');
+ if(o){$(src).style.transform=`translateY(${-off}px)`;const ent=c==0?back(t/.4):1;const tf=`translateY(${(1-ent)*60}px) scale(${mix(1.06,1,ease(t/.5))*(c<=1?1+.03*Math.sin(t*.6):1)}) rotate(${Math.sin(t*1.3)*.4}deg)`;w.style.transform=tf;$('ring').style.transformOrigin='500px 1006px';$('ring').style.transform=tf}
+ // rings: red around the hair-dryer step (p8), mint around each [CHECK] tag (p5, p6); never over neighbouring words
+ if(c<=1&&o>.5&&t<CH[2]-.06)h+=box(160,612,978,708,off,'#ffb020',c==0?1:1,9);
+ if(c==2&&q<2.0)h+=box(338,1082,460,1113,off,'#3DF5C8',ease((q-.35)/.4),10);
+ if(c==2&&q>=2.0)h+=box(720,960,843,990,off,'#3DF5C8',ease((q-2.1)/.4),10);
+ $('ring').innerHTML=h;$('ring').style.opacity=o;
+ pose('miss',-.1,cut(1),t,560,WT+400,-2,1.5);
+ pose('note',CH[1]+.35,cut(2),t,560,WT+400,-2.5,1.3,.32,5);
+ if(false){const y5=WT+(1113-mix(500,560,ease(q/2)))*SC+95,y6=WT+(990-mix(470,520,ease((q-2)/2)))*SC+95;pose('c1',CH[2]+.5,CH[2]+1.94,t,WL+400*SC,y5,0,1.4);pose('c2',CH[2]+2.4,cut(3),t,WL+780*SC,y6,0,1.4)}
+ {const o2=pose('line',CH[3]+.25,cut(4),t,540,1050,-1.2,1.15,.3,4);if(o2)$('line').querySelectorAll('.l').forEach((l,i)=>{const t0=CH[3]+.6+i*.5;l.style.opacity=Math.max(.2,cl((t-t0)/.15));const k=t<t0?1:back((t-t0)/.3);l.style.transform=`scale(${t<t0?1:mix(1.12,1,k)})`;l.style.transformOrigin='0 50%'})}
+ pose('nx',CH[4]+.5,END-.45,t,540,1180,-2,1.3);
+ // headline builds word by word, timed to the voice line
+ {const words=CAP[c].split(' '),v0=VO[c]-CH[c],per=VD[c]/words.length;$('cap').innerHTML='<div>'+words.map((wd,i)=>{const on=c==0||q>=v0+i*per-.05;return `<span class="${on?'on':''}">${HL.includes(wd)?'<u>'+wd+'</u>':wd}</span>`}).join(' ')+'</div>'}
+ $('lab').textContent=LAB[c];
+ $('dotsbar').querySelectorAll('i').forEach((d,i)=>d.className=i==c?'on':'');
+ let wx=-900;CH.slice(1).forEach(v=>{const z=(t-(v-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+(async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));
+ await Promise.all([...Array(10)].map((_,i)=>`p${String(i+1).padStart(2,'0')}.jpg`).map(s=>{const im=new Image();im.src=s;return im.decode().catch(()=>0)}));
+ seek(0);window.READY=true})();
+</script></body></html>

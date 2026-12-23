@@ -1,0 +1,30 @@
+AI wrote our frozen-pipes guide. It missed one safety line. Send this to the plumber (or any business owner) who lets AI write customer flyers ❄️
+Follow + comment START and we'll DM you the exact prompt + our checklist.
+
+Start it with AI No. 4: one prompt, a 10-page printable winter guide for a made-up plumber. Claude wrote it in 78 seconds, 0 edits.
+
+What it missed: page 8 says to warm a frozen pipe with a hair dryer. Indiana's utility consumer office says not to try that without talking to a plumber first. Our guide only says to call if you can't find the frozen part, not before you try the hair dryer. Add that line before you print.
+
+What it got right: it marked 2 lines [CHECK] because our prompt told it to:
+1️⃣ Page 5: "start when the forecast drops to about 20°F." Indiana names 0°F or below for running the water, a different step. Check yours locally.
+2️⃣ Page 6: "Have a boiler or hot-water heat, or a well? Ask us before shutting off the water."
+
+Copy this:
+1. Add to your prompt: "Only use safe, widely accepted advice. Mark anything you're not sure of with [CHECK]."
+2. Check every [CHECK] against an official source, then delete the tag.
+3. Read the safety pages against that source line by line, and add what's missing.
+4. Print at half-letter size, background graphics on.
+
+⚠️ Watch out: AI safety advice is a first draft. A person checks it before a customer sees it.
+
+What would your business put in a 10-page guide?
+
+How we made it: one prompt to Claude (Opus 5.5) on Dec 22, 2026, one pass, 0 edits. Video: screenshots of the real pages, moved with code. Full prompt + the live guide: links page (link in bio).
+
+Source: Indiana Office of Utility Consumer Counselor, "Preventing frozen pipes" (in.gov/oucc); our own build, Dec 22, 2026.
+
+📌 Save this before the next cold snap.
+No. 5, Thu Dec 24, 5:45 PM CT: a salon's snow-day kit from one prompt (closed sign, client text, post). Follow so you don't miss it.
+
+Made with AI (guide written by Claude). Voice: AI-generated. Visuals: screenshots + code.
+#frozenpipes #smallbusiness #AItools
