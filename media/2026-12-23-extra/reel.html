@@ -89,7 +89,7 @@ const pp=(t,a,b)=>{const L=b-a;const k=Math.floor(t*30)%(2*L);return a+(k<L?k:2*
 let t_=0;
 function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.3)*cl((b-t_)/.25);e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t_-a)/.35))*dy}px)`;return k}
 // tells: [start frame, end frame (take 2), crop x,y,size, ring x,y,d on the 720 zoom, label]
-const TELL=[[135,175,780,600,300,276,268,218,'FAKE BRAND'],[45,85,0,740,200,251,234,435,'DISH RACK MELTS']];
+const TELL=[[135,175,780,600,300,276,268,218,'FAKE BRAND'],[45,85,0,680,340,148,299,256,'DISH RACK MELTS']];
 window.seek=function(t){t_=t;const v=$('v').getContext('2d');
  // opener: take 1, mouth-closed tail (frames 182-239) ping-ponged; later: blurred take 1 tail loop
  const fi=pp(t,182,239);const im=F1[fi];
