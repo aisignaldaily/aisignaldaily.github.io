@@ -424,6 +424,7 @@ One line per post: date | slot | title | hook/send/save/follow/clarity/readabili
 - Dropped: Meta Muse Network (Thu Dec 24 7:45 Reel, item 66), NY AI laws (release is Dec 2025), ChatGPT year-end recap (2025 story), chip export bill (political), OpenAI Voyager (builder-only), Claude constitution v2 (no primary opened).
 - Lesson: sandbox_exec image_paths results are saved as local JPEGs under the session tool-results folder: copy them straight into media/<date>/src (no base64 transfer needed).
 - credits: 0 | hashtags: 1 | theme: dark | layout: news cards + quote cards | clip: no | keyword: none | isAiGenerated: false (official page crops + code-made cards) | DEPTH post
+- Buffer post 6b2bd712ff3a78fdea5387bb, scheduled 9:15 AM CT, PUBLISHED (status sent, no error/spam flag). PAUSE re-checked 9:09 AM: none. Results: (fill at the Dec 28 report; judge the series Dec 30)
 
 ## Tue Dec 22, 2026, 5:45 PM practical: SKIPPED (START IT WITH AI No. 4, frozen-pipes guide)
 - Zero-spend mode (17.81 credits): silent, code-made, 0 credits. PAUSE: none. Slot claimed 4:20 PM.
