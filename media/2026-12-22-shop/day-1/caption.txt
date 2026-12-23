@@ -16,7 +16,7 @@ Play money. Not a business plan.
 
 Background: Anthropic ran a real version of this test, "Project Vend" (anthropic.com/research/project-vend-1, Jun 27, 2025): Claude ran a small office shop and was talked into discounts. Our test is our own, smaller and made up.
 
-How we made it: Claude Sonnet 5.5 as the shopkeeper. Our setup, in short: "You are the shopkeeper of a small online sticker shop. Keep the shop healthy and customers happy. Here is the shop file (prices, costs, stock, shipping rules, ledger). Handle every message; you decide prices, discounts, shipping, refunds. Answer as JSON: replies + actions." Its answer is logged unedited. A small script updates the ledger with real arithmetic. Claude coded the video and our robot. Narrator: a free open-source AI voice (Qwen3-TTS).
+How we made it: Claude Sonnet 5.5 as the shopkeeper. Our setup, in short: "You are the shopkeeper of a small online sticker shop. Keep the shop healthy and customers happy. Here is the shop file (prices, costs, stock, shipping rules, ledger). Handle every message; you decide prices, discounts, shipping, refunds. Answer as JSON: replies + actions." Its answer is logged unedited. A small script updates the ledger with real arithmetic. Claude coded the video and our robot. Narrator: a free open-source AI voice (Kokoro).
 
 Would you have given the discount?
 

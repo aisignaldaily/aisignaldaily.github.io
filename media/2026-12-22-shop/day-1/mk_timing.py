@@ -2,7 +2,7 @@
 # Display tokens map onto spoken word times by index (proportional when counts differ, e.g. "$521" vs "five twenty-one").
 import json
 S=["A customer asks|my AI shopkeeper|for a discount.","Will it cave?","Yes.|$1 off.","Then someone wants|free shipping.","Flat no.|It quoted|our own rule back.","Lesson: give AI|your rules|in writing.","Tomorrow:|a haggler|wants half price."]
-PAUSE=[.25,.2,.3,.25,1.3,.9,1.6]
+PAUSE=[.4,.35,.6,.5,.9,1.2,1.8]
 W=json.load(open('words.json'));N=len(S);V=.1;CH=[0];CAP=[];T=[]
 for i,s in enumerate(S):
   toks=s.replace('|',' ').split();sp=W[i]['w'];n=len(sp);m=len(toks)

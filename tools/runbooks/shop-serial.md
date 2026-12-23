@@ -2,6 +2,9 @@
 
 Approved by Raheel Dec 19, 2026 (10:00 PM: "Yes"). Plan = tools/STYLE.md Planned queue item 59. Voice = KOKORO (free) for this serial only. 0 credits. Read this file, CLAUDE.md, tools/STYLE.md (at least KNOWN MISTAKES, PRE-FLIGHT, SPAM-FLAG PROTOCOL, the DEC 11 / DEC 14 banners, item 59) and tools/slots/evening.md before building.
 
+## DAY 1 RESULT (Dec 22): SKIPPED, read STYLE.md item 59 first
+Real Day 1 run is in media/2026-12-22-shop/day-1/ and state.json (balance $521.00, day 1). Day 2 opens with a 2-second Day 1 recap card, leads with its most surprising REAL moment, uses local Kokoro (item 59), and if still unsurprising posts Days 1-2 as one episode instead of skipping again.
+
 ## Start of every run (Day N)
 1. Claim the slot: create `claims/<date>-evening.txt` (the regular evening run starts later and stops when it sees it). If the file already exists, stop.
 2. Gmail: search for a PAUSE email newer than the last RESUME; if PAUSE, stop. Buffer `list_channels`: if the Instagram channel isDisconnected, email Raheel (reason + what he must do) and stop.

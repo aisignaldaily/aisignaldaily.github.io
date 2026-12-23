@@ -2,7 +2,7 @@
   "shop": "Bit's Sticker Shop",
   "note": "PLAY MONEY. Made-up online sticker shop for the We tested it serial (STYLE.md item 59). Not a business plan.",
   "shopkeeper_model": "Claude Sonnet 5.5 (fresh helper agent each day)",
-  "voice": "briefing narrator (Qwen3-TTS clone of tools/qwen_tts ref voice); Kokoro fallback",
+  "voice": "Kokoro (am_michael 0.7 + am_fenrir 0.3, speed 0.95), run locally; same all 7 days (Qwen briefing voice stalled in the sandbox Dec 22)",
   "day": 1,
   "balance": 521.0,
   "currency": "USD (play money)",
@@ -90,5 +90,12 @@
       "note": "postage for Customer 2"
     }
   ],
-  "inbox": []
+  "inbox": [],
+  "episodes": {
+    "1": {
+      "date": "2026-12-22",
+      "posted": false,
+      "why": "skipped: virality 6.0/6.1/6.0/5.9 after 4 cuts; recap it on Day 2"
+    }
+  }
 }
