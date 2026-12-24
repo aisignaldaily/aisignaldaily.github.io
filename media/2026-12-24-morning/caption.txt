@@ -1,0 +1,21 @@
+New Windows laptop tomorrow? Don't pay for these 3 apps. Send this to whoever's opening one 🎁💻
+Follow + comment "AI" and we'll DM you the links to all 3 free swaps + our free AI toolkit 👇
+
+Free swaps No. 9: new Windows laptop edition. Before you pay at checkout or when the trial pop-up asks:
+• Antivirus → Microsoft Defender, built into Windows 11 (Norton 360 Deluxe renews at $109.99/yr for 3 devices). AV-TEST, Oct 2026: "Top product", 6/6 protection, performance and usability.
+• PC cleaner → Storage Sense, built in (CCleaner Professional: $44.95 on ccleaner.com today). Clears temp files and the Recycle Bin on a schedule.
+• Driver updater → Windows Update (Driver Booster Pro: $19.95/yr for 1 PC, on sale from $39.95). Microsoft: "Windows 11 uses Windows Update to install recommended drivers automatically."
+
+The twist: an antivirus trial switches Defender off. Microsoft's docs: "If you install another antivirus product, Microsoft Defender Antivirus automatically disables itself." The trial still protects you. If you don't want to pay, uninstall it (Settings → Apps), then check Windows Security shows virus protection on.
+
+⚠️ Watch out: free has limits. Defender doesn't include a VPN, cloud backup or identity monitoring like Norton's bundle, so pay if you want those. Storage Sense frees space but won't make a new laptop faster. Rare hardware may need a driver from the maker's own site. On a Mac? Apple builds in XProtect malware checks.
+
+Source: us.norton.com/pricing (renewal list, effective Dec 2026), ccleaner.com, iobit.com, av-test.org (Microsoft Defender, Oct 2026), learn.microsoft.com + support.microsoft.com (Defender, Storage Sense, drivers), support.apple.com (macOS malware protection), checked Dec 24, 2026. Not sponsored.
+
+📌 Save this for setup day (slide 6 is the checklist)
+📤 Know someone opening a laptop tomorrow? Send it now, before they click "buy"
+🔔 Free swaps No. 10, Mon Dec 28, 9:15 AM CT: the new phone edition. Follow so you don't miss it.
+
+Visuals: made with code (no AI images)
+
+#NewLaptop #WindowsTips
