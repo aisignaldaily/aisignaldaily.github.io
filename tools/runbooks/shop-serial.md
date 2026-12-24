@@ -1,3 +1,5 @@
+> **RETIRED Thu Dec 24, 2026 (Raheel, 8:19 AM; AI VS AI banner at the top of tools/STYLE.md). Any scheduled "Shop Day" run that reads this: do NOTHING (no claim, no build, no post, no email) and end. The 7:45 PM slot is AI vs AI. Item 59 in STYLE.md has the record.**
+
 # Runbook: "We tested it: Bit runs a shop" (7 episodes, 7:45 PM, Tue Dec 22 - Mon Dec 28, 2026)
 
 Approved by Raheel Dec 19, 2026 (10:00 PM: "Yes"). Plan = tools/STYLE.md Planned queue item 59. Voice = KOKORO (free) for this serial only. 0 credits. Read this file, CLAUDE.md, tools/STYLE.md (at least KNOWN MISTAKES, PRE-FLIGHT, SPAM-FLAG PROTOCOL, the DEC 11 / DEC 14 banners, item 59) and tools/slots/evening.md before building.
