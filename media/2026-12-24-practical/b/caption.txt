@@ -1,0 +1,31 @@
+AI made 10 QR business cards. A QR reader read all 10. Send this to the food truck owner who still needs cards 🌮
+Follow + comment START and we'll DM you the exact prompt + the free card file.
+
+Start it with AI No. 5: one prompt to a fresh Claude chat, a printable business card for a made-up food truck (Ember & Lime Tacos), with a QR code to the menu. It took under 2 minutes, 0 edits by us.
+
+What we found:
+1️⃣ Each code holds the menu link itself. No QR website in between.
+2️⃣ We told it the file must work offline: no QR app, no library. So it wrote the QR math itself, right inside the file (error-correction code and all).
+3️⃣ We saved the print page (10 cards) as a letter PDF and ran it through a QR reader: 10 of 10 read back our exact menu link.
+4️⃣ It still added a [CHECK] note: "Scan the QR code on the screen and on one test print with your phone." Good advice.
+
+Copy this:
+1. Ask for "one HTML file I can open on my phone" with a QR code to your real link.
+2. End your prompt with: "Only use facts I give you. Mark anything else with [CHECK]."
+3. Print one test card at 100% scale and scan it with your phone before you print a stack.
+
+⚠️ Watch out: a QR code is only as good as its link. If the link breaks, every card points nowhere.
+
+How we made it: one prompt to Claude (a fresh chat that saw only our message) on Dec 24, 2026. Printed to a letter PDF, checked with OpenCV's QR reader (we didn't use a phone camera). Video: real screenshots, moved with code. Free Kokoro voice (open source). Prompt + the live card: links page (link in bio).
+
+Source: our own build, Dec 24, 2026 (Ember & Lime Tacos is made up; the menu link is a placeholder).
+
+(We promised a salon snow-day kit for No. 5. We built it, but the video wasn't good enough yet. It's coming back.)
+
+📌 Save this for your next print run.
+No. 6, tomorrow (Fri Dec 25), 5:45 PM CT: a house cleaner's New Year price list from one prompt. Follow so you don't miss it.
+
+What would you put on your QR code? 👇
+
+Made with AI (card + code written by Claude). Voice: AI-generated. Visuals: screenshots + code.
+#smallbusiness #foodtruck

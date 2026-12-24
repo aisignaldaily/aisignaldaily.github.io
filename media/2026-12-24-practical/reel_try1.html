@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Start it with AI No. 5 (Thu Dec 24, 2026): salon snow-day kit. v1_print/v2/phone_sign/check = screenshots of the REAL files a fresh Claude agent wrote from one prompt (builds/snow-day/v1-first-try.html, ~45 s) and one follow-up prompt (builds/snow-day/index.html). Print = real Letter PDF from Chromium. Everything else own CSS/SVG. Voice: Kokoro (local, 0 credits). window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06101c}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 1000px at 50% 70%,#1d3a5c,#0b1a2e 62%,#06101c)}
+#snow{position:absolute;inset:0;z-index:3}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:870px;top:246px}
+#cap{position:absolute;z-index:18;left:62px;top:330px;width:900px;font:74px/1.12 InterB;letter-spacing:-2.2px;color:#fff;height:250px;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+#cap span{opacity:.25}#cap span.on{opacity:1}#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;margin:0 -6px;color:#06110e;text-shadow:none}
+#cap span:not(.on) u{color:#fff}#cap span:not(.on) u::before{display:none}#cap u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:20;left:64px;top:590px;width:880px;font:26px/1.3 InterM;color:#c4d0e2;white-space:nowrap}
+#dotsbar{position:absolute;z-index:20;left:560px;top:270px;display:flex;gap:12px}#dotsbar i{width:16px;height:16px;border-radius:9px;background:#37506f}#dotsbar i.on{background:var(--mint);width:44px}
+.card{position:absolute;opacity:0;border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.6);overflow:hidden;background:#fff;z-index:8}
+.card img{display:block;width:100%}
+.o{position:absolute;opacity:0;white-space:nowrap}
+.pill{font:52px/1.1 Anton;letter-spacing:1.5px;color:#fff;background:var(--red);border-radius:22px;padding:14px 34px;z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.pillm{font:52px/1.1 Anton;letter-spacing:1.5px;color:#06110e;background:var(--mint);border-radius:22px;padding:14px 34px;z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.tag{font:40px Anton;letter-spacing:1px;border-radius:16px;padding:8px 22px;z-index:12}
+#tagA{background:var(--mint);color:#06110e}#tagB{background:var(--red);color:#fff}
+#pr{z-index:12;width:800px;white-space:normal;background:#fffdf6;color:#0b1018;border-radius:34px;padding:34px 46px 40px;box-sizing:border-box;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#pr .t{font:28px InterB;letter-spacing:2px;color:#6d7787;margin-bottom:12px}#pr .w{font:56px/1.15 InterB;letter-spacing:-1.5px}#pr b{background:#ffe27a;border-radius:10px;padding:0 8px;font-weight:400}
+.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:26px 48px 34px;z-index:12;box-shadow:0 40px 90px rgba(0,0,0,.55);text-align:center}.mc .k{font:30px InterB;letter-spacing:1.5px}.mc .w{font:70px/1.14 Anton;letter-spacing:1px}.mc .f{font:30px InterB;letter-spacing:1px;margin-top:6px}
+#ring{position:absolute;inset:0;z-index:11;pointer-events:none}
+.wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+</style></head><body>
+<div id="bg"></div><svg id="snow" width="1080" height="1920"></svg>
+<div class="ser" data-nocount>START IT WITH AI · No. 5</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
+<div id="txt" style="display:none" data-nocount><p>AI made our sign. It printed cut off.</p><p>Phone: fine. Paper: cut off.</p><p>One more line fixed it.</p><p>It caught our mistake too.</p><p>Send this to a salon owner.</p></div>
+<div class="card" id="cV1" style="width:640px"><img src="v1_print.jpg"></div>
+<div class="card" id="cPh" style="width:430px"><img src="phone_sign.jpg"></div>
+<div class="card" id="cV2" style="width:640px"><img src="v2.jpg"></div>
+<div class="card" id="cCk" style="width:860px"><img src="check.jpg"></div>
+<svg id="ring" width="1080" height="1920"></svg>
+<div class="o pill" id="cut">CUT OFF ✗</div>
+<div class="o tag" id="tagA">PHONE ✓</div><div class="o tag" id="tagB">PAPER ✗</div>
+<div class="o" id="pr"><div class="t">OUR 2nd PROMPT:</div><div class="w">"<b>Make the whole word fit.</b>"</div></div>
+<div class="o pillm" id="fix">FIXED ✓</div>
+<div class="o pillm" id="caught">[CHECK] ✓</div>
+<div class="o mc" id="nx"><div class="k">No. 6 · TOMORROW</div><div class="w">CLEANER'S PRICE LIST</div><div class="f">FOLLOW</div></div>
+<div id="dotsbar" data-nocount><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wipe" id="wipe"></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const CH=[0,4.3,8.6,12.1,16.4],END=20.6,VO=[0.1,4.45,8.75,12.25,16.55],VD=[3.87,3.98,3.15,3.96,3.35];
+const CAP=["AI made our sign. It printed cut off.","Phone: fine. Paper: cut off.","One more line fixed it.","It caught our mistake too.","Send this to a salon owner."];
+const HL=['off.','Paper:','fixed','mistake','salon'];
+const LAB=['Our real run, Dec 24 · made-up salon · one prompt, about 45 s','Same file: phone preview vs printed letter page','Our follow-up prompt → reprinted, whole word fits','The AI\'s own [CHECK] tag, unedited: caption links don\'t open','Made with AI (sign + texts by Claude) · Voice: AI-generated'];
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+$('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+let rnd=7;const R=()=>{rnd=(rnd*16807)%2147483647;return rnd/2147483647};
+const FL=[...Array(70)].map(()=>[R()*1080,R()*1920,2+R()*5,40+R()*90,R()*6]);
+function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
+function card(id,t0,t1,t,x,y,rot,s0=1.08,s1=1){const e=$(id);let o=t<t0?0:cl((t-t0)/.12);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const k=back((t-t0)/.4);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+(1-k)*70+Math.sin(t*1.7+t0)*5+'px';e.style.transform=`scale(${mix(s0,s1,ease((t-t0)/.6))*(1+.02*Math.sin(t*.7))}) rotate(${rot+Math.sin(t*1.3+t0)*.5}deg)`;return o}
+window.seek=function(t){
+ let c=0;CH.forEach((v,k)=>{if(t>=v)c=k});const q=t-CH[c],cut=i=>(CH[i]||END+1)-.06;
+ $('snow').innerHTML=FL.map(f=>{const y=(f[1]+t*f[3])%1960-20,x=f[0]+Math.sin(t*.8+f[4])*24;return `<circle cx="${x}" cy="${y}" r="${f[2]}" fill="#fff" opacity="${.25+f[2]/12}"/>`}).join('');
+ let h='';
+ // ch0: the cut-off print, big; loop-back at the very end
+ let ov1=0;if(c==0)ov1=card('cV1',-1,cut(1),t,500,1180,-2,1.12);else if(t>=END-.45)ov1=card('cV1',END-.45,END+1,t,500,1180,-2,1.08);else if(c!=1)$('cV1').style.opacity=0;
+ if(c==0&&ov1){// red rings on both clipped edges of CLOSED (print image 850x1100 shown at 640 wide)
+  const sc=640/850,x0=500-320,y0=1180-418;const k=ease((t+.25)/.45);
+  h+=`<ellipse cx="${x0+40*sc}" cy="${y0+335*sc}" rx="62" ry="110" fill="none" stroke="#ff4438" stroke-width="10" stroke-dasharray="560" stroke-dashoffset="${560*(1-k)}"/>`;
+  h+=`<ellipse cx="${x0+790*sc}" cy="${y0+335*sc}" rx="62" ry="110" fill="none" stroke="#ff4438" stroke-width="10" stroke-dasharray="560" stroke-dashoffset="${560*(1-k)}"/>`}
+ pose('cut',-.1,cut(1),t,500,1660,-3,1.5);
+ // ch1: phone vs paper side by side
+ card('cPh',CH[1]+.1,cut(2),t,270,1170,-3,1.1);
+ {const e=$('cV1');if(c==1){const o=cl(q/.12)*(1-cl((t-cut(2))/.12));e.style.opacity=o;e.style.width='440px';e.style.left=715-220+'px';e.style.top=1170-285+Math.sin(t*1.6)*5+'px';e.style.transform=`rotate(${3+Math.sin(t*1.2)*.5}deg) scale(${mix(1.1,1,ease(q/.5))})`}else e.style.width='640px'}
+ pose('tagA',CH[1]+.9,cut(2),t,270,1540,-2,1.4);pose('tagB',CH[1]+2.2,cut(2),t,715,1540,2,1.4);
+ // ch2: follow-up prompt, then the fixed print
+ pose('pr',CH[2]+.15,CH[2]+1.9,t,500,1100,-1.5,1.15,.3,4);
+ card('cV2',CH[2]+1.7,cut(3),t,500,1180,1.5,1.12);
+ pose('fix',CH[2]+2.1,cut(3),t,500,1660,-3,1.5);
+ // ch3: the [CHECK] tag
+ card('cCk',CH[3]+.1,cut(4),t,500,1150,-1.2,1.08);
+ if(c==3){const k=ease((q-.7)/.5);const x=138,y=1238,w=740,hh=200;const L=2*(w+hh);h+=`<rect x="${x-10}" y="${y-8}" width="${w}" height="${hh}" rx="18" fill="none" stroke="#3DF5C8" stroke-width="9" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}"/>`}
+ pose('caught',CH[3]+1.0,cut(4),t,500,1640,-2.5,1.4);
+ // ch4: fixed sign small + next card
+ {const e=$('cV2');if(c==4&&t<END-.45){const o=cl(q/.12)*(1-cl((t-(END-.5))/.1));e.style.opacity=o;e.style.left=500-320+'px';e.style.top=1180-418-120+Math.sin(t*1.7)*5+'px';e.style.transform=`scale(${mix(1,.8,ease(q/.5))}) rotate(-2deg)`}}
+ pose('nx',CH[4]+.5,END-.45,t,500,1500,-2,1.3);
+ $('ring').innerHTML=h;
+ {const words=CAP[c].split(' '),v0=VO[c]-CH[c],per=VD[c]/words.length;$('cap').innerHTML='<div>'+words.map((wd,i)=>{const on=c==0||q>=v0+i*per-.05;return `<span class="${on?'on':''}">${HL.includes(wd)?'<u>'+wd+'</u>':wd}</span>`}).join(' ')+'</div>'}
+ $('lab').textContent=LAB[c];
+ $('dotsbar').querySelectorAll('i').forEach((d,i)=>d.className=i==c?'on':'');
+ let wx=-900;CH.slice(1).forEach(v=>{const z=(t-(v-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+(async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));
+ await Promise.all([...document.images].map(im=>im.decode().catch(()=>0)));
+ seek(0);window.READY=true})();
+</script></body></html>

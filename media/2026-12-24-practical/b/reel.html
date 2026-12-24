@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- BACKUP Start it with AI No. 5: food-truck card + real QR. card/page/note/code = screenshots of the REAL file a fresh Claude agent wrote from one prompt (builds/taco-card/index.html, ~114 s, 0 edits); page = real Letter PDF; QR decoded 10/10 by OpenCV. Was: salon (Thu Dec 24, 2026): salon snow-day kit. v1_print/v2/phone_sign/check = screenshots of the REAL files a fresh Claude agent wrote from one prompt (builds/snow-day/v1-first-try.html, ~45 s) and one follow-up prompt (builds/snow-day/index.html). Print = real Letter PDF from Chromium. Everything else own CSS/SVG. Voice: Kokoro (local, 0 credits). window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06101c}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 1000px at 50% 70%,#1d3a5c,#0b1a2e 62%,#06101c)}
+#snow{position:absolute;inset:0;z-index:3}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:870px;top:246px}
+#cap{position:absolute;z-index:18;left:62px;top:330px;width:900px;font:74px/1.12 InterB;letter-spacing:-2.2px;color:#fff;height:250px;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+#cap span{opacity:.25}#cap span.on{opacity:1}#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;margin:0 -6px;color:#06110e;text-shadow:none}
+#cap span:not(.on) u{color:#fff}#cap span:not(.on) u::before{display:none}#cap u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:20;left:64px;top:590px;width:880px;font:26px/1.3 InterM;color:#c4d0e2;white-space:nowrap}
+#dotsbar{position:absolute;z-index:20;left:560px;top:270px;display:flex;gap:12px}#dotsbar i{width:16px;height:16px;border-radius:9px;background:#37506f}#dotsbar i.on{background:var(--mint);width:44px}
+.card{position:absolute;opacity:0;border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.6);overflow:hidden;background:#fff;z-index:8}
+.card img{display:block;width:100%}
+.o{position:absolute;opacity:0;white-space:nowrap}
+.pill{font:52px/1.1 Anton;letter-spacing:1.5px;color:#fff;background:var(--red);border-radius:22px;padding:14px 34px;z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.pillm{font:52px/1.1 Anton;letter-spacing:1.5px;color:#06110e;background:var(--mint);border-radius:22px;padding:14px 34px;z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.tag{font:40px Anton;letter-spacing:1px;border-radius:16px;padding:8px 22px;z-index:12}
+#tagA{background:var(--mint);color:#06110e}#tagB{background:var(--red);color:#fff}
+#pr{z-index:12;width:720px;white-space:normal;background:#fffdf6;color:#0b1018;border-radius:34px;padding:34px 46px 40px;box-sizing:border-box;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#pr .t{font:28px InterB;letter-spacing:2px;color:#6d7787;margin-bottom:12px}#pr .w{font:52px/1.15 InterB;letter-spacing:-1.5px}#pr b{background:#ffe27a;border-radius:10px;padding:0 8px;font-weight:400}
+.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:26px 48px 34px;z-index:12;box-shadow:0 40px 90px rgba(0,0,0,.55);text-align:center}.mc .k{font:30px InterB;letter-spacing:1.5px}.mc .w{font:70px/1.14 Anton;letter-spacing:1px}.mc .f{font:30px InterB;letter-spacing:1px;margin-top:6px}
+#door{position:absolute;left:120px;top:676px;width:760px;height:830px;opacity:0;z-index:6;border-radius:14px;background:#2a1d14;box-shadow:0 50px 110px rgba(0,0,0,.6)}#door .g{position:absolute;inset:34px;border-radius:6px;background:linear-gradient(160deg,#b9cfe0 0%,#8fb0c8 40%,#6d8fa9 100%)}#door .g:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 38%,transparent 46%)}#door .h{position:absolute;right:-14px;top:380px;width:28px;height:150px;border-radius:14px;background:#c9a24a}
+.tape{position:absolute;width:150px;height:46px;background:rgba(245,240,220,.75);z-index:9;top:-18px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+#cV1{overflow:visible}#cV1 img{border-radius:6px}
+.chip{font:50px/1.1 InterB;letter-spacing:-1px;color:#06110e;background:#fffdf6;border-radius:24px;padding:20px 34px;z-index:12;box-shadow:0 26px 60px rgba(0,0,0,.5)}.chip b{display:inline-block;background:var(--mint);border-radius:12px;padding:0 14px;margin-right:16px;font:46px Anton;font-weight:400}
+#ring{position:absolute;inset:0;z-index:11;pointer-events:none}
+.wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+#vf{position:absolute;inset:0;z-index:11;pointer-events:none}
+.ck{position:absolute;z-index:12;width:74px;height:74px;border-radius:40px;background:var(--mint);opacity:0;box-shadow:0 10px 24px rgba(0,0,0,.4);font:52px/74px InterB;text-align:center;color:#06110e}
+#res{z-index:12;width:820px;white-space:normal;background:#0f1722;border:3px solid var(--mint);color:#e9f1ff;border-radius:30px;padding:30px 40px 36px;box-sizing:border-box;box-shadow:0 40px 90px rgba(0,0,0,.6)}#res .t{font:28px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:14px}#res .w{font:38px/1.2 monospace;color:#fff;word-break:break-all}
+.chip{font:50px/1.1 InterB;letter-spacing:-1px;color:#06110e;background:#fffdf6;border-radius:24px;padding:20px 34px;z-index:12;box-shadow:0 26px 60px rgba(0,0,0,.5)}.chip b{display:inline-block;background:var(--mint);border-radius:12px;padding:0 14px;margin-right:16px;font:46px Anton;font-weight:400}
+</style></head><body>
+<div id="bg"></div><svg id="snow" width="1080" height="1920"></svg>
+<div class="ser" data-nocount>START IT WITH AI · No. 5</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
+<div id="txt" style="display:none" data-nocount><p>AI made 10 QR cards. All 10 scan.</p><p>The code holds the link itself.</p><p>One prompt. Under 2 minutes.</p><p>It still said: test one first.</p><p>Save these steps. Send to a food truck owner.</p></div>
+<div class="card" id="cCard" style="width:880px"><img src="card.jpg"></div>
+<div class="card" id="cPage" style="width:600px"><img src="page.jpg"></div>
+<div class="card" id="cNote" style="width:760px;background:#1c1a18"><img src="note2.jpg"></div>
+<div id="cks"></div>
+<svg id="vf" width="1080" height="1920"></svg><svg id="ring" width="1080" height="1920"></svg>
+<div class="o pillm" id="sc">10/10 ✓</div>
+<div class="o" id="res"><div class="t">QR READER RESULT:</div><div class="w">https://embertacos.example/menu</div></div>
+<div class="o pillm" id="u2">UNDER 2 MIN</div>
+<div class="o chip" id="r1"><b>1</b>QR to your link</div><div class="o chip" id="r2"><b>2</b>Print one test card</div><div class="o chip" id="r3"><b>3</b>Scan it with your phone</div>
+<div class="o pillm" id="t1">TEST ONE FIRST</div>
+<div class="o mc" id="nx"><div class="k">No. 6 · TOMORROW</div><div class="w">CLEANER'S PRICE LIST</div><div class="f">FOLLOW</div></div>
+<div id="dotsbar" data-nocount><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wipe" id="wipe"></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const CH=[0,5.1,10.25,15.1,18.65],END=22.9,VO=[0.1,5.25,10.4,15.25,18.8],VD=[4.76,4.74,4.49,3.17,3.07];
+const CAP=["AI made 10 QR cards. All 10 scan.","The code holds the link itself.","One prompt. Under 2 minutes.","It still said: test one first.","Save these steps. Send to a food truck owner."];
+const HL=['scan.','itself.','prompt.','test','Save'];
+const LAB=['Our real run, Dec 24 · letter PDF of 10 cards · read by a QR reader','What the QR reader got: our link, no QR website in between','Made-up food truck · one prompt to Claude · 0 edits','The AI\'s own [CHECK] note, unedited','Made with AI (card by Claude) · Voice: AI-generated'];
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+$('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+let rnd=7;const R=()=>{rnd=(rnd*16807)%2147483647;return rnd/2147483647};
+const FL=[...Array(70)].map(()=>[R()*1080,R()*1920,2+R()*5,40+R()*90,R()*6]);
+const PS=600/1275,PX=500-300,PY=1060-388;const CK=[];for(let r=0;r<5;r++)for(let c2=0;c2<2;c2++)CK.push([PX+(c2?1037:512)*PS,PY+(205+r*300)*PS]);
+CK.forEach((p,i)=>{const d=document.createElement('div');d.className='ck';d.id='ck'+i;d.textContent='✓';$('cks').appendChild(d)});
+function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
+function card(id,t0,t1,t,x,y,rot,s0=1.08,s1=1){const e=$(id);let o=t<t0?0:cl((t-t0)/.12);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const k=back((t-t0)/.4);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+(1-k)*70+Math.sin(t*1.7+t0)*5+'px';e.style.transform=`scale(${mix(s0,s1,ease((t-t0)/.6))*(1+.02*Math.sin(t*.7))}) rotate(${rot+Math.sin(t*1.3+t0)*.5}deg)`;return o}
+window.seek=function(t){
+ let c=0;CH.forEach((v,k)=>{if(t>=v)c=k});const q=t-CH[c],cut=i=>(CH[i]||END+1)-.06;
+ $('snow').innerHTML=FL.map(f=>{const y=(f[1]+t*f[3])%1960-20,x=f[0]+Math.sin(t*.8+f[4])*24;return `<circle cx="${x}" cy="${y}" r="${f[2]}" fill="#fff" opacity="${.12+f[2]/20}"/>`}).join('');
+ let h='',v='';
+ // page of 10 + checks: ch0 and loop-back
+ {let o=0;if(c==0)o=card('cPage',-1,cut(1),t,500,1060,1,1.0,1.0);else if(t>=END-.45)o=card('cPage',END-.45,END+1,t,500,1060,1,1.0,1.0);else $('cPage').style.opacity=0;
+  const z=c==0?1+.07*ease((t-1.0)/.35):1;if(c==0){const e=$('cPage');e.style.transform+=` scale(${z})`}
+  CK.forEach((p,i)=>{const e=$('ck'+i);const t0=i<4?-1:.15+(i-4)*.13;let oo=(o>0&&t>=t0)?o:0;e.style.opacity=oo;if(oo){const s2=back((t-t0)/.25);const px=500+(p[0]+40-500)*z,py=1060+(p[1]-1060)*z;e.style.left=px-37+'px';e.style.top=py-37+Math.sin(t*2+i)*3+'px';e.style.transform=`scale(${t0<0?1:mix(1.8,1,s2)})`}});}
+ pose('sc',-.1,cut(1),t,500,1440,-3,1.5);
+ // ch1: card small on top + reader result
+ {const e=$('cCard');if(c==1)card('cCard',CH[1]+.1,cut(2),t,500,860,-2,.8,.72);else if(c==2)card('cCard',CH[2]+.05,cut(3),t,500,1020,-1.5,1.08);else e.style.opacity=0;}
+ pose('res',CH[1]+.9,cut(2),t,500,1270,-1.5,1.2,.3,4);
+ // ch2: big card + viewfinder scan
+ if(c==2){const qx=729,qy=986,r=172,L=60;const sc=qy-r+2*r*((t*.9)%1);
+   v=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>`<path d="M${qx+a*r} ${qy+b*(r-L)} L${qx+a*r} ${qy+b*r} L${qx+a*(r-L)} ${qy+b*r}" stroke="#3DF5C8" stroke-width="12" fill="none" stroke-linecap="round"/>`).join('')+`<rect x="${qx-r+10}" y="${sc}" width="${2*r-20}" height="6" rx="3" fill="#ff4438" opacity=".85"/>`}
+ $('vf').innerHTML=v;
+ pose('u2',CH[2]+1.0,cut(3),t,500,1420,-2.5,1.4);
+ // ch3: the AI's note, big, slow push-in
+ card('cNote',CH[3]+.1,cut(4),t,500,1000,-1.2,1.0,1.05);
+ pose('t1',CH[3]+.9,cut(4),t,500,1400,-2.5,1.4);
+ // ch4: 3 steps + next card
+ pose('r1',CH[4]+.2,END-.6,t,500,790,-1.5,1.3,.3,4);pose('r2',CH[4]+.6,END-.6,t,500,925,1,1.3,.3,4);pose('r3',CH[4]+1.0,END-.6,t,500,1060,-1,1.3,.3,4);
+ pose('nx',CH[4]+1.5,END-.6,t,500,1320,-2,1.3);
+ $('ring').innerHTML=h;
+ {const words=CAP[c].split(' '),v0=VO[c]-CH[c],per=VD[c]/words.length;$('cap').innerHTML='<div>'+words.map((wd,i)=>{const on=c==0||q>=v0+i*per-.05;return `<span class="${on?'on':''}">${HL.includes(wd)?'<u>'+wd+'</u>':wd}</span>`}).join(' ')+'</div>'}
+ $('lab').textContent=LAB[c];
+ $('dotsbar').querySelectorAll('i').forEach((d,i)=>d.className=i==c?'on':'');
+ let wx=-900;CH.slice(1).forEach(v=>{const z=(t-(v-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+(async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));
+ await Promise.all([...document.images].map(im=>im.decode().catch(()=>0)));
+ seek(0);window.READY=true})();
+</script></body></html>

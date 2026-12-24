@@ -1,0 +1,24 @@
+(function(){
+  "use strict";
+  var ECC_PER_BLOCK = [-1,10,16,26,18,24,16,18,22,22,26];
+  var NUM_BLOCKS    = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+
+  function gfMul(x,y){ var z=0; for(var i=7;i>=0;i--){ z=(z<<1)^((z>>>7)*0x11D); z^=((y>>>i)&1)*x; } return z; }
+  function getBit(x,i){ return ((x>>>i)&1)!==0; }
+
+  function rawModules(ver){
+    var r=(16*ver+128)*ver+64;
+    if(ver>=2){ var n=Math.floor(ver/7)+2; r-=(25*n-10)*n-55; if(ver>=7) r-=36; }
+    return r;
+  }
+  function dataCodewords(ver){ return Math.floor(rawModules(ver)/8) - ECC_PER_BLOCK[ver]*NUM_BLOCKS[ver]; }
+
+  function rsDivisor(deg){
+    var res=[]; for(var i=0;i<deg-1;i++) res.push(0); res.push(1);
+    var root=1;
+    for(var k=0;k<deg;k++){
+      for(var j=0;j<res.length;j++){ res[j]=gfMul(res[j],root); if(j+1<res.length) res[j]^=res[j+1]; }
+      root=gfMul(root,2);
+    }
+    return res;
+  }

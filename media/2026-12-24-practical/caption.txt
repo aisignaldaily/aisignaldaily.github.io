@@ -1,0 +1,31 @@
+AI made our snow-day sign. It printed with CLOSED cut off. Send this to anyone who prints signs for their shop ❄️
+Follow + comment START and we'll DM you our print-safe sign prompt (with the [CHECK] rule built in).
+
+Start it with AI No. 5: one prompt, a snow-day kit for a made-up salon (Fern & Foil). A fresh Claude chat wrote it in about 45 seconds:
+1️⃣ A printable CLOSED sign for the door
+2️⃣ A text for clients whose appointment got cancelled, with a rebook link
+3️⃣ An Instagram post
+
+What went wrong: in the phone preview the sign looked fine. We printed it to a letter-size PDF and "CLOSED" ran off both edges. Taped to a door, clients would read half a sign.
+The fix took one more message (exact words): "I printed the sign on letter paper and the word CLOSED gets cut off on both sides. Fix it so the whole word fits on the printed page." Reprinted: the whole word fits, on one page.
+
+What surprised us: it caught OUR mistake. We asked for the booking link in the Instagram post, and it added a [CHECK] note: links in captions don't open when tapped, so say "link in bio" too.
+
+Save these 3 rules:
+1. End your prompt with: "Only use facts I give you. Mark anything else with [CHECK]."
+2. Always open Print preview before you print a sign.
+3. Read every [CHECK], fix it, then delete the tag.
+
+⚠️ Watch out: AI can't see your printer. Check the preview, every time.
+
+How we made it: one prompt + one follow-up to Claude (a fresh chat that saw only our messages) on Dec 24, 2026, no edits by us. Printed to a letter PDF; the door is drawn in code. Video: real screenshots, moved with code. Free Kokoro voice (open source). Full first prompt + the live kit: links page (link in bio).
+
+Source: our own build, Dec 24, 2026 (Fern & Foil is made up; the booking link is a placeholder).
+
+📌 Save this before the next snow day.
+No. 6, tomorrow (Fri Dec 25), 5:45 PM CT: a house cleaner's New Year price list from one prompt. Follow so you don't miss it.
+
+What would your shop put on a snow-day sign? 👇
+
+Made with AI (sign + texts written by Claude). Voice: AI-generated. Visuals: screenshots + code.
+#smallbusiness #salonowner

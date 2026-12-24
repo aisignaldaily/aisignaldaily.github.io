@@ -1,0 +1,20 @@
+<html><body style="margin:0;background:#0f1722"><div style="padding:34px 40px;font:26px/1.45 monospace;color:#cfe3ff;white-space:pre;width:1000px"><span style="color:#7d8ea6">// from the file the AI wrote: builds/taco-card/index.html</span>
+
+  function gfMul(x,y){ var z=0; for(var i=7;i&gt;=0;i--){ z=(z&lt;&lt;1
+  function getBit(x,i){ return ((x&gt;&gt;&gt;i)&amp;1)!==0; }
+
+  function rawModules(ver){
+    var r=(16*ver+128)*ver+64;
+    if(ver&gt;=2){ var n=Math.floor(ver/7)+2; r-=(25*n-10)*n-55; 
+    return r;
+  }
+  function dataCodewords(ver){ return Math.floor(rawModules(ve
+
+  function rsDivisor(deg){
+    var res=[]; for(var i=0;i&lt;deg-1;i++) res.push(0); res.push
+    var root=1;
+    for(var k=0;k&lt;deg;k++){
+      for(var j=0;j&lt;res.length;j++){ res[j]=gfMul(res[j],root)
+      root=gfMul(root,2);
+    }
+    return res;</div></body></html>
