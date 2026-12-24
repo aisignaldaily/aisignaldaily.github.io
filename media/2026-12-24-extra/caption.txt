@@ -1,0 +1,18 @@
+Send this to the friend who still thinks every video online is real.
+Follow + comment PROMPT and we'll DM you the fill-in prompt and our exact settings.
+
+How we made it No. 2: the storm inside our coffee mug. Three steps.
+
+1. The real mug. We filmed our plain white mug on the kitchen counter, about 5 seconds, nothing in it. (The only edit: a brand logo in the background removed.)
+2. One real frame. We gave the video AI a single frame from that clip as its starting picture. Because the AI starts on our own frame, our mug and kitchen look like the real ones.
+3. One prompt. The key parts: the mug stays exactly as in the first frame, the camera slowly pushes in, a small stormy ocean appears inside, nothing spills, no hands, no text.
+
+How we made it: MAGI-2 by Sand AI (through Higgsfield), start frame = our real frame, 5 seconds, 9:16, one take, 12.5 credits back on Dec 13. Sea sounds in the original: Mixkit. This Reel: code-made cards over the two clips, narration by a free open-source voice model (Qwen3-TTS), 0 credits.
+
+Honest limit: one take worked for us; yours may need two. Check every frame before posting, and label it.
+
+How we made it No. 3, tomorrow (Fri) 3:15 PM CT: the fridge that talks back. Follow so you catch it, and comment PROMPT for this one's template.
+
+Made with AI. Voice: AI-generated.
+
+#AIvideo #madewithai
