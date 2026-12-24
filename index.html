@@ -111,6 +111,16 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 24, 2026', tag:'Free swaps', title:'Free swaps No. 9: new Windows laptop? Don\'t pay for these 3 apps',
+     note:"Windows 11 already has antivirus (Microsoft Defender, AV-TEST Oct 2026: Top product, 6/6/6), a space cleaner (Storage Sense) and driver updates (Windows Update). Paid versions checked Dec 24: Norton 360 Deluxe renews at $109.99/yr, CCleaner Professional $44.95, Driver Booster Pro $19.95/yr (sale). The twist: installing another antivirus (like a preinstalled trial) switches Defender off; if you don't want to pay, uninstall the trial and check Windows Security. Catch: Defender has no VPN, cloud backup or identity monitoring.",
+     links:[
+       {label:'Microsoft Defender in Windows Security', sub:'Microsoft docs: what happens when another antivirus is installed', url:'https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus'},
+       {label:'AV-TEST: Microsoft Defender results', sub:'Oct 2026: Top product, 6/6/6', url:'https://av-test.org/en/antivirus/home-windows/manufacturer/microsoft/'},
+       {label:'Free up drive space (Storage Sense)', sub:'Microsoft Support', url:'https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows'},
+       {label:'Automatically get updated drivers', sub:'Microsoft Support: Windows Update + Optional updates', url:'https://support.microsoft.com/en-us/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers'},
+       {label:'Protecting against malware in macOS (XProtect)', sub:'Apple Platform Security', url:'https://support.apple.com/guide/security/protecting-against-malware-sec469d47bd8/web'},
+       {label:'Norton renewal price list', sub:'the paid option we compared, effective Dec 2026', url:'https://us.norton.com/pricing'}
+     ]},
     {date:'Dec 23, 2026', tag:'Build it', title:'Start it with AI No. 4: a 10-page frozen-pipes guide from one prompt (and the safety line it missed)',
      note:"One prompt, Claude wrote a 10-page printable winter guide for a made-up plumber in 78 seconds, 0 edits. It marked 2 lines [CHECK] because our prompt told it to. It missed one line Indiana's utility consumer office includes: talk to a plumber before you thaw a pipe with a hair dryer. Add that before you print. The prompt: I run a small plumbing business: Northside Pipe Co., phone (555) 014-2290. Make me a 10-page printable winter guide my customers can keep on the fridge, title: 'Frozen pipes: before, during, after.' One idea per page, a big headline, 3-5 short plain-English steps per page, one simple drawn icon per page (inline SVG, no images, no emoji). Warm, friendly look, big readable type, my name and phone on every page footer. Only use safe, widely accepted advice. Mark anything you're not sure of with [CHECK]. Don't invent facts about my business (no prices, hours or guarantees). One self-contained HTML file, each page 5.5in x 8.5in, page breaks when printed.",
      links:[
@@ -319,12 +329,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'PLOS One study (Sept 24, 2025)', sub:'Voice clones sound realistic but not (yet) hyperrealistic', url:'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0332692'},
        {label:'FTC consumer alert (Mar 20, 2023)', sub:'Scammers use AI to enhance their family emergency schemes', url:'https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes'},
        {label:'FBI PSA I-120324 (Dec 3, 2024)', sub:'Create a secret word or phrase with your family', url:'https://www.ic3.gov/PSA/2024/PSA241203'}
-     ]},
-    {date:'Dec 13, 2026', tag:'Normal → AI', title:'The fridge prompt: Normal → AI No. 2',
-     note:"How we made the fridge Reel (Dec 13, 2026): 1) Film a real phone clip and pick its steadiest frame. 2) In Higgsfield pick MAGI-2 (image to video), use that frame as the START frame, 5 s, 9:16, sound off. 3) The exact prompt: Real handheld smartphone video, one continuous take, looking into an open refrigerator. Nothing in the scene changes except two things. The camera stays almost still with only natural hand micro-jitter; fixed exposure, cool white fridge light, normal speed. First, the large gallon milk jug with the red cap slowly flexes: its plastic side walls pull inward a few millimetres and relax back out, twice, like slow breathing, the milk level rising and falling slightly, a faint fog of condensation forming on the upper plastic. Then the small amber food container on the middle shelf, right side, jerks and slides forward toward the camera with friction, stops at the shelf edge, and its lid lifts a crack. The camera flinches backward slightly with a small shake. All other items stay still and unchanged. 4) Put your real clip first and the AI clip right after it, starting on the same frame. We kept only the first 4 s. Cost: 12.5 credits. Label it Made with AI.",
-     links:[
-       {label:'Higgsfield (MAGI-2)', sub:'Image to video; 12.5 credits for 5 s on our plan', url:'https://higgsfield.ai'},
-       {label:'Watch the Reel', sub:'@aisignaldaily.news', url:'https://www.instagram.com/reel/Dg6ZQ9_hTeI/'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
