@@ -193,3 +193,10 @@ Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girl
 - BANKED: Claude Opus/Sonnet 5.6 (Anthropic changelog Dec 21; free plan gets Sonnet 5.6 only), weak for normal people.
 - Skipped: "Gemini imports ChatGPT/Claude history" (aggregator said Dec 21, real launch Mar 26, 2026, stale), Claude refusal guidance (thin), holiday scams (already banked Dec 21).
 - Cost 0 credits. No email needed.
+
+### Dec 24, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 12 (news side, view-only; Instagram not read; no PAUSE/RESUME in Gmail last 30 days)
+- Searched: launches/free features (ChatGPT release notes, Dec 23 digests), AI scams/lawsuits/rules, viral-claim fact-checks (only AI fake images/videos of politics and floods: skip).
+- QUEUED (item 68, Sat Dec 26 7:45 PM AI news): "An AI can now phone your shop. Here's how to say no." Gemini agent calls businesses (Dec 14, The Next Web / ZDNET via digests), Meta Muse (Nov 12), ChatGPT dots test (Dec 9); opt-out routes from madrobot.blog Dec 24 (secondary). Primary Google/OpenAI/Meta pages timed out on permission: build run must open them. Drop Dec 28.
+- BANKED: 'Did ChatGPT Wrapped 2026 come from OpenAI?' (Gulf News Dec 15; OpenAI has announced none).
+- Skipped: ChatGPT sound generation in Codex/Work (Dec 23, paid only), dot follows meetings (Business/Enterprise only), Etsy AI printables income claim (income rule), Korea/China AI nostalgia and dating-show trends (foreign, not actionable), Claude 5.6 (already banked).
+- Cost 0 credits. No email needed.
