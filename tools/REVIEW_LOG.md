@@ -492,3 +492,4 @@ One line per post: date | slot | title | hook/send/save/follow/clarity/readabili
 - virality: try 1 medium-high 7.13 (stop7 hook8 att7 pay7 send7 save7 look8 follow6; pre-look-fix files); try 2 flex 6.75 (attention 6: label-only teasers); try 3 flex pass 6.88 (stop6 hook7 att7 pay7 send7 save8 look7 follow6), readability PASS, triple hook PASS. Post-score tweak: "Don't buy" -> "Don't pay for" (reviewer fix 2)
 - SCHEDULED Buffer 6b2d265eb187c1e57cc69f85 customScheduled 9:15 AM CT, 7 images via raw.githubusercontent.com commit 2942f89 | isAiGenerated: false | hashtags: 2 | credits: 0 | theme: paper | layout: connected | mix: yes
 - PROMISED: Free swaps No. 10 "new phone edition", Mon Dec 28, 9:15 AM CT (STYLE.md Planned queue item 69)
+- PUBLISHED 9:19 AM CT (sent 15:19:32 UTC), Buffer 6b2d265eb187c1e57cc69f85 status sent, no error (no spam flag): https://www.instagram.com/p/DhVggnumzn-/
