@@ -1,0 +1,28 @@
+Send this to the friend who posts for their shop every day and gets 16 views 📊
+Follow + comment AI and we'll DM you our free toolkit: the tools behind every post here.
+
+We tested it on ourselves. We pulled the numbers for our feed posts from Nov 24 to Dec 22 straight from our scheduler: 88 with clean data (2+ days old; we left out 2 whose numbers didn't add up). Only 10 beat our follower count.
+
+Our test: a post reached 100+ accounts. We have 93 followers, so those 10 clearly went past the people who already follow us. (Smaller posts may have reached a few strangers too; this only counts the clear ones.)
+
+What the 88 posts showed:
+1️⃣ Carousels: 0 of 39 passed. The best one reached 9 accounts. Reels: 10 of 49.
+2️⃣ Tip and tool-test Reels: 0 of 14. Stories (news, fact-checks, AI vs AI, Normal -> AI): 8 of 27. Things we built on screen: 2 of 8.
+3️⃣ Time: 7 of the 10 went out after 5:30 PM CT (7 of 24 evening Reels vs 3 of 25 earlier). Most of our story Reels also ran in the evening, so time and topic overlap.
+Median Reel: 16 views. Median carousel: 12.
+
+The twist: carousels got all 6 of our shares, Reels got 0. Tips got shared by the few who saw them; strangers only showed up for stories and things we built.
+
+Small sample, one account, not a rule.
+
+Try it on your page: open your insights, take your last 20 posts, mark the ones whose reach beat your follower count, and look for what they have in common.
+
+What we're changing: tonight at 7:45 PM CT we start AI vs AI, a story Reel about what happens when AIs face each other.
+
+How we made it: numbers from our Buffer post analytics (pulled Dec 24, 2026), counted with a short script; dot plot and bars drawn in code; Bit is our own pixel mascot; narration by a free open-source voice model (Qwen3-TTS).
+
+📌 Save this before you plan your next post.
+AI vs AI No. 1, tonight 7:45 PM CT. Follow so you don't miss it.
+
+Voice: AI-generated. Visuals: code, no AI images.
+#instagramtips #contentcreator #smallbusiness
