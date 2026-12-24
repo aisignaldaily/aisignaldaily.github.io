@@ -1,0 +1,25 @@
+Send this to the friend who just shared their "ChatGPT Wrapped" 🎁
+Follow + comment AI and we'll DM you our free toolkit: the AI tools we actually check before we post.
+
+Viral claim, checked No. 6: "ChatGPT Wrapped 2026" is everywhere. Is it from OpenAI? Not this year.
+
+What we checked (Dec 24, 2026, 10 AM CT):
+1️⃣ OpenAI's own ChatGPT release notes. Newest entry: Dec 23, 2026 (sound effects in ChatGPT and Codex). No year-end recap.
+2️⃣ The only official recap on that page: "Your Year with ChatGPT", Dec 22, 2025. That was last year.
+3️⃣ Gulf News (updated Dec 15, 2026): OpenAI hasn't announced a 2026 recap. The cards going around come from other websites or from prompts people paste into ChatGPT.
+
+⚠️ The catch: some recap sites ask for your full ChatGPT data export. An export can hold your chat history and account data: health questions, work documents, family details. One site says it reads the file in your browser and sends back only totals, but others may work differently. If your account holds work secrets, skip them.
+
+Safer way: ask ChatGPT itself for a recap of your year, inside the app. No file leaves your account (it can only recap what its memory and chat history hold).
+
+Could OpenAI still release one? Yes. Last year's came Dec 22. If it shows up, we'll say so.
+
+How we made it: screenshots of OpenAI's real release-notes page, taken Dec 24; cards and motion drawn in code (the colorful "Wrapped" card is our own drawing, not OpenAI's); Bit is our pixel mascot; narration by a free open-source voice model (Qwen3-TTS).
+
+Sources: OpenAI, ChatGPT release notes (help.openai.com), read Dec 24, 2026; Gulf News, "ChatGPT Wrapped 2026: What happened to your year-end recap?", updated Dec 15, 2026.
+
+📌 Save this for the next "everyone's sharing it" trend.
+AI vs AI No. 1, tonight 7:45 PM CT: did 17 AI agents really hold a wedding? Follow so you don't miss it.
+
+Voice: AI-generated. Visuals: screenshots + code, no AI images.
+#chatgpt #AInews #onlinesafety

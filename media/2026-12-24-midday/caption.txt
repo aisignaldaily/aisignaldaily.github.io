@@ -22,7 +22,7 @@ What we're changing: tonight at 7:45 PM CT we start AI vs AI, a story Reel about
 How we made it: numbers from our Buffer post analytics (pulled Dec 24, 2026), counted with a short script; dot plot and bars drawn in code; Bit is our own pixel mascot; narration by a free open-source voice model (Qwen3-TTS).
 
 📌 Save this before you plan your next post.
-AI vs AI No. 1, tonight 7:45 PM CT. Follow so you don't miss it.
+AI vs AI No. 1, tonight 7:45 PM CT: did 17 AI agents really hold a wedding? Follow so you don't miss it.
 
 Voice: AI-generated. Visuals: code, no AI images.
 #instagramtips #contentcreator #smallbusiness
