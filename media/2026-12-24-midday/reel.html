@@ -11,7 +11,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--p
 #cap span{opacity:.18}#cap span.on{opacity:1}#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;margin:0 -6px}
 #cap span:not(.on) u::before{display:none}#cap u::before{content:"";position:absolute;inset:10px -2px 4px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1.2deg)}
 #lab{position:absolute;z-index:20;left:64px;top:590px;width:950px;font:26px/1.3 InterM;color:#6b6457;white-space:nowrap}
-#dotsbar{position:absolute;z-index:20;left:62px;top:1470px;display:flex;gap:12px}#dotsbar i{width:16px;height:16px;border-radius:9px;background:#d2cab9}#dotsbar i.on{background:var(--ink);width:44px}
+#dotsbar{position:absolute;z-index:20;left:62px;top:212px;display:flex;gap:12px}#dotsbar i{width:16px;height:16px;border-radius:9px;background:#d2cab9}#dotsbar i.on{background:var(--ink);width:44px}
 #grid{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:5}
 .o{position:absolute;opacity:0;white-space:nowrap}
 .card{z-index:12;background:#fffdf8;border-radius:22px;box-shadow:0 30px 60px rgba(60,45,20,.22);padding:26px 44px 30px;color:var(--ink)}
@@ -36,14 +36,15 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--p
 <div class="o card" id="c90"><div class="tape"></div><div class="w">88 posts.</div></div>
 <div class="o stamp st-ink" id="s11">10 beat our followers</div>
 <div class="o stamp st-red" id="scar">0 of 39</div>
+<div class="o card" id="sh"><div class="tape"></div><div class="w" style="font-size:66px">Got all 6 shares</div></div>
 <div class="o card" id="strike"><div class="tape"></div><div class="w">Tips reach new people.</div></div>
 <div class="o stamp st-red" id="s015">0 of 14</div>
 <div class="o bl" id="l0">Stories</div><div class="o bl" id="l1">Built</div><div class="o bl" id="l2">Tips</div>
 <div class="o bn" id="n0">8/27</div><div class="o bn" id="n1">2/8</div><div class="o bn" id="n2">0/14</div>
 <div class="o card clock" id="ck0"><div class="k credit">BEFORE 5:30 PM</div><div class="w">3/25</div></div>
 <div class="o card clock" id="ck1"><div class="k credit">AFTER 5:30 PM</div><div class="w">7/24</div></div>
-<div class="o card" id="sv"><div class="tape"></div><div class="k credit">TRY IT ON YOUR PAGE</div><div class="w st">Last 20 posts</div><div class="w st">Mark reach &gt; followers</div><div class="w st">Spot the pattern</div></div>
-<div class="o mc" id="nx"><div class="k">AI VS AI · No. 1</div><div class="w">TONIGHT 7:45 PM</div><div class="f">FOLLOW</div></div>
+<div class="o card" id="sv"><div class="tape"></div><div class="k credit">TRY IT ON YOUR PAGE</div><div class="w st">Last 20 posts</div><div class="w st">Reach &gt; followers</div><div class="w st">Spot the pattern</div></div>
+<div class="o mc" id="nx"><div class="k credit">AI VS AI · No. 1</div><div class="w">17 AIs. 1 wedding?</div><div class="f">TONIGHT 7:45 PM · FOLLOW</div></div><svg id="bit2" class="o" width="176" height="160" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg><div class="o" id="vs" style="font:72px Anton;color:#ff4438;z-index:14">VS</div>
 <div id="dotsbar" data-nocount><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wipe" id="wipe"></div>
 <script>
@@ -55,9 +56,9 @@ const HL=['count.','carousel','Reels?','watch','5:30','20','AI,'];
 const LAB=['Our Buffer data, pulled today · 88 feed posts, Nov 24 - Dec 22','Test: reach 100+ accounts. We have 93 followers.','Tip + tool-test Reels · 1 dot = 1 Reel','Story = news, fact-check, AI vs AI, Normal -> AI · built = demos','Central Time · 49 Reels · small sample, one account','Your insights: reach per post vs your follower count','Voice: AI-generated · numbers: Buffer, Dec 24'];
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 const bitSvg=c=>BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`:'').join('')).join('');
-$('bit').innerHTML=bitSvg('#15171c');$('bigbit').innerHTML=bitSvg('#15171c')+'<rect x="2" y="2" width="1" height="1" fill="#3DF5C8"/><rect x="5" y="2" width="1" height="1" fill="#3DF5C8"/>';
+$('bit').innerHTML=bitSvg('#15171c');$('bit2').innerHTML=bitSvg('#15171c')+'<rect x="2" y="2" width="1" height="1" fill="#ff4438"/><rect x="5" y="2" width="1" height="1" fill="#ff4438"/>';$('bigbit').innerHTML=bitSvg('#15171c')+'<rect x="2" y="2" width="1" height="1" fill="#3DF5C8"/><rect x="5" y="2" width="1" height="1" fill="#3DF5C8"/>';
 // dot positions: 10 x 9 grid, in posting order
-const G=DOTS.map((d,i)=>({x:189+(i%10)*78,y:900+Math.floor(i/10)*70,d,i}));
+const G=DOTS.map((d,i)=>({x:171+(i%10)*82,y:905+Math.floor(i/10)*72,d,i}));
 function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
  e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o||0.001}
 // wobbly hand-drawn rectangle path
@@ -72,10 +73,10 @@ window.seek=function(t){
  [...$('dotsbar').children].forEach((d,k)=>d.className=k==c?'on':'');
  $('bit').style.transform=`translateY(${Math.sin(t*3)*4}px)`;
  // ---- dot grid (chapters 0-1, comes back small at the end) ----
- let gv=t<CH[2]?1:0;const lit=c==0?cl((t-.7)/1.1):1;
+ let gv=t<CH[2]?1:0;const lit=c==0?cl((t+.42)/.5):1;
  let svg='';
  if(gv){G.forEach(g=>{const isR=g.d[0],win=g.d[1];
-   const appear=c==0?cl((t-g.i*.006)/.25):1;
+   const appear=c==0?cl((t+.5-g.i*.003)/.2):1;
    let r=22*back(appear),fill='#d8d0bf',stroke='none',op=1;
    if(win){const k=cl((lit*11-G.filter(h=>h.d[1]&&h.i<g.i).length));if(k>0){r=22+12*back(k)+Math.sin(t*5+g.i)*2;fill='#3DF5C8';stroke='#15171c'}}
    if(c==1){if(isR){op=win?.9:.25}else{fill='#fffdf8';stroke='#ff4438';op=1;r=20+Math.sin(t*4+g.i)*1.5}}
@@ -85,8 +86,9 @@ window.seek=function(t){
  // ---- chapter 0 ----
  pose('c90',0,cut(1),t,640,770,-3,1.15,.3);
  const bb=$('bigbit');if(t<cut(1)){bb.style.opacity=1;bb.style.left=170+'px';bb.style.top=(690+Math.sin(t*4)*8)+'px';bb.style.transform=`rotate(${Math.sin(t*3)*4}deg)`}
- else if(c==6){bb.style.opacity=cl((t-CH[6])/.2);bb.style.left='800px';bb.style.top=(720+Math.sin(t*4)*8)+'px'}else bb.style.opacity=0;
- if(c<6)pose('s11',0.9,cut(1),t,560,1210,-6,1.9,.28);else pose('s11',CH[6]+.6,END+1,t,560,1330,-5,1.9,.28);
+ else if(c==6){bb.style.opacity=cl((t-CH[6])/.2);bb.style.left='230px';bb.style.top=(700+Math.sin(t*4)*8)+'px'}else bb.style.opacity=0;
+ pose('s11',0.35,cut(1),t,560,1215,-6,1.9,.28);
+ pose('sh',CH[1]+1.5,cut(2),t,650,775,3,1.5,.3);
  // ---- chapter 1: carousels ----
  pose('scar',CH[1]+.35,cut(2),t,540,1210,-4,1.9,.28);
  // ---- chapter 2: the belief we had ----
@@ -114,7 +116,9 @@ window.seek=function(t){
  // ---- chapter 5: end card ----
  pose('sv',CH[5]+.05,cut(6),t,540,1000,-2,1.2,.3);
  document.querySelectorAll('#sv .st').forEach((e,k)=>{e.style.opacity=cl((t-CH[5]-.4-k*.7)/.15);e.style.transform=`translateX(${(1-ease((t-CH[5]-.4-k*.7)/.3))*-40}px)`});
- pose('nx',CH[6]+.1,END+1,t,540,1010,-2,1.4,.32);
+ pose('nx',CH[6]+.1,END+1,t,540,1060,-2,1.4,.32);
+ {const b2=$('bit2');b2.style.opacity=c==6?cl((t-CH[6]-.25)/.2):0;b2.style.left='674px';b2.style.top=(700+Math.sin(t*4+1.5)*8)+'px';b2.style.transform=`scaleX(-1) rotate(${Math.sin(t*3)*4}deg)`}
+ pose('vs',CH[6]+.45,END+1,t,540,780,-6,2,.28);
  // mint wipes between chapters
  let wx=-900;CH.slice(1).forEach(v=>{const k=(t-(v-.22))/.42;if(k>0&&k<1)wx=mix(-500,1300,k)});$('wipe').style.left=wx+'px';
 };
