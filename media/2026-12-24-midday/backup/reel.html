@@ -87,7 +87,7 @@ window.seek=function(t){
  pose('zip',CH[4]+.05,cut(5),t,540,1060,-2,1.3,.3);
  if(c==4){ring+=`<g transform="translate(${540-60},${960+Math.sin(t*2.6)*6})"><path d="M0 0h80l40 40v100H0z" fill="#ff4438"/><path d="M80 0v40h40" fill="#b8261c"/></g>`}
  pose('k1',CH[4]+.6,cut(5),t,300,780,-5,1.6,.28);pose('k2',CH[4]+.9,cut(5),t,800,820,4,1.6,.28);pose('k3',CH[4]+1.2,cut(5),t,780,1290,-3,1.6,.28);
- pose('safe',VO[4]+2.1,cut(5),t,540,1420,-2,1.5,.3);
+ pose('safe',VO[4]+2.5,cut(5),t,540,1420,-2,1.5,.3);
  // ch5: end card
  pose('nx',CH[5]+.1,END+1,t,540,1080,-2,1.4,.32);
  ['bitL','bitR'].forEach((id,j)=>{const b=$(id);b.style.opacity=c==5?cl((t-CH[5]-.25-j*.1)/.2):0;b.style.left=(j?674:230)+'px';b.style.top=(740+Math.sin(t*4+j*1.5)*8)+'px';b.style.transform=`${j?'scaleX(-1) ':''}rotate(${Math.sin(t*3+j)*4}deg)`});
