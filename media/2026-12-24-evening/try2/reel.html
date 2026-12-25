@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Thu Dec 24, 2026, 7:45 PM: AI vs AI No. 1 (fact-check: OpenAI EIM-1 agents wedding). Voiced (Qwen3 briefing voice), dark, our own Three.js scene. seek(t) is deterministic. Facts: notes.txt -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}
+@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--bg:#0c1016;--ink:#f3f5f7;--mint:#3DF5C8;--red:#ff4d4d}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(rgba(8,11,16,.86) 0,rgba(8,11,16,.66) 430px,rgba(8,11,16,0) 760px,rgba(8,11,16,0) 1240px,rgba(8,11,16,.72) 1480px,rgba(8,11,16,.88) 1920px)}
+.hdr{position:absolute;left:66px;top:252px;z-index:9}
+.ser{background:var(--mint);color:#0c1016;padding:12px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:9;left:930px;top:236px}
+.h{position:absolute;z-index:4;left:62px;top:332px;font:112px/1.13 Anton;letter-spacing:1px;white-space:nowrap;color:var(--ink);opacity:0;text-shadow:0 8px 30px rgba(0,0,0,.9)}
+.h u{text-decoration:none;display:inline-block;position:relative;isolation:isolate;color:#0c1016;padding:0 16px;margin-left:-6px;text-shadow:none}
+.h u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1deg)}
+.h em{font-style:normal;color:#ff6a6a}
+.stamp{position:absolute;z-index:7;font:108px/1.2 Anton;border:10px solid var(--red);color:var(--red);border-radius:22px;padding:4px 32px;opacity:0;letter-spacing:3px;background:rgba(12,16,22,.95);white-space:nowrap;box-shadow:0 0 50px rgba(255,77,77,.35)}
+.stamp.ok{border-color:var(--mint);color:var(--mint);box-shadow:0 0 50px rgba(61,245,200,.35)}
+.stamp.q{border-color:#ffd84d;color:#ffd84d;box-shadow:0 0 50px rgba(255,216,77,.3)}
+.card{position:absolute;z-index:7;background:#fbfaf7;border-radius:36px;box-shadow:0 30px 60px rgba(0,0,0,.6);color:#14181d;opacity:0;box-sizing:border-box;padding:28px 44px 34px;white-space:nowrap}
+.card .lb{font:32px InterB;letter-spacing:2px;color:#0f8f6f}.card .lb.r{color:#d62a2a}.card .w{font:92px/1.22 Anton;letter-spacing:1px;margin-top:6px}
+.card .w u{text-decoration:none;background:var(--mint);padding:0 14px;border-radius:12px;display:inline-block;line-height:1.16}
+.card .w s{text-decoration:line-through;text-decoration-color:#d62a2a;text-decoration-thickness:10px}
+#lab{position:absolute;z-index:8;left:66px;top:1640px;font:27px/1.45 InterM;color:rgba(255,255,255,.78)}
+#cap{position:absolute;z-index:8;left:20px;width:930px;top:1326px;text-align:center}
+#cap div{display:inline-block;background:rgba(10,13,18,.94);border-radius:24px;padding:8px 30px 10px;font:64px/1.15 InterB;letter-spacing:-.5px;color:#fff;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:var(--mint)}
+.wipe{position:absolute;z-index:10;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+</style><script type="importmap">{"imports":{"three":"../../builds/old-house/three.module.min.js"}}</script></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas><div id="shade"></div>
+<div class="hdr"><span class="ser" data-nocount>AI VS AI · No. 1 · FACT-CHECKED</span></div>
+<svg id="bit" width="77" height="70" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div class="h" id="h0">17 AIs held<br>a <u>wedding.</u></div>
+<div class="stamp q" id="s1">PARTLY TRUE</div><div class="stamp" id="s6">PAUSED · DEC 19</div>
+<div class="card" id="c1"><div class="lb">THE JOB</div><div class="w"><s>chip software</s></div></div>
+<div class="card" id="c3"><div class="w">Tiny. Often<br><u>made no sense.</u></div></div>
+<div class="card" id="c5"><div class="lb r">LEFT OUT 1</div><div class="w">Employee<br><u>egged them on</u></div></div>
+<div class="card" id="c6"><div class="lb r">LEFT OUT 2</div><div class="w">Unapproved<br><u>internet access</u></div></div>
+<div class="card" id="sd"><div class="lb" data-nocount>SEND THIS TO WHOEVER SHARED</div><div class="w">the AI<br><u>wedding post</u></div></div>
+<div class="card" id="nx"><div class="lb" data-nocount>AI VS AI · No. 2 · SUNDAY 7:45 PM</div><div class="w"><u>Follow</u> for it</div></div>
+<div id="lab"></div><div id="cap"></div><div class="wipe" id="wipe"></div>
+<script src="timing.js"></script><script type="module" src="scene.js"></script></body></html>
