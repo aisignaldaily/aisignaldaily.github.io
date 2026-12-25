@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 25, 2026', tag:'Blueprint', title:'AI SYSTEMS No. 3: our free AI front desk vs 5 angry salon customers (100 real replies)',
+     note:"A small free AI (Qwen3 4B) took the blame for a bleach burn, offered a refund the salon doesn't give, and argued with 9 of 10 price complaints. 3 rules fixed it: 0 refunds, 0 freebies, every burn told to get medical help. The exact rules + 3 free helpers are on the salon page.",
+     links:[
+       {label:'Free blueprint: AI salon front desk (the 3 rules + the test)', url:'https://aisignaldaily.github.io/blueprints/salon-front-desk/'},
+       {label:'Book a demo (Allyzent AI / Latis AI, our team)', url:'https://aisignaldaily.github.io/demo/'}
+     ]},
     {date:'Dec 25, 2026', tag:'Today in AI', title:'Today in AI: AI Santa apps and kids\' data, AI and the midterm vote, Meta\'s WhatsApp agent, AI hackers and test sites',
      note:"AI Santa apps can know pets' names and birthdays (common password answers); 51% of voters who used AI for midterm research say it changed how they voted (non-random survey); a Dutch consumer group advises against Meta's Muse agent; Cloudflare's response team saw 3,000% more calls since Dec 1, with test and staging sites targeted.",
      links:[
@@ -324,13 +330,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Try Claude (free plan)', sub:'claude.ai', url:'https://claude.ai/'},
        {label:'Claude plans', sub:'What the free plan includes, checked Dec 15, 2026', url:'https://claude.com/pricing'},
        {label:'FCC tip sheet: unauthorized phone charges', sub:'What to check and who to call (PDF)', url:'https://docs.fcc.gov/public/attachments/DOC-307731A1.pdf'}
-     ]},
-    {date:'Dec 14, 2026', tag:'Fact-check', title:'Viral claim checked No. 4: is Instagram burying AI posts? Half true.',
-     note:"Checked against Instagram's own Dec 2, 2026 announcement. TRUE: realistic AI photos, videos and audio with no AI label are ineligible for recommendations, and repeat offenders' whole profiles may be too. FALSE: the label itself hurting you; Instagram says AI labels are neutral and it does not penalize content on the basis of an AI label. Needs a label: anything someone could mistake for a real photo, video or audio recording. No label needed: cartoons, animation, minor AI edits. Fix: turn on 'Add AI label' when you post; got a notice, add the label or request a review. Limit: Instagram can't catch every AI post and doesn't say how many strikes hit a profile. Next: No. 5, Mon Dec 21.",
-     links:[
-       {label:'Instagram announcement (Dec 2, 2026)', sub:'Evolving Our Approach to Labeling AI-Generated Content', url:'https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content'},
-       {label:'TechCrunch (Dec 2, 2026)', sub:'Instagram cracks down on undisclosed realistic AI-generated content', url:'https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/'}
-     ]},
+     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
