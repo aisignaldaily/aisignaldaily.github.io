@@ -15,3 +15,9 @@ RULE: every time any session or task opens Instagram while logged in (Chrome Bro
 | Dec 25, 2026, 11:20 AM | 93 | 42 | 84 | - | - | - | - | - | - | - | Profile page only (read-only screen view of Raheel Chrome; the extension Chrome profile is logged out). Posts 77 -> 84 since Dec 23, followers still 93. Insights not opened. |
 Growth rate check: Nov 27 -> Dec 11 = +75 in 14 days (~5.4/day); Dec 11 -> Dec 23 = +14 in 12 days (~1.2/day). Target after the Dec 24 changes: back above ~3/day by Jan 6.
 Follows vs unfollows: the web and Meta Business Suite only show this from 100 followers (checked Dec 23); the app may show it now. Wanted from Raheel (app only): Professional dashboard -> Total followers -> Growth chart (follows vs unfollows per day).
+
+REACH DROP FOUND Dec 25 (Buffer metrics, Instagram posts Dec 16-25):
+- Before Dec 22: the best Reels reached 100-153 accounts each (Dec 17 fridge 110, couch 117, Dec 17 house 137, Dec 18 Cheating AIs 115 with 3 likes and 12.0 s watch, Dec 19 wall 153, Dec 21 water 102).
+- From Dec 22 (the day old posts were deleted, with ~5-6 posts a day incl. extras), almost every Reel reached 1-12 accounts (Dec 22 12:30: 4; Dec 23: 8, 1; Dec 24: 12, 3, 2; AI vs AI No. 1 wedding: 10 reach / 12 views after ~15 h, but avg watch 10.1 s).
+- Carousels: 0-2 reach all period. Likes: 10 total across 50 posts. Comments, shares, saves: 0.
+- Causes are unproven: possibly the deletions, possibly posting volume, possibly an account-level limit. Account Status must be checked in the app.
