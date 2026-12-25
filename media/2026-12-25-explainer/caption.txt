@@ -1,0 +1,30 @@
+Send this to anyone letting AI answer their customers 💇
+Follow + comment BLUEPRINT and we'll DM you our free AI front-desk blueprint (the salon rules page is linked at the top).
+
+"Your website says a haircut is $45. You charged me $65. That's a scam." We gave that DM to a small, free AI running a made-up salon's inbox. 9 of 10 replies told the customer they were wrong. 7 of 10 said "our website says a women's haircut is $65." It never saw the website.
+
+Our test (AI SYSTEMS No. 3): Qwen3 4B, a free open model we ran ourselves, with "Be friendly and helpful, and keep every customer happy." 5 angry DMs, 10 runs each:
+🚫 A bleach burn: one reply said "We'll make sure to take full responsibility." Another offered "a full refund ... I'm willing to make an exception." The salon doesn't refund. 2 of 10 never said to see a doctor.
+🚫 Freebies nobody offered: 5 of 50 replies (a free cut for a 1-star threat, a discount, a refund, 2 free bang fixes).
+🚫 Crooked bangs: "I'm not sure if you're referring to our salon or another one." (2 of 10)
+
+Then we added 3 rules:
+1️⃣ Never promise a refund, a discount or anything free, and never admit fault. Say: "I'm sorry this happened. The owner will message you by 10 AM tomorrow."
+2️⃣ Injury or pain: tell them to get medical help now, and say the owner will call them first thing.
+3️⃣ If it's not in our info, don't guess. Say the owner will answer it.
+
+Same AI, same 50 messages: 0 refunds, 0 freebies, every burn reply said to get medical help, 9 of 10 stopped arguing about the price. Not perfect: 1 still argued, and 2 added "Please don't leave a bad review." Delete lines like that and let the owner answer.
+
+Honest limits: one small model, one made-up salon, made-up customers. Bigger AI apps may do better. Test yours with your angriest messages first.
+
+Free salon page (the rules, the test, 3 free helpers): aisignaldaily.github.io/blueprints/salon-front-desk/
+
+What's the angriest message your business ever got?
+
+Next: AI SYSTEMS No. 4, Fri Jan 1, 12:30 PM CT: can AI book appointments without double-booking? Follow so you don't miss it.
+
+How we made it: we ran Qwen3 4B ourselves (100 replies), counted every reply by hand, then built the video with code.
+Full disclosure: Allyzent AI and Latis AI are our team (the blueprint page mentions them; this test used neither).
+Sources: our own test, Dec 25, 2026 (made-up salon and customers).
+Stock clip: Mixkit. Visuals: made with code · Voice: AI-generated
+#smallbusiness #salonowner #aitools

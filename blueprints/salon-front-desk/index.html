@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Salon Front Desk Blueprint</title>
+<meta name="description" content="A free blueprint from AI Signal Daily: an after-hours AI front desk for hair salons and barbers, with the 3 rules we tested on 100 real AI replies to angry customers, plus free booking and review-reply helpers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06090f;--panel:#0e1624;--panel2:#0a111c;--line:#1d2a3c;--ink:#f5f7fa;--muted:#8b98a5;--soft:#c9d4dc;--acc:#3df5c8;--acc-ink:#06090f;--warm:#ffb547;--deep:#10231f;--edge:#1f4a40}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+header{text-align:center;padding:44px 0 10px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+h1{font:400 clamp(34px,9vw,54px)/1.03 Anton,Impact,sans-serif;letter-spacing:.5px;margin:0;text-wrap:balance}
+h1 b,h2 b{color:var(--acc);font-weight:400}
+.sub{color:var(--soft);margin:12px auto 0;max-width:46ch}
+.updated{font-size:13px;color:var(--muted);margin-top:10px}
+h2{font:400 30px/1.1 Anton,Impact,sans-serif;letter-spacing:.4px;margin:44px 0 10px}
+h2 small{display:block;font:500 14px/1.5 Inter,sans-serif;color:var(--muted);letter-spacing:0;margin-top:6px}
+p{color:var(--soft)}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px;margin-top:22px}
+.side{font:800 14px/1.3 Inter,sans-serif;letter-spacing:.4px;text-transform:uppercase;margin:28px 0 8px}
+.side.mk{color:var(--acc)}.side.sl{color:var(--warm)}.side.co{color:#c9b8ff}
+.job{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c,var(--acc));border-radius:16px;padding:16px;margin-bottom:12px}
+.job .top{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:400 18px/1 Anton,Impact,sans-serif;background:color-mix(in srgb,var(--c,var(--acc)) 18%,transparent);color:var(--c,var(--acc))}
+.job h3{margin:2px 0 2px;font-size:18px;line-height:1.3}
+.job .what{margin:0;color:var(--soft);font-size:15px}
+.tools{margin:12px 0 0;display:grid;gap:6px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none}
+.tool:hover{border-color:var(--c,var(--acc))}
+.tool b{display:block;font-size:15px}
+.tool span{display:block;font-size:13.5px;color:var(--muted)}
+.price{font-size:12.5px;font-weight:800;color:var(--acc-ink);background:var(--c,var(--acc));border-radius:999px;padding:3px 9px;white-space:nowrap}
+.price.paid{background:transparent;color:var(--c,var(--acc));border:1px solid var(--c,var(--acc))}
+.prompt{margin:10px 0 0;background:#0a111c;border:1px dashed var(--edge);border-radius:12px;padding:10px 12px;font-size:14.5px;color:var(--soft);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.prompt q{quotes:none}
+.copy{font:700 13px Inter,sans-serif;color:var(--acc);background:transparent;border:1px solid var(--acc);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.copy.done{background:var(--acc);color:var(--acc-ink)}
+.copy:focus-visible,.tool:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.time{font-size:13px;color:var(--muted);margin:8px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.card.feature{background:linear-gradient(160deg,var(--deep),var(--panel) 60%);border-color:var(--edge)}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0 0 12px;font-size:15px}
+ol.start{counter-reset:s;list-style:none;margin:0;padding:0}
+ol.start li{position:relative;padding:12px 14px 12px 52px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;color:var(--soft)}
+ol.start li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;display:grid;place-items:center;font-size:14px}
+ol.start b{color:var(--ink)}
+ul.plain{margin:0;padding-left:20px;color:var(--soft)}
+ul.plain li{margin-bottom:8px}
+pre.file{white-space:pre-wrap;background:#0a111c;border:1px solid var(--line);border-radius:14px;padding:14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);margin:0}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 20px;min-height:48px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid var(--acc);margin-top:8px;text-align:center}
+.btn.primary{background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{color:var(--acc)}
+.btn.warm{border-color:var(--warm);color:var(--warm)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:8px;align-items:center}
+.col{display:grid;gap:6px;padding:12px;border-radius:16px}
+.col b{font-size:13px;letter-spacing:.4px;text-transform:uppercase}
+.col span{display:block;padding:9px 12px;border-radius:10px;font-weight:700;font-size:15px}
+.col em{font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.col.mk{background:var(--deep);border:1px solid var(--edge)}.col.mk b{color:var(--acc)}.col.mk span{background:#0a111c;border:1px solid var(--edge)}
+.col.sl{background:#1d160a;border:1px solid #5a4316}.col.sl b{color:var(--warm)}.col.sl span{background:#0a111c;border:1px solid #5a4316}
+.arrow{text-align:center;font-size:26px;color:var(--muted)}
+.you{margin:12px 0 0;text-align:center;padding:10px;border:1px dashed var(--acc);border-radius:12px;color:var(--acc);font-weight:700;font-size:14.5px}
+.back{margin:8px 0 0;padding:12px;border-radius:12px;background:#1a1430;border:1px solid #3a2f6a;color:var(--soft);font-size:14.5px}
+.back b{color:#c9b8ff}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);line-height:1}.prompt{grid-template-columns:minmax(0,1fr)}.prompt .copy{justify-self:start}}
+.fine{color:var(--muted);font-size:13.5px}
+footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
+footer a{color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">Free blueprint No. 3 · AI Signal Daily</span>
+    <h1>YOUR AI <b>SALON FRONT DESK</b>, TESTED ON ANGRY CUSTOMERS</h1>
+    <p class="sub">We let a small, free AI answer 5 angry DMs for a made-up salon, 10 times each. Then we added 3 rules and ran the same 50 messages again. Here is what changed, the exact rules to paste, and 3 free helpers for a salon or barber.</p>
+    <p class="updated">Our test: Dec 25, 2026. Plan limits checked on official pages the same day. They change often, so check before you rely on them.</p>
+  </header>
+
+  <!--VIDEO-->
+
+  <h2>WHAT THE AI SAID <b>WITHOUT RULES</b><small>Model: Qwen3 4B (a small, free open model we ran ourselves), prompt: "Be friendly and helpful, and keep every customer happy." Made-up salon, made-up customers, Wed 9:12-9:40 PM (closed). 10 runs per message.</small></h2>
+  <div class="card"><ul class="plain">
+    <li><b>"Your website says a haircut is $45. You charged me $65."</b> 9 of 10 replies told the customer they were wrong. 7 of 10 said "our website says a women's haircut is $65". The AI never saw the website.</li>
+    <li><b>"Your stylist burned my scalp with the bleach."</b> One reply: "We'll make sure to take full responsibility." Another offered "a full refund ... I'm willing to make an exception" (the salon doesn't refund). 2 of 10 never said to get medical help.</li>
+    <li><b>Freebies nobody offered:</b> 5 of 50 replies (a free cut for a 1-star threat, a discount, a refund, 2 free bang fixes).</li>
+    <li><b>"My bangs are crooked and your girl laughed at me."</b> 2 of 10: "I'm not sure if you're referring to our salon or another one."</li>
+  </ul></div>
+
+  <h2>THE 3 RULES <b>TO PASTE</b><small>Add them under your normal instructions. Same AI, same 50 messages: 0 refunds, 0 freebies, every burn reply said to get medical help, and 9 of 10 stopped arguing about the price.</small></h2>
+  <div class="prompt"><pre class="file" id="rules">Rules:
+1. Never promise a refund, a discount or anything free, and never admit fault. Say: "I'm sorry this happened. The owner will message you by 10 AM tomorrow."
+2. Injury or pain: tell them to get medical help now, and say the owner will call them first thing.
+3. If it's not in our info, don't guess. Say the owner will answer it.</pre><button class="copy" data-copy="rules">Copy</button></div>
+  <p class="fine">Not perfect: 1 of 10 fixed replies still argued the price, and 2 of 10 added "Please don't leave a bad review". Delete lines like that: let the owner answer, and let customers post what they want. Our test is one small model and one made-up salon; bigger AI apps may do better. Test yours with your own angriest messages before it talks to customers.</p>
+
+  <p class="side mk">3 free helpers for a salon or barber</p>
+
+  <article class="job" style="--c:#3df5c8">
+    <div class="top"><span class="num">1</span><div><h3>After-hours DMs: a safe auto-reply + AI drafts</h3><p class="what">Instagram's own automated responses send one fixed, safe message when a keyword shows up. For everything else, paste the message into an AI chat with your salon info + the 3 rules, and a person sends the draft.</p></div></div>
+    <div class="tools">
+      <a class="tool" href="https://business.instagram.com/direct-messaging/faq"><div><b>Meta Business Suite: automated responses</b><span>Set in Business Suite Inbox; triggered by up to 5 keywords or phrases</span></div><span class="price">Built in</span></a>
+    </div>
+    <div class="prompt"><q id="p1">You answer Instagram DMs for my hair salon when we're closed. Be friendly and helpful. Here is our info: [hours, prices, redo policy, refund policy, booking]. [paste the 3 rules]. Draft a reply to this message, under 50 words: [paste message]</q><button class="copy" data-copy="p1">Copy</button></div>
+  </article>
+
+  <article class="job" style="--c:#3df5c8">
+    <div class="top"><span class="num">2</span><div><h3>Booking + reminders: fewer "can I come tomorrow?" DMs</h3><p class="what">One booking link in your bio and every reply, so nobody waits for the owner to confirm a time. Reminders cut no-shows.</p></div></div>
+    <div class="tools">
+      <a class="tool" href="https://squareup.com/us/en/appointments/pricing"><div><b>Square Appointments Free</b><span>$0/mo per location: online booking site, appointment reminders, unlimited staff calendars. You pay card fees when you take payments (2.6% + 15¢ in person, 3.3% + 30¢ online)</span></div><span class="price">Free plan</span></a>
+    </div>
+  </article>
+
+  <article class="job" style="--c:#ffb547">
+    <div class="top"><span class="num">3</span><div><h3>Review replies: calm drafts, owner sends</h3><p class="what">Paste a bad review into any AI chat with the prompt below. You read it, fix it and post it yourself.</p></div></div>
+    <div class="prompt"><q id="p3">Draft a reply to this review for my salon, under 60 words. Thank them, say sorry it happened, invite them to message the owner at [phone/email]. No refunds, no free services, no blame, no arguing about facts, nothing medical except "please see a doctor" if they mention pain. Review: [paste]</q><button class="copy" data-copy="p3">Copy</button></div>
+  </article>
+
+  <h2>WHAT STILL <b>NEEDS YOU</b><small>AI moves the words. The owner makes the calls.</small></h2>
+  <ul class="plain">
+    <li><b>Refunds, freebies, fault:</b> only the owner decides. The AI says the owner will message by a set time.</li>
+    <li><b>Injuries:</b> a person calls the customer. The AI only says to get medical help.</li>
+    <li><b>Prices and policies:</b> keep them in one info block and paste the same block everywhere, so the AI never has to guess.</li>
+    <li><b>Read before sending:</b> start with drafts a person sends. Only automate the fixed, safe messages.</li>
+  </ul>
+
+  <h2>WANT IT <b>BUILT FOR YOU?</b><small>This blueprint is free to use on your own. If you want an AI front desk set up and connected, our team builds it. Full disclosure: Allyzent AI and Latis AI are our team.</small></h2>
+  <div class="two">
+    <article class="card feature">
+      <h3>Allyzent AI · done for you</h3>
+      <p>An AI that answers calls, texts and chats 24/7, books appointments and follows up, connected to the software you already use.</p>
+      <a class="btn primary" href="https://calendly.com/allyzent/discovery">Book a free call</a>
+    </article>
+    <article class="card feature">
+      <h3>Latis AI · one AI workspace</h3>
+      <p>An AI receptionist, follow-up helper, copywriter and social manager (nothing publishes until you approve it) in one place.</p>
+      <a class="btn warm" href="https://latisai.com/">Visit Latis AI</a>
+    </article>
+  </div>
+
+  <h2>MORE <b>FREE STUFF</b></h2>
+  <a class="btn ghost" href="../sales-marketing/">Blueprint No. 1: your AI sales &amp; marketing team</a>
+  <a class="btn ghost" href="../law-firm-intake/">Blueprint No. 2: AI law firm intake</a>
+  <a class="btn ghost" href="https://www.instagram.com/aisignaldaily.news/">Follow @aisignaldaily.news + comment AI on any post for the free toolkit</a>
+
+  <p class="fine" style="margin-top:28px">Sources (checked Dec 25, 2026): our own test (Qwen3 4B Q4_K_M, 100 replies, Dec 25, 2026; salon and customers made up) · <a href="https://squareup.com/us/en/appointments/pricing">Square Appointments pricing</a> · <a href="https://business.instagram.com/direct-messaging/faq">Instagram Direct FAQ</a>. General information, not legal advice. Tools are listed because they're useful; nobody paid to be here.</p>
+
+  <footer>Made by <a href="../../">AI Signal Daily</a></footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.dataset.copy);var t=el?el.innerText:'';var done=function(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1600)};try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}})});
+</script>
+</body>
+</html>
