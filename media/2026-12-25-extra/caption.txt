@@ -1,15 +1,15 @@
-Send this to the friend who opens the fridge every 20 minutes hoping something new showed up.
+Send this to the friend who always leaves the fridge open.
 Follow + comment PROMPT for our fill-in-the-blank "talking object" prompt and the exact settings.
 
-How we made it No. 3: the egg that yelled at us. You stopped because eggs don't talk. That is the whole trick: give one boring thing a voice.
+How we made it No. 3: the egg that yelled at us (from our Dec 17 Reel). You stopped because eggs don't talk. That is the whole trick: give one boring thing a voice.
 
 1. Real fridge. We filmed 5 seconds of opening our own fridge with a phone, hands only.
 2. One frame + one line. We gave a video AI a single real frame of the egg carton and wrote the exact words it should say: "Close the fridge!"
-3. Sound on. The video model made the chick's voice itself and moved its beak with the words. Our first take came out silent; the second one talks.
+3. Model sound on. The video model made the chick's voice itself and moved its beak with the words. Our first take came out silent; the second one talks.
 
-How we made it: MAGI-2 by Sand AI (through Higgsfield), image to video, start frame = our real frame, 5 seconds, 9:16, sound on, 2 takes, 25 credits back on Dec 16. Key prompt lines: "The left brown egg in the clear plastic carton cracks at the top and a tiny fluffy yellow chick pushes its head out, looks straight at the camera, opens its beak and says in a tiny squeaky angry voice: 'Close the fridge!' Its beak moves exactly with the words. ... The teal carton, milk jug, shelf and fridge light stay exactly the same." This Reel: code-made cards over the two clips, narration by a free open-source voice model (Qwen3-TTS), 0 credits.
+How we made it: MAGI-2 by Sand AI (through Higgsfield), image to video, start frame = our real frame, 5 seconds, 9:16, sound on, 2 takes, 25 credits, made Dec 16. Key prompt lines: "The left brown egg in the clear plastic carton cracks at the top and a tiny fluffy yellow chick pushes its head out, looks straight at the camera, opens its beak and says in a tiny squeaky angry voice: 'Close the fridge!' Its beak moves exactly with the words. ... The teal carton, milk jug, shelf and fridge light stay exactly the same." This Reel: code-made cards over the two clips, narration by a free open-source voice model (Qwen3-TTS), 0 credits.
 
-Honest limit: you don't get to pick the chick's voice, the model makes it. A separate AI voice laid over the beak sounded worse to us. Keep the line short: three words worked.
+Honest limit: you can describe the voice in words (we asked for tiny, squeaky, angry), but you can't pick an exact one. A separate AI voice laid over the beak sounded worse to us. Keep the line short: three words worked.
 
 How we made it No. 4, tomorrow (Sat) 3:15 PM CT: a rough sketch of a house we turned into a 3D place you can walk through. Follow so you catch it.
 
