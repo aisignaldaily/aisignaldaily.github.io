@@ -717,6 +717,12 @@ Evidence: practitioner (his 231-247K Reels vs a 22K median on his account; our o
 - 3-STEP STRIP: item slides of how-to carousels may end with a fixed bottom strip "01 <verb> | 02 <verb> | 03 <verb>" in the same place on every slide.
 - REJECTED from that post: fake product UI (their "Claude" screens show timeline/retention features Claude does not have: invented screenshots break our credibility rule; we show only real screenshots or clearly labelled illustrations), invented metrics ("est. retention 72%"), AI women, the suggestive cover, music, the comment-gate with no shown value.
 
+## WATCHLIST IDEAS Dec 25 (Raheel's 14 screenshots of a thebranding.ai Reel, 12:12 AM)
+- Numbers on screen: 133K likes, 2,549 comments, 1,343 reposts, 71.1K sends, so sends were about half of likes. For comparison, our best Reel had 0 sends.
+- Structure: a strange, satisfying clip at 0 s (dozens of red heart-shaped pots sliding down boards next to a potter), then "THIS VIDEO HIT OVER 123M VIRAL", then "TECHNIQUES" / "OF ART" (a 3-panel grid of other potters), then "2 CURIOSITY", "WHY", "SO HERE'S THE TAKEAWAY", and finally the named formula "PATTERN INTERRUPTION + CURIOSITY LOOP". The words appear one at a time, big and centred, on footage that never stops. The caption says "Comment VIRAL" for a big list.
+- Why it got sent: the viewer gets the strange clip AND a named marketing lesson they can pass on to a friend who makes content. The comment magnet adds comments (ManyChat free tier = 25 contacts/month from ~Jan 9, so a mass magnet would overflow).
+- Our version: already the HOW WE MADE IT stop-then-reveal structure; added step 6 (named technique + optional one-word captions) to tools/runbooks/how-we-made-it.md. NEVER their move of reusing another creator's viral clip.
+
 ## RESEARCH v3: what the winners do (Nov 27, 2026; Raheel asked for a full study; Instagram viewed logged-in in Chrome + web sources)
 Accounts checked live on Nov 27: saveo.house (237K, 20 posts), cookin.code (13.2K, 29 posts), itsflxkzy (9.6K, 42 posts), aisenseii (9K, 25 posts), evolving.ai (4.9M), godofprompt (387K, 802 posts), sabrina_ramonov (1.2M, 2,328 posts). Public numbers only (views, likes, comments); saves/sends are not visible except where shown.
 What we saw:

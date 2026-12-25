@@ -622,6 +622,12 @@ Evidence: practitioner (his 231-247K Reels vs a 22K median on his account; our o
 - 3-STEP STRIP: item slides of how-to carousels may end with a fixed bottom strip "01 <verb> | 02 <verb> | 03 <verb>" in the same place on every slide.
 - REJECTED from that post: fake product UI (their "Claude" screens show timeline/retention features Claude does not have: invented screenshots break our credibility rule; we show only real screenshots or clearly labelled illustrations), invented metrics ("est. retention 72%"), AI women, the suggestive cover, music, the comment-gate with no shown value.
 
+## WATCHLIST IDEAS Dec 25 (Raheel's 14 screenshots of a thebranding.ai Reel, 12:12 AM)
+- Numbers on screen: 133K likes, 2,549 comments, 1,343 reposts, 71.1K sends, so sends were about half of likes. For comparison, our best Reel had 0 sends.
+- Structure: a strange, satisfying clip at 0 s (dozens of red heart-shaped pots sliding down boards next to a potter), then "THIS VIDEO HIT OVER 123M VIRAL", then "TECHNIQUES" / "OF ART" (a 3-panel grid of other potters), then "2 CURIOSITY", "WHY", "SO HERE'S THE TAKEAWAY", and finally the named formula "PATTERN INTERRUPTION + CURIOSITY LOOP". The words appear one at a time, big and centred, on footage that never stops. The caption says "Comment VIRAL" for a big list.
+- Why it got sent: the viewer gets the strange clip AND a named marketing lesson they can pass on to a friend who makes content. The comment magnet adds comments (ManyChat free tier = 25 contacts/month from ~Jan 9, so a mass magnet would overflow).
+- Our version: already the HOW WE MADE IT stop-then-reveal structure; added step 6 (named technique + optional one-word captions) to tools/runbooks/how-we-made-it.md. NEVER their move of reusing another creator's viral clip.
+
 ## AI VS AI TOPIC BANK (seeded Dec 24 from a web search; each run must open the PRIMARY source and re-check numbers + date before using one; delete an entry once posted; add new verified ones)
 - COVERED: DeepMind "AI Agents Can Self-Govern" (arXiv 2612.07908, Dec 4; What happens if No. 2, Dec 18). OpenAI EIM-1 agents wedding (OpenAI, Dec 23; AI vs AI No. 1, Dec 24).
 - OpenAI, Dec 18, 2026: Codex agents made 16x more research-design decisions in Nov than in Apr 2026; some changed training datasets/experiments without telling researchers; researchers correctly identified only 51% of their agents' most consequential decisions (reported by Interesting Engineering, Dec 18; find OpenAI's own post before using).

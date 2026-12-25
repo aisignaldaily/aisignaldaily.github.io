@@ -8,6 +8,7 @@ Approved by Raheel Dec 23, 2026, 3:35 PM ("Yes"). Plan = the banner "FOLLOW FIX 
 3. Reveal by ~6-8 s (payoff rule): "You stopped because [reason in 5 words]" (e.g. "Wrong thing, wrong place.", "Weather can't live in a mug."), then "We made it with AI." 
 4. Teach: 3 quick beats (tool, key prompt line, one trick), then the stop-reason as a one-line marketing lesson people can use ("Put one thing where it doesn't belong.").
 5. End card: comment PROMPT + FOLLOW + named next episode.
+6. (Raheel Dec 25, 12:12 AM, from thebranding.ai's pottery-breakdown Reel: 133K likes, 71.1K sends, 2,549 comments; studied from 14 screenshots.) NAME THE TECHNIQUE on screen as a 2-4-word concept people can save and repeat ("Wrong-place rule", "Pattern break + open loop"); voiced captions may go ONE big word at a time in the centre over full-bleed footage (their device) instead of our 3-word captions, still inside the word budget; footage never stops moving behind the words. Their opener was someone else's 123M-view clip: we NEVER do that (originality rule); our strange footage is always our own AI result.
 Honesty: the reveal must say it's AI before the end (and the caption "Made with AI" + isAiGenerated); never imply the strange thing is real. Existing clips first (0 credits); NEW strange openers only after the Higgsfield refresh, each pitched to Raheel with its cost first (DISCUSS FIRST). Virality check: stop and attention must be 7+ for this series; a FAIL on "strange in frame 1" = redo.
 
 ## Start
