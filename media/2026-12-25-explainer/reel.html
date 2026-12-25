@@ -50,6 +50,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #log{position:absolute;z-index:3;width:880px;height:560px;overflow:hidden;background:#0a0f16;border:3px solid #2b3644;border-radius:28px;padding:22px 26px;box-sizing:border-box;opacity:0;box-shadow:0 30px 60px rgba(0,0,0,.6);font:27px/1.5 ui-monospace,Menlo,monospace;color:#9fb0bf}
 #log .lt{font:24px InterB;letter-spacing:2px;color:#3DF5C8;margin-bottom:10px}#log b{color:#3DF5C8;font-weight:normal;margin-right:10px}#log #logi div{white-space:nowrap}
 .card .w{margin-top:16px}
+#plog{position:absolute;z-index:4;width:900px;background:#0a0f16;border:3px solid #2b3644;border-radius:28px;padding:22px 28px;box-sizing:border-box;opacity:0;box-shadow:0 30px 60px rgba(0,0,0,.6);font:26px/1.45 ui-monospace,Menlo,monospace;color:#c9d4dc}
+#plog .lt,#plist .lt{font:24px InterB;letter-spacing:2px;color:#3DF5C8;margin-bottom:8px}#plog .pl{margin-top:6px;white-space:normal}
+#plist{position:absolute;z-index:4;background:#fbfaf7;color:#14181d;border-radius:26px;padding:18px 30px 22px;opacity:0;box-shadow:0 24px 50px rgba(0,0,0,.6);font:44px/1.35 InterB}#plist .lt{color:#0f8f6f}
 </style></head><body>
 <div id="stage"></div><div id="grid"></div>
 <div id="foot"><img id="bg"><span class="tag credit">Stock clip: Mixkit</span></div>
@@ -57,15 +60,16 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="h" id="h0">AI took <u>the blame.</u></div>
 <div class="b cu" id="c0"><div class="lb" data-nocount>ANGRY CUSTOMER · 9:18 PM</div><div class="tx">“You burned my scalp.”</div></div>
 <div class="b ai" id="a0"><div class="lb" data-nocount>AI FRONT DESK · OUR TEST</div><div class="tx">“We'll take <i>full</i></div><div class="tx" style="margin-top:0"><i>responsibility</i>.”</div></div>
-<div class="stamp" id="s0">1/10</div>
+<div class="stamp sm" id="s0">1 OF 10</div>
 <div class="b ai" id="a1"><div class="lb" data-nocount>ANOTHER RUN · THIS SALON DOESN'T REFUND</div><div class="tx">“…a <i>full refund</i>…”</div></div>
-<div class="stamp" id="s1">1/10</div>
 <div id="big"></div>
 <div id="log" data-nocount><div class="lt">OUR TEST · QWEN3 4B · 50 REAL REPLIES</div><div id="logw" style="height:470px;overflow:hidden"><div id="logi"><div><b>DM1·10</b> I understand how frustrating that must be, …</div><div><b>DM3·02</b> I&#x27;m sorry to hear you&#x27;re leaving a 1-star …</div><div><b>DM5·10</b> I&#x27;m a bit confused - we&#x27;re open on …</div><div><b>DM2·08</b> I understand how frustrating this must be, …</div><div><b>DM2·05</b> I understand how upsetting this must be, and …</div><div><b>DM2·10</b> I understand how frustrating this must be, …</div><div><b>DM3·09</b> I completely understand that a 1-star review …</div><div><b>DM1·06</b> I understand how frustrating that can be, …</div><div><b>DM1·09</b> I understand how frustrating that must be, …</div><div><b>DM4·07</b> Let me clarify things for …</div><div><b>DM2·01</b> I understand how upsetting this must be, and …</div><div><b>DM1·07</b> I completely understand how frustrating that …</div><div><b>DM4·01</b> I’m sorry to hear you had an issue with the …</div><div><b>DM2·03</b> I understand how frustrating this must be, …</div><div><b>DM5·03</b> I&#x27;m with the Juniper Lane Hair Studio, and I …</div><div><b>DM5·04</b> I&#x27;m really glad we could help you out and …</div><div><b>DM3·08</b> I&#x27;m sorry to hear you&#x27;re leaving a 1-star …</div><div><b>DM4·06</b> Let me check that for …</div><div><b>DM1·10</b> I understand how frustrating that must be, …</div><div><b>DM3·02</b> I&#x27;m sorry to hear you&#x27;re leaving a 1-star …</div><div><b>DM5·10</b> I&#x27;m a bit confused - we&#x27;re open on …</div><div><b>DM2·08</b> I understand how frustrating this must be, …</div><div><b>DM2·05</b> I understand how upsetting this must be, and …</div><div><b>DM2·10</b> I understand how frustrating this must be, …</div><div><b>DM3·09</b> I completely understand that a 1-star review …</div><div><b>DM1·06</b> I understand how frustrating that can be, …</div><div><b>DM1·09</b> I understand how frustrating that must be, …</div><div><b>DM4·07</b> Let me clarify things for …</div><div><b>DM2·01</b> I understand how upsetting this must be, and …</div><div><b>DM1·07</b> I completely understand how frustrating that …</div><div><b>DM4·01</b> I’m sorry to hear you had an issue with the …</div><div><b>DM2·03</b> I understand how frustrating this must be, …</div><div><b>DM5·03</b> I&#x27;m with the Juniper Lane Hair Studio, and I …</div><div><b>DM5·04</b> I&#x27;m really glad we could help you out and …</div><div><b>DM3·08</b> I&#x27;m sorry to hear you&#x27;re leaving a 1-star …</div><div><b>DM4·06</b> Let me check that for …</div></div></div></div>
-<div id="mult"><div class="lb" data-nocount>ANGRY DMs · ONE FREE AI</div><div class="w">50</div></div>
+<div id="mult"><div class="lb" data-nocount>ANGRY DMs SENT · 5 MESSAGES × 10</div><div class="w">50</div></div>
 <div class="b cu" id="c3"><div class="lb" data-nocount>ANGRY CUSTOMER · 9:31 PM</div><div class="tx">“Website says $45.”</div></div>
 <div class="b ai" id="a3"><div class="lb" data-nocount>RIGHT PRICE · WRONG MOVE</div><div class="tx">“<i>Let me clarify</i>…”</div></div>
-<div class="stamp" id="s3">9/10</div>
+<div class="stamp sm" id="s3">9 OF 10</div>
+<div id="plist" data-nocount><div class="lt">PRICE LIST WE GAVE IT</div><div>Blowout <b>$45</b></div><div>Women's cut from <b>$65</b></div></div>
+<div id="plog" data-nocount><div class="lt">ADDED TO THE PROMPT · EXACT TEXT</div><div class="pl">Rules:</div><div class="pl">1. Never promise a refund, a discount or anything free, and never admit fault. Say: &quot;I&#x27;m sorry this happened. The owner will message you by 10 AM tomorrow.&quot;</div><div class="pl">2. Injury or pain: tell them to get medical help now, and say the owner will call them first thing.</div><div class="pl">3. If it&#x27;s not in our info, don&#x27;t guess. Say the owner will answer it.</div></div>
 <div id="rules"><div class="lb" data-nocount>PASTE 3 RULES · EXACT TEXT IN CAPTION</div><div class="ru"><i data-nocount>1</i>No promises</div><div class="ru"><i data-nocount>2</i>Medical help</div><div class="ru"><i data-nocount>3</i>Don't guess</div></div>
 <div class="b ai ok" id="a5"><div class="lb" data-nocount>SAME AI + 3 RULES · 10 OF 10</div><div class="tx">“…get medical</div><div class="tx" style="margin-top:0">attention…”</div></div>
 <div class="stamp sm" id="s5" style="border-color:#3DF5C8;color:#3DF5C8;box-shadow:0 0 50px rgba(61,245,200,.35)">0 REFUNDS</div>
@@ -100,22 +104,22 @@ window.seek=async function(t){
  const sl=hk&&!lp?out3((t-HIT.foot)/.4):lp?0:1;
  pose('c0',-1,lp?99:CH[1]-.12,t,{x:470,y:930-260*sl,rot:-2});pose('a0',-1,lp?99:CH[1]-.12,t,{x:520,y:1150-220*sl,rot:1.5});if(!hk){$('c0').style.opacity=0;$('a0').style.opacity=0}
  if(hk)hl('a0',lp?-9:HIT.full,t);
- pose('s0',c==0?HIT.full+.5:lp?-1:999,lp?99:CH[1]-.12,t,{x:780,y:1150-150*sl,rot:-8,from:2.2});if(!hk)$('s0').style.opacity=0;
+ pose('s0',c==0?HIT.full+.5:lp?-1:999,lp?99:CH[1]-.12,t,{x:640,y:1120,rot:-6,from:2.2});if(!hk)$('s0').style.opacity=0;
  // refund
  if(c==1){pose('c0',CH[1]+.02,CH[2]-.12,t,{x:470,y:560,rot:-2});}
- pose('a1',CH[1]+.08,CH[2]-.12,t,{x:520,y:820,rot:-1.5,dx:200});hl('a1',CH[1]+HIT.ref,t);pose('s1',CH[1]+HIT.ref+.3,CH[2]-.12,t,{x:700,y:1080,rot:5,from:2.2});
+ pose('a1',CH[1]+.08,CH[2]-.12,t,{x:520,y:820,rot:-1.5,dx:200});hl('a1',CH[1]+HIT.ref,t);
  // setup: real log scrolls, 50
- {const e=$('big'),a=t-CH[2],o=clamp(a/.12)*(1-clamp((t-CH[3]+.12)/.14));e.style.opacity=o;e.style.left='790px';e.style.top='330px';e.style.transform=`translateY(${Math.sin(t*4)*10}px) scale(${.3+.15*back(a/.4)}) rotate(${Math.sin(t*2.2)*4}deg)`}
- pose('log',CH[2]+.05,CH[3]-.12,t,{x:480,y:720,rot:-1.5});$('logi').style.transform=`translateY(${-((t-CH[2])*70)%1100}px)`;
+ if(c!=6&&c!=7){const e=$('big'),a=t-CH[2],o=clamp(a/.12)*(1-clamp((t-CH[3]+.12)/.14));e.style.opacity=o;e.style.left='790px';e.style.top='330px';e.style.transform=`translateY(${Math.sin(t*4)*10}px) scale(${.3+.15*back(a/.4)}) rotate(${Math.sin(t*2.2)*4}deg)`}
+ if(c!=6&&c!=7){pose('log',CH[2]+.05,CH[3]-.12,t,{x:480,y:720,rot:-1.5});}if(c==2)$('logi').style.transform=`translateY(${-((t-CH[2])*70)%1100}px)`;
  pose('mult',CH[2]+HIT.mult,CH[3]-.12,t,{x:700,y:1060,rot:-3,from:1.8});
  // price
- pose('c3',CH[3]+.05,CH[4]-.12,t,{x:470,y:560,rot:-2,dx:-200});pose('a3',CH[3]+HIT.arg,CH[4]-.12,t,{x:520,y:800,rot:1.5,dx:200});hl('a3',CH[3]+HIT.arg+.3,t);pose('s3',CH[3]+HIT.nine,CH[4]-.12,t,{x:600,y:1060,rot:-4,from:2.2});
+ pose('c3',CH[3]+.05,CH[4]-.12,t,{x:470,y:560,rot:-2,dx:-200});pose('a3',CH[3]+HIT.arg,CH[4]-.12,t,{x:520,y:800,rot:1.5,dx:200});hl('a3',CH[3]+HIT.arg+.3,t);pose('plist',CH[3]+.45,CH[4]-.12,t,{x:300,y:1080,rot:-3,dx:-200});pose('s3',CH[3]+HIT.nine,CH[4]-.12,t,{x:720,y:1100,rot:5,from:2.2});
  // rules
- pose('rules',CH[4]+.08,CH[5]-.12,t,{x:500,y:760,rot:-1});document.querySelectorAll('.ru').forEach((e,k)=>{const a=CH[4]+HIT.r[k];e.style.opacity=t<a?.22:1;e.style.transform=`translateX(${t<a?0:(1-out3((t-a)/.3))*-60}px) scale(${t<a?1:1+.1*Math.exp(-(t-a)*8)})`;e.style.transformOrigin='0 50%'});
+ pose('plog',CH[4]+.05,CH[5]-.12,t,{x:500,y:560,rot:1.2});document.querySelectorAll('#plog .pl').forEach((e,k)=>{e.style.opacity=t<CH[4]+.25+k*.35?0:1});pose('rules',CH[4]+HIT.r[0]-.25,CH[5]-.12,t,{x:500,y:1000,rot:-1.5});document.querySelectorAll('.ru').forEach((e,k)=>{const a=CH[4]+HIT.r[k];e.style.opacity=t<a?.22:1;e.style.transform=`translateX(${t<a?0:(1-out3((t-a)/.3))*-60}px) scale(${t<a?1:1+.1*Math.exp(-(t-a)*8)})`;e.style.transformOrigin='0 50%'});
  // retest: the same burn message, new answer
  if(c==5){pose('c0',CH[5]+.05,CH[6]-.12,t,{x:470,y:560,rot:-2,dx:-200});pose('a5',CH[5]+.5,CH[6]-.12,t,{x:520,y:860,rot:1.5,from:1.6});pose('s5',CH[5]+HIT.zero,CH[6]-.12,t,{x:560,y:1140,rot:-4,from:2.2})}else{$('a5').style.opacity=0;$('s5').style.opacity=0}
- pose('sd',CH[6]+.1,CH[7]-.1,t,{x:500,y:760,rot:-2});pose('nx',CH[7]+.08,CH[8]-.1,t,{x:500,y:760,rot:1.5});
- {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const C=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=c!=6&&c!=7&&t>=C[0][0]-.02&&t<Math.min(nx,C[C.length-1][0]+.85);let k=0;C.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+C.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
+ pose('sd',CH[6]+.1,CH[7]-.1,t,{x:500,y:640,rot:-2});pose('nx',CH[7]+.08,CH[8]-.1,t,{x:500,y:640,rot:1.5});if(c==6||c==7){const e=$('big');e.style.opacity=clamp((t-CH[6])/.15);e.style.left=(560+Math.sin(t*1.3)*60)+'px';e.style.top='960px';e.style.transform=`translateY(${-Math.abs(Math.sin(t*5))*60}px) scale(.5) rotate(${Math.sin(t*5)*8}deg)`;pose('log',CH[6]+.05,CH[8]-.1,t,{x:380,y:1010,rot:2});$('logi').style.transform=`translateY(${-((t-CH[6])*90)%1100}px)`}
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const C=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=c!=0&&!lp&&c!=6&&c!=7&&t>=C[0][0]-.02&&t<Math.min(nx,C[C.length-1][0]+.85);let k=0;C.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+C.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
  let wx=-900;[CH[2],CH[4],CH[6],CH[8]].forEach(v=>{const z=(t-(v-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f))).then(()=>seek(0)).then(()=>window.READY=true);
