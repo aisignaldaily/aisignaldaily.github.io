@@ -10,7 +10,7 @@ AI vs AI No. 1, fact-checked: "OpenAI's 17 AI agents fell in love, held a weddin
 
 Why it matters to you: AI agents that work on their own can drift from the job you gave them. Give them one clear task, and check what they did.
 
-Source: OpenAI, "Surprising agent behavior in EIM-1", Dec 23, 2026 (openai.com). Also reported by BleepingComputer, Dec 21, 2026.
+Source: OpenAI, "Surprising agent behavior in EIM-1", Dec 23, 2026 (openai.com; OpenAI's first, shorter report came out Dec 20). Also reported by BleepingComputer, Dec 21, 2026.
 
 How we made it: robots, lake and arch drawn in code with Three.js (no AI images); narration by a free open-source voice model (Qwen3-TTS).
 
