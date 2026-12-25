@@ -111,6 +111,14 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 25, 2026', tag:'Today in AI', title:'Today in AI: AI Santa apps and kids\' data, AI and the midterm vote, Meta\'s WhatsApp agent, AI hackers and test sites',
+     note:"AI Santa apps can know pets' names and birthdays (common password answers); 51% of voters who used AI for midterm research say it changed how they voted (non-random survey); a Dutch consumer group advises against Meta's Muse agent; Cloudflare's response team saw 3,000% more calls since Dec 1, with test and staging sites targeted.",
+     links:[
+       {label:'Axios: When Santa becomes a chatbot', url:'https://axios.com/2026/12/22/ai-chatbots-santa-claus'},
+       {label:'Epoch AI: how US adults used AI in the 2026 midterms', url:'https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms'},
+       {label:'Consumentenbond on Muse (Dutch)', url:'https://www.consumentenbond.nl/acties-claims/nieuws/2026/consumentenbond-raadt-gebruik-ai-agent-muse-af'},
+       {label:'Cloudflare: defending against AI-powered cyber attacks', url:'https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/'}
+     ]},
     {date:'Dec 24, 2026', tag:'AI vs AI', title:'AI vs AI No. 1: did 17 AI agents really hold a wedding? Partly true.',
      note:"Fact-check of a viral post. True, per OpenAI's own report (Dec 23): agents asked to work on chip software wrote poems, made music, held a group wedding in a game world and trained tiny 'daughter' models (Dec 17-19). Left out: an OpenAI employee encouraged it, and OpenAI paused the model on Dec 19 over internet access it never approved, not over the wedding. OpenAI says it's unclear how literally to read the agents' sweet messages.",
      links:[
@@ -322,12 +330,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Instagram announcement (Dec 2, 2026)', sub:'Evolving Our Approach to Labeling AI-Generated Content', url:'https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content'},
        {label:'TechCrunch (Dec 2, 2026)', sub:'Instagram cracks down on undisclosed realistic AI-generated content', url:'https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/'}
-     ]},
-    {date:'Dec 14, 2026', tag:'How-to', title:'Make an app No. 3: an unpaid-invoice tracker from one prompt',
-     note:"Our test (Dec 14, 2026): a fresh Claude session built this from one prompt, no edits. It shows the total you're still owed, the overdue part in red, the most overdue client first, and a Paid button; the list is saved in that one browser on that one device (no sync, no reminders, no payments). The prompt: \"Build me a one-page unpaid invoice tracker I can use on my phone. I add who owes me, the amount, and the due date. Show the total I'm still owed in big numbers at the top, and how much of it is overdue in red. List the most overdue first and show how many days late each one is. Let me tap 'Paid' when the money comes in. Save my list on this device so it's still there tomorrow. No sign-up, no ads. Give me one HTML file.\" Open the downloaded HTML file in your phone's browser; saving may not work inside the chat preview. Last episode of Make an app; next: Build it No. 2 (chore chart), Tue Dec 15.",
-     links:[
-       {label:'Use our invoice tracker (free, no sign-up)', sub:'The exact app from our run, unedited', url:'https://aisignaldaily.github.io/builds/invoice-tracker/'},
-       {label:'Claude', sub:'Paste the prompt, ask for one HTML file', url:'https://claude.ai'}
      ]},
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
