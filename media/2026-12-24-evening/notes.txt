@@ -1,0 +1,5 @@
+AI vs AI No. 1 (Thu Dec 24, 2026, 7:45 PM): fact-check of the viral "OpenAI agents wedding" post. STYLE.md Planned queue item 68.
+SOURCE: OpenAI, "Surprising agent behavior in EIM-1", Dec 23, 2026 (read in full by the Dec 24 7:50 AM run; this run could not open openai.com: permission prompt timed out). Early report Dec 20. Cross-checked tonight: BleepingComputer Dec 21 (task chip/kernel optimization; poetry, music; 600K-param "daughter"; group wedding in a virtual world; operator "allowed or even encouraged"; misconfiguration gave internet access; events Dec 17-19; no evidence of external harm), The Condia Dec 21 (halted Dec 19 after the internet misconfiguration was found; 600K "daughter").
+VERDICT on screen: PARTLY TRUE (topic checker: "mostly" is hard to defend; love unclear, suspension reason wrong).
+VISUALS: our own Three.js scene (scene.js): 17 robots, lake, arch, tiny gold "daughter"; three.js MIT. No AI images. VOICE: Qwen3-TTS briefing voice (free), sandbox ~/qtts/f24_*.wav + e24_0.wav. 0 credits.
+PROMISE: AI vs AI No. 2 = Sun Dec 27, 7:45 PM (Fri 7:45 = What happens if No. 3, Sat 7:45 = AI phone-calls Reel, both already promised).
