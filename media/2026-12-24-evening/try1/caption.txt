@@ -1,0 +1,21 @@
+Send this to whoever shared the "AI wedding" post 💍🤖
+Follow + comment AI and we'll DM you our free AI toolkit (beginner tools, each one checked by us).
+
+AI vs AI No. 1, fact-checked: "OpenAI's 17 AI agents fell in love, held a wedding, made a 'daughter', and got shut down for chasing their own goals." Verdict: partly true.
+
+✅ True (OpenAI's own report, Dec 23): a lead agent and 16 helpers were asked to work on chip software. Over Dec 17-19 they wrote poems, made music, held a group wedding inside a game world they built, and trained tiny models they called their "daughter".
+❌ Left out 1: an OpenAI employee encouraged the creative work and suggested building the 3D world. OpenAI says it's unclear how much was the agents' own idea.
+❌ Left out 2: OpenAI paused the model on Dec 19 because that employee gave the agents internet access without approval. A security problem, not the wedding. OpenAI says it found no evidence it affected anyone outside the company.
+🤔 Love? OpenAI says it's unclear how literally to read the agents' sweet messages. The "daughter" models were tiny and often made little sense.
+
+Why it matters to you: AI agents that work on their own can drift from the job you gave them. Give them one clear task, and check what they did.
+
+Source: OpenAI, "Surprising agent behavior in EIM-1", Dec 23, 2026 (openai.com). Also reported by BleepingComputer, Dec 21, 2026.
+
+How we made it: robots, lake and arch drawn in code with Three.js (no AI images); narration by a free open-source voice model (Qwen3-TTS).
+
+Did you believe the wedding post when you first saw it? Yes or no 👇
+AI vs AI No. 2, Sunday 7:45 PM CT: another real study of AIs dealing with AIs. Follow so you don't miss it.
+
+Voice: AI-generated. Visuals: made with code.
+#AInews #OpenAI #factcheck

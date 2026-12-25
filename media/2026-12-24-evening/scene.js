@@ -67,13 +67,13 @@ const K=[
  [[0,3.0,11.2],[0,1.2,-3],[0,3.4,9.2],[0,1.0,-3.4]],
  [[6,5,9],[0,.6,-1],[4.5,4.4,7.6],[0,.6,-1]],
  [[-6.5,3.6,7],[0,1,-2],[-4.8,3.2,6.2],[0,1,-2.4]],
- [[0,3.4,5.4],[0,.4,0],[0,2.6,4.2],[0,.35,0]],
+ [[0,1.7,4.4],[0,.1,-1.2],[0,1.35,3.3],[0,.12,-1.2]],
  [[0,9,10],[0,0,-.5],[0,14,13],[0,0,-.5]],
  [[3.2,4.6,2.2],[0,1.5,-6.5],[1.6,4.1,1.2],[0,1.6,-6.5]],
- [[0,11,12],[0,0,-.5],[0,8.5,10],[0,0,-.5]],
+ [[5.2,3.3,7.6],[0,1,-1],[3.6,2.9,6.6],[0,1,-1]],
  [[0,4,11],[0,1,-1],[0,3.4,10],[0,1,-1]],
  [[-4,6,10],[0,1,-1],[-2,5,9],[0,1,-1]]];
-const OC=[0,2,3,5,6,9,7,8],CK=[0,2,3,5,6,1,7,8];
+const OC=[0,2,3,5,6,7,8],CK=[0,2,3,5,6,7,8];
 function camera(t,c){const a=CH[c],b=CH[c+1],k=K[CK[c]];let u=io((t-a)/(b-a));const l=(p,q)=>p.map((x,i)=>x+(q[i]-x)*u);
  const p=l(k[0],k[2]),g=l(k[1],k[3]);cam.position.set(p[0]+Math.sin(t*.8)*.1,p[1]+Math.sin(t*.6)*.05,p[2]);cam.lookAt(...g)}
 function draw(t,c){
@@ -81,7 +81,7 @@ function draw(t,c){
   for(const p of P){dm.multiplyMatrices(ro,p.off(s));p.m.setMatrixAt(i,dm);
    if(p.role=='body')tmp.copy(C.w).lerp(i==N?C.gold:C.pink,s.tint||i==N?(i==N?1:.5):0);else if(p.role=='eye')tmp.copy(C.off).lerp(C.m,s.eye);else tmp.copy(C.f);p.m.setColorAt(i,tmp)}}
  for(const p of P){p.m.instanceMatrix.needsUpdate=true;p.m.instanceColor.needsUpdate=true}
- const dark=c==6?clamp((t-HIT.internet+.1)/1.2):c>6?1:0;const lit=c>=7?(c==7?.35:1):1-dark*.85;
+ const dark=c==6?clamp((t-HIT.internet+.1)/1.2):c>6?1:0;const lit=c>=7?(c==7?.6:1):1-dark*.85;
  lakeM.emissive.set(dark>.5&&c==6?'#a32a2a':'#1fb8a0');lakeM.emissiveIntensity=.9*lit+.15+.1*Math.sin(t*3);lakeL.intensity=30*lit;lakeL.color.set(dark>.5&&c==6?'#ff4d4d':'#3DF5C8');
  bulbM.color.set('#ffe9a8').multiplyScalar(lit*(.85+.15*Math.sin(t*9)));hemi.intensity=1-.45*dark;
  const cfOn=c==2&&t>HIT.group-.15?(t-HIT.group+.15):(c==0&&t>HIT.wed?(t-HIT.wed):-1);
@@ -94,18 +94,17 @@ function head(id,t0,t1,t){const e=$(id),o=(t0<0?1:clamp((t-t0)/.12))*(1-clamp((t
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 $('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#f3f5f7"/>`:'').join('')).join('')+'<rect x="2" y="2" width="1" height="1" fill="#3DF5C8"/><rect x="5" y="2" width="1" height="1" fill="#3DF5C8"/>';
 const SRC='Source: OpenAI report on EIM-1, Dec 23, 2026<br>Our 3D illustration, made with code';
-window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
+window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<7)c=k});
  camera(t,c);draw(t,OC[c]);R.render(S,cam);
- $('lab').innerHTML=c==7?'Voice: AI-generated · 3D made with code':SRC;
+ $('lab').innerHTML=c==6?'Voice: AI-generated · 3D made with code':SRC;
  const b=$('bit');b.style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*5}deg)`;
  head('h0',-1,CH[1]-.12,t);
  pose('s1',HIT.mostly-.1,HIT.poems-.1,t,{x:540,y:830,rot:-3,from:2});pose('c1',HIT.chip-.25,HIT.poems+.2,t,{x:520,y:1130,rot:2,dx:200});
-pose('c3',HIT.tiny-.05,CH[3]-.1,t,{x:540,y:1140,rot:-2,dx:-200});
- pose('c5',HIT.employee-.2,CH[4]-.1,t,{x:540,y:1110,rot:-2,dx:-200});
+pose('c3',HIT.tiny-.05,CH[3]-.1,t,{x:540,y:500,rot:-2,dx:-200});
+ pose('c5',HIT.employee-.2,CH[4]-.1,t,{x:540,y:500,rot:-2,dx:-200});
  pose('c6',CH[4]+.1,CH[5]-.1,t,{x:540,y:540,rot:-1.5,dx:200});pose('s6',HIT.love-.3,CH[5]-.1,t,{x:540,y:1110,rot:-4,from:2});
- pose('c7',HIT.helpers-.1,CH[6]-.1,t,{x:540,y:560,rot:-2,dx:-200});
- pose('sd',CH[6]+.06,CH[7]-.1,t,{x:540,y:560,rot:-2});pose('nx',CH[7]+.06,END+1,t,{x:540,y:580,rot:1.5});
+ pose('sd',CH[5]+.06,CH[6]-.1,t,{x:540,y:560,rot:-2});pose('nx',CH[6]+.06,END+1,t,{x:540,y:580,rot:1.5});
  {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const A=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=A[0][0]-.02&&t<Math.min(nx,A[A.length-1][0]+.85);let k=0;A.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+A.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
- let wx=-900;[CH[2],CH[3],CH[6]].forEach(x=>{const z=(t-(x-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+ let wx=-900;[CH[2],CH[3],CH[5]].forEach(x=>{const z=(t-(x-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await seek(0);window.READY=true;
