@@ -46,6 +46,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 #cap div{display:inline-block;background:rgba(10,13,18,.94);border-radius:24px;padding:8px 30px 10px;font:66px/1.15 InterB;letter-spacing:-.5px;color:#fff;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:var(--mint)}
 .wipe{position:absolute;z-index:10;top:-200px;bottom:-200px;width:420px;background:var(--mint);transform:skewX(-14deg);left:-900px}
 #a2 .tx{font-size:86px}
+#sd .w{font-size:96px}#nx .lb{font-size:25px;letter-spacing:1px}
 </style></head><body>
 <div id="stage"></div><div id="grid"></div>
 <div id="foot"><img id="bg"><span class="tag credit">Stock clip: Mixkit</span></div>
@@ -62,11 +63,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b
 <div class="b cu" id="c3"><div class="lb" data-nocount>ANGRY CUSTOMER · 9:18 PM</div><div class="tx">“You burned my scalp.”</div></div>
 <div class="b ai" id="a3"><div class="lb" data-nocount>ONE RUN</div><div class="tx">“We'll take <i>full</i></div><div class="tx" style="margin-top:0"><i>responsibility</i>.”</div></div>
 <div class="b ai" id="a3b"><div class="lb" data-nocount>ANOTHER RUN</div><div class="tx">“…a <i>full refund</i>…”</div></div>
-<div class="stamp sm" id="s3">1/10 each</div>
+<div class="stamp" id="s3">1/10</div><div class="stamp sm" id="s5" style="border-color:#3DF5C8;color:#3DF5C8;box-shadow:0 0 50px rgba(61,245,200,.35)">0 REFUNDS</div>
 <div id="rules"><div class="lb" data-nocount>PASTE 3 RULES · EXACT TEXT IN CAPTION</div><div class="ru"><i data-nocount>1</i>No promises</div><div class="ru"><i data-nocount>2</i>Medical help</div><div class="ru"><i data-nocount>3</i>Don't guess</div></div>
 <div class="b ai ok" id="a5"><div class="lb" data-nocount>SAME AI + 3 RULES · 10 OF 10</div><div class="tx">“…get medical</div><div class="tx" style="margin-top:0">attention…”</div></div>
 <div class="card" id="sd"><div class="lb" data-nocount>SEND THIS TO ANYONE LETTING</div><div class="w"><u>AI</u> answer customers</div></div>
-<div class="card" id="nx"><div class="lb" data-nocount>NEXT FRIDAY · No. 4 · CAN AI BOOK WITHOUT</div><div class="w">Double-booking?</div></div>
+<div class="card" id="nx"><div class="lb" data-nocount>FOLLOW · No. 4 FRI 12:30 · CAN AI BOOK WITHOUT</div><div class="w">Double-booking?</div></div>
 <div id="lab" class="credit"></div>
 <div id="cap"></div><div class="wipe" id="wipe"></div>
 <script src="timing.js"></script>
@@ -107,11 +108,11 @@ window.seek=async function(t){
  pose('c3',CH[3]+.05,CH[4]-.12,t,{x:480,y:500,rot:-2,dx:-200});
  pose('a3',CH[3]+HIT.resp,CH[4]-.12,t,{x:560,y:750,rot:1.5,dx:200});hl('a3',CH[3]+HIT.resp+.4,t);
  pose('a3b',CH[3]+HIT.ref,CH[4]-.12,t,{x:500,y:990,rot:-1.5,dx:-200});hl('a3b',CH[3]+HIT.ref+.35,t);
- pose('s3',CH[3]+HIT.s3,CH[4]-.12,t,{x:640,y:1180,rot:4,from:2.2});
+ pose('s3',CH[3]+HIT.s3,CH[4]-.12,t,{x:780,y:1180,rot:4,from:2.2});
  // rules
  pose('rules',CH[4]+.08,CH[5]-.12,t,{x:520,y:760,rot:-1});document.querySelectorAll('.ru').forEach((e,k)=>{const a=CH[4]+HIT.r[k];e.style.opacity=t<a?.22:1;e.style.transform=`translateX(${t<a?0:(1-out3((t-a)/.3))*-60}px) scale(${t<a?1:1+.1*Math.exp(-(t-a)*8)})`;e.style.transformOrigin='0 50%'});
  // retest: the same burn message, new answer
- if(c==5){pose('c3',CH[5]+.05,CH[6]-.12,t,{x:480,y:560,rot:-2,dx:-200});pose('a5',CH[5]+HIT.new,CH[6]-.12,t,{x:540,y:880,rot:1.5,from:1.6})}else $('a5').style.opacity=0;
+ if(c==5){pose('c3',CH[5]+.05,CH[6]-.12,t,{x:480,y:560,rot:-2,dx:-200});pose('a5',CH[5]+.6,CH[6]-.12,t,{x:540,y:860,rot:1.5,from:1.6});pose('s5',CH[5]+HIT.zero,CH[6]-.12,t,{x:560,y:1150,rot:-4,from:2.2})}else{$('a5').style.opacity=0;$('s5').style.opacity=0}
  pose('sd',CH[6]+.1,CH[7]-.1,t,{x:540,y:760,rot:-2});pose('nx',CH[7]+.08,CH[8]-.1,t,{x:540,y:760,rot:1.5});
  {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const C=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=C[0][0]-.02&&t<Math.min(nx,C[C.length-1][0]+.85);let k=0;C.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+C.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
  let wx=-900;[CH[1],CH[4],CH[6],CH[8]].forEach(v=>{const z=(t-(v-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
