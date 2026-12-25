@@ -2,6 +2,14 @@
 
 Approved by Raheel Dec 23, 2026, 3:35 PM ("Yes"). Plan = the banner "FOLLOW FIX + HOW WE MADE IT DAILY EXTRA" at the top of tools/STYLE.md. Read CLAUDE.md, that banner, tools/STYLE.md PRE-FLIGHT + KNOWN MISTAKES + the DEC 11 / DEC 14 banners, and tools/slots/midday.md first. Episode 1 (the AI man, Dec 23 9:15 PM) is the reference build: `media/2026-12-23-extra/` (reel.html, render.js, sound.json, mix.sh, caption.txt).
 
+## STOP-THEN-REVEAL STRUCTURE (Raheel Dec 24, 11:50 PM: "Yes ... very addicting so they continue watching and then we let them know"). Applies from Ep 2 (Fri Dec 25) and overrides the older beat order above where they conflict.
+1. 0-1 s: the STRANGEST moving frame of OUR OWN AI result (never an unrelated bait clip; the weird thing IS what we teach). No text explaining it; at most a 1-3-word question card.
+2. Keep them watching (1-6 s): 2-3 more strange beats from the same clip, each escalating (closer, weirder, a new detail every ~1 s), with one open-loop card ("Wait for it" is banned; use a real question: "Why can't you look away?").
+3. Reveal by ~6-8 s (payoff rule): "You stopped because [reason in 5 words]" (e.g. "Wrong thing, wrong place.", "Weather can't live in a mug."), then "We made it with AI." 
+4. Teach: 3 quick beats (tool, key prompt line, one trick), then the stop-reason as a one-line marketing lesson people can use ("Put one thing where it doesn't belong.").
+5. End card: comment PROMPT + FOLLOW + named next episode.
+Honesty: the reveal must say it's AI before the end (and the caption "Made with AI" + isAiGenerated); never imply the strange thing is real. Existing clips first (0 credits); NEW strange openers only after the Higgsfield refresh, each pitched to Raheel with its cost first (DISCUSS FIRST). Virality check: stop and attention must be 7+ for this series; a FAIL on "strange in frame 1" = redo.
+
 ## Start
 1. Claim `claims/YYYY-MM-DD-extra.txt` (stop if it exists). Gmail PAUSE check (stop on PAUSE until RESUME). Buffer `list_channels`: stop and email Raheel if the Instagram channel isDisconnected.
 2. Quiet windows: nothing within 30 min of a feed post. 3:15 PM sits between 12:30 and 5:45; if a late 12:30 post landed after 2:45 PM, move this one to 3:45 PM.
