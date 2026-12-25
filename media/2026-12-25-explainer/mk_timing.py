@@ -1,12 +1,12 @@
 import json,sys
 # trimmed voice lengths (s) per line; words per line with offsets from faster-whisper (words.json) if present
 L=json.load(open('lens.json')) if len(sys.argv)<2 else [float(x) for x in sys.argv[1:]]
-PAD=[.9,.6,.6,.6,.6,.6,.6,.6]
+PAD=[.9,.45,.45,.45,.5,.45,.45,.45]
 D=[round(L[i]+PAD[i],2) for i in range(8)]
 D[0]=max(D[0],5.0)
 V=.15;CH=[0]
 for d in D: CH.append(round(CH[-1]+d,2))
-END=round(CH[8]+1.6,2)
+END=round(CH[8]+1.2,2)
 try: W=json.load(open('words.json'))   # [[ [t,word],... ] per line]
 except Exception: W=None
 LINES=json.load(open('lines.json'))
