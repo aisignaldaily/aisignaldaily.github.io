@@ -682,6 +682,11 @@ Evidence: practitioner (his 231-247K Reels vs a 22K median on his account; our o
 - Why it got sent: the viewer gets the strange clip AND a named marketing lesson they can pass on to a friend who makes content. The comment magnet adds comments (ManyChat free tier = 25 contacts/month from ~Jan 9, so a mass magnet would overflow).
 - Our version: already the HOW WE MADE IT stop-then-reveal structure; added step 6 (named technique + optional one-word captions) to tools/runbooks/how-we-made-it.md. NEVER their move of reusing another creator's viral clip.
 
+## WATCHLIST IDEAS Dec 25 b (vibha.in.progress Reel DhVKgvfNlo1, Raheel's 4 screenshots, 12:33 AM; watch the full Reel in Chrome on the next "computer is on")
+- Numbers on screen: 52.8K likes, 42.3K comments, 30.1K sends, posted ~18 h before. The comments mostly came from "Comment CLAUDE for full guide" printed on screen. Tagged @get.hopstudio, so likely sponsored. Uses a real politician's 2009 speech footage and an AC/DC track.
+- Format: a monitor in a dark red room. The left panel is a Claude chat ("Edit this speech. Don't change a word." -> "Cutting the pauses. Paper, black and one red." -> "Placed 2 scenes"), with RAW footage below it, the EDITED kinetic-typography result on the right, and a timeline + waveform running underneath. You watch the AI do a creative job step by step AND see the finished result at the same time.
+- Our version (pitch only, DISCUSS FIRST): "Watch Claude edit it": a REAL recorded run (never mock UI), same 3-panel monitor stage, code-made at 0 credits. The source must be OURS: our narration or one of Raheel's hand-only clips. Never real-person footage, never music. Fits START IT WITH AI or How we made it. Keyword stays PROMPT/AI (the ManyChat free tier from ~Jan 9 can't handle a 42K-comment magnet).
+
 ## RESEARCH v3: what the winners do (Nov 27, 2026; Raheel asked for a full study; Instagram viewed logged-in in Chrome + web sources)
 Accounts checked live on Nov 27: saveo.house (237K, 20 posts), cookin.code (13.2K, 29 posts), itsflxkzy (9.6K, 42 posts), aisenseii (9K, 25 posts), evolving.ai (4.9M), godofprompt (387K, 802 posts), sabrina_ramonov (1.2M, 2,328 posts). Public numbers only (views, likes, comments); saves/sends are not visible except where shown.
 What we saw:
