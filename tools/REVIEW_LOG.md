@@ -533,3 +533,10 @@ One line per post: date | slot | title | hook/send/save/follow/clarity/readabili
 - FINAL = try 1 + the look-check card fix only (2 cards moved to the upper third): look re-check PASS, appeal 7. virality: flex pass (avg 6.6 w/o save; 6s: attention, send, follow; save 5), tries 2, backup no.
 - Gates: motion 10.0/10 PASS (first event 0.0 s); word_budget 43/45 PASS; -14.0 LUFS, peak -1.4 dBFS, 0 gaps > 0.4 s.
 - voice: yes (Qwen3 briefing, 0 credits) | hashtags: 3 | clip: no | look: pass, appeal 7 | bed: night | captions: yes | flow: v2 | theme: dark | 0 credits | isAiGenerated false (code-made visuals, AI voice labelled)
+
+## Fri Dec 25, 2026, 9:15 AM: Today in AI (dark carousel, 6 slides)
+- Stories: AI Santa apps + kids' data (Axios Dec 22), Epoch AI midterm survey 51% (Dec 23), Consumentenbond advises against Meta Muse in WhatsApp (Dec 22), Cloudflare REACT +3,000% calls, test sites targeted (Dec 22). Christmas Day thin news: watchlist scan queued nothing; GPT-6.3 Astra (Dec 11), GPT-Live-1.2 (Dec 18), SynthID (Oct) dropped as not fresh.
+- Reviewer 1 (fresh): FAIL on accuracy (hook 8, send 7, look 7): "Don't use it" shown as a quote, "attacked first" overstated, "half say AI changed their vote", 68% label, "4 source links" DM promise. All fixed.
+- Reviewer 2 (new, redo): FAIL on one overstatement ("changed it" / "half of AI users" vs Epoch's "changed how they voted" among AI-using voters), said it passes after the 2 wording fixes; fixes applied and the same reviewer confirmed PASS 7.0 (hook 7, send 7, look 7). Logged honestly: the pass came on a wording-only re-check, not a third full review.
+- Lesson: survey numbers need the exact population AND the exact question wording on every slide that repeats them (cover list included).
+- theme: dark | layout: quote cards + stat cards (code-made) | hashtags: 2 | 0 credits | isAiGenerated false

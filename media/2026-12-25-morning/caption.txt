@@ -1,0 +1,22 @@
+Send this to the parent setting up AI Santa today 🎅📱
+Follow + comment AI and we'll DM you our free AI toolkit 👇
+
+Today in AI, Fri, Dec 25:
+
+1️⃣ AI Santa apps can know your kid's pets' names, birthdays and favorite toys. A juvenile law scholar warns those are common password and security-question answers. One app, The Santa AI, said kids' info was "never shared with any third party" while naming AI providers, like Anthropic, that receive it. It changed its policy after Axios asked. (Axios, Dec 22)
+2️⃣ 51% of U.S. voters who used AI to research the midterms say it "probably or definitely" changed how they voted. Only 11% of all adults used a chatbot for midterm info. Online survey of 2,114 adults, Nov 20-27. (Epoch AI + PF Global, Dec 23)
+3️⃣ The Dutch consumer group Consumentenbond advises against Muse, Meta's AI agent in WhatsApp: it asks for your mailbox and calendar (so Meta also gets info about the people who write to you), can make mistakes like rebooking a wrong flight, and websites or emails could trick it into placing orders. (Consumentenbond + DutchNews, Dec 22)
+4️⃣ Cloudflare's emergency response team got 3,000% more calls since Dec 1 as attackers use AI agents. They're focusing on test, staging and dev copies of websites. (Cloudflare blog, Dec 22)
+
+⚠️ The honest limit: the voting survey isn't a random sample, answers are self-reported, and it doesn't prove AI caused any vote. The Muse review is from the Netherlands. Anthropic makes Claude, the AI we use to build this page.
+
+Source: axios.com, epoch.ai, consumentenbond.nl, dutchnews.nl, blog.cloudflare.com
+
+📌 Save this for the next time someone sets up an AI app
+🔔 Follow for Today in AI. Next one: Sunday, 9:15 AM CT.
+
+Would you let your kid chat with an AI Santa? Yes or no 👇
+
+Visuals: made with code (no AI images)
+
+#AInews #AISanta
