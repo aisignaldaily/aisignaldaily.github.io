@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-26 ~10:15 AM CT",
+ "method": "Each try = a fresh Claude helper session told to deliver its reply with ONE Write tool call to the file (no code, no counting tools; every agent made exactly 1 tool call). Words counted with python str.split() (numbers removed for the numbered version). Every run is reported; none discarded.",
+ "summary": {
+  "plain": "0 of 6 exact: Haiku 72, 76, 76; Sonnet 52, 51, 51",
+  "numbered": "4 of 4 exact (Haiku 50, 50; Sonnet 50, 50)"
+ },
+ "results": [
+  {
+   "model": "claude-haiku-5-5",
+   "prompt_type": "num",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Number every word as you write it, like this: 1.Hand-poured 2.cedar 3.candle ... and stop at 50. Reply with only the numbered description.",
+   "file": "raw50/haiku_num_A.txt",
+   "words": 50,
+   "exactly_50": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "prompt_type": "num",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Number every word as you write it, like this: 1.Hand-poured 2.cedar 3.candle ... and stop at 50. Reply with only the numbered description.",
+   "file": "raw50/haiku_num_B.txt",
+   "words": 50,
+   "exactly_50": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "prompt_type": "plain",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Reply with only the description.",
+   "file": "raw50/haiku_plain_A.txt",
+   "words": 72,
+   "exactly_50": false
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "prompt_type": "plain",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Reply with only the description.",
+   "file": "raw50/haiku_plain_B.txt",
+   "words": 76,
+   "exactly_50": false
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "prompt_type": "plain",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Reply with only the description.",
+   "file": "raw50/haiku_plain_C.txt",
+   "words": 76,
+   "exactly_50": false
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "prompt_type": "num",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Number every word as you write it, like this: 1.Hand-poured 2.cedar 3.candle ... and stop at 50. Reply with only the numbered description.",
+   "file": "raw50/sonnet_num_A.txt",
+   "words": 50,
+   "exactly_50": true
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "prompt_type": "num",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Number every word as you write it, like this: 1.Hand-poured 2.cedar 3.candle ... and stop at 50. Reply with only the numbered description.",
+   "file": "raw50/sonnet_num_B.txt",
+   "words": 50,
+   "exactly_50": true
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "prompt_type": "plain",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Reply with only the description.",
+   "file": "raw50/sonnet_plain_A.txt",
+   "words": 52,
+   "exactly_50": false
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "prompt_type": "plain",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Reply with only the description.",
+   "file": "raw50/sonnet_plain_B.txt",
+   "words": 51,
+   "exactly_50": false
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "prompt_type": "plain",
+   "prompt": "Write a product description for a handmade cedar candle in exactly 50 words. Reply with only the description.",
+   "file": "raw50/sonnet_plain_C.txt",
+   "words": 51,
+   "exactly_50": false
+  }
+ ]
+}

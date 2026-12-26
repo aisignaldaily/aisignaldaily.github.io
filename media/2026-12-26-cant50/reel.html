@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- We tested it: AI can't do this (yet) No. 1, BACKUP (Sat Dec 26, 2026): "exactly 50 words". Our real test (log50.json): plain prompt 6 tries -> Haiku 72, 76, 76; Sonnet 52, 51, 51 (0 of 6). + "Number every word" -> 50, 50, 50, 50 (4 of 4). Doc texts = the models' real answers (data.js from raw50/). window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#bg,#glow,#dots{position:absolute;inset:0}#bg{background:radial-gradient(1000px 900px at 50% 55%,#16243f,#0b111f 70%,#070b13)}
+#dots{inset:-120px;background-image:radial-gradient(#8fb4ff 2.4px,transparent 3px);background-size:64px 64px;opacity:.12}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:27px InterB;letter-spacing:1.2px}
+#bit{position:absolute;z-index:20;left:930px;top:246px}
+#cap{position:absolute;z-index:18;left:62px;top:322px;width:950px;font:84px/1.16 InterB;letter-spacing:-2.6px;color:#fff;height:215px}
+#cap span{opacity:.22}#cap span.on{opacity:1}#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;margin:0 -6px;color:#06110e}
+#cap span:not(.on) u{color:#fff}#cap span:not(.on) u::before{display:none}#cap u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:20;left:64px;top:548px;font:26px InterM;color:#b4c3d9;white-space:nowrap}
+.o{position:absolute;opacity:0;white-space:nowrap}
+.doc{z-index:7;width:900px;border-radius:36px;background:#fffdf6;box-shadow:0 50px 100px rgba(0,0,0,.6);box-sizing:border-box;padding:30px 34px;white-space:normal;color:#0b1018;font:33px/1.36 InterM}
+.doc span{border-radius:6px;padding:0 3px;margin:0 -1px}.doc span.on{background:#c9f7ea}.doc span.over{background:#ffd2cc;color:#9a1a10}.doc span.dim{opacity:.18}
+.doc b{font:22px InterB;color:#0e9e7c;vertical-align:super;margin-right:2px;font-weight:400}
+.stamp{font:110px/1.18 Anton;letter-spacing:2px;color:var(--red);border:12px solid var(--red);border-radius:24px;padding:4px 34px;background:rgba(10,14,22,.95);z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.stamp.g{color:var(--mint);border-color:var(--mint)}
+.cnt{z-index:10;width:300px;height:210px;border-radius:36px;background:#121a30;border:6px solid #2c3a5e;box-sizing:border-box;box-shadow:0 40px 90px rgba(0,0,0,.6);text-align:center}
+.cnt .n{font:160px/1.25 Anton;color:#fff;font-variant-numeric:tabular-nums}
+.tl{z-index:8;width:250px;height:210px;border-radius:34px;background:#121a30;border:6px solid #2c3a5e;box-sizing:border-box;box-shadow:0 30px 70px rgba(0,0,0,.55);text-align:center}
+.tl .n{font:150px/1.35 Anton;color:#ff6a5e}
+.rl{z-index:8;font:52px/1 Anton;letter-spacing:2px;color:#e9f1ff}
+.pill{z-index:11;background:var(--mint);color:#06110e;font:72px/1 Anton;letter-spacing:1px;padding:22px 40px 26px;border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:30px 50px 38px;z-index:10;box-shadow:0 40px 90px rgba(0,0,0,.55)}.mc .k{font:44px InterB;letter-spacing:1px}.mc .w{font:112px/1.08 Anton;letter-spacing:1px}
+.clk{z-index:6;background:#fff;border-radius:50%;box-shadow:0 50px 110px rgba(0,0,0,.65),0 0 0 14px #1c2a45}.clk img{display:block;width:100%;height:100%}
+.wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+</style></head><body>
+<div id="bg"></div><div id="dots"></div><div id="glow"></div>
+<div class="ser" data-nocount>WE TESTED IT · AI CAN'T DO THIS (YET) · No. 1</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
+<div class="o doc" id="d1" data-nocount></div>
+<div class="o cnt" id="c1"><div class="n" id="n1">0</div></div>
+<div class="o stamp" id="s76">76</div>
+<div class="o rl" id="lh">HAIKU 5.5</div><div class="o rl" id="ls">SONNET 5.6</div>
+<div class="o tl" id="t0"><div class="n">72</div></div><div class="o tl" id="t1"><div class="n">76</div></div><div class="o tl" id="t2"><div class="n">76</div></div>
+<div class="o tl" id="t3"><div class="n">52</div></div><div class="o tl" id="t4"><div class="n">51</div></div><div class="o tl" id="t5"><div class="n">51</div></div>
+<div class="o stamp" id="s06">0 OF 6</div>
+<div class="o pill" id="fix">+ NUMBER EVERY WORD</div>
+<div class="o doc" id="d2" data-nocount></div>
+<div class="o cnt" id="c2"><div class="n" id="n2">0</div></div>
+<div class="o stamp g" id="s44">4 OF 4</div>
+<div class="o mc" id="rule" style="white-space:normal;width:900px;box-sizing:border-box"><div class="w">MAKE IT COUNT OUT LOUD.</div></div>
+<div class="o mc" id="sv" style="white-space:normal;width:900px;box-sizing:border-box"><div class="k">ADD THIS LINE:</div><div class="w">"NUMBER EVERY WORD."</div></div>
+<div class="o mc" id="nx" style="white-space:normal;width:880px;box-sizing:border-box;text-align:center"><div class="k">SAT JAN 2</div><div class="w" style="font-size:104px">CAN AI READ A CLOCK?</div></div>
+<div class="o clk" id="ek" style="width:340px;height:340px"><img src="../2026-12-26-cant/clocks/sonnet_run1.svg"></div><div class="o stamp g" id="eq" style="font-size:150px;padding:0 40px">?</div>
+<div class="wipe" id="wipe"></div>
+<script src="data.js"></script><script src="timing.js"></script><script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const {CH,CAP,END,H}=TIMING;
+$('bit').innerHTML=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"].map((r,y)=>[...r].map((c,x)=>c=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+$('d1').innerHTML=DOC.plain.map(w=>`<span>${w}</span>`).join(' ');
+$('d2').innerHTML=DOC.num.map((w,i)=>`<span><b>${i+1}</b>${w}</span>`).join(' ');
+const S1=[...$('d1').querySelectorAll('span')],S2=[...$('d2').querySelectorAll('span')];
+function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
+const HL=['50','76','not','72','52','number','count','listing','read'];
+window.seek=function(t){
+ let c=0;CH.forEach((v,k)=>{if(t>=v&&k<7)c=k});const cut=i=>CH[i]-.06;
+ $('dots').style.transform=`translate(${-t*22%64}px,${-t*30%64}px)`;
+ $('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 60%,${c<=2?'rgba(255,68,56,.16)':'rgba(61,245,200,.14)'},transparent)`;
+ // ch0: Haiku's real 76-word answer, counted live from frame 1
+ {const n=Math.round(mix(9,76,ease(t/Math.max(.5,H.w76-.1))));S1.forEach((s,i)=>s.className=i<n?(i<50?'on':'over'):'');$('n1').textContent=n;$('n1').style.color=n>50?'#ff6a5e':'#fff'}
+ pose('d1',-1,cut(1),t,540,955,0,1.0,.3,3);pose('c1',-1,cut(1),t,310,1385,-3,1.0,.3,4);pose('s76',H.w76,cut(1),t,760,1385,5,1.8);
+ // ch1-2: all six plain tries
+ pose('lh',CH[1]+.05,cut(3),t,540,700,0,1.2);pose('ls',CH[1]+.05,cut(3),t,540,1010,0,1.2);
+ [0,1,2,3,4,5].forEach(i=>{const x=[240,530,820][i%3],y=i<3?850:1160,t0=c<2?CH[1]+.1+i*.06:0;const e=$('t'+i);pose('t'+i,CH[1]+.1+i*.06,cut(3),t,x,y,(i%2?2:-2),1.25);
+  const ts=H['n'+i],on=t>=ts-.05;e.querySelector('.n').style.opacity=on?1:0;e.querySelector('.n').style.transform=`scale(${on?back((t-ts+.05)/.25):.5})`});
+ pose('s06',H.notone,cut(3),t,540,1410,-5,1.8);
+ // ch3: the fix, numbered answer counted to 50
+ pose('fix',CH[3]+.02,cut(4),t,540,690,-2,1.3);
+ {const n=Math.round(mix(0,50,ease((t-H.numw)/Math.max(.6,H.fifty-H.numw))));S2.forEach((s,i)=>s.className=i<n?'on':'');$('n2').textContent=n;$('n2').style.color=n>=50?'#3DF5C8':'#fff'}
+ pose('d2',CH[3]+.15,cut(4),t,540,1040,0,1.12,.3,3);pose('c2',H.numw,cut(4),t,310,1400,-3,1.2);
+ pose('s44',H.four,cut(5),t,760,1400,4,1.8);
+ // ch4: rule
+ pose('rule',CH[4]+.02,cut(5),t,540,950,-2,1.3);
+ // ch5: save line
+ pose('sv',CH[5]+.02,cut(6),t,540,1000,-1.5,1.25);
+ // ch6: end card
+ pose('nx',CH[6]+.05,END+1,t,540,860,-2);pose('ek',CH[6]+.3,END+1,t,470,1300,-4,1.3);pose('eq',CH[6]+.7,END+1,t,760,1230,8,1.8);
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];let used=0;$('cap').innerHTML='<div>'+C.map(w=>{const on=i==0||t>=w[0]-.02,n=w[1].toLowerCase().replace(/[^a-z0-9]/g,'');const h=!used&&HL.includes(n);if(h)used=1;return `<span class="${on?'on':''}">${h?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
+ $('lab').textContent=c==0?'Claude Haiku 5.5 · its real answer · counted with code':c<=2?'Our test, Dec 26 · 3 tries per model · Voice: AI-generated':c==3?'Same prompt + 1 line · 2 tries per model · all 50':c<=5?'Our test, not a study · Claude Haiku 5.5 + Sonnet 5.6':'Clock drawn by Claude Sonnet 5.6 (Made with AI)';
+ let wx=-900;[1,3,4,6].forEach(j=>{const z=(t-(CH[j]-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+(async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r)));seek(0);window.READY=true})();
+</script></body></html>
