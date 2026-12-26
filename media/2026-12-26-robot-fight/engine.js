@@ -1,5 +1,5 @@
 // Robot sumo. Same engine for both robots. Deterministic: same brains + same seed = same fight.
-const DT=1/60, RAD=1, R0=10, R1=4, SHRINK0=10, SHRINK1=25, TMAX=30;
+const DT=1/60, RAD=1, R0=10, R1=0.9, SHRINK0=3, SHRINK1=13, TMAX=30;
 const arenaR=t=>t<SHRINK0?R0:t>SHRINK1?R1:R0+(R1-R0)*(t-SHRINK0)/(SHRINK1-SHRINK0);
 const clamp=v=>Number.isFinite(+v)?Math.max(-1,Math.min(1,+v)):0;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -18,8 +18,8 @@ function fight(brainA,brainB,seed=1,record=false){
     const [p,q]=B, dx=q.x-p.x, dy=q.y-p.y, D=Math.hypot(dx,dy)||1e-9;
     if(D<2*RAD){const nx=dx/D,ny=dy/D, push=(2*RAD-D)/2; p.x-=nx*push;p.y-=ny*push;q.x+=nx*push;q.y+=ny*push;
       const vn=(p.vx-q.vx)*nx+(p.vy-q.vy)*ny;
-      if(vn>0){ // the front plow absorbs half of the knock; being hit on the side or back hurts most
-        const front=(r,sx)=>(Math.cos(r.heading)*nx+Math.sin(r.heading)*ny)*sx>Math.cos(Math.PI/4)?.5:1.25;
+      if(vn>0){ // the front plow absorbs much of the knock; being hit on the side or back hurts most
+        const front=(r,sx)=>(Math.cos(r.heading)*nx+Math.sin(r.heading)*ny)*sx>Math.cos(Math.PI/4)?.7:1.7;
         const j=vn*.95, jp=j*front(p,1), jq=j*front(q,-1); p.vx-=jp*nx;p.vy-=jp*ny;q.vx+=jq*nx;q.vy+=jq*ny;
         if(vn>2)hits.push([+t.toFixed(3),+vn.toFixed(2)]);}}
     B.forEach(r=>{if(Math.hypot(r.x,r.y)>R)r.out=true});
