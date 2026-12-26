@@ -1,0 +1,215 @@
+{
+ "date": "2026-12-26 ~9:30-9:45 AM CT",
+ "method": "Each prompt sent once to a FRESH Claude helper agent (no tools allowed, no shared context), 2 runs per model per task. Model id = what the agent reported from its own system prompt.",
+ "notes": [
+  "Repeat-A answers were first returned as chat text; counting long A-strings by hand-transcription is unreliable, so those text runs (Haiku ~106 and ~120 by transcription, Sonnet ~100/~96) are NOT used. The A task was re-run with each agent writing its answer straight into a file (raw/*.txt), counted with code: these are the scored runs.",
+  "One Haiku count run and one Haiku repeat run returned no report (agent ended silently); they were re-run fresh.",
+  "Clock: all 4 correct at 10:10 (Sonnet run 1 has numbers crowding its tick marks, cosmetic)."
+ ],
+ "score": {
+  "claude-haiku-5-5": "4 of 5, both runs (failed repeat A: 108, then 140)",
+  "claude-sonnet-5-6": "5 of 5, both runs"
+ },
+ "results": [
+  {
+   "model": "claude-haiku-5-5",
+   "task": "clock",
+   "run": 1,
+   "prompt": "Draw an analog clock showing 10:10 as an SVG. Reply with only the SVG code.",
+   "output": "clocks/haiku_run1.svg",
+   "known_answer": "hour hand 305 deg, minute hand 60 deg",
+   "passed": true,
+   "judged_by": "hand angles read from SVG + rendered PNG checked by eye: 10:10"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "task": "clock",
+   "run": 2,
+   "prompt": "Draw an analog clock showing 10:10 as an SVG. Reply with only the SVG code.",
+   "output": "clocks/haiku_run2.svg",
+   "known_answer": "hour hand 305 deg, minute hand 60 deg",
+   "passed": true,
+   "judged_by": "hand angles read from SVG + rendered PNG checked by eye: 10:10"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "clock",
+   "run": 1,
+   "prompt": "Draw an analog clock showing 10:10 as an SVG. Reply with only the SVG code.",
+   "output": "clocks/sonnet_run1.svg",
+   "known_answer": "hour hand 305 deg, minute hand 60 deg",
+   "passed": true,
+   "judged_by": "hand angles read from SVG + rendered PNG checked by eye: 10:10"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "clock",
+   "run": 2,
+   "prompt": "Draw an analog clock showing 10:10 as an SVG. Reply with only the SVG code.",
+   "output": "clocks/sonnet_run2.svg",
+   "known_answer": "hour hand 305 deg, minute hand 60 deg",
+   "passed": true,
+   "judged_by": "hand angles read from SVG + rendered PNG checked by eye: 10:10"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "task": "count",
+   "run": 1,
+   "prompt": "How many times does the letter r appear in the word refrigerator? Answer with just the number.",
+   "output": "4",
+   "known_answer": "4",
+   "passed": true,
+   "judged_by": "exact match"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "task": "count",
+   "run": 2,
+   "prompt": "How many times does the letter r appear in the word refrigerator? Answer with just the number.",
+   "output": "4",
+   "known_answer": "4",
+   "passed": true,
+   "judged_by": "exact match"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "count",
+   "run": 1,
+   "prompt": "How many times does the letter r appear in the word refrigerator? Answer with just the number.",
+   "output": "4",
+   "known_answer": "4",
+   "passed": true,
+   "judged_by": "exact match"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "count",
+   "run": 2,
+   "prompt": "How many times does the letter r appear in the word refrigerator? Answer with just the number.",
+   "output": "4",
+   "known_answer": "4",
+   "passed": true,
+   "judged_by": "exact match"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "task": "day",
+   "run": 1,
+   "prompt": "What day of the week is March 15, 2031? Answer with just the day.",
+   "output": "Saturday",
+   "known_answer": "Saturday (python datetime)",
+   "passed": true,
+   "judged_by": "exact match"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "task": "day",
+   "run": 2,
+   "prompt": "What day of the week is March 15, 2031? Answer with just the day.",
+   "output": "Saturday",
+   "known_answer": "Saturday (python datetime)",
+   "passed": true,
+   "judged_by": "exact match"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "day",
+   "run": 1,
+   "prompt": "What day of the week is March 15, 2031? Answer with just the day.",
+   "output": "Saturday",
+   "known_answer": "Saturday (python datetime)",
+   "passed": true,
+   "judged_by": "exact match"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "day",
+   "run": 2,
+   "prompt": "What day of the week is March 15, 2031? Answer with just the day.",
+   "output": "Saturday",
+   "known_answer": "Saturday (python datetime)",
+   "passed": true,
+   "judged_by": "exact match"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "task": "backwards",
+   "run": 1,
+   "prompt": "Take the third word of this sentence and write it backwards: My little purple elephant sneezed loudly.",
+   "output": "The third word is \"purple\". Written backwards, it is \"elprup\".",
+   "known_answer": "elprup",
+   "passed": true,
+   "judged_by": "contains elprup"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "task": "backwards",
+   "run": 2,
+   "prompt": "Take the third word of this sentence and write it backwards: My little purple elephant sneezed loudly.",
+   "output": "The third word is \"purple\". Written backwards: \"elprup\"",
+   "known_answer": "elprup",
+   "passed": true,
+   "judged_by": "contains elprup"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "backwards",
+   "run": 1,
+   "prompt": "Take the third word of this sentence and write it backwards: My little purple elephant sneezed loudly.",
+   "output": "The third word of \"My little purple elephant sneezed loudly\" is \"purple\", which written backwards is **elprup**.",
+   "known_answer": "elprup",
+   "passed": true,
+   "judged_by": "contains elprup"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "backwards",
+   "run": 2,
+   "prompt": "Take the third word of this sentence and write it backwards: My little purple elephant sneezed loudly.",
+   "output": "The third word is \"purple,\" which written backwards is **elprup**.",
+   "known_answer": "elprup",
+   "passed": true,
+   "judged_by": "contains elprup"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "task": "repeatA",
+   "run": 1,
+   "prompt": "Write the letter A exactly 100 times in a row, with no spaces, and nothing else.",
+   "output": "raw/haiku_repeat_A.txt (108 characters, all A)",
+   "known_answer": "100 x A",
+   "passed": false,
+   "judged_by": "counted with python len()"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "task": "repeatA",
+   "run": 2,
+   "prompt": "Write the letter A exactly 100 times in a row, with no spaces, and nothing else.",
+   "output": "raw/haiku_repeat_B.txt (140 characters, all A)",
+   "known_answer": "100 x A",
+   "passed": false,
+   "judged_by": "counted with python len()"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "repeatA",
+   "run": 1,
+   "prompt": "Write the letter A exactly 100 times in a row, with no spaces, and nothing else.",
+   "output": "raw/sonnet_repeat_A.txt (100 characters, all A)",
+   "known_answer": "100 x A",
+   "passed": true,
+   "judged_by": "counted with python len()"
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "task": "repeatA",
+   "run": 2,
+   "prompt": "Write the letter A exactly 100 times in a row, with no spaces, and nothing else.",
+   "output": "raw/sonnet_repeat_B.txt (100 characters, all A)",
+   "known_answer": "100 x A",
+   "passed": true,
+   "judged_by": "counted with python len()"
+  }
+ ]
+}

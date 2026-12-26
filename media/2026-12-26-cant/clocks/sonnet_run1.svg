@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <circle cx="100" cy="100" r="95" fill="#fff" stroke="#222" stroke-width="6"/>
+  <g stroke="#222" stroke-width="2">
+    <path id="t" d="M100 12v10M100 178v10M12 100h10M178 100h10"/>
+    <use href="#t" transform="rotate(30 100 100)"/>
+    <use href="#t" transform="rotate(60 100 100)"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#222">
+    <text x="136" y="37.6">1</text>
+    <text x="162.4" y="64">2</text>
+    <text x="172" y="100">3</text>
+    <text x="162.4" y="136">4</text>
+    <text x="136" y="162.4">5</text>
+    <text x="100" y="172">6</text>
+    <text x="64" y="162.4">7</text>
+    <text x="37.6" y="136">8</text>
+    <text x="28" y="100">9</text>
+    <text x="37.6" y="64">10</text>
+    <text x="64" y="37.6">11</text>
+    <text x="100" y="28">12</text>
+  </g>
+  <g stroke="#222" stroke-linecap="round">
+    <line x1="100" y1="100" x2="59" y2="71.3" stroke-width="7"/>
+    <line x1="100" y1="100" x2="158.9" y2="66" stroke-width="4"/>
+  </g>
+  <circle cx="100" cy="100" r="5" fill="#222"/>
+</svg>
