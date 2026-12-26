@@ -1,7 +1,7 @@
 # AI can't do this (yet) No. 1, BACKUP "exactly 50 words": 7 voiced lines. Reads words.json, writes timing.js, voice.json, sound.json.
 import json,re
 W=json.load(open('words.json'))
-PAUSE=[.3,.25,.35,.35,.3,.45,0];V=.08;TAIL=1.3;N=7
+PAUSE=[.3,.3,.35,.4,.55,.8,0];V=.08;TAIL=1.3;N=7
 CH=[0];CAP=[]
 for i,L in enumerate(W):
   for c in L['chunks']: CAP.append([i,[[round(CH[i]+V+t,2),w] for t,w in c]])
