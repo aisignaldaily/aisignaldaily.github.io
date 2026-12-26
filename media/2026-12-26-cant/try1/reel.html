@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- We tested it: AI can't do this (yet) No. 1 (Sat Dec 26, 2026). Our real test, log.json: 5 kid-easy tasks, Claude Haiku 5.5 + Claude Sonnet 5.6, fresh chats, 2 tries each. Clocks = the models' real SVG answers (clocks/*.svg). A counts from raw/*.txt. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#bg,#glow,#dots{position:absolute;inset:0}#bg{background:radial-gradient(1000px 900px at 50% 62%,#16243f,#0b111f 70%,#070b13)}
+#dots{inset:-120px;background-image:radial-gradient(#8fb4ff 2.4px,transparent 3px);background-size:64px 64px;opacity:.12}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:27px InterB;letter-spacing:1.2px}
+#bit{position:absolute;z-index:20;left:930px;top:246px}
+#cap{position:absolute;z-index:18;left:62px;top:322px;width:950px;font:84px/1.16 InterB;letter-spacing:-2.6px;color:#fff;height:215px}
+#cap span{opacity:.22}#cap span.on{opacity:1}#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;margin:0 -6px;color:#06110e}
+#cap span:not(.on) u{color:#fff}#cap span:not(.on) u::before{display:none}#cap u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:20;left:64px;top:548px;font:26px InterM;color:#b4c3d9;white-space:nowrap}
+.o{position:absolute;opacity:0;white-space:nowrap}
+.clk{z-index:6;background:#fff;border-radius:50%;box-shadow:0 50px 110px rgba(0,0,0,.65),0 0 0 14px #1c2a45}
+.clk img{display:block;width:100%;height:100%}
+.tag{position:absolute;left:50%;transform:translateX(-50%);bottom:-74px;font:40px/1 Anton;letter-spacing:2px;color:#e9f1ff;background:#101b2c;border:3px solid #37506f;border-radius:16px;padding:10px 20px 12px}
+.bub{z-index:9;background:#e9f1ff;color:#0b1018;font:62px/1.1 Anton;letter-spacing:1px;padding:22px 40px 26px;border-radius:40px 40px 40px 8px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.stamp{font:96px/1.18 Anton;letter-spacing:2px;color:var(--red);border:12px solid var(--red);border-radius:24px;padding:4px 34px;background:rgba(10,14,22,.95);z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.stamp.g{color:var(--mint);border-color:var(--mint)}
+.row{z-index:8;width:920px;height:200px;background:#fffdf6;border-radius:36px;box-shadow:0 40px 90px rgba(0,0,0,.55);color:#0b1018;display:flex;align-items:center;box-sizing:border-box;padding:0 34px}
+.row .q{font:58px/1 Anton;letter-spacing:1px;flex:1}.row .a{font:70px/1 Anton;color:#0e9e7c;margin-right:22px}.row svg{flex:none}
+.term{z-index:7;width:940px;height:860px;border-radius:40px;background:#0d1424;border:6px solid #2c3a5e;box-sizing:border-box;box-shadow:0 50px 100px rgba(0,0,0,.6);overflow:hidden}
+.term .hd{height:84px;background:#16203a;display:flex;align-items:center;padding-left:30px;gap:14px}.term .hd i{width:24px;height:24px;border-radius:50%;display:block}
+.term .hd b{font:34px InterB;color:#b4c3d9;margin-left:20px;font-weight:400}
+.term .pr{font:46px/1.2 InterB;color:var(--mint);padding:28px 40px 10px}
+.term .out{font:58px/1.06 "Courier New",monospace;color:#e9f1ff;padding:6px 40px;word-break:break-all;white-space:normal;letter-spacing:-1px}
+.cnt{z-index:10;width:400px;height:300px;border-radius:40px;background:#121a30;border:6px solid #2c3a5e;box-sizing:border-box;box-shadow:0 40px 90px rgba(0,0,0,.6);text-align:center}
+.cnt .n{font:170px/1.2 Anton;color:#fff;font-variant-numeric:tabular-nums}.cnt .k{font:40px/1 Anton;letter-spacing:2px;color:#b4c3d9;margin-top:-6px}
+.sb{z-index:8;width:920px;background:#fffdf6;border-radius:44px;box-shadow:0 50px 100px rgba(0,0,0,.6);color:#0b1018;padding:22px 40px;box-sizing:border-box}
+.sb .r{display:flex;align-items:center;height:150px}.sb .r+.r{border-top:3px solid #e2e7f0}.sb .l{flex:1;font:66px/1 Anton;letter-spacing:1px}.sb .s{font:110px/1 Anton}
+.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:30px 50px 38px;z-index:10;box-shadow:0 40px 90px rgba(0,0,0,.55)}.mc .k{font:42px InterB;letter-spacing:1px}.mc .w{font:112px/1.08 Anton;letter-spacing:1px}
+.wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+</style></head><body>
+<div id="bg"></div><div id="dots"></div><div id="glow"></div>
+<div class="ser" data-nocount>WE TESTED IT · AI CAN'T DO THIS (YET) · No. 1</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
+<div class="o bub" id="ask">Draw a clock at 10:10</div>
+<div class="o clk" id="big" style="width:700px;height:700px"><img src="clocks/haiku_run1.svg"></div>
+<div class="o clk" id="k1" style="width:380px;height:380px"><img src="clocks/haiku_run1.svg"><div class="tag credit">HAIKU · TRY 1</div></div>
+<div class="o clk" id="k2" style="width:380px;height:380px"><img src="clocks/haiku_run2.svg"><div class="tag credit">HAIKU · TRY 2</div></div>
+<div class="o clk" id="k3" style="width:380px;height:380px"><img src="clocks/sonnet_run1.svg"><div class="tag credit">SONNET · TRY 1</div></div>
+<div class="o clk" id="k4" style="width:380px;height:380px"><img src="clocks/sonnet_run2.svg"><div class="tag credit">SONNET · TRY 2</div></div>
+<div class="o stamp g" id="s44">4 OF 4</div>
+<div class="o row" id="r1"><div class="q">R'S IN REFRIGERATOR</div><div class="a">4</div><span class="m"></span></div>
+<div class="o row" id="r2"><div class="q">MARCH 15, 2031</div><div class="a">SATURDAY</div><span class="m"></span></div>
+<div class="o row" id="r3"><div class="q">PURPLE, BACKWARDS</div><div class="a">ELPRUP</div><span class="m"></span></div>
+<div class="o term" id="tm"><div class="hd"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b id="tmn" data-nocount>Claude Haiku 5.5</b></div><div class="pr">Write "A" exactly 100 times</div><div class="out" id="tout" data-nocount></div></div>
+<div class="o cnt" id="cn"><div class="n" id="cnn" data-nocount>0</div><div class="k" id="cnk" data-nocount>A'S COUNTED</div></div>
+<div class="o stamp" id="x108">108</div><div class="o stamp" id="x140">140</div>
+<div class="o stamp g" id="ok100">100 · 100</div>
+<div class="o sb" id="sb"><div class="r"><div class="l">HAIKU 5.5</div><div class="s" style="color:#c2362c">4/5</div></div><div class="r"><div class="l">SONNET 5.6</div><div class="s" style="color:#0e9e7c">5/5</div></div></div>
+<div class="o mc" id="rule" style="white-space:normal;width:900px;box-sizing:border-box"><div class="w">AI PREDICTS. IT DOESN'T COUNT.</div></div>
+<div class="o mc" id="nx" style="white-space:normal;width:880px;box-sizing:border-box;text-align:center"><div class="k" data-nocount>SAT JAN 2, 12:30 PM CT · No. 2</div><div class="w" style="font-size:104px">CAN AI READ A CLOCK?</div></div>
+<div class="o clk" id="ek" style="width:440px;height:440px"><img src="clocks/sonnet_run1.svg"></div><div class="o stamp g" id="eq" style="font-size:150px;padding:0 40px">?</div>
+<div class="wipe" id="wipe"></div>
+<script src="timing.js"></script><script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const {CH,CAP,END,H}=TIMING;
+$('bit').innerHTML=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"].map((r,y)=>[...r].map((c,x)=>c=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const mark=(ok,k)=>`<svg width="110" height="110" viewBox="0 0 100 100"><g transform="translate(50 50) scale(${Math.max(.001,back(k))}) translate(-50 -50)"><circle cx="50" cy="50" r="46" fill="${ok?'#14c79d':'#ff4438'}"/>${ok?'<path d="M28 52l16 16 30-34" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M33 33L67 67M67 33L33 67" stroke="#fff" stroke-width="13" stroke-linecap="round"/>'}</g></svg>`;
+function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
+const HL=['clock','perfect','four','right','easiest','hundred','108','eight','140','forty','exactly','100','predicts','count','read'];
+const A=n=>'A'.repeat(Math.max(0,Math.round(n)));
+window.seek=function(t){
+ let c=0;CH.forEach((v,k)=>{if(t>=v&&k<8)c=k});const cut=i=>CH[i]-.06;
+ $('dots').style.transform=`translate(${-t*22%64}px,${-t*30%64}px)`;
+ $('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 66%,${c==4?'rgba(255,68,56,.16)':'rgba(61,245,200,.13)'},transparent)`;
+ // ch0: the real Haiku clock "draws" in (clockwise reveal), already 35% drawn on frame 1
+ pose('ask',-1,cut(1),t,450,760,-2,1.2);
+ {const o=pose('big',-1,cut(1),t,540,1260,0,1.08,.4,4);if(o){const a=cl(.35+t/1.3)*360;const m=a>=360?'none':`conic-gradient(#000 ${a}deg,transparent ${a}deg)`;const im=$('big').querySelector('img');im.style.webkitMaskImage=m;im.style.maskImage=m;
+  const f=Math.exp(-Math.pow((t-H.clock-.2)/.2,2));$('big').style.boxShadow=`0 0 ${140*f}px rgba(61,245,200,${f}),0 50px 110px rgba(0,0,0,.65),0 0 0 14px #1c2a45`}}
+ // ch1: all four real clocks
+ [['k1',300,930,-3],['k2',780,930,3],['k3',300,1450,2],['k4',780,1450,-2]].forEach(([id,x,y,r],i)=>pose(id,CH[1]+.05+i*.22,cut(2),t,x,y,r,1.3));
+ pose('s44',H.perfect+.05,cut(2),t,540,1790,-5,1.7);
+ // ch2: three quick passes
+ ['r1','r2','r3'].forEach((id,i)=>{const t0=[CH[2]+.02,H.wk-.1,H.bw-.1][i];const o=pose(id,t0,cut(3),t,540,920+i*250,i%2?1.5:-1.5,1.2);if(o){const k=(t-(H['right'+(i)]||t0+.5))/.3;$(id).querySelector('.m').innerHTML=k>0?mark(1,k):''}});
+ // ch3-5: the A test
+ {const o=pose('tm',CH[3]+.02,cut(6),t,540,1130,0,1.12,.3,3);if(o){let n=0,name='Claude Haiku 5.5';
+  if(c==4){const q=t-CH[4];n=q<H.e108-CH[4]?108*ease(q/(H.e108-CH[4])):(t<H.again?108:mix(0,140,ease((t-H.again)/.9)));}
+  if(c>=5){name='Claude Sonnet 5.6';n=mix(0,100,ease((t-CH[5])/1.0))}
+  $('tmn').textContent=name;$('tout').textContent=A(n);
+  $('cnn').textContent=Math.round(n);$('cnn').style.color=n>100.5?'#ff6a5e':(c>=5&&n>99.5?'#3DF5C8':'#fff')}}
+ pose('cn',CH[4]+.05,cut(6),t,800,1480,3,1.2);
+ pose('x108',H.e108,H.again-.05,t,300,1500,-6,1.8);pose('x140',H.e140,cut(5),t,300,1500,5,1.8);
+ pose('ok100',H.both,cut(6),t,330,1500,-4,1.7);
+ // ch6: scoreboard + rule
+ pose('sb',CH[6]+.02,cut(7),t,540,820,-1.5,1.2);
+ pose('rule',H.predicts-.1,cut(7),t,540,1300,-2,1.3);
+ // ch7: end card
+ pose('nx',CH[7]+.05,END+1,t,540,900,-2);pose('ek',CH[7]+.3,END+1,t,500,1450,-4,1.3);pose('eq',CH[7]+.7,END+1,t,780,1330,8,1.8);
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];$('cap').innerHTML='<div>'+C.map(w=>{const on=i==0||t>=w[0]-.02,n=w[1].toLowerCase().replace(/[^a-z0-9]/g,'');return `<span class="${on?'on':''}">${HL.includes(n)?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
+ $('lab').textContent=c<=2?'Our test, Dec 26 · fresh chats · 2 tries per model · Voice: AI-generated':c<=5?'Counted with code · Claude Haiku 5.5 vs Claude Sonnet 5.6':c==6?'Our test, not a study · 18 of 20 answers right':'Made with code · no AI images';
+ let wx=-900;[3,6,7].forEach(j=>{const z=(t-(CH[j]-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+(async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r)));seek(0);window.READY=true})();
+</script></body></html>

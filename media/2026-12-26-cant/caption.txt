@@ -1,25 +1,23 @@
-Send this to the friend who thinks AI is a genius 🕙
+Send this to whoever copies AI totals straight into invoices 🧾
 Follow + comment AI for all 5 test prompts, so you can try them on your own AI.
 
-We tested it: AI can't do this (yet) No. 1. Five tasks a kid could do, two Claude models, fresh chats, two tries each (our test, Dec 26).
+We tested it: AI can't do this (yet) No. 1. Five tasks a kid could do, two Claude models, a fresh session for every answer, two tries each (our test, Dec 26).
 
-🕙 Draw a clock at 10:10: 4 of 4 right
+❌ Write the letter A exactly 100 times: Claude Haiku 5.5 wrote 108, then 140. Claude Sonnet 5.6 wrote exactly 100, both times.
+🕙 Draw a clock at 10:10: 4 of 4 right (fair warning: 10:10 is the time watch ads use, so AI has seen it a lot)
 🔤 How many R's in "refrigerator"? 4, right every time
 📅 What day is March 15, 2031? Saturday, right
 🔁 "Purple" backwards? elprup, right
-❌ Write the letter A exactly 100 times: Claude Haiku 5.5 wrote 108, then 140. Claude Sonnet 5.6 wrote exactly 100, both times.
 
 Score: 18 of 20. Haiku 4/5, Sonnet 5/5.
 
-Why: a chat AI writes the next likely piece of text. It doesn't keep a running count. So when a number matters (a word limit, a quantity on an order, a total), count it yourself.
+Why: a chat AI writes the next likely piece of text. It doesn't keep a running count, so sometimes it lands on 100 and sometimes it doesn't. When a number matters (a word limit, a quantity on an order, a total), count it yourself.
 
 Honest limit: 2 tries per model is a small test, not a study. Your AI may do better or worse.
 
-What should we make it try next?
+How we made it: each prompt went to a fresh Claude session with no shared memory. The A answers were saved straight to a file and counted with code (earlier hand-copied answers weren't used, because we couldn't count them reliably). Clocks are the models' real SVG drawings. Animation made with code; narration by a free open-source voice model (Qwen3-TTS).
 
-How we made it: each prompt sent to a fresh Claude chat with no tools, 2 tries per model. Clocks are the models' real SVG answers. The A's were counted with code, not by eye. Animation drawn with code; narration by a free open-source voice model (Qwen3-TTS).
+No. 2 on Sat, Jan 2: can AI read a clock? Comment AI for the prompts.
 
-No. 2 on Sat, Jan 2: can AI read a clock?
-
-Voice: AI-generated. Visuals: made with code + the AIs' own clock drawings (Made with AI)
-#chatgpt #aitools #claude
+Voice: AI-generated. Clocks: drawn by the AIs (Made with AI). Everything else made with code.
+#aitools #claudeai #smallbusiness
