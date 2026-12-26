@@ -31,7 +31,7 @@ for x, s in zip(L, S):
 ch, sr = sf.read('chick_full.wav'); ch = ch.mean(1) if ch.ndim > 1 else ch
 fx = np.zeros(n)
 for s in (0.0, T['yell']):
-    x = ch[int(2.52 * sr): int(3.55 * sr)].copy()  # try 2: video starts at frame 76 (open beak); x[:200] *= np.linspace(0, 1, 200); x[-600:] *= np.linspace(1, 0, 600)
+    x = ch[int(2.52 * sr): int(3.55 * sr)].copy(); x[:200] *= np.linspace(0, 1, 200); x[-600:] *= np.linspace(1, 0, 600)
     i = int(s * SR); fx[i:i + len(x)] += x[:n - i]
 sf.write('vo.wav', vo, SR); sf.write('chick.wav', fx, SR)
 cues = [[T['s1'], 'whoosh', {'len': 0.3}], [T['rv'] + 0.15, 'stamp'], [T['tw'] - 0.3, 'whoosh', {'len': 0.4}], [T['tw'] + 0.2, 'tick'],

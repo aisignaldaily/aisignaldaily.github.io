@@ -114,7 +114,7 @@ window.seek=function(t){t_=t;
  // the twist: both real takes side by side, sharp and moving
  const on=t>=T.tw&&t<T.yell;
  ['k1','k2'].forEach((id,i)=>{const e=$(id);const a=T.tw+.1+i*.35;const k=on?cl((t-a)/.3):0;e.style.opacity=k;const big=i==0?(t<T.fix?1.0:.94):(t>=T.fix?1.05:.94);e.style.transform=`translateY(${(1-ease((t-a)/.35))*40}px) rotate(${(i?3:-3)+Math.sin(t*1.7+i)*1}deg) scale(${big})`});
- if(on){card('ka',FB[pp(t-T.tw,40,155)],BX,BY+120,560,t>=T.fix?'brightness(.55)':'none');card('kb',FA[t>=T.fix?pp(t-T.fix,70,108):pp(t-T.tw,105,152)],CX,CY+120,560,t<T.fix?'grayscale(.7) brightness(.55)':'none')}
+ if(on){card('ka',FB[pp(t-T.tw,40,155)],BX,BY+120,560,t>=T.fix?'brightness(.55)':'none');card('kb',FA[pp(t-T.tw,105,152)],CX,CY+120,560,t<T.fix?'grayscale(.7) brightness(.55)':'none')}
  const g1=t>=T.tw&&t<T.yell,g2=t>=T.fix&&t<T.end;
  $('tg1').style.opacity=g1?1:0;$('tg1').style.transform=`scale(${g1?.85+.15*ease((t-T.tw)/.25):1}) rotate(${-2+Math.sin(t*2.3)*1.5}deg)`;
  $('tg2').style.opacity=g2?1:0;$('tg2').style.transform=`scale(${g2?.85+.15*ease((t-T.fix)/.25):1}) rotate(${2+Math.sin(t*2.1)*1.5}deg)`;
