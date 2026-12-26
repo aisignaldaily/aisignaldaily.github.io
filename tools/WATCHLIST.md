@@ -208,3 +208,10 @@ Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girl
 - BANKED: nothing new. Neutrino-2 only if a build run finds the primary page.
 - Skipped: ChatGPT Financial Services screeners (Dec 22, finance/paid), GLM-5.4 (dev).
 - Cost 0 credits. No email needed (thin day 2 in a row of the last 4; not 3 straight).
+
+### Dec 26, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 14 (news side, view-only; Instagram not read; no PAUSE/RESUME in Gmail last 30 days)
+- Searched: launches/free features (digests Dec 20-24), AI scams/lawsuits/rules, viral-claim fact-checks (only AI fake videos of politics/religion: skip). Opened theworldofai Dec 24 index, mediaheavy digest, Startup Fortune Dec 26, Gadget Review Dec 18, The Next Web SynthID.
+- QUEUED: nothing (Reach Reset Week; Sun Dec 27 7:45 is PROMISED item 69; Mon Dec 28 7:45 is open but the best story is a trend, not a fresh launch).
+- BANKED: AI-faked broken-item refund photos (Startup Fortune Dec 26, NRF Dec 17 preview; BBC Nov 29-30 original, not opened).
+- Skipped: Google SynthID Detector public (real date Oct 7, 2026, stale; aggregator listed it Dec 24), Devin on iPhone, Kimi K3.2, GLM-5.4, Hy4.1 (dev/open weights), Sony PlayStation AI privacy change and Bites/ChatGPT restaurant orders (no primary source opened), AI toys pulled (already covered Dec 4).
+- Cost 0 credits. No email needed.
