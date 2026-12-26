@@ -11,7 +11,7 @@ def at(i,words,n=0,fb=.5):
   ws=[x for c in W[i]['chunks'] for x in c];m=[CH[i]+V+t for t,w in ws if any(w.lower().replace(',','').strip('.:?!"').startswith(k) for k in words)]
   return round(m[n] if len(m)>n else CH[i]+V+W[i]['len']*fb,2)
 H=dict(clock=at(0,['clock'],0,.6),perfect=at(1,['perfect'],0,.35),
- right0=at(2,['right'],0,.3),right1=at(2,['right'],1,.75),right2=at(2,['right'],2,.95),
+ right0=at(2,['right'],0,.3),right1=at(2,['right'],1,.75),right2=at(2,['right'],2,.95),wk=at(2,['date'],0,.45),bw=at(2,['word'],0,.6),
  e108=at(4,['eight','108'],0,.4),again=at(4,['again'],0,.6),e140=at(4,['forty','140'],0,.9),
  both=at(5,['both'],0,.8),predicts=at(6,['predict'],0,.4))
 open('timing.js','w').write('window.TIMING='+json.dumps(dict(END=END,CH=CH,CAP=CAP,H=H))+';')

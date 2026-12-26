@@ -53,6 +53,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="o sb" id="sb"><div class="r"><div class="l">HAIKU 5.5</div><div class="s" style="color:#c2362c">4/5</div></div><div class="r"><div class="l">SONNET 5.6</div><div class="s" style="color:#0e9e7c">5/5</div></div></div>
 <div class="o mc" id="rule" style="white-space:normal;width:900px;box-sizing:border-box"><div class="w">AI PREDICTS. IT DOESN'T COUNT.</div></div>
 <div class="o mc" id="nx" style="white-space:normal;width:880px;box-sizing:border-box;text-align:center"><div class="k" data-nocount>SAT JAN 2, 12:30 PM CT · No. 2</div><div class="w" style="font-size:104px">CAN AI READ A CLOCK?</div></div>
+<div class="o clk" id="ek" style="width:440px;height:440px"><img src="clocks/sonnet_run1.svg"></div><div class="o stamp g" id="eq" style="font-size:150px;padding:0 40px">?</div>
 <div class="wipe" id="wipe"></div>
 <script src="timing.js"></script><script>
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
@@ -61,7 +62,7 @@ $('bit').innerHTML=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X.
 const mark=(ok,k)=>`<svg width="110" height="110" viewBox="0 0 100 100"><g transform="translate(50 50) scale(${Math.max(.001,back(k))}) translate(-50 -50)"><circle cx="50" cy="50" r="46" fill="${ok?'#14c79d':'#ff4438'}"/>${ok?'<path d="M28 52l16 16 30-34" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M33 33L67 67M67 33L33 67" stroke="#fff" stroke-width="13" stroke-linecap="round"/>'}</g></svg>`;
 function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
  e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
-const HL=['clock','perfect','four','right','easiest','hundred','108','eight','140','forty','exactly','predicts','count','read'];
+const HL=['clock','perfect','four','right','easiest','hundred','108','eight','140','forty','exactly','100','predicts','count','read'];
 const A=n=>'A'.repeat(Math.max(0,Math.round(n)));
 window.seek=function(t){
  let c=0;CH.forEach((v,k)=>{if(t>=v&&k<8)c=k});const cut=i=>CH[i]-.06;
@@ -75,7 +76,7 @@ window.seek=function(t){
  [['k1',300,930,-3],['k2',780,930,3],['k3',300,1450,2],['k4',780,1450,-2]].forEach(([id,x,y,r],i)=>pose(id,CH[1]+.05+i*.22,cut(2),t,x,y,r,1.3));
  pose('s44',H.perfect+.05,cut(2),t,540,1790,-5,1.7);
  // ch2: three quick passes
- ['r1','r2','r3'].forEach((id,i)=>{const t0=i==0?CH[2]+.02:H['right'+i]-.5;const o=pose(id,t0,cut(3),t,540,920+i*250,i%2?1.5:-1.5,1.2);if(o){const k=(t-(H['right'+(i)]||t0+.5))/.3;$(id).querySelector('.m').innerHTML=k>0?mark(1,k):''}});
+ ['r1','r2','r3'].forEach((id,i)=>{const t0=[CH[2]+.02,H.wk-.1,H.bw-.1][i];const o=pose(id,t0,cut(3),t,540,920+i*250,i%2?1.5:-1.5,1.2);if(o){const k=(t-(H['right'+(i)]||t0+.5))/.3;$(id).querySelector('.m').innerHTML=k>0?mark(1,k):''}});
  // ch3-5: the A test
  {const o=pose('tm',CH[3]+.02,cut(6),t,540,1130,0,1.12,.3,3);if(o){let n=0,name='Claude Haiku 5.5';
   if(c==4){const q=t-CH[4];n=q<H.e108-CH[4]?108*ease(q/(H.e108-CH[4])):(t<H.again?108:mix(0,140,ease((t-H.again)/.9)));}
@@ -89,7 +90,7 @@ window.seek=function(t){
  pose('sb',CH[6]+.02,cut(7),t,540,820,-1.5,1.2);
  pose('rule',H.predicts-.1,cut(7),t,540,1300,-2,1.3);
  // ch7: end card
- pose('nx',CH[7]+.05,END+1,t,540,1050,-2);
+ pose('nx',CH[7]+.05,END+1,t,540,900,-2);pose('ek',CH[7]+.3,END+1,t,500,1450,-4,1.3);pose('eq',CH[7]+.7,END+1,t,780,1330,8,1.8);
  {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];$('cap').innerHTML='<div>'+C.map(w=>{const on=i==0||t>=w[0]-.02,n=w[1].toLowerCase().replace(/[^a-z0-9]/g,'');return `<span class="${on?'on':''}">${HL.includes(n)?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
  $('lab').textContent=c<=2?'Our test, Dec 26 · fresh chats · 2 tries per model · Voice: AI-generated':c<=5?'Counted with code · Claude Haiku 5.5 vs Claude Sonnet 5.6':c==6?'Our test, not a study · 18 of 20 answers right':'Made with code · no AI images';
  let wx=-900;[3,6,7].forEach(j=>{const z=(t-(CH[j]-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
