@@ -1,10 +1,10 @@
 Voice (AI narrator), line starts in seconds:
-0.08 "Let AI rewrite your words five times. It stops being yours."
-3.80 "Our test: one dog story, five fresh AIs. Out came a robot dog, and a girl carrying a sleeping comet."
-9.64 "A PNAS study ran it big: 879 people, 8,590 AI agents."
-14.46 "AI chains were the most creative, but drifted furthest. People kept the plot. Mixed teams balanced both."
-19.55 "Tonight: a candle shop's blurb. No rule: one of three facts survived. With one line: three of three."
-24.80 "But it still invented honey. Save the line, and check every word."
-28.30 "Send this to whoever writes product blurbs with ChatGPT."
-31.54 "Sunday: can one bad AI corrupt a whole team?"
-Length 34.97 s. motion_score: "duration 35.0s | motion ~99% | first event 1.1s | motion score 9.8/10 -> PASS". Sound: own foley + quiet night bed, no music.
+0.08 "We let five AIs rewrite one candle blurb. Two of three facts died."
+4.22 "Orange became blood orange. Burns forty hours became forty evenings."
+7.73 "Then we added one rule. All three facts survived."
+10.70 "But it invented honey, and moved the shop to a lighthouse keeper's cliffside loft."
+14.42 "A PNAS study saw the same pattern: AI-only chains drifted furthest from the original."
+19.21 "Save the rule. Then check every word."
+21.31 "Send this to the friend who lets ChatGPT write their Etsy listings."
+24.82 "Sunday: can one bad AI corrupt a whole team?"
+Length 28.3 s. motion_score: "duration 28.3s | motion 98% | first event 0.0s | motion score 9.8/10 -> PASS". Sound: own foley + quiet night bed, no music.

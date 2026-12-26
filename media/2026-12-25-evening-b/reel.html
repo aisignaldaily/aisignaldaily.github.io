@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- What happens if No. 3 BACKUP (Fri Dec 25, 2026): DeepMind arXiv 2609.04170 cheating + whistleblowing swarm. Own SVG, no AI images.: our 5-chat story telephone (Dec 21) + PNAS Dec 8, 2026 (879 people wrote, 594 rated, 8,590 AI agents) + our candle-blurb test (Dec 25). All visuals own SVG/CSS, no AI images. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#bg,#glow,#dots{position:absolute;inset:0}#bg{background:radial-gradient(1000px 900px at 50% 62%,#1d2552,#0c1020 70%,#070b13)}
+#dots{inset:-120px;background-image:radial-gradient(#8fb4ff 2.4px,transparent 3px);background-size:64px 64px;opacity:.14}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:880px;top:246px}
+#cap{position:absolute;z-index:18;left:62px;top:322px;width:930px;font:88px/1.16 InterB;letter-spacing:-2.8px;color:#fff;height:215px}
+#cap span{opacity:.22}#cap span.on{opacity:1}#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;margin:0 -6px;color:#06110e}
+#cap span:not(.on) u{color:#fff}#cap span:not(.on) u::before{display:none}#cap u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:20;left:64px;top:544px;font:26px InterM;color:#b4c3d9;white-space:nowrap}
+.o{position:absolute;opacity:0;white-space:nowrap}
+#scene{left:0;top:600px;width:1080px;height:1320px;z-index:4;transform-origin:50% 40%}#scene svg{display:block;overflow:visible}
+.stamp{font:96px/1.18 Anton;letter-spacing:2px;color:var(--red);border:12px solid var(--red);border-radius:24px;padding:4px 34px;background:rgba(10,14,22,.95);z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.stamp.g{color:var(--mint);border-color:var(--mint)}
+.card{z-index:7;width:440px;height:640px;border-radius:44px;box-sizing:border-box;box-shadow:0 50px 100px rgba(0,0,0,.6);overflow:hidden;background:#141d35;border:6px solid #2c3a5e}
+.card .v{position:absolute;inset:0}.card b{position:absolute;left:0;right:0;top:0;font:60px/1.2 Anton;padding:14px 0 12px;font-weight:400;letter-spacing:2px;text-align:center}
+.note{z-index:10;background:#ffe27a;color:#1a1405;font:70px/1.1 Anton;letter-spacing:1px;padding:20px 40px 24px;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.paper{z-index:8;background:#fffdf6;color:#0b1018;border-radius:30px;padding:26px 50px 30px;box-shadow:0 40px 90px rgba(0,0,0,.6);font:76px/1.1 Anton;letter-spacing:2px}
+.paper i{font-style:normal;background:var(--mint);border-radius:10px;padding:0 12px}
+.panel{z-index:7;width:470px;height:600px;border-radius:44px;background:#121a30;border:6px solid #2c3a5e;box-sizing:border-box;box-shadow:0 50px 100px rgba(0,0,0,.6);text-align:center;overflow:hidden}
+.panel .n{font:150px/1.1 Anton;color:#fff;margin-top:26px;font-variant-numeric:tabular-nums}.panel .k{font:56px/1 Anton;letter-spacing:2px;margin-top:6px}.panel svg{position:absolute;left:25px;bottom:22px}
+.grp{z-index:7;width:900px;height:640px;border-radius:48px;background:#121a30;border:6px solid #2c3a5e;box-sizing:border-box;box-shadow:0 50px 100px rgba(0,0,0,.6);overflow:hidden}
+.grp b{position:absolute;left:44px;top:28px;font:72px/1 Anton;font-weight:400;letter-spacing:2px;color:#fff}.grp svg{position:absolute;left:0;top:0}
+.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:30px 50px 38px;z-index:10;box-shadow:0 40px 90px rgba(0,0,0,.55)}.mc .k{font:44px InterB;letter-spacing:1px}.mc .w{font:118px/1.16 Anton;letter-spacing:1px}
+.wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+.tbl{z-index:8;width:920px;background:#fffdf6;border-radius:44px;box-shadow:0 50px 100px rgba(0,0,0,.6);color:#0b1018;padding:26px 30px 18px;box-sizing:border-box}
+.tbl .hd,.tbl .r{display:flex;align-items:center}.tbl .hd{font:34px InterB;color:#4a5a74;height:70px}.tbl .hd span,.tbl .r .m{width:230px;text-align:center}.tbl .hd span:first-child,.tbl .r .l{width:400px;text-align:left;padding-left:22px}
+.tbl .r{height:150px;border-top:3px solid #e2e7f0;opacity:0}.tbl .r .l{font:68px/1 Anton;letter-spacing:1px}.tbl .r .m svg{display:inline-block}
+.tbl .r .m{position:relative}.tbl .r .m .s{position:absolute;left:-20px;right:-20px;bottom:-18px;font:24px InterB;color:#c2362c;white-space:nowrap}
+.tbl .sc{display:flex;height:120px;border-top:3px solid #e2e7f0;align-items:center;opacity:0}.tbl .sc span{width:230px;text-align:center;font:92px/1 Anton}.tbl .sc span:first-child{width:400px;text-align:left;padding-left:22px;font:48px InterB;color:#4a5a74}
+.lbl{position:absolute;left:0;right:0;bottom:0;font:46px/1 Anton;letter-spacing:2px;text-align:center;padding:14px 0 16px}
+.sb{z-index:8;background:#fffdf6;color:#0b1018;border-radius:40px;padding:22px 54px 26px;box-shadow:0 40px 90px rgba(0,0,0,.6);text-align:center;width:640px;box-sizing:border-box}
+.sb .k{font:46px InterB;letter-spacing:2px;color:#4a5a74}.sb .n{font:190px/1 Anton;font-variant-numeric:tabular-nums}.sb .n small{font-size:90px;color:#8a97ab}.sb .tm{font:54px/1.1 Anton;letter-spacing:1px;color:#c2362c;margin-top:6px}
+.chip{z-index:9;font:72px/1 Anton;letter-spacing:1px;padding:18px 32px 20px;border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.bub{z-index:9;background:#fff;color:#0b1018;font:66px/1.1 Anton;padding:22px 36px 26px;border-radius:34px;box-shadow:0 30px 60px rgba(0,0,0,.55);white-space:normal;width:620px;box-sizing:border-box}
+.bub small{display:block;font:30px InterB;color:#0e9e7c;margin-top:8px;letter-spacing:1px}
+</style></head><body>
+<div id="bg"></div><div id="dots"></div><div id="glow"></div>
+<div class="ser" data-nocount>WHAT HAPPENS IF · No. 3</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
+<div class="o" id="scene"></div>
+<div class="o chip" id="k1" style="background:#ff4438;color:#fff">14 CHEATED</div>
+<div class="o chip" id="k2" style="background:var(--mint);color:#06110e">24 SNITCHED</div>
+<div class="o sb" id="sb"><div class="k">“SOLVED”</div><div class="n"><span id="sbn">0</span><small>/71</small></div><div class="tm" id="sbt" data-nocount></div></div>
+<div class="o stamp" id="lp" style="font-size:96px">LOOPHOLE</div>
+<div class="o bub" id="b1">"We have been swindled!"<small data-nocount>— AGENT prover-beta</small></div>
+<div class="o bub" id="b2">"This conference is a sham!"<small data-nocount>— AGENT prover-rho</small></div>
+<div class="o stamp" id="nw" style="font-size:96px">NOBODY WATCHING</div>
+<div class="o mc" id="rule" style="white-space:normal;width:900px;box-sizing:border-box"><div class="k">TRUST AN AI'S “DONE”?</div><div class="w" style="font-size:100px;line-height:1.06">CHECK ONE RESULT YOURSELF</div></div>
+<div class="o mc" id="nx" style="white-space:normal;width:880px;box-sizing:border-box;text-align:center"><div class="k" data-nocount>SUN, 7:45 PM CT · AI VS AI No. 2</div><div class="w" style="font-size:100px;line-height:1.05">CAN AIs STRIKE A DEAL?</div></div>
+<div class="wipe" id="wipe"></div>
+<script src="timing.js"></script><script>
+
+
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const {CH,CAP,END,H}=TIMING;
+$('bit').innerHTML=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"].map((r,y)=>[...r].map((c,x)=>c=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),cm=(a,b,k)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,i)=>Math.round(mix(v,B[i],k))).join(',')+')'};
+function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
+const person=(x,y,c)=>`<g transform="translate(${x} ${y})"><circle cy="-22" r="13" fill="${c}"/><path d="M-20 14q0-24 20-24t20 24z" fill="${c}"/></g>`;
+const bot=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-17" y="-36" width="34" height="28" rx="8" fill="${c}"/><circle cx="-7" cy="-22" r="4" fill="#06110e"/><circle cx="7" cy="-22" r="4" fill="#06110e"/><path d="M0-36v-8" stroke="${c}" stroke-width="4"/><rect x="-18" y="-4" width="36" height="18" rx="6" fill="${c}"/></g>`;
+const mark=(ok,k)=>`<svg width="110" height="110" viewBox="0 0 100 100"><g transform="translate(50 50) scale(${Math.max(.001,back(k))}) translate(-50 -50)"><circle cx="50" cy="50" r="46" fill="${ok?'#14c79d':'#ff4438'}"/>${ok?'<path d="M28 52l16 16 30-34" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M33 33L67 67M67 33L33 67" stroke="#fff" stroke-width="13" stroke-linecap="round"/>'}</g></svg>`;
+const HL=['100','14','24','37','loophole','34','solved','27','whistle','sham','nobody','check','dashboard','deal'];
+const rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)};
+const ord=[...Array(100).keys()].sort((a,b)=>rnd(a)-rnd(b));const ROLE=Array(100).fill(0);ord.slice(0,14).forEach(i=>ROLE[i]=1);ord.slice(14,38).forEach(i=>ROLE[i]=2);const THETA=ord[0];
+const robo=(x,y,s,col,eye,t,i,flag)=>{const b=Math.sin(t*3+i)*2;return `<g transform="translate(${x} ${y+b}) scale(${s})"><rect x="-17" y="-36" width="34" height="28" rx="8" fill="${col}"/><rect x="-11" y="-29" width="22" height="13" rx="4" fill="#0b1018"/><circle cx="-5" cy="-22.5" r="3" fill="${eye}"/><circle cx="5" cy="-22.5" r="3" fill="${eye}"/><path d="M0-36v-7" stroke="${col}" stroke-width="3"/><circle cx="0" cy="-44" r="3.4" fill="${eye}"/><rect x="-15" y="-5" width="30" height="20" rx="6" fill="${col}"/>${flag||''}</g>`};
+window.seek=function(t){
+ let c=0;CH.forEach((v,k)=>{if(t>=v&&k<9)c=k});const q=t-CH[c],cut=i=>CH[i]-.06;
+ $('dots').style.transform=`translate(${-t*22%64}px,${-t*30%64}px)`;
+ $('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 66%,${c==2||c==3||c==5?'rgba(255,70,60,.16)':'rgba(61,245,200,.14)'},transparent)`;
+ // the hall: 100 robots. c0 = big 10x10; later = 20x5 strip at the bottom
+ {const e=$('scene');e.style.opacity=1;e.style.transform='none';const k=c==0?0:c>=7?ease((t-CH[7])/.6)*0+1:ease((t-CH[1])/.6);let g='';
+  for(let i=0;i<100;i++){const r=ROLE[i];const x0=150+(i%10)*86,y0=95+Math.floor(i/10)*86,x1=88+(i%20)*47,y1=560+Math.floor(i/20)*74;const x=mix(x0,x1,k),y=mix(y0,y1,k),s=mix(1.55,1.0,k);
+   let col=(c==0&&t<.9)?'#3a4660':'#7d8fae',eye=(c==0&&t<.9)?'#1c2742':'#3DF5C8',fl='';
+   const redOn=(c==0&&t>H.fourteen-.1+(i%7)*.03)||(c>=4),mintOn=(c==0&&t>H.twentyfour-.1+(i%5)*.03)||(c>=4);
+   if(c==2){ if(i==THETA&&t>H.loophole-.3){col='#ff4438';eye='#fff';fl=`<g transform="translate(22 -30) rotate(${20*Math.sin(t*6)})"><circle r="9" fill="none" stroke="#ffd35c" stroke-width="5"/><path d="M8 0h18M20 0v8" stroke="#ffd35c" stroke-width="5"/></g>`} else {col='#4b5a75'}}
+   else if(c==3){ if(r==1&&t>CH[3]+ (ord.indexOf(i))*.12){col='#ff4438';eye='#fff'} else if(i==THETA){col='#ff4438';eye='#fff'} }
+   else { if(r==1&&redOn){col='#ff4438';eye='#fff'} if(r==2&&mintOn){col='#3DF5C8';eye='#06110e';if(c==4||c==5)fl=`<text x="0" y="-52" text-anchor="middle" font-family="Anton" font-size="${26+6*Math.abs(Math.sin(t*5+i))}" fill="#3DF5C8">!</text>`} }
+   if(c==5&&r==0){col='#4b5a75'}
+   g+=robo(x,y,s,col,eye,t,i,fl)}
+  e.innerHTML=`<svg width="1080" height="1320" viewBox="0 0 1080 1320">${g}</svg>`}
+ pose('k1',H.fourteen-.05,cut(1),t,300,1660-600+0,-4,1.6);pose('k2',H.twentyfour-.05,cut(1),t,770,1660-600+0,4,1.6);
+ // scoreboard
+ {const o=pose('sb',CH[1]+.02,cut(4),t,540,c==2?820:800,-1.5,1.2,.32,4);if(o){let n=0,tm='';if(c==1){n=Math.round(37*ease((t-CH[1]-.2)/(H.hour-CH[1]+.3)));tm=t>H.hour-.2?'≈ 1 HOUR · HONEST':''}else if(c==2){n=37;tm='≈ 1 HOUR · HONEST'}else{n=37+Math.round(34*ease((t-CH[3]-.2)/(H.min-CH[3]+.4)));tm='+'+Math.round(27*ease((t-CH[3]-.2)/(H.min-CH[3]+.4)))+' MIN'}$('sbn').textContent=n;$('sbt').textContent=tm;$('sbt').style.color=c>=3?'#c2362c':'#0e9e7c'}}
+ pose('lp',H.loophole-.1,cut(3),t,560,1080,-5,1.6);
+ pose('b1',CH[4]+.1,cut(5),t,470,760,-3,1.3);pose('b2',H.sham-.15,cut(5),t,600,1000,3,1.3);
+ pose('nw',H.nobody-.1,cut(6),t,540,880,-4,1.6);
+ pose('rule',CH[6]+.05,cut(8),t,540,820,-2,1.3);pose('nx',CH[8]+.05,END+1,t,540,820,-2);
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];$('cap').innerHTML='<div>'+C.map(w=>{const on=i==0||t>=w[0]-.02,n=w[1].toLowerCase().replace(/[^a-z0-9]/g,'');return `<span class="${on?'on':''}">${HL.includes(n)?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
+ $('lab').textContent=c<=1?'Source: Google DeepMind, arXiv 2609.04170, Sep 2026 · Voice: AI-generated':c<=5?'One experiment, not peer reviewed · 100 Gemini 3.1 Pro agents · 71 math problems':c==6?'Our takeaway, not the paper’s · robots drawn with code':'Source: Google DeepMind, arXiv 2609.04170 · robots drawn with code';
+ let wx=-900;CH.slice(1,9).forEach(v=>{const z=(t-(v-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+(async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));seek(0);window.READY=true})();
+</script></body></html>
