@@ -64,10 +64,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #k1{left:60px}#k2{left:580px}
 .tg{position:absolute;z-index:19;top:372px;padding:12px 22px;border-radius:18px;font:50px Anton;letter-spacing:2px;opacity:0;box-shadow:0 14px 40px rgba(0,0,0,.6);white-space:nowrap}
 #tg1{left:60px;background:var(--red);color:#fff}#tg2{left:580px;background:var(--mint);color:#06110e}
-.chip{position:absolute;z-index:19;background:#fffdf6;color:#0b1018;font:40px/1 InterB;letter-spacing:-.8px;padding:14px 20px;border-radius:16px;opacity:0;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.chip{position:absolute;z-index:19;background:#fffdf6;color:#0b1018;font:36px/1 InterB;letter-spacing:-.8px;padding:12px 18px;border-radius:16px;opacity:0;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.55)}
 .chip .x{color:var(--red)}.chip .ok{color:#0a9e7c}
-#h1{left:60px;top:1262px}#h2{left:60px;top:1334px}
-#q1{left:500px;top:1262px;font-size:36px}#q2{left:500px;top:1334px;background:var(--mint);font-size:44px}#q3{left:840px;top:1262px}
+#h1{left:66px;top:1252px}#h2{left:66px;top:1314px}
+#q2{left:586px;top:1252px;background:var(--mint)}#q3{left:586px;top:1314px}
 </style></head><body>
 <canvas id="v" width="1080" height="1920"></canvas><div id="dim"></div><div id="grad"></div>
 <div class="ser" data-nocount>HOW WE MADE IT · No. 3</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
@@ -78,7 +78,6 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="tg" id="tg1">TAKE 1: SILENT</div><div class="tg" id="tg2">TAKE 2: TALKS</div>
 <div class="chip" id="h1"><span class="x" data-nocount>✗</span> No line</div>
 <div class="chip" id="h2"><span class="x" data-nocount>✗</span> Sound: OFF</div>
-<div class="chip" id="q1">tiny squeaky angry voice:</div>
 <div class="chip" id="q2">“Close the fridge!”</div>
 <div class="chip" id="q3"><span class="ok" data-nocount>✓</span> Sound: ON</div>
 <div id="bars2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -114,13 +113,13 @@ window.seek=function(t){t_=t;
  // the twist: both real takes side by side, sharp and moving
  const on=t>=T.tw&&t<T.yell;
  ['k1','k2'].forEach((id,i)=>{const e=$(id);const a=T.tw+.1+i*.35;const k=on?cl((t-a)/.3):0;e.style.opacity=k;const big=i==0?(t<T.fix?1.0:.94):(t>=T.fix?1.05:.94);e.style.transform=`translateY(${(1-ease((t-a)/.35))*40}px) rotate(${(i?3:-3)+Math.sin(t*1.7+i)*1}deg) scale(${big})`});
- if(on){card('ka',FB[pp(t-T.tw,40,155)],BX,BY+120,560,t>=T.fix?'brightness(.55)':'none');card('kb',FA[pp(t-T.tw,105,152)],CX,CY+120,560,t<T.fix?'grayscale(.7) brightness(.55)':'none')}
+ if(on){card('ka',FB[pp(t-T.tw,40,155)],BX,BY+60,380,t>=T.fix?'brightness(.55)':'none');card('kb',FA[pp(t-T.tw,105,152)],CX,CY+60,380,t<T.fix?'grayscale(.7) brightness(.55)':'none')}
  const g1=t>=T.tw&&t<T.yell,g2=t>=T.fix&&t<T.end;
  $('tg1').style.opacity=g1?1:0;$('tg1').style.transform=`scale(${g1?.85+.15*ease((t-T.tw)/.25):1}) rotate(${-2+Math.sin(t*2.3)*1.5}deg)`;
  $('tg2').style.opacity=g2?1:0;$('tg2').style.transform=`scale(${g2?.85+.15*ease((t-T.fix)/.25):1}) rotate(${2+Math.sin(t*2.1)*1.5}deg)`;
  show('h1',T.why+.3,T.yell-.05,20);show('h2',T.why+1.2,T.yell-.05,20);
- show('q1',T.fix+.5,T.yell-.05,20);show('q2',T.fix+1.0,T.yell-.05,20);show('q3',T.fix+2.0,T.yell-.05,20);
- ['h1','h2','q1','q2','q3'].forEach((id,i)=>{$(id).style.transform+=` rotate(${Math.sin(t*2+i)*1.2}deg)`});
+ show('q2',T.fix+1.0,T.yell-.05,20);show('q3',T.fix+2.0,T.yell-.05,20);
+ ['h1','h2','q2','q3'].forEach((id,i)=>{$(id).style.transform+=` rotate(${Math.sin(t*2+i)*1.2}deg)`});
  const loud=t>=T.yell&&t<T.yell+1.2;$('bars2').style.opacity=(t>=T.yell&&t<T.end)?1:0;[...$('bars2').children].forEach((b,i)=>{b.style.height=(loud?30+100*Math.abs(Math.sin(t*14+i*1.3)):16+8*Math.abs(Math.sin(t*3+i)))+'px'});
  show('end',T.end+.15,T.dur+1,40);
  $('end').querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.6}deg) translateY(${Math.sin(t*3.3)*10}px)`;
