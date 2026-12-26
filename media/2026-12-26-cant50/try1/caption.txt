@@ -1,0 +1,24 @@
+Send this to anyone who asks AI for a 50-word listing ✍️
+Follow + comment AI for the exact prompt line, plus all our test prompts.
+
+We tested it: AI can't do this (yet) No. 1. We asked for a product description of a made-up handmade candle "in exactly 50 words" (our test, Dec 26, a fresh Claude session for every try).
+
+❌ Claude Haiku 5.5: 72, 76, 76 words
+❌ Claude Sonnet 5.6: 52, 51, 51 words
+0 of 6 hit 50.
+
+✅ Then we added one line: "Number every word as you write it, and stop at 50."
+Haiku: 50, 50. Sonnet: 50, 50. 4 of 4.
+
+Why: a chat AI writes the next likely piece of text. It doesn't keep a running count, unless you make it count out loud. Then delete the numbers before you post.
+
+Same test day, same problem: asked to write the letter A exactly 100 times, the small model wrote 108, then 140. The bigger one got 100 both times.
+
+Honest limit: a few tries per model is a small test, not a study. Your AI may do better or worse. Every try is reported, none left out.
+
+How we made it: each prompt went to a fresh Claude session; each answer was saved straight to a file and the words were counted with code. Animation made with code; narration by a free open-source voice model (Qwen3-TTS).
+
+No. 2 on Sat, Jan 2: can AI read a clock? Comment AI for the prompt line.
+
+Voice: AI-generated. End-card clock: drawn by Claude (Made with AI). Everything else made with code.
+#aitools #etsyseller #smallbusiness

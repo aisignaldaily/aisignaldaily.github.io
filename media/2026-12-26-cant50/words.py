@@ -2,7 +2,7 @@
 import json,sys,soundfile as sf
 from faster_whisper import WhisperModel
 m=WhisperModel("base.en",compute_type="int8");out=[]
-for i in range(7):
+for i in range(6):
   f=f"v/{i}.wav";d=sf.info(f).duration
   segs,_=m.transcribe(f,word_timestamps=True)
   ws=[(round(w.start,2),w.word.strip()) for s in segs for w in s.words]
