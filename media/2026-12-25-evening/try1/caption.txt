@@ -1,0 +1,27 @@
+Send this to the friend who lets ChatGPT write their product blurbs 🕯️
+Follow for AI vs AI No. 2 on Sunday: can one bad AI corrupt a whole team?
+
+What happens if No. 3 (promised for Dec 21, so 4 days late): let AI rewrite your words 5 times. Is it still yours?
+
+Our test 1 (Dec 21): one dog story through 5 fresh Claude chats, each told to make it more creative and change at least one thing. Chat 2 made the dog a robot. Chat 3 added a secret password. By chat 5, a girl steps off the bus carrying a sleeping comet.
+
+The real study (PNAS, Dec 8, 2026, Cornell + Goldsmiths): 879 people wrote and passed on stories, 594 more rated them, and 8,590 AI agents did the same.
+🤖 AI-only chains: rated most creative, drifted furthest from the original, little variety.
+🙂 People-only chains: stayed closest to the plot and grew more varied, but were rated least creative.
+🤝 Mixed chains: in between, balancing the two.
+
+Our test 2 (tonight): a made-up candle shop's blurb ("Cedar and orange. Burns 40 hours. $18.") through 5 fresh AI chats, twice.
+❌ No rule: 1 of 3 facts survived. Orange became "blood orange". "Burns 40 hours" became "forty evenings".
+✅ With the rule added: 3 of 3 facts kept. But chat 1 added a honey note nobody asked for, and the "small studio" ended up a lighthouse keeper's cliffside loft.
+
+Save this line: "Keep these 3 facts exactly: ___." Then read every word before you post.
+
+Limits: our tests are one run each on Claude Haiku 5.5, not a study. The rule chain was also told to change one detail, which may have invited the extra flourishes. The study mainly used GPT-4o agents.
+
+What would your shop's blurb turn into after 5 AIs?
+
+How we made it: 10 fresh Claude Haiku 5.5 chats, each given only the blurb before it + "Pass it on, but make it a bit more creative." The second chain also got "Change one detail. Keep these 3 facts exactly: ..." Scenes drawn with code; narration by a free open-source voice model (Qwen3-TTS).
+
+Source: PNAS, "Hybrid Human-AI Societies Balance Creativity and Diversity", Dec 8, 2026 (doi 10.1073/pnas.2610278123).
+Voice: AI-generated. Visuals: made with code (Made with AI)
+#smallbusiness #chatgpt #aistudy

@@ -1,0 +1,10 @@
+Voice (AI narrator), line starts in seconds:
+0.08 "Let AI rewrite your words five times. It stops being yours."
+3.80 "Our test: one dog story, five fresh AIs. Out came a robot dog, and a girl carrying a sleeping comet."
+9.64 "A PNAS study ran it big: 879 people, 8,590 AI agents."
+14.46 "AI chains were the most creative, but drifted furthest. People kept the plot. Mixed teams balanced both."
+19.55 "Tonight: a candle shop's blurb. No rule: one of three facts survived. With one line: three of three."
+24.80 "But it still invented honey. Save the line, and check every word."
+28.30 "Send this to whoever writes product blurbs with ChatGPT."
+31.54 "Sunday: can one bad AI corrupt a whole team?"
+Length 34.97 s. motion_score: "duration 35.0s | motion ~99% | first event 1.1s | motion score 9.8/10 -> PASS". Sound: own foley + quiet night bed, no music.
