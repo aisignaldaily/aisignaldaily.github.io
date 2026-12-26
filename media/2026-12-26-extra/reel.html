@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Sat Dec 26, 2026 3:15 PM: HOW WE MADE IT No. 3 RETRY (fix list media/2026-12-25-extra/notes.md). The twist (take 1 silent vs take 2 talks) is the open loop right after the reveal. Facts from the Higgsfield record: take 1 prompt had no spoken line, generate_audio false; take 2 added the exact line in quotes, generate_audio true. fb/ = take 1.
+Footage = Normal -> AI No. 2 (posted Dec 17): fr/ = Raheel's real hand-only fridge clip (real_crop.mp4, labels blurred), fa/ = MAGI-2 take 2 (sound on, start frame = real frame on the eggs, 12.5 credits Dec 16; take 1 was silent, also 12.5). 30 fps JPGs made in the Higgsfield sandbox. window.seek(t) is deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1}
+#dim{position:absolute;inset:0;background:#070b13;z-index:2;opacity:0}
+#grad{position:absolute;inset:0;z-index:3;background:linear-gradient(rgba(7,11,19,.7) 0%,rgba(7,11,19,0) 24%,rgba(7,11,19,0) 64%,rgba(7,11,19,.85) 100%)}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:950px;top:246px}
+.o{position:absolute;opacity:0}
+.hl{text-decoration:none;position:relative;isolation:isolate;padding:0 14px;color:#06110e}
+.hl::before{content:"";position:absolute;inset:8px -2px 6px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
+#hook{left:62px;top:1060px;z-index:18;color:#fff;font:140px/1.08 Anton;letter-spacing:2px;text-shadow:0 10px 40px rgba(0,0,0,.75);white-space:nowrap}
+#loop{left:62px;top:1290px;z-index:18;color:#06110e;background:var(--mint);font:46px InterB;letter-spacing:.5px;padding:14px 28px;border-radius:18px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+#rev{left:62px;top:1000px;z-index:18;color:#fff;font:150px/1.08 Anton;letter-spacing:2px;text-shadow:0 10px 40px rgba(0,0,0,.75);white-space:nowrap}
+#lab{position:absolute;z-index:21;left:62px;top:1386px;background:rgba(7,11,19,.9);border:2px solid var(--mint);color:var(--mint);font:24px InterB;letter-spacing:2px;padding:8px 18px;border-radius:12px;white-space:nowrap}
+#cred{position:absolute;z-index:20;left:50px;top:1440px;width:930px;font:21px/1.35 InterM;color:#c9d4e4;background:rgba(7,11,19,.72);padding:6px 12px;border-radius:10px;opacity:0}
+.num{position:absolute;z-index:19;left:62px;top:400px;width:118px;height:118px;border-radius:50%;background:var(--mint);color:#06110e;font:84px/118px Anton;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.cap{left:200px;top:410px;z-index:18;color:#fff;font:86px/1.05 InterB;letter-spacing:-2.4px;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.85)}
+.tk{position:absolute;z-index:10;width:400px;height:712px;border-radius:26px;overflow:hidden;border:6px solid #fffdf6;box-shadow:0 30px 70px rgba(0,0,0,.7);background:#000}
+.tk canvas{display:block;width:400px;height:712px}
+#zoom{left:150px;top:580px;width:780px;height:780px;z-index:10;border-radius:30px;overflow:hidden;border:6px solid #fffdf6;box-shadow:0 30px 70px rgba(0,0,0,.7);background:#000}
+#zoom canvas{display:block}
+#c1{left:90px;top:570px}#c2{left:590px;top:570px}
+#arr{left:470px;top:840px;z-index:13;font:110px Anton;color:var(--mint);text-shadow:0 8px 30px rgba(0,0,0,.8)}
+#pc{left:70px;top:1000px;width:860px;background:#fffdf6;border-radius:30px;padding:26px 40px 30px;z-index:14;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+#pc .p{font:70px/1.2 InterB;letter-spacing:-1.6px;color:#0b1018;white-space:nowrap}
+#pc .p u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px}
+#pc .p u::before{content:"";position:absolute;inset:6px -2px 4px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#d1{left:90px;top:570px}#d2{left:590px;top:570px}
+.tk b{position:absolute;left:0;right:0;top:0;padding:12px 18px;background:rgba(7,11,19,.88);font:34px InterB;letter-spacing:2px;color:var(--mint)}.tk b.no{color:var(--red)}
+#pc .p2{font:52px/1.2 InterB;letter-spacing:-1.2px;color:#0b1018;margin-top:10px;white-space:nowrap}
+#bars{position:absolute;left:18px;bottom:18px;display:flex;gap:8px;align-items:flex-end;height:110px;background:rgba(7,11,19,.82);padding:14px 20px;border-radius:18px}
+#bars i{display:block;width:14px;background:var(--mint);border-radius:8px;height:20px}
+#spk{position:absolute;right:18px;bottom:18px;width:84px;height:84px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center}
+#end{left:60px;top:600px;width:960px;z-index:16}
+#end .big{font:108px/1 Anton;letter-spacing:2px;color:#fff;margin-bottom:26px}
+#end .s{font:66px/1.12 InterB;letter-spacing:-1.8px;color:#fff;margin-bottom:56px}
+#end .nx{background:#101b2c;border:3px solid var(--mint);border-radius:30px;padding:30px 40px}
+#end .nx .k{font:28px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:14px}
+#end .nx .w{font:76px/1.1 InterB;letter-spacing:-1.8px;color:#fff}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
+
+#circ{position:absolute;z-index:12;left:250px;top:1130px;width:440px;height:260px;opacity:0}
+#tag{position:absolute;z-index:19;left:62px;top:400px;padding:16px 30px;border-radius:22px;font:64px Anton;letter-spacing:3px;color:#fff;opacity:0;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+#tag{background:var(--red)}#tag2{position:absolute;z-index:19;left:62px;top:400px;padding:16px 30px;border-radius:22px;font:64px Anton;letter-spacing:3px;opacity:0;background:var(--mint);color:#06110e;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.pk{left:70px;top:620px;width:860px;background:#fffdf6;border-radius:30px;padding:28px 40px 32px;z-index:14;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.pk .h{font:30px InterB;letter-spacing:2.5px;color:#5a6577;margin-bottom:14px}
+.pk .q{font:66px/1.15 InterB;letter-spacing:-1.6px;color:#0b1018;white-space:nowrap}
+.pk .q.dim{color:#8a93a3}
+.pk .row{font:56px/1.25 InterB;letter-spacing:-1.2px;color:#0b1018;margin-top:16px;white-space:nowrap}
+.pk .x{color:var(--red)}.pk .ok{color:#0a9e7c}
+.pk u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px}
+.pk u::before{content:"";position:absolute;inset:6px -2px 4px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#mute{position:absolute;z-index:19;left:860px;top:395px;width:120px;height:120px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;opacity:0}
+#bars2{position:absolute;z-index:19;left:62px;top:1150px;display:flex;gap:10px;align-items:flex-end;height:140px;opacity:0}
+#bars2 i{display:block;width:22px;background:var(--mint);border-radius:10px;height:20px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+</style></head><body>
+<canvas id="v" width="1080" height="1920"></canvas><div id="dim"></div><div id="grad"></div>
+<div class="ser" data-nocount>HOW WE MADE IT · No. 3</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<svg id="circ" viewBox="0 0 440 260"><path d="M40 140 C30 50 170 18 260 30 C380 45 430 110 400 175 C370 240 200 250 110 225 C55 210 25 170 52 120" fill="none" stroke="#3DF5C8" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" id="circp"/></svg>
+<div class="o" id="hook">CLOSE THE<br><u class="hl">FRIDGE!</u></div>
+<div class="o" id="rev">EGGS DON'T<br><u class="hl">TALK.</u></div>
+<div id="tag" class="r">TAKE 1: SILENT</div><div id="tag2" class="tg2">TAKE 2: TALKS</div>
+<div id="mute"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+<div class="o pk" id="p1"><div class="row"><span class="x" data-nocount>✗</span> No line written</div><div class="row"><span class="x" data-nocount>✗</span> Sound: OFF</div></div>
+<div class="o pk" id="p2"><div class="q"><u>“Close the fridge!”</u></div><div class="row"><span class="ok" data-nocount>✓</span> Words in quotes</div><div class="row"><span class="ok" data-nocount>✓</span> Sound: ON</div></div>
+<div id="bars2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="o" id="end"><div class="big">COMMENT <u class="hl">PROMPT</u></div><div class="nx"><div class="k">FOLLOW · No. 4 TOMORROW</div><div class="w">Sketch → 3D</div></div></div>
+<div id="lab" data-nocount>MADE WITH AI · VOICE: AI-GENERATED</div>
+<div id="wipe"></div>
+<script>
+const $=id=>document.getElementById(id);
+const T=window.T||{s1:1.1,sh:2.2,rv:3.7,tw:7.2,why:9.4,fix:12.2,yell:15.3,end:16.6,dur:20.8};
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+$('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const FA=[],FR=[],FB=[];
+function ld(s){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s})}
+(async()=>{const p=[];for(let i=1;i<=156;i++)p.push(ld(`fa/${String(i).padStart(4,'0')}.jpg`).then(im=>FA[i-1]=im));for(let i=1;i<=156;i++)p.push(ld(`fb/${String(i).padStart(4,'0')}.jpg`).then(im=>FB[i-1]=im));await Promise.all(p);await document.fonts.ready;window.READY=true})();
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const ease=x=>1-Math.pow(1-cl(x),3);
+const pp=(t,a,b)=>{const L=b-a;const k=Math.floor(t*30)%(2*L);return a+(k<L?k:2*L-k)};
+let t_=0;
+function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.3)*cl((b-t_)/.25);e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t_-a)/.35))*dy}px)`;return k}
+function bg(im,z,cx,cy,filt){if(!im)return;cy=Math.max(960/z+2,Math.min(1920-960/z-2,cy));cx=Math.max(540/z+2,Math.min(1080-540/z-2,cx));const v=$('v').getContext('2d');v.save();v.filter=filt||'none';v.translate(540,960);v.scale(z,z);v.translate(-cx,-cy);v.drawImage(im,0,0,1080,1920);v.restore()}
+const CX=495,CY=470; // chick face, take 2
+const YELL=t=>FA[Math.min(102,70+Math.floor(t*30))];
+window.seek=function(t){t_=t;
+ // STOP: the chick yells (own audio), then a new strange detail each beat
+ if(t<T.s1){bg(YELL(t),1.6+0.12*(t/T.s1),CX,CY+60)}
+ else if(t<T.sh){bg(FA[pp(t-T.s1,76,100)],2.6+0.25*((t-T.s1)/(T.sh-T.s1)),CX,CY+20)}           // tight on the open beak
+ else if(t<T.rv){const k=(t-T.sh)/(T.rv-T.sh);bg(FB[Math.min(155,128+Math.floor((t-T.sh)*30))],1.25+0.12*k,440,1150)} // take 1 wide: shell bits OUTSIDE the closed lid
+ else if(t<T.tw){bg(FA[pp(t-T.rv,105,152)],1.4-0.1*((t-T.rv)/(T.tw-T.rv)),CX,CY+250,'brightness(.85)')}
+ else if(t<T.why){bg(FB[Math.min(155,40+Math.floor((t-T.tw)*30*1.4))],1.05+0.06*((t-T.tw)/(T.why-T.tw)),470,900)}  // take 1 plays: hatches, no sound
+ else if(t<T.fix){bg(FB[pp(t-T.why,110,155)],1.2,440,800,'blur(7px) brightness(.5)')}
+ else if(t<T.yell){bg(FA[pp(t-T.fix,105,152)],1.2,CX,CY+300,'blur(7px) brightness(.5)')}
+ else if(t<T.end){bg(YELL(t-T.yell),1.5+0.1*((t-T.yell)/1.3),CX,CY+60)}                             // take 2 says its own line, in sync
+ else{bg(FA[pp(t-T.end,105,152)],1.3,CX,CY+200,'blur(3px) brightness(.6)')}
+ $('dim').style.opacity=t>=T.end?.12:0;
+ show('hook',-1,T.rv-.15,30);
+ // hand-drawn circle on the shell bits
+ const ck=cl((t-T.sh-.15)/.45);$('circ').style.opacity=(t>=T.sh&&t<T.rv)?1:0;$('circp').style.strokeDashoffset=1-ease(ck);$('circ').style.transform=`rotate(${Math.sin(t*3)*2}deg)`;
+ show('rev',T.rv+.2,T.tw-.05,30);
+ // the twist: take 1 came out silent
+ const tg=$('tag');const red=t>=T.tw&&t<T.fix,grn=t>=T.fix&&t<T.end;tg.style.opacity=red?1:0;tg.style.transform=`scale(${red?(.85+.15*ease((t-T.tw)/.25)):1}) rotate(${-2+Math.sin(t*2.3)*1.5}deg)`;
+ const t2=$('tag2');t2.style.opacity=grn?1:0;t2.style.transform=`scale(${grn?(.85+.15*ease((t-T.fix)/.25)):1}) rotate(${2+Math.sin(t*2.1)*1.5}deg)`;
+ const mu=t>=T.tw&&t<T.why;$('mute').style.opacity=mu?1:0;$('mute').style.transform=`scale(${1+.08*Math.sin(t*6)})`;
+ show('p1',T.why+.15,T.fix-.05,40);$('p1').style.transform+=` rotate(${-1.5+Math.sin(t*1.7)*.8}deg)`;
+ $('p1').querySelectorAll('.row').forEach((r,i)=>{r.style.opacity=cl((t-T.why-.5-i*.8)/.2)});
+ show('p2',T.fix+.15,T.yell-.05,40);$('p2').style.transform+=` rotate(${1.5+Math.sin(t*1.9)*.8}deg)`;
+ $('p2').querySelectorAll('.row').forEach((r,i)=>{r.style.opacity=cl((t-T.fix-.6-i*.8)/.2)});
+ const loud=t>=T.yell&&t<T.yell+1.2;$('bars2').style.opacity=(t>=T.yell&&t<T.end)?1:0;[...$('bars2').children].forEach((b,i)=>{b.style.height=(loud?30+100*Math.abs(Math.sin(t*14+i*1.3)):16+8*Math.abs(Math.sin(t*3+i)))+'px'});
+ show('end',T.end+.15,T.dur+1,40);
+ $('end').querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.6}deg) translateY(${Math.sin(t*3.3)*10}px)`;
+ $('end').querySelector('.big').style.transform=`scale(${1+0.02*Math.sin(t*4)})`;
+ $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
+ const w=$('wipe');let wk=0;for(const a of [T.tw,T.why,T.end]){const d=t-a+.18;if(d>0&&d<.36)wk=d<.18?d/.18:1-(d-.18)/.18}w.style.transform=`scaleX(${wk})`;
+};
+</script></body></html>
