@@ -18,7 +18,7 @@ Honesty: the reveal must say it's AI before the end (and the caption "Made with 
 
 ## Episode order (the next one not yet posted; check REVIEW_LOG.md for "How we made it No.")
 2. "There's a storm inside my mug." (Normal -> AI No. 3, Dec 16; media/ folder of that post) beats: 1 Raheel's real mug clip, 2 the prompt (one action, camera still, name what must not change), 3 the glitch we kept. Hook text: "My mug. Then AI."
-3. "Close the fridge!" (Normal -> AI No. 2, Dec 17; MAGI-2 lip-sync) beats: 1 the real fridge clip, 2 one sharp frame + prompt, 3 the model's own voice (never an overlaid voice).
+3. RETIRED Dec 26 (skipped Dec 25 + Dec 26, 4 cuts, best 6.6; never retry; go to 4). "Close the fridge!" (Normal -> AI No. 2, Dec 17; MAGI-2 lip-sync) beats: 1 the real fridge clip, 2 one sharp frame + prompt, 3 the model's own voice (never an overlaid voice).
 4. "Draw your childhood home. Walk back in." (We tested it No. 3, Dec 17; builds/old-house/) beats: 1 the sketch, 2 the one prompt to Claude, 3 the teddy it added that we never drew.
 5. "POV: bathroom break." (Normal -> AI No. 1, Dec 7) beats: 1 the real door clip, 2 the start/end frame trick, 3 cost.
 6. "One prompt built this website." (START IT WITH AI No. 1, Dec 18; builds/dog-groomer/) beats: 1 the prompt, 2 4 min 47 s, 0 edits, 3 how to put it online free.
