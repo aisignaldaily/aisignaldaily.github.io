@@ -1,0 +1,18 @@
+Send this to the friend who always leaves the fridge open.
+Follow + comment PROMPT for our fill-in-the-blank "talking object" prompt and the exact settings.
+
+How we made it No. 3: the egg that yelled at us (from our Dec 17 Reel). You stopped because eggs don't talk. The twist: our first take didn't say a word.
+
+Take 1 (silent): the prompt only said the chick "blinks at the camera and shivers". No line written, and the model's sound was off.
+Take 2 (talks): we wrote the exact words in quotes, "Close the fridge!", asked for the beak to move with the words, and turned sound on. The video model made the voice itself.
+Bonus glitch: take 1 left shell bits outside the closed lid. Check every frame.
+
+How we made it: 5 seconds of our real fridge, filmed with a phone, hands only. One real frame of the egg carton as the start frame. MAGI-2 by Sand AI (through Higgsfield), image to video, 5 seconds, 9:16, 2 takes, 25 credits, made Dec 16. This Reel: code-made cards over the two takes, narration by a free open-source voice model (Qwen3-TTS), 0 credits.
+
+Honest limit: you can describe the voice (we asked for tiny, squeaky, angry), but you can't pick an exact one. Keep the line short: three words worked.
+
+How we made it No. 4, tomorrow (Sun) 3:15 PM CT: a rough sketch of a house we turned into a 3D place you can walk through. Follow so you catch it.
+
+Made with AI. Voice: AI-generated.
+
+#AIvideo #madewithai

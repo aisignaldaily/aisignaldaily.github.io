@@ -44,7 +44,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #end .nx .w{font:76px/1.1 InterB;letter-spacing:-1.8px;color:#fff}
 #wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
 
-#circ{position:absolute;z-index:12;left:250px;top:1130px;width:440px;height:260px;opacity:0}
+#circ{position:absolute;z-index:12;left:200px;top:950px;width:700px;height:300px;opacity:0}
 #tag{position:absolute;z-index:19;left:62px;top:400px;padding:16px 30px;border-radius:22px;font:64px Anton;letter-spacing:3px;color:#fff;opacity:0;box-shadow:0 14px 40px rgba(0,0,0,.6)}
 #tag{background:var(--red)}#tag2{position:absolute;z-index:19;left:62px;top:400px;padding:16px 30px;border-radius:22px;font:64px Anton;letter-spacing:3px;opacity:0;background:var(--mint);color:#06110e;box-shadow:0 14px 40px rgba(0,0,0,.6)}
 .pk{left:70px;top:620px;width:860px;background:#fffdf6;border-radius:30px;padding:28px 40px 32px;z-index:14;box-shadow:0 30px 70px rgba(0,0,0,.65)}
@@ -99,7 +99,7 @@ window.seek=function(t){t_=t;
  else if(t<T.end){bg(YELL(t-T.yell),1.5+0.1*((t-T.yell)/1.3),CX,CY+60)}                             // take 2 says its own line, in sync
  else{bg(FA[pp(t-T.end,105,152)],1.3,CX,CY+200,'blur(3px) brightness(.6)')}
  $('dim').style.opacity=t>=T.end?.12:0;
- show('hook',-1,T.rv-.15,30);
+ show('hook',-1,T.sh,30);
  // hand-drawn circle on the shell bits
  const ck=cl((t-T.sh-.15)/.45);$('circ').style.opacity=(t>=T.sh&&t<T.rv)?1:0;$('circp').style.strokeDashoffset=1-ease(ck);$('circ').style.transform=`rotate(${Math.sin(t*3)*2}deg)`;
  show('rev',T.rv+.2,T.tw-.05,30);
