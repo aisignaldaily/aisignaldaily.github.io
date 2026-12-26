@@ -1,7 +1,7 @@
 # What happens if No. 3: 8 voiced lines. Writes timing.js, voice.json, sound.json.
 import json
 W=json.load(open('words.json'))
-PAUSE=[.2,.15,.12,.15,.15,.15,.2,0];V=.08;TAIL=1.3
+PAUSE=[.2,.15,.12,.15,.15,.15,.2,0];V=.08;TAIL=0.95
 CH=[0];CAP=[]
 for i,L in enumerate(W):
   for c in L['chunks']: CAP.append([i,[[round(CH[i]+V+t,2),w] for t,w in c]])
