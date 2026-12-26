@@ -1,4 +1,4 @@
-Send this to anyone who asks AI for a "50-word" anything ✍️
+Send this to anyone who writes listings, bios or grant forms with AI ✍️
 Follow + comment AI for the exact prompt line, plus all our test prompts.
 
 We tested it: AI can't do this (yet) No. 1. We asked for a product description of a made-up handmade candle "in exactly 50 words" (our test, Dec 26, a fresh Claude session for every try).
