@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- What happens if No. 3 (Fri Dec 25, 2026): our 5-chat story telephone (Dec 21) + PNAS Dec 8, 2026 (879 people wrote, 594 rated, 8,590 AI agents) + our candle-blurb test (Dec 25). All visuals own SVG/CSS, no AI images. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#bg,#glow,#dots{position:absolute;inset:0}#bg{background:radial-gradient(1000px 900px at 50% 62%,#1d2552,#0c1020 70%,#070b13)}
+#dots{inset:-120px;background-image:radial-gradient(#8fb4ff 2.4px,transparent 3px);background-size:64px 64px;opacity:.14}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:880px;top:246px}
+#cap{position:absolute;z-index:18;left:62px;top:322px;width:930px;font:88px/1.16 InterB;letter-spacing:-2.8px;color:#fff;height:215px}
+#cap span{opacity:.22}#cap span.on{opacity:1}#cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 10px;margin:0 -6px;color:#06110e}
+#cap span:not(.on) u{color:#fff}#cap span:not(.on) u::before{display:none}#cap u::before{content:"";position:absolute;inset:8px -2px 2px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:20;left:64px;top:544px;font:26px InterM;color:#b4c3d9;white-space:nowrap}
+.o{position:absolute;opacity:0;white-space:nowrap}
+#scene{left:0;top:600px;width:1080px;height:1320px;z-index:4;transform-origin:50% 40%}#scene svg{display:block;overflow:visible}
+.stamp{font:96px/1.18 Anton;letter-spacing:2px;color:var(--red);border:12px solid var(--red);border-radius:24px;padding:4px 34px;background:rgba(10,14,22,.95);z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.stamp.g{color:var(--mint);border-color:var(--mint)}
+.card{z-index:7;width:440px;height:640px;border-radius:44px;box-sizing:border-box;box-shadow:0 50px 100px rgba(0,0,0,.6);overflow:hidden;background:#141d35;border:6px solid #2c3a5e}
+.card .v{position:absolute;inset:0}.card b{position:absolute;left:0;right:0;top:0;font:60px/1.2 Anton;padding:14px 0 12px;font-weight:400;letter-spacing:2px;text-align:center}
+.note{z-index:10;background:#ffe27a;color:#1a1405;font:70px/1.1 Anton;letter-spacing:1px;padding:20px 40px 24px;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.paper{z-index:8;background:#fffdf6;color:#0b1018;border-radius:30px;padding:26px 50px 30px;box-shadow:0 40px 90px rgba(0,0,0,.6);font:76px/1.1 Anton;letter-spacing:2px}
+.paper i{font-style:normal;background:var(--mint);border-radius:10px;padding:0 12px}
+.panel{z-index:7;width:470px;height:600px;border-radius:44px;background:#121a30;border:6px solid #2c3a5e;box-sizing:border-box;box-shadow:0 50px 100px rgba(0,0,0,.6);text-align:center;overflow:hidden}
+.panel .n{font:150px/1.1 Anton;color:#fff;margin-top:26px;font-variant-numeric:tabular-nums}.panel .k{font:56px/1 Anton;letter-spacing:2px;margin-top:6px}.panel svg{position:absolute;left:25px;bottom:22px}
+.grp{z-index:7;width:900px;height:640px;border-radius:48px;background:#121a30;border:6px solid #2c3a5e;box-sizing:border-box;box-shadow:0 50px 100px rgba(0,0,0,.6);overflow:hidden}
+.grp b{position:absolute;left:44px;top:28px;font:72px/1 Anton;font-weight:400;letter-spacing:2px;color:#fff}.grp svg{position:absolute;left:0;top:0}
+.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:30px 50px 38px;z-index:10;box-shadow:0 40px 90px rgba(0,0,0,.55)}.mc .k{font:44px InterB;letter-spacing:1px}.mc .w{font:118px/1.16 Anton;letter-spacing:1px}
+.wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+.tbl{z-index:8;width:920px;background:#fffdf6;border-radius:44px;box-shadow:0 50px 100px rgba(0,0,0,.6);color:#0b1018;padding:26px 30px 18px;box-sizing:border-box}
+.tbl .hd,.tbl .r{display:flex;align-items:center}.tbl .hd{font:34px InterB;color:#4a5a74;height:70px}.tbl .hd span,.tbl .r .m{width:230px;text-align:center}.tbl .hd span:first-child,.tbl .r .l{width:400px;text-align:left;padding-left:22px}
+.tbl .r{height:150px;border-top:3px solid #e2e7f0;opacity:0}.tbl .r .l{font:68px/1 Anton;letter-spacing:1px}.tbl .r .m svg{display:inline-block}
+.tbl .r .m{position:relative}.tbl .r .m .s{position:absolute;left:-20px;right:-20px;bottom:-18px;font:24px InterB;color:#c2362c;white-space:nowrap}
+.tbl .sc{display:flex;height:120px;border-top:3px solid #e2e7f0;align-items:center;opacity:0}.tbl .sc span{width:230px;text-align:center;font:92px/1 Anton}.tbl .sc span:first-child{width:400px;text-align:left;padding-left:22px;font:48px InterB;color:#4a5a74}
+.lbl{position:absolute;left:0;right:0;bottom:0;font:46px/1 Anton;letter-spacing:2px;text-align:center;padding:14px 0 16px}
+</style></head><body>
+<div id="bg"></div><div id="dots"></div><div id="glow"></div>
+<div class="ser" data-nocount>WHAT HAPPENS IF · No. 3</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
+<div class="o" id="scene"></div>
+<div class="o card" id="c1"><div class="v"></div><b style="background:#e9f1ff;color:#0b1018">ORIGINAL</b></div>
+<div class="o card" id="c5"><div class="v"></div><b style="background:var(--mint);color:#06110e">AFTER 5</b></div>
+<div class="o stamp" id="sr" style="font-size:100px">NOT YOURS</div>
+<div class="o note" id="q2">ROBOT</div><div class="o note" id="q3" style="background:#ffb4d0">PASSWORD</div><div class="o note" id="q4" style="background:#c9b8ff">CHILD</div><div class="o note" id="q5" style="background:#9fd8ff">COMET</div>
+<div class="o paper" id="pn"><i>PNAS</i></div>
+<div class="o panel" id="pp"><div class="n" id="np">0</div><div class="k" style="color:#ffe27a">PEOPLE</div><svg width="408" height="250" viewBox="0 0 408 250" id="gp"></svg></div>
+<div class="o panel" id="pa"><div class="n" id="na">0</div><div class="k" style="color:var(--mint)">AI AGENTS</div><svg width="408" height="250" viewBox="0 0 408 250" id="ga"></svg></div>
+<div class="o tbl" id="tb"><div class="hd"><span></span><span>CREATIVE</span><span>KEPT PLOT</span></div>
+<div class="r"><div class="l" style="color:#0e9e7c">AI ONLY</div><div class="m"></div><div class="m"></div></div>
+<div class="r"><div class="l" style="color:#c48a00">PEOPLE</div><div class="m"></div><div class="m"></div></div>
+<div class="r"><div class="l">MIXED</div><div class="m"></div><div class="m"></div></div></div>
+<div class="o tbl" id="ct"><div class="hd"><span></span><span>NO RULE</span><span>+1 LINE</span></div>
+<div class="r"><div class="l">CEDAR+ORANGE</div><div class="m"></div><div class="m"></div></div>
+<div class="r"><div class="l">BURNS 40 HRS</div><div class="m"></div><div class="m"></div></div>
+<div class="r"><div class="l">$18</div><div class="m"></div><div class="m"></div></div>
+<div class="sc"><span></span><span id="s1" style="color:#c2362c">1/3</span><span id="s2" style="color:#0e9e7c">3/3</span></div></div>
+<div class="o stamp" id="hy" style="font-size:92px">+HONEY?!</div>
+<div class="o mc" id="rule" style="white-space:normal;width:900px;box-sizing:border-box"><div class="k">SAVE THIS:</div><div class="w" style="font-size:84px;line-height:1.08">"KEEP THESE 3 FACTS EXACTLY: ___"</div></div>
+<div class="o mc" id="sd" style="white-space:normal;width:820px;text-align:center"><div class="w" style="font-size:88px;line-height:1.05">&#x1F4E4;</div></div>
+<div class="o mc" id="nx" style="white-space:normal;width:880px;box-sizing:border-box;text-align:center"><div class="k" data-nocount>SUN, 7:45 PM CT · AI VS AI No. 2</div><div class="w" style="font-size:100px;line-height:1.05">BAD AI VS TEAM</div></div>
+<div class="wipe" id="wipe"></div>
+<script src="timing.js"></script><script>
+
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const {CH,CAP,END,H}=TIMING;
+$('bit').innerHTML=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"].map((r,y)=>[...r].map((c,x)=>c=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),cm=(a,b,k)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,i)=>Math.round(mix(v,B[i],k))).join(',')+')'};
+// our own sitting dog; k = 0 real dog -> 1 robot dog; ground point (0,0), faces right
+function dog(t,k,o={}){const fur=cm('#c98a4b','#cfd9ea',k),dk=cm('#8a5a2b','#7c8cab',k),wag=Math.sin(t*(k>.5?9:7))*18,br=1+.012*Math.sin(t*3.2),bl=((t+.7)%2.3)<.1?.15:1,hy=Math.sin(t*2.1)*4;
+ const eye=k>.5?`<circle cx="112" cy="-298" r="${17}" fill="#3DF5C8"/><circle cx="112" cy="-298" r="${28+6*Math.sin(t*8)}" fill="#3DF5C8" opacity=".25"/>`:`<g transform="translate(0 -296) scale(1 ${bl}) translate(0 296)"><circle cx="112" cy="-296" r="11" fill="#1b120a"/><circle cx="116" cy="-300" r="3.5" fill="#fff"/></g>`;
+ return `<g transform="rotate(${wag} -120 -60)"><path d="M-120 -60 Q-210 -90 -190 -190" fill="none" stroke="${dk}" stroke-width="30" stroke-linecap="round"/></g>
+ <ellipse cx="0" cy="8" rx="210" ry="26" fill="#000" opacity=".35"/>
+ <g transform="scale(1 ${br})"><ellipse cx="-30" cy="-110" rx="125" ry="100" transform="rotate(-28 -30 -110)" fill="${fur}"/><ellipse cx="-80" cy="-30" rx="80" ry="42" fill="${dk}"/>
+ <rect x="30" y="-150" width="36" height="150" rx="16" fill="${fur}"/><rect x="82" y="-150" width="36" height="150" rx="16" fill="${dk}"/>
+ <ellipse cx="60" cy="-190" rx="66" ry="86" fill="${fur}"/>
+ ${k>0?`<g opacity="${k}"><path d="M-110 -150q60 -40 120 -10M-120 -90q70 -30 130 0" stroke="#5d6c88" stroke-width="7" fill="none"/><circle cx="-70" cy="-130" r="9" fill="#5d6c88"/><circle cx="-20" cy="-160" r="9" fill="#5d6c88"/><rect x="10" y="-128" width="104" height="22" rx="11" fill="#3DF5C8"/></g>`:`<rect x="10" y="-128" width="104" height="20" rx="10" fill="#d33b3b"/>`}</g>
+ <g transform="translate(0 ${hy})"><circle cx="92" cy="-280" r="74" fill="${fur}"/><ellipse cx="160" cy="-258" rx="54" ry="34" fill="${fur}"/><ellipse cx="208" cy="-268" rx="15" ry="12" fill="#1b120a"/>
+ <path d="M58 -338 Q14 -320 34 -236 Q66 -260 84 -320Z" fill="${dk}"/>${eye}
+ ${k>0?`<g opacity="${k}"><path d="M98 -352V-410" stroke="#93a4c0" stroke-width="10"/><circle cx="98" cy="-420" r="17" fill="#3DF5C8"/><circle cx="98" cy="-420" r="${26+8*Math.sin(t*9)}" fill="none" stroke="#3DF5C8" stroke-width="4" opacity=".5"/><path d="M150 -232h46" stroke="#5d6c88" stroke-width="6"/></g>`:''}</g>`}
+function comet(t,x,y,s){return `<g transform="translate(${x} ${y+Math.sin(t*2)*8}) scale(${s})"><path d="M0 -26 Q-140 -60 -230 -10 Q-140 -10 0 26Z" fill="#ffe9a8" opacity=".45"/><circle r="44" fill="#fff7d6"/><circle r="66" fill="#ffd35c" opacity=".3"/><path d="M-18 -4q8 8 16 0M8 -4q8 8 16 0" stroke="#6b4a00" stroke-width="5" fill="none" stroke-linecap="round"/>${[0,1,2].map(i=>{const u=(t*.7+i/3)%1;return `<text x="${40+u*70}" y="${-60-u*90}" font-family="Anton" font-size="${34+u*20}" fill="#cfe0ff" opacity="${1-u}">z</text>`}).join('')}</g>`}
+function busstop(t,w=1080){const sn=[...Array(40)].map((_,i)=>{const x=(i*97+Math.sin(i)*40)%w,y=((i*53+t*(60+i%5*14))%1000);return `<circle cx="${x+Math.sin(t+i)*14}" cy="${y}" r="${3+i%3*2}" fill="#fff" opacity=".55"/>`}).join('');
+ const sw=(t*.35)%1;return `<defs><radialGradient id="hl"><stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient><radialGradient id="lp"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+ <rect x="0" y="1010" width="${w}" height="320" fill="#141a2c"/><rect x="0" y="1006" width="${w}" height="12" fill="#2b3552"/>
+ <path d="M0 1150h${w}" stroke="#3a4566" stroke-width="10" stroke-dasharray="90 70" stroke-dashoffset="${t*120}"/>
+ <ellipse cx="${mix(1400,-300,sw)}" cy="1060" rx="420" ry="140" fill="url(#hl)"/>
+ <circle cx="860" cy="330" r="260" fill="url(#lp)"/><rect x="852" y="330" width="16" height="690" fill="#55617f"/><circle cx="860" cy="330" r="74" fill="#2a74ff" stroke="#fff" stroke-width="10"/><text x="860" y="356" text-anchor="middle" font-family="Anton" font-size="66" fill="#fff">BUS</text>
+ <rect x="640" y="880" width="300" height="22" rx="10" fill="#7a5a3a"/><rect x="660" y="900" width="16" height="110" fill="#55617f"/><rect x="900" y="900" width="16" height="110" fill="#55617f"/>${sn}`}
+const chain=(t)=>[0,1,2,3,4].map(i=>{const on=t>.05+i*.3,k=back((t-.05-i*.3)/.25);return `<g transform="translate(${320+i*110} 70) scale(${on?.6+.4*k:.6})"><circle r="40" fill="${on?'#3DF5C8':'#1c2742'}" stroke="#3DF5C8" stroke-width="5"/><text y="18" text-anchor="middle" font-family="Anton" font-size="50" fill="${on?'#06110e':'#3DF5C8'}">${i+1}</text></g>`}).join('')+`<path d="M360 70h360" stroke="#3DF5C8" stroke-width="5" stroke-dasharray="10 14" opacity=".6"/>`;
+function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
+const person=(x,y,c)=>`<g transform="translate(${x} ${y})"><circle cy="-22" r="13" fill="${c}"/><path d="M-20 14q0-24 20-24t20 24z" fill="${c}"/></g>`;
+const bot=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-17" y="-36" width="34" height="28" rx="8" fill="${c}"/><circle cx="-7" cy="-22" r="4" fill="#06110e"/><circle cx="7" cy="-22" r="4" fill="#06110e"/><path d="M0-36v-8" stroke="${c}" stroke-width="4"/><rect x="-18" y="-4" width="36" height="18" rx="6" fill="${c}"/></g>`;
+function grid(n,max,f,c){let s='';const N=Math.round(cl(n)*max);for(let i=0;i<N;i++)s+=f(30+(i%10)*39,50+Math.floor(i/10)*48,c);return s}
+// story path: a line from START; mode 0 = AI drifts away (wild), 1 = people (straight, calm), 2 = mixed (creative loops, returns)
+function path(t,k,mode,col){const P=[];for(let i=0;i<=60;i++){const u=i/60;let x=90+u*720,y=470;if(mode==0)y+=Math.sin(u*14+t*2)*60*u+u*u*-250;if(mode==1)y+=Math.sin(u*6+t)*10;if(mode==2)y+=Math.sin(u*12+t*2)*70*Math.sin(u*Math.PI);P.push([x,y])}
+ const n=Math.max(2,Math.round(61*cl(k)));const Q=P.slice(0,n);return `<path d="M90 470H810" stroke="#fff" stroke-width="4" stroke-dasharray="12 14" opacity=".35"/><circle cx="90" cy="470" r="18" fill="#fff"/><path d="M${Q.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${Q.at(-1)[0]}" cy="${Q.at(-1)[1]}" r="20" fill="${col}"/>`}
+const mark=(ok,k)=>`<svg width="110" height="110" viewBox="0 0 100 100"><g transform="translate(50 50) scale(${Math.max(.001,back(k))}) translate(-50 -50)"><circle cx="50" cy="50" r="46" fill="${ok?'#14c79d':'#ff4438'}"/>${ok?'<path d="M28 52l16 16 30-34" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M33 33L67 67M67 33L33 67" stroke="#fff" stroke-width="13" stroke-linecap="round"/>'}</g></svg>`;
+const HL=['five','yours','robot','comet','pnas','879','8590','creative','drifted','plot','balanced','one','three','honey','check','chatgpt','corrupt'];
+const mk3=(k)=>{const kk=Math.max(.001,back(k));return `<svg width="110" height="110" viewBox="0 0 100 100"><g transform="translate(50 50) scale(${kk}) translate(-50 -50)"><circle cx="50" cy="50" r="46" fill="#f0a500"/><path d="M28 50H72" stroke="#fff" stroke-width="13" stroke-linecap="round"/></g></svg>`};
+window.seek=function(t){
+ let c=0;CH.forEach((v,k)=>{if(t>=v&&k<8)c=k});const q=t-CH[c],cut=i=>CH[i]-.06;
+ $('dots').style.transform=`translate(${-t*22%64}px,${-t*30%64}px)`;
+ $('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 66%,${c<=1||c>=6?'rgba(255,200,110,.18)':'rgba(61,245,200,.14)'},transparent)`;
+ // ch0: original vs after 5 AIs, from frame 1
+ if(c==0){const C=(k,cm_)=>`<svg width="440" height="640" viewBox="0 0 440 640"><rect width="440" height="640" fill="${k?'#16233f':'#1d2238'}"/><g transform="translate(${k?150:170} 560) scale(.95)">${dog(t,k)}</g>${cm_?comet(t,320,170,.85):''}</svg>`;$('c1').querySelector('.v').innerHTML=C(0,0);$('c5').querySelector('.v').innerHTML=C(1,1)}
+ pose('c1',-1,cut(1),t,285,960,-4,1.2);pose('c5',-1,cut(1),t,795,980,4,1.3);
+ if(c==0){const e=$('scene');e.style.opacity=1;e.style.transform='none';e.innerHTML=`<svg width="1080" height="1320" viewBox="0 0 1080 1320">${[0,1,2,3,4].map(i=>{const ti=.25+i*.25,on=t>ti,k=back((t-ti)/.25);return `<g transform="translate(${320+i*110} 790) scale(${on?.6+.4*k:.6})"><circle r="40" fill="${on?'#3DF5C8':'#1c2742'}" stroke="#3DF5C8" stroke-width="5"/><text y="18" text-anchor="middle" font-family="Anton" font-size="50" fill="${on?'#06110e':'#3DF5C8'}">${i+1}</text></g>`}).join('')}<path d="M360 790h360" stroke="#3DF5C8" stroke-width="5" stroke-dasharray="10 14" opacity=".6"/></svg>`;const f=Math.exp(-Math.pow((t-1.3)/.12,2));$('c5').style.transform+=` scale(${1+.08*f})`;$('c5').style.boxShadow=`0 0 ${120*f}px rgba(61,245,200,${.9*f}),0 50px 100px rgba(0,0,0,.6)`}
+ {const k=.1*Math.exp(-Math.pow((t-H.yours-.1)/.15,2));pose('sr',H.yours-.15,cut(1),t,560,1490,-5,1.6);if(+$('sr').style.opacity)$('sr').style.transform+=` scale(${1+k})`}
+ // ch1: the chain at the bus stop
+ const L1=CH[2]-CH[1],lit=[0,1,2,3,4].map(i=>CH[1]+.15+i*Math.min(.9,(H.comet-CH[1]-.3)/4));
+ {const e=$('scene');let o=0,h='',y=0;const S=i=>`<svg width="1080" height="1320" viewBox="0 0 1080 1320">${i}</svg>`;
+  const ch=()=>[0,1,2,3,4].map(i=>{const on=t>lit[i],k=back((t-lit[i])/.25);return `<g transform="translate(${320+i*110} 70) scale(${on?.6+.4*k:.6})"><circle r="40" fill="${on?'#3DF5C8':'#1c2742'}" stroke="#3DF5C8" stroke-width="5"/><text y="18" text-anchor="middle" font-family="Anton" font-size="50" fill="${on?'#06110e':'#3DF5C8'}">${i+1}</text></g>`}).join('')+`<path d="M360 70h360" stroke="#3DF5C8" stroke-width="5" stroke-dasharray="10 14" opacity=".6"/>`;
+  if(c==1){o=1;const k=ease((t-lit[1]+.1)/.4);h=S(busstop(t)+ch()+`<g transform="translate(330 1012) scale(1.45)">${dog(t,k)}</g>`+(t>lit[4]-.2?comet(t,mix(1200,760,ease((t-lit[4]+.2)/.5)),760,1.15):'')+(t>lit[2]-.2?`<g transform="translate(690 420) scale(${back((t-lit[2]+.2)/.3)})"><rect x="-70" y="-50" width="140" height="100" rx="20" fill="#ffb4d0"/><text y="22" text-anchor="middle" font-family="Anton" font-size="64" fill="#3a0a1c">***</text></g>`:''));y=mix(700,0,back(q/.35))}
+  if(c>=6){o=1;h=S(busstop(t)+`<g transform="translate(330 1012) scale(1.5)">${dog(t,1)}</g>`+comet(t,700,810,1.05));y=c==6?mix(700,0,back(q/.4)):0}
+  if(c){e.style.opacity=o;if(o){e.innerHTML=h;e.style.transform=`translate(0px,${y}px)`}}}
+ ['q2','q3','q4','q5'].forEach((id,i)=>{const e=$(id);if(!e.dataset.n){e.dataset.n=1;e.insertAdjacentHTML('afterbegin',`<span style="display:inline-block;background:#0b1018;color:#fff;border-radius:50%;width:70px;height:70px;line-height:70px;text-align:center;margin-right:18px;font-size:50px">${i+2}</span>`)}});pose('q2',lit[1]-.05,cut(2),t,280,770,-4,1.8);pose('q3',lit[2]-.05,cut(2),t,330,895,3,1.8);pose('q4',lit[3]-.05,cut(2),t,300,1020,-2,1.8);pose('q5',lit[4]-.05,cut(2),t,320,1145,-3,1.8);
+ // ch2: study
+ pose('pn',CH[2]+.02,cut(3),t,540,690,-2,1.3);
+ {const o=pose('pp',CH[2]+.3,cut(3),t,290,1080,-2,1.25);if(o){const k=ease((t-CH[2]-.3)/.5);$('np').textContent=Math.round(879*k).toLocaleString('en-US');$('gp').innerHTML=grid(k,40,person,'#ffe27a');$('np').style.transform=`scale(${1+.12*Math.exp(-Math.pow((t-H.n1-.1)/.15,2))})`}}
+ {const o=pose('pa',CH[2]+.5,cut(3),t,790,1100,2,1.25);if(o){const k=ease((t-CH[2]-.5)/.5);$('na').textContent=Math.round(8590*k).toLocaleString('en-US');$('ga').innerHTML=grid(k,50,bot,'#3DF5C8');$('na').style.transform=`scale(${1+.12*Math.exp(-Math.pow((t-H.n2-.1)/.15,2))})`}}
+ // ch3: verdict table
+ {const o=pose('tb',CH[3]+.02,cut(4),t,540,1000,-1.5,1.15,.32,4);if(o){const R=[...$('tb').querySelectorAll('.r')],ap=[CH[3]+.1,CH[3]+.22,CH[3]+.34];R.forEach((r,i)=>{const z=cl((t-ap[i])/.2);r.style.opacity=z;r.style.transform=`translateX(${(1-back(z))*260}px)`});
+  const M=[[H.most,1,0,0],[H.drift+.05,0,0,1],[H.kept-.25,0,1,0],[H.kept,1,1,1],[H.bal,2,2,0],[H.bal+.12,2,2,1]];
+  M.forEach(([tt,ok,r,col])=>{const cell=R[r].querySelectorAll('.m')[col];const k=(t-tt)/.3;cell.innerHTML=k>0?(ok==2?mk3(k):mark(ok,k)):''})}}
+ // ch4-5: candle test + honey + save line
+ {const o=pose('ct',CH[4]+.02,cut(5)+(H.save-CH[5])+.05,t,540,c==5?mix(1000,930,ease((t-CH[5])/.3)):1000,1.5,1.15,.32,4);if(o){const R=[...$('ct').querySelectorAll('.r')],ap=[CH[4]+.1,CH[4]+.22,CH[4]+.34];R.forEach((r,i)=>{const z=cl((t-ap[i])/.2);r.style.opacity=z;r.style.transform=`translateX(${(1-back(z))*260}px)`});
+  const sub=['blood orange','"forty evenings"',''];
+  [0,0,1].forEach((ok,i)=>{const cell=R[i].querySelectorAll('.m')[0],k=(t-(H.none+.15+i*.18))/.3;cell.innerHTML=k>0?mark(ok,k)+(sub[i]?`<div class="s">${sub[i]}</div>`:''):''});
+  [1,1,1].forEach((ok,i)=>{const cell=R[i].querySelectorAll('.m')[1],k=(t-(H.with+.2+i*.15))/.3;cell.innerHTML=k>0?mark(ok,k):''});
+  const sc=$('ct').querySelector('.sc');sc.style.opacity=cl((t-H.one+.15)/.15);$('s1').style.transform=`scale(${1+.15*Math.exp(-Math.pow((t-H.one-.1)/.15,2))})`;$('s2').style.opacity=cl((t-H.three3+.1)/.12);$('s2').style.transform=`scale(${1+.15*Math.exp(-Math.pow((t-H.three3-.05)/.15,2))})`}}
+ pose('hy',H.honey-.1,H.save-.02,t,760,1500,6,1.7);
+ pose('rule',H.save-.05,cut(6),t,540,1100,-2,1.3);
+ pose('nx',CH[7]+.05,END+1,t,540,760,-2);
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];$('cap').innerHTML='<div>'+C.map(w=>{const on=i==0||t>=w[0]-.02,n=w[1].toLowerCase().replace(/[^a-z0-9]/g,'');return `<span class="${on?'on':''}">${HL.includes(n)?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
+ $('lab').textContent=c==0?'Our test: one story, 5 fresh Claude chats · Voice: AI-generated':c==1?'Our one run, Dec 21 · Claude Haiku 5.5 · outputs untouched':c==2?'879 wrote, 594 rated · Source: PNAS, Dec 8, 2026':c==3?'Source: PNAS, Dec 8, 2026 · Cornell + Goldsmiths':c==4?'Our test tonight: 10 fresh AI chats, 1 run each':c==5?'Our test · one run, not a study · made-up shop':'Promised for Dec 21: 4 days late · made with code';
+ let wx=-900;CH.slice(1,8).forEach(v=>{const z=(t-(v-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+(async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));seek(0);window.READY=true})();
+</script></body></html>
