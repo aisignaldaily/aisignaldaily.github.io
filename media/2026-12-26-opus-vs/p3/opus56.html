@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One drop</title>
+<style>
+  html,body{margin:0;height:100%;background:#120b07;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  canvas{display:block;width:min(100vw,56.25vh);height:min(100vh,177.778vw)}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+
+<script id="scene" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+precision highp int;
+out vec4 outColor;
+uniform vec2 uRes;
+uniform float uT;
+uniform float uTau;        // seconds since the drop touched the water (negative = still falling)
+uniform vec3 uCam;
+uniform vec3 uTgt;
+uniform vec4 uDrops[10];   // xyz, radius (0 = off)
+uniform vec4 uJet;         // height, radius, on, unused
+uniform vec4 uBound;       // sphere holding everything above the surface
+
+const float GH = 2.70;     // glass height
+const float LV = 2.02;     // water level
+const float GY = 0.012;    // tiny air gap under the glass
+const vec3 LDIR = normalize(vec3(-.66,.60,-.58));
+
+float hash(vec2 p){ p = fract(p*vec2(123.34,345.45)); p += dot(p,p+34.345); return fract(p.x*p.y); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
+}
+float fbm(vec2 p, int n){ float a=.5,s=0.; for(int i=0;i<n;i++){ s+=a*noise(p); p=mat2(1.6,1.2,-1.2,1.6)*p+2.3; a*=.5; } return s; }
+float smin(float a, float b, float k){ float h = max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
+float smax(float a, float b, float k){ return -smin(-a,-b,k); }
+
+/* ---------- water surface ---------- */
+float train(float r, float tau, float k, float c, float damp){
+  if(tau <= 0.) return 0.;
+  float front = c*tau;
+  float env = smoothstep(0.,.22,front-r+.04)*exp(-damp*tau)/sqrt(1.+5.*r);
+  return env*sin(k*(r-front));
+}
+float surf(vec2 p){
+  float r = length(p);
+  float h = .0035*sin(p.x*3.1+uT*1.3)+.003*sin(p.y*3.7-uT*1.1+p.x);
+  float t = uTau;
+  if(t > 0.){
+    h += .040*train(r, t, 17., .95, .95);
+    h += .020*train(2.-r, t, 17., .95, 1.0);          // bounce off the wall
+    h += .034*train(r, t-1.10, 19., .90, 1.05);       // second hit, from the falling jet
+    h += .014*train(2.-r, t-1.10, 19., .90, 1.1);
+    if(t < .36){
+      float s = sin(3.14159*t/.36);
+      h -= .40*s*exp(-r*r/.060);                      // crater
+      float rc = .27+.62*t, w = .055;
+      float ang = atan(p.y,p.x);
+      h += .17*s*(1.+.28*sin(ang*9.+1.))*exp(-(r-rc)*(r-rc)/(w*w*1.6));   // crown
+    }
+  }
+  h += .030*exp(-(.955-r)*13.);                       // meniscus
+  return LV + h;
+}
+
+/* ---------- shapes ---------- */
+float rbox2(vec2 p, vec2 b, float r){ vec2 q = abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
+
+float cavity(vec3 p){
+  float x = length(p.xz)-.030*(p.y-GH*.5);
+  return rbox2(vec2(x, p.y-(.24+2.)), vec2(.935,2.), .14)*.98;
+}
+float glassD(vec3 p){
+  float x = length(p.xz)-.030*(p.y-GH*.5);
+  float o = rbox2(vec2(x, p.y-GY-GH*.5), vec2(1.,GH*.5), .055)*.98;
+  return smax(o, -cavity(p), .035);
+}
+float waterD(vec3 p){
+  float d = p.y < LV-.75 ? cavity(p) : max(cavity(p), (p.y-surf(p.xz))*.6);
+  float bd = length(p-uBound.xyz)-uBound.w;
+  if(bd > .12) return min(d, bd);
+  if(uJet.z > .5){
+    float h = clamp((p.y-(LV-.12))/(uJet.x+.12), 0., 1.);
+    vec3 q = p-vec3(0.,LV-.12+h*(uJet.x+.12),0.);
+    float rad = uJet.y*mix(1.5,.72,h)+.018*sin(h*9.);
+    d = smin(d, (length(q)-rad)*.85, .16);
+  }
+  for(int i=0;i<10;i++) if(uDrops[i].w > 0.) d = smin(d, length(p-uDrops[i].xyz)-uDrops[i].w, .035);
+  return d;
+}
+int medium(vec3 p){ return glassD(p) < 0. ? 1 : (waterD(p) < 0. ? 2 : 0); }
+
+vec3 nrm(vec3 p, bool glass){
+  vec2 e = vec2(.0016,-.0016);
+  return glass
+   ? normalize(e.xyy*glassD(p+e.xyy)+e.yyx*glassD(p+e.yyx)+e.yxy*glassD(p+e.yxy)+e.xxx*glassD(p+e.xxx))
+   : normalize(e.xyy*waterD(p+e.xyy)+e.yyx*waterD(p+e.yyx)+e.yxy*waterD(p+e.yxy)+e.xxx*waterD(p+e.xxx));
+}
+
+/* ---------- room, out of focus ---------- */
+vec3 env(vec3 d){
+  float az = atan(d.x,-d.z), el = d.y;
+  vec3 c = mix(vec3(.13,.070,.036), vec3(.36,.225,.135), smoothstep(-.45,.7,el));
+  c *= .75+.25*noise(vec2(az*3.,el*4.));
+  vec2 w = vec2((az+.30)/.31, (el-.12)/.34);
+  c += vec3(1.,.58,.26)*.42*exp(-dot(w,w)*.30);                               // glow around the window
+  vec2 a = abs(w);
+  float in1 = (1.-smoothstep(.90,1.06,a.x))*(1.-smoothstep(.92,1.06,a.y));
+  float bars = smoothstep(.02,.10,a.x)*smoothstep(.02,.10,abs(w.y+.18));
+  vec3 outside = mix(vec3(1.7,1.35,.70), vec3(4.6,3.55,2.25), smoothstep(-.75,.35,w.y+.35*noise(vec2(az*9.,2.))));
+  outside *= .85+.3*noise(vec2(az*11.,el*11.));
+  c = mix(c, outside*(.24+.76*bars), in1);
+  float cur = smoothstep(.95,1.1,a.x)*(1.-smoothstep(1.35,1.6,a.x))*(1.-smoothstep(1.,1.25,a.y));
+  c += vec3(.75,.46,.24)*cur*(.55+.25*sin(az*70.));                           // curtain
+  for(int i=0;i<6;i++){                                                       // soft lamps deeper in the room
+    float f = float(i);
+    vec2 q = vec2(.16+f*.105, -.10+.17*hash(vec2(f,3.7)));
+    float r = .026+.018*hash(vec2(f,9.1));
+    c += vec3(1.,.55,.22)*.26*(1.-smoothstep(r*.72,r,length(vec2(az,el)-q)));
+  }
+  return c;
+}
+
+/* ---------- table ---------- */
+vec3 wood(vec2 p, float dist){
+  p = mat2(.985,.174,-.174,.985)*p;
+  float pl = floor(p.y/1.55), v = fract(p.y/1.55);
+  vec2 q = p+vec2(pl*7.3, pl*3.1);
+  float warp = fbm(vec2(q.x*.35,q.y*1.3), 4);
+  float ring = .5+.5*sin((q.y*3.6+warp*7.5)*3.2);
+  float grain = fbm(vec2(q.x*1.1,q.y*21.+warp*5.), 4);
+  float fib = noise(vec2(q.x*4.5,q.y*105.));
+  float f = clamp(1.2-dist*.055,0.,1.);
+  vec3 c = mix(vec3(.225,.098,.040), vec3(.52,.275,.120), clamp(.20+.42*ring*.7+.55*grain,0.,1.));
+  c *= mix(1., .78+.40*fib, f);
+  c *= .86+.26*hash(vec2(pl,4.));
+  float pore = smoothstep(.70,.86,noise(vec2(q.x*2.6,q.y*62.)));
+  c *= 1.-.32*pore*f;
+  float seam = smoothstep(.0,.014,v)*smoothstep(.0,.014,1.-v);
+  return c*mix(.22,1.,seam);
+}
+
+float gobo(vec2 p){                       // sunlight through the window panes
+  vec2 u = normalize(LDIR.xz);
+  vec2 q = vec2(p.x*u.y-p.y*u.x, dot(p,u));
+  vec2 a = vec2(q.x+.55, q.y*.8+.35);
+  float x = abs(fract(a.x/3.0+.5)-.5)*3.0, y = abs(fract(a.y/2.7+.5)-.5)*2.7;
+  float bars = smoothstep(.02,.24,1.5-x)*smoothstep(.02,.24,1.35-y);
+  float win = (1.-smoothstep(3.6,4.3,abs(a.x)))*(1.-smoothstep(4.6,5.6,abs(a.y)));
+  return win*mix(.18,1.,bars);
+}
+
+vec3 tableLight(vec2 p){
+  vec2 u = normalize(LDIR.xz);
+  float sl = LDIR.y/length(LDIR.xz);
+  float a = -dot(p,u), b = p.x*u.y-p.y*u.x;
+  float e = sqrt(max(1.06-b*b,0.));
+  float len = GH/sl, lenW = LV/sl;
+  float inS = (1.-smoothstep(.97,1.07,abs(b)))*smoothstep(-e-.05,-e+.04,a)*(1.-smoothstep(len+e-.10,len+e+.12,a));
+  float inW = inS*(1.-smoothstep(lenW+e*.9-.15,lenW+e*.9+.08,a));
+  float live = .25+exp(-max(uTau,0.)*.9)*step(0.,uTau);
+  float bb = b + .030*live*sin(a*7.-uT*5.)+.022*sin(a*3.1+uT*.9);
+  // the water column works as a cylindrical lens: light pulls into a bright spine
+  float w = mix(.62,.085,smoothstep(-.4,2.5,a));
+  float spine = min(.50/w,3.6)*exp(-bb*bb/(w*w));
+  float fold = exp(-pow((abs(bb)-w*1.55)/(.030+.03*w),2.))*.75;
+  float rip = pow(.5+.5*sin(a*11.-uT*4.+6.*noise(vec2(bb*5.,a*2.+uT*.5))),6.)*.5*live*exp(-bb*bb*3.);
+  float caus = .20+spine+fold+rip;
+  float upper = .62+.35*exp(-pow((abs(b)-.93)/.05,2.));
+  float k = mix(1., mix(upper,caus,inW/max(inS,1e-3)), inS);
+  float rimLine = exp(-pow((a-(lenW+e*.9))/.055,2.))*inS*.8;
+  vec3 warm = vec3(3.35,2.15,1.12);
+  return warm*gobo(p)*(k+rimLine);
+}
+
+vec3 table(vec3 P, vec3 rd, float dist){
+  vec3 alb = wood(P.xz, dist);
+  float r = length(P.xz);
+  float ao = 1.-.62*exp(-max(r-.96,0.)*5.5);
+  if(r < .96) ao = .55;
+  vec3 c = alb*(vec3(.46,.33,.24)*ao + tableLight(P.xz)*mix(.75,1.,ao));
+  vec3 R = normalize(vec3(rd.x,-rd.y,rd.z) + vec3(0.,0.,.05)*(noise(P.xz*vec2(3.,40.))-.5));
+  float F = .035+.60*pow(1.-max(-rd.y,0.),5.);
+  vec3 e = (env(R)+env(normalize(R+vec3(.07,.05,0.)))+env(normalize(R+vec3(-.07,.09,0.))))/3.;
+  c += e*F*(.75+.4*alb.r)*mix(.35,1.,ao);
+  return c;
+}
+
+vec3 world(vec3 ro, vec3 rd){
+  if(rd.y < -.001){
+    float t = (0.-ro.y)/rd.y;
+    vec3 P = ro+rd*t;
+    float d = length(P-uCam);
+    float edge = smoothstep(-4.9,-4.1,P.z);           // far table edge, softened by the lens
+    vec3 c = vec3(0.);
+    if(edge > 0.) c = table(P,rd,d);
+    if(edge < 1.) c = mix(env(rd), c, edge);
+    return c;
+  }
+  return env(rd);
+}
+vec3 cheap(vec3 rd){ return rd.y < 0. ? mix(vec3(.42,.23,.11), env(vec3(rd.x,-rd.y,rd.z)), .12) : env(rd); }
+
+float fresnel(float c, float n1, float n2){
+  float s2 = (n1/n2)*(n1/n2)*(1.-c*c);
+  if(s2 >= 1.) return 1.;
+  float ct = sqrt(1.-s2);
+  float a = (n1*c-n2*ct)/(n1*c+n2*ct), b = (n1*ct-n2*c)/(n1*ct+n2*c);
+  return .5*(a*a+b*b);
+}
+
+float ior(int m){ return m==1 ? 1.50 : (m==2 ? 1.333 : 1.); }
+
+vec3 trace(vec3 ro, vec3 rd){
+  // everything that refracts sits in one tall cylinder
+  vec3 o = ro;
+  float A = dot(rd.xz,rd.xz), B = dot(ro.xz,rd.xz), C = dot(ro.xz,ro.xz)-1.21;
+  float D = B*B-A*C;
+  if(D < 0.) return world(ro,rd);
+  float t = (-B-sqrt(D))/A;
+  float yIn = ro.y+rd.y*t, yOut = ro.y+rd.y*(-B+sqrt(D))/A;
+  if(min(yIn,yOut) > 5.4 || yIn < 0.) return world(ro,rd);
+  vec3 p = ro+rd*max(t,0.);
+
+  vec3 col = vec3(0.), thr = vec3(1.);
+  int m = 0;
+  for(int ev=0; ev<10; ev++){
+    float s = 0.; bool hit = false; float g = 0., w = 0.;
+    for(int i=0;i<72;i++){
+      vec3 q = p+rd*s;
+      if(m == 0){
+        if(q.y < 0. || dot(q.xz,q.xz) > 1.28 || (q.y > 5.4 && rd.y > 0.)) break;
+        g = glassD(q); w = waterD(q);
+      } else if(m == 1){ g = glassD(q); w = 1.; }
+      else { w = waterD(q); g = 1.; }
+      float d = m==0 ? min(g,w) : (m==1 ? -g : -w);
+      if(d < .0007){ hit = true; break; }
+      s += d;
+      if(s > 14.) break;
+    }
+    vec3 q = p+rd*s;
+    if(m == 1) thr *= exp(-s*vec3(.115,.035,.065));
+    else if(m == 2) thr *= exp(-s*vec3(.085,.026,.022));
+    if(!hit){ p = q; break; }
+
+    bool isG = m==1 || (m==0 && g < w);
+    vec3 N = nrm(q, isG);
+    if(dot(N,rd) > 0.) N = -N;
+    int m2 = medium(q-N*.0035);
+    if(m2 == m){ p = q+rd*.009; m = medium(p); continue; }
+
+    float n1 = ior(m), n2 = ior(m2);
+    float F = fresnel(min(max(dot(-rd,N),0.),1.), n1, n2);
+    vec3 rf = reflect(rd,N);
+    if(F > .999){ rd = rf; p = q+N*.0035; continue; }
+    col += thr*F*cheap(rf)*(m==0 ? 1.25 : .8);
+    if(m == 0){                                   // crisp glint of the sun
+      float sp = pow(max(dot(rf,LDIR),0.), 1400.);
+      col += thr*vec3(1.,.86,.62)*sp*14.*F*4.;
+    }
+    thr *= 1.-F;
+    rd = normalize(refract(rd,N,n1/n2));
+    p = q-N*.0035; m = m2;
+    if(max(thr.r,max(thr.g,thr.b)) < .02) break;
+  }
+  vec3 bg = m == 0 ? world(p,rd) : cheap(rd)*.6;
+  return col + thr*bg;
+}
+
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy*2.-uRes)/uRes.y;
+  vec3 f = normalize(uTgt-uCam);
+  vec3 r = normalize(cross(f, vec3(0,1,0)));
+  vec3 u = cross(r, f);
+  vec3 rd = normalize(f+(uv.x*r+uv.y*u)*.306);      // ~34 deg vertical fov
+  vec3 c = trace(uCam, rd);
+
+  // warm light spilling in from the window side
+  c += vec3(1.,.60,.28)*.050*smoothstep(.7,-.9,uv.x)*smoothstep(-.8,1.,uv.y)*(1.+.2*sin(uT*.4));
+  c = aces(c*.86);
+  c = pow(c, vec3(1./2.2));
+  c = mix(c, c*c*(3.-2.*c), .22);
+  vec2 v = gl_FragCoord.xy/uRes-.5;
+  c *= 1.-.75*dot(v,v);
+  c += (hash(gl_FragCoord.xy+fract(uT)*57.)-.5)*.014;
+  outColor = vec4(c,1.);
+}
+</script>
+
+<script id="post" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+out vec4 outColor;
+uniform sampler2D uTex;
+uniform vec2 uRes;
+float L(vec3 c){ return dot(c, vec3(.299,.587,.114)); }
+void main(){
+  vec2 p = 1./uRes, uv = gl_FragCoord.xy*p;
+  vec3 m = texture(uTex,uv).rgb;
+  float a = L(texture(uTex,uv+vec2(-1,-1)*p).rgb), b = L(texture(uTex,uv+vec2(1,-1)*p).rgb);
+  float c = L(texture(uTex,uv+vec2(-1,1)*p).rgb), d = L(texture(uTex,uv+vec2(1,1)*p).rgb), e = L(m);
+  float mn = min(e,min(min(a,b),min(c,d))), mx = max(e,max(max(a,b),max(c,d)));
+  vec2 dir = vec2(-((a+b)-(c+d)), (a+c)-(b+d));
+  float red = max((a+b+c+d)*.03125, .0078125);
+  dir = clamp(dir/(min(abs(dir.x),abs(dir.y))+red), -8., 8.)*p;
+  vec3 A = .5*(texture(uTex,uv-dir/6.).rgb + texture(uTex,uv+dir/6.).rgb);
+  vec3 B = A*.5 + .25*(texture(uTex,uv-dir*.5).rgb + texture(uTex,uv+dir*.5).rgb);
+  float lb = L(B);
+  vec3 o = (lb < mn || lb > mx) ? A : B;
+  // small halation around the brightest highlights
+  vec3 h = vec3(0.);
+  for(int i=0;i<12;i++){
+    float g = float(i)*2.39996, r = 3.+float(i)*1.9;
+    vec3 s = texture(uTex, uv+vec2(cos(g),sin(g))*r*p).rgb;
+    h += max(s-.86,0.);
+  }
+  o += h/12.*vec3(1.,.8,.55)*.9;
+  outColor = vec4(o,1.);
+}
+</script>
+
+<script>
+(function(){
+  const cv = document.getElementById('c'), W = 1080, HH = 1920;
+  const gl = cv.getContext('webgl2', {antialias:false, alpha:false, preserveDrawingBuffer:true, powerPreference:'high-performance'});
+  if(!gl){ document.body.textContent = 'This scene needs WebGL 2.'; return; }
+
+  const VS = '#version 300 es\nvoid main(){ vec2 p = vec2((gl_VertexID<<1)&2, gl_VertexID&2); gl_Position = vec4(p*2.-1.,0.,1.); }';
+  function prog(fs){
+    const p = gl.createProgram();
+    [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]].forEach(([ty,src])=>{
+      const s = gl.createShader(ty); gl.shaderSource(s,src.trim()); gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+      gl.attachShader(p,s);
+    });
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p));
+    const cache = {};
+    return {p, u:n => n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(p,n))};
+  }
+  const scene = prog(document.getElementById('scene').textContent);
+  const post  = prog(document.getElementById('post').textContent);
+  gl.bindVertexArray(gl.createVertexArray());
+
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,W,HH,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  const fb = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+
+  /* ---------- one 5-second cycle ---------- */
+  const PERIOD = 5, FALL = .62, LV = 2.02, Y0 = 4.55, GR = 7;
+  const gFall = 2*(Y0-LV)/(FALL*FALL);
+  const h = n => { const s = Math.sin(n*127.1+11.7)*43758.5453; return s-Math.floor(s); };
+  const crown = [];
+  for(let i=0;i<8;i++) crown.push({
+    a:i/8*Math.PI*2+h(i)*.55, r0:.27, v:.30+.50*h(i+20), vy:1.45+1.15*h(i+40), s:.022+.024*h(i+60), t:.09+.06*h(i+80)
+  });
+  const drops = new Float32Array(40);
+
+  function simulate(ct){
+    drops.fill(0);
+    const tau = ct-FALL;
+    let maxY = LV+.3;
+    if(tau < 0){
+      const y = Y0-.5*gFall*ct*ct;
+      drops.set([0,y,0,.092],0);
+      // a hint of the drop's tail while it is young
+      drops.set([0,y+.075*(1-ct/FALL)+.02,0,.055],4);
+      return {tau, jet:[0,0,0,0], bound:[0,y+.03,0,.24]};
+    }
+    crown.forEach((c,i)=>{
+      const t = tau-c.t; if(t < 0) return;
+      const y = LV+.12+c.vy*t-.5*GR*t*t;
+      if(y < LV-.03) return;
+      const r = c.r0+c.v*t;
+      drops.set([Math.cos(c.a)*r,y,Math.sin(c.a)*r,c.s],i*4);
+      maxY = Math.max(maxY,y);
+    });
+    // Worthington jet, then the bead it throws
+    let jet = [0,0,0,0];
+    const j = (tau-.30)/.78;
+    if(j > 0 && j < 1){
+      const k = Math.sin(Math.PI*Math.pow(j,.85));
+      jet = [Math.max(.72*k-.06,-.05), .070*Math.min(1,k*2.2)+.004, 1, 0];
+      maxY = Math.max(maxY, LV+jet[0]+.1);
+    }
+    const b = tau-.58;
+    if(b > 0){
+      const y = LV+.68+1.0*b-.5*GR*b*b;
+      if(y > LV-.05){ drops.set([.006,y,.004,.066],32); maxY = Math.max(maxY,y); }
+    }
+    const top = maxY+.1, bot = LV-.35;
+    const half = (top-bot)/2;
+    return {tau, jet, bound:[0,bot+half,0,Math.hypot(half,.45)+.12]};
+  }
+
+  let t0 = null;
+  function frame(now){
+    if(t0 === null) t0 = now;
+    const t = (now-t0)/1000;
+    const s = simulate(t % PERIOD);
+
+    // slow close-up move: drift around the glass while easing in and out
+    const az = .10+.30*Math.sin(t*.16), dist = 8.35-1.05*Math.sin(t*.13+.2);
+    const el = .315+.055*Math.sin(t*.11+.8);
+    const tx = 0, ty = 1.62+.10*Math.sin(t*.13+.2), tz = 0;
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+    gl.viewport(0,0,W,HH);
+    gl.useProgram(scene.p);
+    gl.uniform2f(scene.u('uRes'),W,HH);
+    gl.uniform1f(scene.u('uT'),t);
+    gl.uniform1f(scene.u('uTau'),s.tau);
+    gl.uniform3f(scene.u('uCam'),tx+Math.sin(az)*Math.cos(el)*dist, ty+Math.sin(el)*dist, tz+Math.cos(az)*Math.cos(el)*dist);
+    gl.uniform3f(scene.u('uTgt'),tx,ty,tz);
+    gl.uniform4fv(scene.u('uDrops[0]'),drops);
+    gl.uniform4fv(scene.u('uJet'),s.jet);
+    gl.uniform4fv(scene.u('uBound'),s.bound);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0,0,W,HH);
+    gl.useProgram(post.p);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(post.u('uTex'),0);
+    gl.uniform2f(post.u('uRes'),W,HH);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
