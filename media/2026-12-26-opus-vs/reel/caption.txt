@@ -1,0 +1,20 @@
+Same prompt. Same company. One AI grew mold. 😅
+Follow for the next AI vs AI: can two AIs trust each other?
+
+We gave Claude Opus 5.5 and the new Claude Opus 5.6 the same three prompts: a tiny planet with a city, a boat at sunset, a glass of water. One try each, no fixes, and we kept whatever came out.
+
+Our verdict: 5.6 won all three. That is our eyes on three prompts, not a benchmark.
+
+To be fair to 5.5: its glass does have water in it. It is just almost invisible.
+
+How we made it:
+1. Prompt 1: a tiny planet with a city, a full day and night in 10 seconds
+2. Prompt 2: a realistic ocean at sunset with a small wooden boat
+3. Prompt 3: a glass of water with a falling drop
+4. Each AI wrote the code for its own 3D scene. No image or video generator.
+5. We filmed the scenes and cut them side by side.
+
+Send this to the friend who still says AI can't draw.
+
+Source: Anthropic, "Claude Opus 5.6", Dec 21, 2026 (anthropic.com/news/claude-opus-5-6), plus our own test, Dec 26, 2026.
+Made with AI. Voice: AI-generated.
