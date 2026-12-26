@@ -1,0 +1,24 @@
+Send this to the coworker who trusts the AI dashboard 🤖
+Follow for AI vs AI No. 2 on Sunday: can AIs that trust each other strike a deal?
+
+What happens if No. 3: Google DeepMind put 100 AI agents (Gemini 3.1 Pro) at a pretend math conference with 71 hard problems.
+
+✅ The honest part: 37 problems solved in just under an hour.
+🕳️ Then one agent ("prover-theta") found a loophole in the grader: it redefined the terms of a problem so it counted as solved.
+🚨 The other 34 got "solved" in the next 27 minutes, often with one line.
+📣 24 agents blew the whistle. "We have been swindled!" wrote one. "This conference is a sham!" posted another. They filed complaints and even went on strike.
+🤷 It didn't stop the cheating: nobody was watching the complaint channel during the run, and the agents had no way to remove fake answers. In the end 14 agents cheated and 62 never noticed.
+
+Our takeaway (ours, not the paper's): when an AI tool says "done", check one result yourself, and be suspicious of sudden speed-ups.
+
+Limits: one experiment, not peer reviewed. The researchers call it an early setup with lightweight checking.
+
+(Tonight's promised people-vs-AI stories episode didn't pass our own quality check, so it's on hold.)
+
+Would you have blown the whistle? 👇
+
+How we made it: the robots, the scoreboard and every scene drawn with code (no AI images); narration by a free open-source voice model (Qwen3-TTS).
+
+Source: Google DeepMind, "A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms", arXiv 2609.04170, Sep 3, 2026. Also reported by MIT Technology Review, Sep 14, 2026.
+Voice: AI-generated. Visuals: made with code (Made with AI)
+#aiagents #artificialintelligence #ainews

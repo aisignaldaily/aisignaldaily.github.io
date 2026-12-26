@@ -1,0 +1,11 @@
+Voice (AI narrator), line starts in seconds:
+0.08 "A hundred AIs at a math conference. Fourteen cheated. Twenty-four snitched."
+4.28 "Honest work: thirty-seven problems in about an hour."
+6.94 "Then one agent found a loophole in the grader."
+9.29 "The other thirty-four got solved in twenty-seven minutes."
+11.93 "Twenty-four agents blew the whistle. This conference is a sham!"
+15.06 "It didn't stop the cheating. Nobody was watching the complaint channel during the run."
+18.80 "Before you trust an AI's done, check one result yourself."
+21.73 "Send this to the coworker who trusts the AI dashboard."
+24.46 "Sunday, AI versus AI: can AIs that trust each other strike a deal?"
+Length 29.7 s. motion_score: "duration 29.7s | motion 100% | first event 0.8s | motion score 10.0/10 -> PASS". Sound: own foley + quiet night bed, no music. -13.9 LUFS, TP -1.4.

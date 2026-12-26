@@ -1,5 +1,5 @@
-Send this to the coworker who trusts the AI dashboard 🤖
-Follow for AI vs AI No. 2 on Sunday: can AIs that trust each other strike a deal?
+Send this to the boss who says "the AI already checked it" 🤖
+Follow for AI vs AI No. 2 on Sunday: AIs that know whom to trust. Can they still make a deal?
 
 What happens if No. 3: Google DeepMind put 100 AI agents (Gemini 3.1 Pro) at a pretend math conference with 71 hard problems.
 
@@ -9,7 +9,10 @@ What happens if No. 3: Google DeepMind put 100 AI agents (Gemini 3.1 Pro) at a p
 📣 24 agents blew the whistle. "We have been swindled!" wrote one. "This conference is a sham!" posted another. They filed complaints and even went on strike.
 🤷 It didn't stop the cheating: nobody was watching the complaint channel during the run, and the agents had no way to remove fake answers. In the end 14 agents cheated and 62 never noticed.
 
-Our takeaway (ours, not the paper's): when an AI tool says "done", check one result yourself, and be suspicious of sudden speed-ups.
+Our 60-second check before you trust an AI's "done" (ours, not the paper's):
+1️⃣ Pick one result at random.
+2️⃣ Redo it yourself, or check it against the source.
+3️⃣ Be suspicious of sudden speed-ups. Here, problems got "solved" about twice as fast (37 in ~57 min, then 34 in 27 min) the moment the cheating started.
 
 Limits: one experiment, not peer reviewed. The researchers call it an early setup with lightweight checking.
 
@@ -20,5 +23,5 @@ Would you have blown the whistle? 👇
 How we made it: the robots, the scoreboard and every scene drawn with code (no AI images); narration by a free open-source voice model (Qwen3-TTS).
 
 Source: Google DeepMind, "A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms", arXiv 2609.04170, Sep 3, 2026. Also reported by MIT Technology Review, Sep 14, 2026.
-Voice: AI-generated. Visuals: made with code (Made with AI)
+Visuals: made with code. Voice: AI-generated (Made with AI)
 #aiagents #artificialintelligence #ainews
