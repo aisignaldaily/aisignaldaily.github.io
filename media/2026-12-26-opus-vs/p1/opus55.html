@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ocean at Sunset</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  canvas{display:block;width:min(100vw,56.25vh);height:min(177.7778vw,100vh)}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+const W = 1080, H = 1920;
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: false, stencil: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.8;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(52, W / H, 0.1, 12000);
+
+const SUN = new THREE.Vector3(-0.21, 0.062, -0.975).normalize();
+
+// ---------- waves (shared CPU / GPU) ----------
+// [direction angle in degrees (0 = toward camera, +z), steepness, wavelength m]
+const WAVE_DEF = [
+  [8, 0.12, 70], [-22, 0.11, 33], [35, 0.10, 17], [-48, 0.12, 10.5],
+  [64, 0.11, 6.8], [-12, 0.10, 4.2], [100, 0.08, 2.7], [-75, 0.07, 1.8]
+];
+const WAVES = WAVE_DEF.map(([a, st, L]) => {
+  const r = a * Math.PI / 180;
+  return new THREE.Vector4(Math.sin(r), Math.cos(r), st, L);
+});
+
+function gerstner(x, z, t) {
+  let dx = 0, dy = 0, dz = 0;
+  for (const w of WAVES) {
+    const k = 2 * Math.PI / w.w, c = Math.sqrt(9.8 / k);
+    const f = k * (w.x * x + w.y * z - c * t), a = w.z / k;
+    const cf = Math.cos(f);
+    dx += w.x * a * cf; dy += a * Math.sin(f); dz += w.y * a * cf;
+  }
+  return [dx, dy, dz];
+}
+function waveHeight(x, z, t) {
+  let px = x, pz = z;
+  for (let i = 0; i < 3; i++) { const d = gerstner(px, pz, t); px = x - d[0]; pz = z - d[2]; }
+  return gerstner(px, pz, t)[1];
+}
+
+// ---------- shared GLSL ----------
+const COMMON = /* glsl */`
+uniform vec3 uSunDir;
+uniform float uTime;
+float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
+  return mix(mix(hash12(i), hash12(i+vec2(1.,0.)), u.x), mix(hash12(i+vec2(0.,1.)), hash12(i+vec2(1.,1.)), u.x), u.y);
+}
+const mat2 ROT = mat2(1.6, 1.2, -1.2, 1.6);
+float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<5;i++){ s+=a*vnoise(p); p=ROT*p; a*=.5; } return s; }
+float fbm3(vec2 p){ float a=.5, s=0.; for(int i=0;i<3;i++){ s+=a*vnoise(p); p=ROT*p; a*=.5; } return s; }
+
+vec3 skyBase(vec3 d){
+  float e = max(d.y, 0.0);
+  vec3 hor = vec3(1.30,0.56,0.22), low = vec3(0.98,0.42,0.27), mid = vec3(0.50,0.26,0.36), top = vec3(0.09,0.11,0.26);
+  vec3 c = mix(hor, low, smoothstep(0.0, 0.05, e));
+  c = mix(c, mid, smoothstep(0.03, 0.18, e));
+  c = mix(c, top, smoothstep(0.14, 0.6, e));
+  float side = dot(normalize(d.xz + 1e-5), normalize(uSunDir.xz)) * 0.5 + 0.5;
+  c *= mix(1.0, mix(0.55, 1.0, side), 1.0 - smoothstep(0.3, 0.9, e));
+  float mu = max(dot(d, uSunDir), 0.0);
+  c += vec3(1.3,0.55,0.16) * pow(mu, 5.0) * (1.0 - smoothstep(0.0, 0.3, e)) * 0.9;
+  c += vec3(1.7,0.85,0.35) * pow(mu, 60.0) * 0.8;
+  c += vec3(3.0,1.7,0.8) * pow(mu, 700.0) * 1.6;
+  return c;
+}
+vec4 cloudLayer(vec3 d){
+  if (d.y <= 0.0) return vec4(0.0);
+  vec2 uv = d.xz / (d.y + 0.06);
+  vec2 p = vec2(uv.x * 0.22, uv.y * 0.9) + vec2(uTime * 0.004, uTime * 0.002);
+  float n = fbm(p * 1.3);
+  float n2 = fbm(p * 3.1 + 7.3);
+  float m = n * 0.8 + n2 * 0.25;
+  float dens = smoothstep(0.50, 0.80, m);
+  dens *= smoothstep(0.012, 0.1, d.y) * (1.0 - smoothstep(0.35, 0.8, d.y) * 0.5);
+  float mu = max(dot(d, uSunDir), 0.0);
+  vec3 shade = vec3(0.28,0.17,0.24) * (0.7 + 0.6 * pow(mu, 4.0));
+  vec3 lit = vec3(1.9,0.85,0.38) * (0.25 + 2.2 * pow(mu, 10.0)) + vec3(0.9,0.4,0.35) * 0.25;
+  float thick = smoothstep(0.55, 0.95, m);
+  vec3 c = mix(lit, shade, thick * 0.75);
+  c = mix(c, c * vec3(0.85,0.75,1.05), smoothstep(0.1, 0.4, d.y));
+  float a = dens * 0.9;
+  a *= 1.0 - 0.85 * smoothstep(0.9990, 0.99985, mu);
+  return vec4(c, a);
+}
+vec3 skyFull(vec3 d){ vec4 cl = cloudLayer(d); return mix(skyBase(d), cl.rgb, cl.a); }
+`;
+
+// ---------- sky ----------
+const skyMat = new THREE.ShaderMaterial({
+  uniforms: { uSunDir: { value: SUN }, uTime: { value: 0 } },
+  side: THREE.BackSide, depthWrite: false,
+  vertexShader: /* glsl */`
+    varying vec3 vWorld;
+    void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vWorld = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+  fragmentShader: COMMON + /* glsl */`
+    varying vec3 vWorld;
+    void main(){
+      vec3 d = normalize(vWorld - cameraPosition);
+      vec3 col;
+      if (d.y < 0.0) {
+        col = mix(skyBase(normalize(vec3(d.x, 0.001, d.z))), vec3(0.02,0.035,0.05), smoothstep(0.0, 0.15, -d.y));
+      } else {
+        col = skyBase(d);
+        float mu = dot(d, uSunDir);
+        col += vec3(45.0,26.0,12.0) * smoothstep(0.99983, 0.99992, mu);
+        vec4 cl = cloudLayer(d);
+        col = mix(col, cl.rgb, cl.a);
+      }
+      gl_FragColor = vec4(col, 1.0);
+    }`
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(6000, 64, 32), skyMat);
+sky.renderOrder = -1; sky.frustumCulled = false;
+scene.add(sky);
+
+// environment lighting from the same sky
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 64, 32), skyMat));
+scene.environment = pmrem.fromScene(envScene, 0.04, 0.1, 200).texture;
+
+// ---------- ocean ----------
+function buildOceanGeo(N, A, B, P) {
+  const map = t => Math.sign(t) * (A * Math.abs(t) + B * Math.pow(Math.abs(t), P));
+  const pos = new Float32Array((N + 1) * (N + 1) * 3);
+  let k = 0;
+  for (let j = 0; j <= N; j++) {
+    const z = map(j / N * 2 - 1);
+    for (let i = 0; i <= N; i++) { pos[k++] = map(i / N * 2 - 1); pos[k++] = 0; pos[k++] = z; }
+  }
+  const idx = new Uint32Array(N * N * 6); k = 0;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1;
+    idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  return g;
+}
+
+const waterMat = new THREE.ShaderMaterial({
+  uniforms: { uSunDir: { value: SUN }, uTime: { value: 0 }, uWaves: { value: WAVES } },
+  vertexShader: /* glsl */`
+    uniform vec4 uWaves[8];
+    uniform float uTime;
+    varying vec3 vWorld; varying vec3 vNormalW; varying float vFoam; varying float vHeight;
+    void main(){
+      vec3 p = position;
+      vec3 g = p; vec3 tng = vec3(1.,0.,0.), bin = vec3(0.,0.,1.);
+      float dist = length(p.xz - cameraPosition.xz);
+      for (int i = 0; i < 8; i++) {
+        vec4 w = uWaves[i]; vec2 d = normalize(w.xy); float L = w.w;
+        float st = w.z * (1.0 - smoothstep(L * 25.0, L * 80.0, dist));
+        float k = 6.2831853 / L; float c = sqrt(9.8 / k);
+        float f = k * (dot(d, p.xz) - c * uTime); float a = st / k;
+        float cf = cos(f), sf = sin(f);
+        g.x += d.x * a * cf; g.y += a * sf; g.z += d.y * a * cf;
+        tng += vec3(-d.x*d.x*st*sf, d.x*st*cf, -d.x*d.y*st*sf);
+        bin += vec3(-d.x*d.y*st*sf, d.y*st*cf, -d.y*d.y*st*sf);
+      }
+      vNormalW = normalize(cross(bin, tng));
+      float jac = tng.x * bin.z - tng.z * bin.x;
+      vFoam = smoothstep(0.55, 0.28, jac);
+      vHeight = g.y;
+      vWorld = g;
+      gl_Position = projectionMatrix * viewMatrix * vec4(g, 1.0);
+    }`,
+  fragmentShader: COMMON + /* glsl */`
+    varying vec3 vWorld; varying vec3 vNormalW; varying float vFoam; varying float vHeight;
+    float rip(vec2 p){ return fbm3(p*0.45 + uTime*vec2(0.06,0.17)) + 0.5*fbm3(p*1.3 + uTime*vec2(-0.12,0.09)); }
+    float swellN(vec2 p){ return fbm3(p*0.06 + uTime*vec2(0.01,0.025)); }
+    void main(){
+      vec3 toCam = cameraPosition - vWorld; float dist = length(toCam); vec3 V = toCam / dist;
+      vec3 L = uSunDir;
+      vec2 p = vWorld.xz;
+      float fade = exp(-dist * 0.02);
+      float far = smoothstep(30.0, 900.0, dist);
+
+      float e = 0.06;
+      float h0 = rip(p), hx = rip(p + vec2(e,0.)), hz = rip(p + vec2(0.,e));
+      vec3 dn = vec3(-(hx-h0)/e, 0.0, -(hz-h0)/e);
+      float E = 2.0;
+      float s0 = swellN(p), sx = swellN(p + vec2(E,0.)), sz = swellN(p + vec2(0.,E));
+      vec3 dn2 = vec3(-(sx-s0)/E, 0.0, -(sz-s0)/E) * 18.0;
+      vec3 N = normalize(vNormalW + dn * 0.22 * fade + dn2 * 0.12 * far);
+
+      float NdV = max(dot(N, V), 0.0);
+      float fres = 0.02 + 0.98 * pow(1.0 - NdV, 5.0);
+      vec3 R = reflect(-V, N); R.y = abs(R.y) + 0.002; R = normalize(R);
+      vec3 refl = skyFull(R);
+
+      vec3 sunC = vec3(1.0, 0.56, 0.26);
+      float rl = max(dot(R, L), 0.0);
+      float spec = pow(rl, mix(2500.0, 350.0, far)) * mix(60.0, 10.0, far)
+                 + pow(rl, 90.0) * 1.2 + pow(rl, 12.0) * 0.12;
+      float sp = vnoise(p*6.0 + vec2(uTime*1.7, -uTime*1.3)) * vnoise(p*9.3 - vec2(uTime*1.1, uTime*2.1));
+      spec += smoothstep(0.55, 0.8, sp) * pow(rl, 25.0) * 40.0 * exp(-dist * 0.008);
+
+      // body + backlit scattering through crests
+      float crest = smoothstep(-0.8, 1.6, vHeight);
+      vec3 hv = normalize(vec3(-V.x, 0.0, -V.z));
+      vec3 sh = normalize(vec3(L.x, 0.0, L.z));
+      float back = pow(max(dot(hv, sh), 0.0), 2.0);
+      float sss = back * pow(crest, 1.5) * clamp(dot(N, V) * 0.8 + 0.2, 0.0, 1.0);
+      vec3 body = vec3(0.004,0.018,0.028) + vec3(0.05,0.20,0.17) * sss * 1.6 + vec3(0.06,0.03,0.03) * crest * 0.15;
+
+      vec3 col = mix(body, refl, fres);
+      col += sunC * spec;
+
+      float fm = vFoam * smoothstep(0.45, 0.75, fbm3(p * 1.5 + uTime * 0.2)) * (1.0 - far * 0.7);
+      col = mix(col, vec3(0.9,0.62,0.48) * 0.8, fm * 0.7);
+
+      vec3 haze = skyBase(normalize(vec3(-V.x, 0.01, -V.z)));
+      float fogF = 1.0 - exp(-dist * 0.0012);
+      col = mix(col, haze, fogF * 0.95);
+
+      gl_FragColor = vec4(col, 1.0);
+    }`
+});
+// mask out water inside the boat (stencil written by the boat's opening)
+waterMat.stencilWrite = true;
+waterMat.stencilRef = 1;
+waterMat.stencilFunc = THREE.NotEqualStencilFunc;
+waterMat.stencilFail = THREE.KeepStencilOp;
+waterMat.stencilZFail = THREE.KeepStencilOp;
+waterMat.stencilZPass = THREE.KeepStencilOp;
+
+const ocean = new THREE.Mesh(buildOceanGeo(640, 80, 3920, 5), waterMat);
+ocean.frustumCulled = false;
+ocean.renderOrder = 2;
+scene.add(ocean);
+
+// ---------- procedural textures ----------
+function plankTexture(paint) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+  const g = c.getContext('2d');
+  let seed = paint ? 11 : 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const planks = 8, ph = 1024 / planks;
+  for (let p = 0; p < planks; p++) {
+    const y0 = p * ph;
+    g.fillStyle = paint ? `hsl(196,${34 + rnd() * 6}%,${27 + rnd() * 5}%)`
+                        : `hsl(${22 + rnd() * 9},${52 + rnd() * 12}%,${28 + rnd() * 9}%)`;
+    g.fillRect(0, y0, 1024, ph);
+    for (let k = 0; k < 90; k++) {
+      const yy = y0 + rnd() * ph, amp = 1 + rnd() * 3, freq = 0.004 + rnd() * 0.01, ph2 = rnd() * 6.28;
+      g.strokeStyle = paint ? `rgba(255,255,255,${0.015 + rnd() * 0.03})`
+        : (rnd() < 0.55 ? `rgba(40,18,6,${0.08 + rnd() * 0.15})` : `rgba(255,200,140,${0.04 + rnd() * 0.08})`);
+      g.lineWidth = 0.6 + rnd() * 1.6;
+      g.beginPath();
+      for (let x = 0; x <= 1024; x += 16) { const y = yy + Math.sin(x * freq + ph2) * amp; x === 0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+      g.stroke();
+    }
+    if (!paint && rnd() < 0.6) {
+      const kx = rnd() * 1024, ky = y0 + ph * (0.3 + rnd() * 0.4);
+      const gr = g.createRadialGradient(kx, ky, 1, kx, ky, 14);
+      gr.addColorStop(0, 'rgba(35,15,5,0.8)'); gr.addColorStop(1, 'rgba(35,15,5,0)');
+      g.fillStyle = gr; g.beginPath(); g.ellipse(kx, ky, 22, 9, 0, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = 'rgba(10,5,2,0.75)'; g.fillRect(0, y0, 1024, 3);
+    g.fillStyle = 'rgba(255,230,200,0.12)'; g.fillRect(0, y0 + 3, 1024, 2);
+  }
+  if (paint) {
+    g.fillStyle = '#d6c9b0';
+    g.fillRect(0, 0, 1024, ph * 0.55); g.fillRect(0, 1024 - ph * 0.55, 1024, ph * 0.55);
+    g.fillStyle = 'rgba(10,5,2,0.6)'; g.fillRect(0, ph * 0.55, 1024, 3); g.fillRect(0, 1024 - ph * 0.55 - 3, 1024, 3);
+    for (let k = 0; k < 500; k++) {
+      g.fillStyle = `rgba(${90 + rnd() * 40},${55 + rnd() * 20},30,${0.15 + rnd() * 0.35})`;
+      g.fillRect(rnd() * 1024, rnd() * 1024, 2 + rnd() * 30, 1 + rnd() * 2);
+    }
+  }
+  for (let k = 0; k < 3000; k++) {
+    g.fillStyle = `rgba(0,0,0,${rnd() * 0.08})`;
+    g.fillRect(rnd() * 1024, rnd() * 1024, 1 + rnd() * 3, 1 + rnd() * 3);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+const woodTex = plankTexture(false);
+const paintTex = plankTexture(true);
+
+const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.62, metalness: 0, side: THREE.BackSide });
+const woodMatF = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.62, metalness: 0 });
+const railMat = new THREE.MeshStandardMaterial({ map: woodTex, color: 0x8a6a50, roughness: 0.55 });
+const paintMat = new THREE.MeshStandardMaterial({ map: paintTex, roughness: 0.55, metalness: 0 });
+const paintMat2 = new THREE.MeshStandardMaterial({ map: paintTex, roughness: 0.55, side: THREE.DoubleSide });
+
+// ---------- boat ----------
+const L = 4.2, WB = 0.8;
+const hwF = s => s <= 0.4 ? WB * (1 - 0.28 * Math.pow((0.4 - s) / 0.4, 2)) : WB * Math.sqrt(Math.max(0, 1 - Math.pow((s - 0.4) / 0.6, 2)));
+const topF = s => 0.42 + 0.28 * s * s * s;
+const botF = s => -0.28 + 0.30 * Math.pow(s, 4);
+const zF = s => (0.5 - s) * L;
+function innerHalf(s, y) {
+  const tp = topF(s), bt = botF(s);
+  const r = Math.min(1, Math.max(0, (tp - y) / (tp - bt)));
+  const sn = Math.pow(r, 1 / 0.6);
+  return hwF(s) * Math.sqrt(Math.max(0, 1 - sn * sn));
+}
+
+const boat = new THREE.Group();
+scene.add(boat);
+const shadowy = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+
+{ // hull shell
+  const NI = 56, NJ = 36, P = [], UV = [], I = [];
+  for (let i = 0; i <= NI; i++) {
+    const s = i / NI, hw = hwF(s), tp = topF(s), bt = botF(s), z = zF(s);
+    for (let j = 0; j <= NJ; j++) {
+      const th = j / NJ * Math.PI;
+      P.push(hw * Math.cos(th), tp - (tp - bt) * Math.pow(Math.max(0, Math.sin(th)), 0.6), z);
+      UV.push(s * L / 2.1, j / NJ);
+    }
+  }
+  for (let i = 0; i < NI; i++) for (let j = 0; j < NJ; j++) {
+    const a = i * (NJ + 1) + j, b = a + NJ + 1, c = a + 1, d = b + 1;
+    I.push(a, c, b, c, d, b);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+  g.setIndex(I); g.computeVertexNormals();
+  boat.add(shadowy(new THREE.Mesh(g, paintMat)));   // painted outside
+  boat.add(shadowy(new THREE.Mesh(g, woodMat)));    // varnished inside
+
+  // transom
+  const tp = topF(0), bt = botF(0), hw = hwF(0), z = zF(0);
+  const TP = [0, tp - 0.3 * (tp - bt), z], TUV = [0.5, 0.5], TI = [];
+  for (let j = 0; j <= NJ; j++) {
+    const th = j / NJ * Math.PI;
+    const x = hw * Math.cos(th), y = tp - (tp - bt) * Math.pow(Math.max(0, Math.sin(th)), 0.6);
+    TP.push(x, y, z); TUV.push(x * 0.6 + 0.5, y * 0.6 + 0.5);
+  }
+  for (let j = 1; j <= NJ; j++) TI.push(0, j, j + 1);
+  TI.push(0, NJ + 1, 1);
+  const tg = new THREE.BufferGeometry();
+  tg.setAttribute('position', new THREE.Float32BufferAttribute(TP, 3));
+  tg.setAttribute('uv', new THREE.Float32BufferAttribute(TUV, 2));
+  tg.setIndex(TI); tg.computeVertexNormals();
+  boat.add(shadowy(new THREE.Mesh(tg, paintMat2)));
+
+  // stencil cap over the opening (keeps the sea out of the boat)
+  const CP = [], CI = [];
+  for (let i = 0; i <= NI; i++) {
+    const s = i / NI, hw2 = hwF(s) * 0.97, y = topF(s) - 0.03, zz = zF(s);
+    CP.push(hw2, y, zz, -hw2, y, zz);
+  }
+  for (let i = 0; i < NI; i++) { const a = i * 2; CI.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  CP.push(hwF(0) * 0.97, topF(0) - 0.03, zF(0));
+  const cg = new THREE.BufferGeometry();
+  cg.setAttribute('position', new THREE.Float32BufferAttribute(CP, 3));
+  cg.setIndex(CI);
+  const capMat = new THREE.MeshBasicMaterial({
+    colorWrite: false, depthWrite: false, side: THREE.DoubleSide,
+    stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc,
+    stencilZPass: THREE.ReplaceStencilOp, stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp
+  });
+  const cap = new THREE.Mesh(cg, capMat);
+  cap.renderOrder = 1;
+  boat.add(cap);
+
+  // gunwale rails
+  for (const side of [1, -1]) {
+    const pts = [];
+    for (let i = 0; i <= 30; i++) { const s = i / 30; pts.push(new THREE.Vector3(side * hwF(s), topF(s) + 0.01, zF(s))); }
+    boat.add(shadowy(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.035, 8), railMat)));
+  }
+  const tr = new THREE.Mesh(new THREE.BoxGeometry(hwF(0) * 2 + 0.06, 0.06, 0.07), railMat);
+  tr.position.set(0, topF(0) + 0.01, zF(0)); boat.add(shadowy(tr));
+  // stem post
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, topF(1) - botF(1) + 0.08, 8), railMat);
+  stem.position.set(0, (topF(1) + botF(1)) / 2 + 0.03, zF(1)); boat.add(shadowy(stem));
+}
+
+// seats
+const seatY = {};
+for (const s of [0.18, 0.5, 0.76]) {
+  const y = topF(s) - 0.16;
+  seatY[s] = y;
+  const half = Math.min(innerHalf(s, y), innerHalf(Math.min(1, s + 0.13 / L), y)) * 0.98;
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(half * 2, 0.04, 0.26), woodMatF);
+  seat.position.set(0, y, zF(s));
+  boat.add(shadowy(seat));
+}
+// floor slats
+for (const x of [-0.15, 0, 0.15]) {
+  const slat = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.02, L * 0.55), woodMatF);
+  slat.position.set(x, -0.17, zF(0.425));
+  boat.add(shadowy(slat));
+}
+// oars
+function makeOar() {
+  const g = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 2.6, 10), railMat);
+  shaft.rotation.x = Math.PI / 2; g.add(shadowy(shaft));
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.014, 0.45), woodMatF);
+  blade.position.z = -1.45; g.add(shadowy(blade));
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.18, 10), new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.8 }));
+  grip.rotation.x = Math.PI / 2; grip.position.z = 1.25; g.add(shadowy(grip));
+  return g;
+}
+for (const [x, yaw] of [[0.32, 0.03], [-0.3, -0.025]]) {
+  const o = makeOar(); o.position.set(x, 0.37, -0.1); o.rotation.set(0.046, yaw, 0); boat.add(o);
+}
+// rope coil
+const ropeMat = new THREE.MeshStandardMaterial({ color: 0xb59a6a, roughness: 0.9 });
+for (let k = 0; k < 3; k++) {
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17 - k * 0.012, 0.025, 8, 32), ropeMat);
+  ring.rotation.x = Math.PI / 2; ring.position.set(0.02 * k, -0.11 + k * 0.045, zF(0.8));
+  boat.add(shadowy(ring));
+}
+// lantern on the stern seat
+const lantern = new THREE.Group();
+{
+  const metal = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.4, metalness: 0.8 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.03, 16), metal); base.position.y = 0.015;
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.11, 16),
+    new THREE.MeshStandardMaterial({ color: 0xffc080, emissive: 0xffa24a, emissiveIntensity: 5, roughness: 0.2 }));
+  glass.position.y = 0.085;
+  const capL = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.06, 16), metal); capL.position.y = 0.17;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.006, 6, 16), metal); ring.position.y = 0.215;
+  lantern.add(base, glass, capL, ring);
+  for (let k = 0; k < 4; k++) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.12, 0.008), metal);
+    const a = k * Math.PI / 2 + 0.4; bar.position.set(Math.cos(a) * 0.05, 0.085, Math.sin(a) * 0.05);
+    lantern.add(bar);
+  }
+  lantern.traverse(m => { if (m.isMesh) m.castShadow = true; });
+  const pl = new THREE.PointLight(0xffa64d, 1.6, 5, 2); pl.position.y = 0.09; lantern.add(pl);
+  lantern.position.set(0.3, seatY[0.18] + 0.02, zF(0.18));
+  boat.add(lantern);
+}
+
+// ---------- lights ----------
+const sunLight = new THREE.DirectionalLight(0xffa266, 2.2);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(2048, 2048);
+const sc = sunLight.shadow.camera; sc.left = -3.5; sc.right = 3.5; sc.top = 3.5; sc.bottom = -3.5; sc.near = 1; sc.far = 80;
+sunLight.shadow.bias = -0.0005; sunLight.shadow.normalBias = 0.02;
+scene.add(sunLight, sunLight.target);
+scene.add(new THREE.HemisphereLight(0x8d86b8, 0x10202a, 0.45));
+
+// ---------- post ----------
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, depthBuffer: true, stencilBuffer: true, samples: 4 });
+const composer = new EffectComposer(renderer, rt);
+composer.setPixelRatio(1);
+composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.5, 0.55, 1.6));
+composer.addPass(new OutputPass());
+const film = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float uTime; varying vec2 vUv;
+    float h(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+    void main(){
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      vec2 q = vUv - 0.5; q.x *= 0.75;
+      c *= 1.0 - 0.38 * pow(clamp(length(q) * 1.45, 0.0, 1.0), 2.2);
+      c += (h(vUv * vec2(1080.0, 1920.0) + fract(uTime * 7.13) * 137.0) - 0.5) * 0.03;
+      gl_FragColor = vec4(c, 1.0);
+    }`
+});
+composer.addPass(film);
+
+// ---------- motion ----------
+const bs = { y: 0, pitch: 0, roll: 0, init: false };
+function updateBoat(t, dt) {
+  const yaw = 0.62 + 0.07 * Math.sin(t * 0.06) + 0.03 * Math.sin(t * 0.17);
+  const cx = 0.3 * Math.sin(t * 0.05), cz = 0.4 * Math.sin(t * 0.04);
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw);   // bow direction
+  const rx = Math.cos(yaw), rz = -Math.sin(yaw);    // starboard
+  const hB = waveHeight(cx + fx * 1.7, cz + fz * 1.7, t);
+  const hS = waveHeight(cx - fx * 1.7, cz - fz * 1.7, t);
+  const hP = waveHeight(cx - rx * 0.75, cz - rz * 0.75, t);
+  const hR = waveHeight(cx + rx * 0.75, cz + rz * 0.75, t);
+  const hC = waveHeight(cx, cz, t);
+  const ty = (hB + hS + hP + hR + 2 * hC) / 6;
+  const tp = Math.atan2(hB - hS, 3.4);
+  const tr = Math.atan2(hR - hP, 1.5) + 0.015 * Math.sin(t * 0.9);
+  if (!bs.init) { bs.y = ty; bs.pitch = tp; bs.roll = tr; bs.init = true; }
+  const kh = 1 - Math.exp(-dt * 3.0), kr = 1 - Math.exp(-dt * 2.2);
+  bs.y += (ty - bs.y) * kh; bs.pitch += (tp - bs.pitch) * kr; bs.roll += (tr - bs.roll) * kr;
+  boat.position.set(cx, bs.y + 0.02, cz);
+  boat.rotation.set(bs.pitch, yaw, bs.roll, 'YXZ');
+}
+let camBob = null;
+function updateCamera(t, dt) {
+  const az = 0.12 + 0.14 * Math.sin(t * 0.045);
+  const r = 13.5 + 1.6 * Math.sin(t * 0.031 + 1.0);
+  const cx = Math.sin(az) * r, cz = Math.cos(az) * r;
+  const wh = waveHeight(cx, cz, t);
+  if (camBob === null) camBob = wh;
+  camBob += (wh - camBob) * (1 - Math.exp(-dt * 1.5));
+  camera.position.set(cx, 3.4 + 0.5 * Math.sin(t * 0.057) + camBob * 0.35, cz);
+  camera.lookAt(0.6 * Math.sin(t * 0.037), 1.0 + 0.15 * Math.sin(t * 0.05) + bs.y * 0.3, -5.5);
+  camera.rotateZ(0.012 * Math.sin(t * 0.09));
+}
+
+const clock = new THREE.Clock();
+let last = 0;
+function frame() {
+  const t = clock.getElapsedTime();
+  const dt = Math.min(0.05, Math.max(0.0001, t - last)); last = t;
+  skyMat.uniforms.uTime.value = t;
+  waterMat.uniforms.uTime.value = t;
+  film.uniforms.uTime.value = t;
+  updateBoat(t, dt);
+  updateCamera(t, dt);
+  sky.position.copy(camera.position);
+  sunLight.position.copy(boat.position).addScaledVector(SUN, 40);
+  sunLight.target.position.copy(boat.position);
+  composer.render(dt);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
