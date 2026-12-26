@@ -12,11 +12,11 @@ The real study (PNAS, Dec 8, 2026, Cornell + Goldsmiths): 879 people wrote and p
 
 Our test 2 (tonight): a made-up candle shop's blurb ("Cedar and orange. Burns 40 hours. $18.") through 5 fresh AI chats, twice.
 ❌ No rule: 1 of 3 facts survived. Orange became "blood orange". "Burns 40 hours" became "forty evenings".
-✅ With one extra line: 3 of 3 facts kept. But chat 1 added a honey note nobody asked for, and the "small studio" ended up a lighthouse keeper's cliffside loft.
+✅ With the rule added: 3 of 3 facts kept. But chat 1 added a honey note nobody asked for, and the "small studio" ended up a lighthouse keeper's cliffside loft.
 
 Save this line: "Keep these 3 facts exactly: ___." Then read every word before you post.
 
-Limits: our tests are one run each on Claude Haiku 5.5, not a study. The study mainly used GPT-4o agents.
+Limits: our tests are one run each on Claude Haiku 5.5, not a study. The rule chain was also told to change one detail, which may have invited the extra flourishes. The study mainly used GPT-4o agents.
 
 What would your shop's blurb turn into after 5 AIs?
 
