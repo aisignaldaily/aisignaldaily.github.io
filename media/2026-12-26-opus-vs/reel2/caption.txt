@@ -1,0 +1,20 @@
+Send this to the friend who says every AI is the same. 😅
+Follow for the next AI vs AI: can two AIs trust each other?
+
+We gave Claude Opus 5.5 (old) and Claude Opus 5.6 (new) the same three prompts. One try each, no fixes. No image generator: each AI wrote code that draws the scene.
+
+Our verdict: the new one won all three. That is our eyes on three prompts, not a benchmark. Not sponsored.
+
+To be fair to 5.5: its boat has oars and does come back up, its city lights up at night too, and its glass does have water. It's just very hard to see. Some shots are slowed down.
+
+How we made it (exact prompts, try them):
+
+Each starts: "Build one self-contained HTML file (Three.js from a CDN allowed, no image files) that shows..." then:
+1. a tiny planet floating in space with a little city on it. A day-night cycle sweeps across it every 10 seconds and the city windows light up at night. Slow orbit camera. Portrait 1080x1920. Start moving immediately and loop forever.
+2. a photorealistic ocean at sunset: rolling waves, sun reflection on the water, a small wooden boat bobbing, slow cinematic camera drift. Portrait 1080x1920. It must start moving immediately and loop forever.
+3. a realistic glass of water on a wooden table in warm window light. A single drop falls into the glass, splashes and makes ripples, then it repeats. Slow close-up camera move. Portrait 1080x1920. Start moving immediately and loop forever.
+
+Then we filmed the scenes and cut them side by side.
+
+Source: Anthropic, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6", Dec 21, 2026, plus our own test, Dec 26, 2026.
+Made with AI. Voice: AI-generated.

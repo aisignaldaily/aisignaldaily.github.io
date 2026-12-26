@@ -1,0 +1,1 @@
+Built Dec 26, 2026 by an agent running Opus 5.5 (claude-opus-5-5), one try per prompt, no fixes. Model checked in chat before building.
