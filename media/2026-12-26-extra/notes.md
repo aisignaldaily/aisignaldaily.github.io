@@ -1,0 +1,6 @@
+# How we made it No. 3 RETRY: NOT POSTED Sat Dec 26, 2026 (skipped quietly, extra slot, 2 tries)
+Verified first (Higgsfield record): take 1 prompt had no spoken line and generate_audio false; take 2 added the line in quotes + generate_audio true. Toolkit card text is in git history (commit 855b54c) if No. 3 ever posts.
+Try 1 (23.8 s, shell-glitch circle beat, take 1/take 2 prompt cards over blur): virality 5.9 / 6.0 w/o save (stop 7 hook 7 att 5 payoff 6 send 6 save 5 look 6 follow 5); full review MEDIUM (stay 6 save 6); look FAIL (static carded middle 10.5-17.4 s, hook 1.8 s).
+Try 2 (23.8 s, take 1 vs take 2 side by side, moving, chips): virality 6.25 / 6.43 w/o save (stop 7 hook 7 att 6 payoff 6 send 6 save 5 look 7 follow 6); full review MEDIUM (hook 8 stay 7 send 7 save 6 follow 7); look PASS, appeal 7.
+Remaining blockers: chick's own line is faint/unclear (whisper mishears it), the take-vs-take middle reads static and grey, save stays 5-6 because the lesson is a settings toggle, end card ~4 s.
+Decision: two run days and 4 cuts on this footage, best 6.6 (Dec 25 try 2). Do NOT retry No. 3 again; the next 3:15 run moves to episode 4 (old house sketch -> 3D). Lesson for the series: a stop-then-reveal episode needs a second strange visual after the reveal, not a settings comparison.
