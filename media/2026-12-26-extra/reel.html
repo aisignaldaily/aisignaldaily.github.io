@@ -58,26 +58,39 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 #mute{position:absolute;z-index:19;left:860px;top:395px;width:120px;height:120px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;opacity:0}
 #bars2{position:absolute;z-index:19;left:62px;top:1150px;display:flex;gap:10px;align-items:flex-end;height:140px;opacity:0}
 #bars2 i{display:block;width:22px;background:var(--mint);border-radius:10px;height:20px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+
+.tk2{position:absolute;z-index:10;width:428px;height:760px;top:480px;border-radius:26px;overflow:hidden;border:6px solid #fffdf6;box-shadow:0 30px 70px rgba(0,0,0,.7);background:#000;opacity:0}
+.tk2 canvas{display:block;width:428px;height:760px}
+#k1{left:60px}#k2{left:580px}
+.tg{position:absolute;z-index:19;top:372px;padding:12px 22px;border-radius:18px;font:50px Anton;letter-spacing:2px;opacity:0;box-shadow:0 14px 40px rgba(0,0,0,.6);white-space:nowrap}
+#tg1{left:60px;background:var(--red);color:#fff}#tg2{left:580px;background:var(--mint);color:#06110e}
+.chip{position:absolute;z-index:19;background:#fffdf6;color:#0b1018;font:40px/1 InterB;letter-spacing:-.8px;padding:14px 20px;border-radius:16px;opacity:0;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.chip .x{color:var(--red)}.chip .ok{color:#0a9e7c}
+#h1{left:60px;top:1262px}#h2{left:60px;top:1334px}
+#q1{left:500px;top:1262px;font-size:36px}#q2{left:500px;top:1334px;background:var(--mint);font-size:44px}#q3{left:840px;top:1262px}
 </style></head><body>
 <canvas id="v" width="1080" height="1920"></canvas><div id="dim"></div><div id="grad"></div>
 <div class="ser" data-nocount>HOW WE MADE IT · No. 3</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
-<svg id="circ" viewBox="0 0 440 260"><path d="M40 140 C30 50 170 18 260 30 C380 45 430 110 400 175 C370 240 200 250 110 225 C55 210 25 170 52 120" fill="none" stroke="#3DF5C8" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" id="circp"/></svg>
 <div class="o" id="hook">CLOSE THE<br><u class="hl">FRIDGE!</u></div>
 <div class="o" id="rev">EGGS DON'T<br><u class="hl">TALK.</u></div>
-<div id="tag" class="r">TAKE 1: SILENT</div><div id="tag2" class="tg2">TAKE 2: TALKS</div>
-<div id="mute"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-<div class="o pk" id="p1"><div class="row"><span class="x" data-nocount>✗</span> No line written</div><div class="row"><span class="x" data-nocount>✗</span> Sound: OFF</div></div>
-<div class="o pk" id="p2"><div class="q"><u>“Close the fridge!”</u></div><div class="row"><span class="ok" data-nocount>✓</span> Sound: ON</div></div>
+<div class="tk2" id="k1"><canvas id="ka" width="428" height="760"></canvas></div>
+<div class="tk2" id="k2"><canvas id="kb" width="428" height="760"></canvas></div>
+<div class="tg" id="tg1">TAKE 1: SILENT</div><div class="tg" id="tg2">TAKE 2: TALKS</div>
+<div class="chip" id="h1"><span class="x" data-nocount>✗</span> No line</div>
+<div class="chip" id="h2"><span class="x" data-nocount>✗</span> Sound: OFF</div>
+<div class="chip" id="q1">tiny squeaky angry voice:</div>
+<div class="chip" id="q2">“Close the fridge!”</div>
+<div class="chip" id="q3"><span class="ok" data-nocount>✓</span> Sound: ON</div>
 <div id="bars2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="o" id="end"><div class="big">COMMENT <u class="hl">PROMPT</u></div><div class="nx"><div class="k">FOLLOW · No. 4 TOMORROW</div><div class="w">Sketch → 3D</div></div></div>
 <div id="lab" data-nocount>MADE WITH AI · VOICE: AI-GENERATED</div>
 <div id="wipe"></div>
 <script>
 const $=id=>document.getElementById(id);
-const T=window.T||{s1:1.1,sh:2.2,rv:3.7,tw:7.2,why:9.4,fix:12.2,yell:15.3,end:16.6,dur:20.8};
+const T=window.T||{s1:1.1,rv:3.66,tw:7.6,why:9.76,fix:13.22,yell:17.91,end:19.21,dur:23.81};
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 $('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
-const FA=[],FR=[],FB=[];
+const FA=[],FB=[];
 function ld(s){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s})}
 (async()=>{const p=[];for(let i=1;i<=156;i++)p.push(ld(`fa/${String(i).padStart(4,'0')}.jpg`).then(im=>FA[i-1]=im));for(let i=1;i<=156;i++)p.push(ld(`fb/${String(i).padStart(4,'0')}.jpg`).then(im=>FB[i-1]=im));await Promise.all(p);await document.fonts.ready;window.READY=true})();
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const ease=x=>1-Math.pow(1-cl(x),3);
@@ -85,37 +98,34 @@ const pp=(t,a,b)=>{const L=b-a;const k=Math.floor(t*30)%(2*L);return a+(k<L?k:2*
 let t_=0;
 function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.3)*cl((b-t_)/.25);e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t_-a)/.35))*dy}px)`;return k}
 function bg(im,z,cx,cy,filt){if(!im)return;cy=Math.max(960/z+2,Math.min(1920-960/z-2,cy));cx=Math.max(540/z+2,Math.min(1080-540/z-2,cx));const v=$('v').getContext('2d');v.save();v.filter=filt||'none';v.translate(540,960);v.scale(z,z);v.translate(-cx,-cy);v.drawImage(im,0,0,1080,1920);v.restore()}
-const CX=495,CY=470; // chick face, take 2
-const YELL=t=>FA[Math.min(102,70+Math.floor(t*30))];
+function card(cv,im,cx,cy,w,filt){if(!im)return;const c=$(cv),g=c.getContext('2d');const h=w*760/428;g.save();g.filter=filt||'none';g.drawImage(im,cx-w/2,cy-h/2,w,h,0,0,428,760);g.restore()}
+const CX=495,CY=470,BX=440,BY=480; // chick face: take 2 / take 1
+const YELL=t=>FA[Math.min(108,76+Math.floor(t*30))];   // starts on the open beak (audio offset matches, build.py)
 window.seek=function(t){t_=t;
- // STOP: the chick yells (own audio), then a new strange detail each beat
- if(t<T.s1){bg(YELL(t),1.6+0.12*(t/T.s1),CX,CY+60)}
- else if(t<T.sh){bg(FA[pp(t-T.s1,76,100)],2.6+0.25*((t-T.s1)/(T.sh-T.s1)),CX,CY+20)}           // tight on the open beak
- else if(t<T.rv){const k=(t-T.sh)/(T.rv-T.sh);bg(FB[Math.min(155,128+Math.floor((t-T.sh)*30))],1.25+0.12*k,440,1150)} // take 1 wide: shell bits OUTSIDE the closed lid
- else if(t<T.tw){bg(FA[pp(t-T.rv,105,152)],1.4-0.1*((t-T.rv)/(T.tw-T.rv)),CX,CY+250,'brightness(.85)')}
- else if(t<T.why){bg(FB[Math.min(155,40+Math.floor((t-T.tw)*30*1.4))],1.05+0.06*((t-T.tw)/(T.why-T.tw)),470,900)}  // take 1 plays: hatches, no sound
- else if(t<T.fix){bg(FB[pp(t-T.why,110,155)],1.2,440,800,'blur(7px) brightness(.5)')}
- else if(t<T.yell){bg(FA[pp(t-T.fix,105,152)],1.2,CX,CY+300,'blur(7px) brightness(.5)')}
- else if(t<T.end){bg(YELL(t-T.yell),1.5+0.1*((t-T.yell)/1.3),CX,CY+60)}                             // take 2 says its own line, in sync
- else{bg(FA[pp(t-T.end,105,152)],1.3,CX,CY+200,'blur(3px) brightness(.6)')}
- $('dim').style.opacity=t>=T.end?.12:0;
- show('hook',-1,T.sh,30);
- // hand-drawn circle on the shell bits
- const ck=cl((t-T.sh-.15)/.45);$('circ').style.opacity=(t>=T.sh&&t<T.rv)?1:0;$('circp').style.strokeDashoffset=1-ease(ck);$('circ').style.transform=`rotate(${Math.sin(t*3)*2}deg)`;
+ if(t<T.s1){bg(YELL(t),1.7+0.12*(t/T.s1),CX,CY+60)}
+ else if(t<T.rv){bg(FB[pp(t-T.s1,112,155)],2.3+0.3*((t-T.s1)/(T.rv-T.s1)),BX,BY+40)}            // take 1 close: silent chick under the narrator
+ else if(t<T.tw){bg(FB[pp(t-T.rv,100,155)],1.5-0.15*((t-T.rv)/(T.tw-T.rv)),BX,BY+300)}
+ else if(t<T.yell){bg(FA[pp(t-T.tw,105,152)],1.25,CX,CY+300,'blur(16px) brightness(.4)')}
+ else if(t<T.end){bg(YELL(t-T.yell),1.55+0.1*((t-T.yell)/1.3),CX,CY+60)}
+ else{bg(FA[pp(t-T.end,105,152)],1.35+0.03*Math.sin(t*1.5),CX,CY+250,'brightness(.62)')}
+ $('dim').style.opacity=0;
+ show('hook',-1,Math.min(2.7,T.rv-.1),30);
  show('rev',T.rv+.2,T.tw-.05,30);
- // the twist: take 1 came out silent
- const tg=$('tag');const red=t>=T.tw&&t<T.fix,grn=t>=T.fix&&t<T.end;tg.style.opacity=red?1:0;tg.style.transform=`scale(${red?(.85+.15*ease((t-T.tw)/.25)):1}) rotate(${-2+Math.sin(t*2.3)*1.5}deg)`;
- const t2=$('tag2');t2.style.opacity=grn?1:0;t2.style.transform=`scale(${grn?(.85+.15*ease((t-T.fix)/.25)):1}) rotate(${2+Math.sin(t*2.1)*1.5}deg)`;
- const mu=t>=T.tw&&t<T.why;$('mute').style.opacity=mu?1:0;$('mute').style.transform=`scale(${1+.08*Math.sin(t*6)})`;
- show('p1',T.why+.15,T.fix-.05,40);$('p1').style.transform+=` rotate(${-1.5+Math.sin(t*1.7)*.8}deg)`;
- $('p1').querySelectorAll('.row').forEach((r,i)=>{r.style.opacity=cl((t-T.why-.5-i*.8)/.2)});
- show('p2',T.fix+.15,T.yell-.05,40);$('p2').style.transform+=` rotate(${1.5+Math.sin(t*1.9)*.8}deg)`;
- $('p2').querySelectorAll('.row').forEach((r,i)=>{r.style.opacity=cl((t-T.fix-.6-i*.8)/.2)});
+ // the twist: both real takes side by side, sharp and moving
+ const on=t>=T.tw&&t<T.yell;
+ ['k1','k2'].forEach((id,i)=>{const e=$(id);const a=T.tw+.1+i*.35;const k=on?cl((t-a)/.3):0;e.style.opacity=k;const big=i==0?(t<T.fix?1.0:.94):(t>=T.fix?1.05:.94);e.style.transform=`translateY(${(1-ease((t-a)/.35))*40}px) rotate(${(i?3:-3)+Math.sin(t*1.7+i)*1}deg) scale(${big})`});
+ if(on){card('ka',FB[pp(t-T.tw,40,155)],BX,BY+120,560,t>=T.fix?'brightness(.55)':'none');card('kb',FA[t>=T.fix?pp(t-T.fix,70,108):pp(t-T.tw,105,152)],CX,CY+120,560,t<T.fix?'grayscale(.7) brightness(.55)':'none')}
+ const g1=t>=T.tw&&t<T.yell,g2=t>=T.fix&&t<T.end;
+ $('tg1').style.opacity=g1?1:0;$('tg1').style.transform=`scale(${g1?.85+.15*ease((t-T.tw)/.25):1}) rotate(${-2+Math.sin(t*2.3)*1.5}deg)`;
+ $('tg2').style.opacity=g2?1:0;$('tg2').style.transform=`scale(${g2?.85+.15*ease((t-T.fix)/.25):1}) rotate(${2+Math.sin(t*2.1)*1.5}deg)`;
+ show('h1',T.why+.3,T.yell-.05,20);show('h2',T.why+1.2,T.yell-.05,20);
+ show('q1',T.fix+.5,T.yell-.05,20);show('q2',T.fix+1.0,T.yell-.05,20);show('q3',T.fix+2.0,T.yell-.05,20);
+ ['h1','h2','q1','q2','q3'].forEach((id,i)=>{$(id).style.transform+=` rotate(${Math.sin(t*2+i)*1.2}deg)`});
  const loud=t>=T.yell&&t<T.yell+1.2;$('bars2').style.opacity=(t>=T.yell&&t<T.end)?1:0;[...$('bars2').children].forEach((b,i)=>{b.style.height=(loud?30+100*Math.abs(Math.sin(t*14+i*1.3)):16+8*Math.abs(Math.sin(t*3+i)))+'px'});
  show('end',T.end+.15,T.dur+1,40);
  $('end').querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.6}deg) translateY(${Math.sin(t*3.3)*10}px)`;
  $('end').querySelector('.big').style.transform=`scale(${1+0.02*Math.sin(t*4)})`;
  $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
- const w=$('wipe');let wk=0;for(const a of [T.tw,T.why,T.end]){const d=t-a+.18;if(d>0&&d<.36)wk=d<.18?d/.18:1-(d-.18)/.18}w.style.transform=`scaleX(${wk})`;
+ const w=$('wipe');let wk=0;for(const a of [T.tw,T.end]){const d=t-a+.18;if(d>0&&d<.36)wk=d<.18?d/.18:1-(d-.18)/.18}w.style.transform=`scaleX(${wk})`;
 };
 </script></body></html>

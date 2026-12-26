@@ -17,7 +17,6 @@ def load(p):
 P = [H + '/qtts/ep3/line0.wav', H + '/qtts/ep3/line1.wav', H + '/qtts/ep3c/line0.wav', H + '/qtts/ep3c/line1.wav', H + '/qtts/ep3c/line2.wav', H + '/qtts/ep3/line5.wav']
 L = [load(p) for p in P]; d = [len(x) / SR for x in L]
 T = {'s1': 1.1}; S = [1.2]
-T['sh'] = round(S[0] + d[0] * 0.45, 2)
 T['rv'] = round(S[0] + d[0] + 0.15, 2); S.append(T['rv'] + 0.05)
 T['tw'] = round(S[1] + d[1] + 0.2, 2); S.append(T['tw'] + 0.1)
 T['why'] = round(S[2] + d[2] + 0.2, 2); S.append(T['why'] + 0.1)
@@ -32,10 +31,10 @@ for x, s in zip(L, S):
 ch, sr = sf.read('chick_full.wav'); ch = ch.mean(1) if ch.ndim > 1 else ch
 fx = np.zeros(n)
 for s in (0.0, T['yell']):
-    x = ch[int(2.32 * sr): int(3.45 * sr)].copy(); x[:200] *= np.linspace(0, 1, 200); x[-600:] *= np.linspace(1, 0, 600)
+    x = ch[int(2.52 * sr): int(3.55 * sr)].copy()  # try 2: video starts at frame 76 (open beak); x[:200] *= np.linspace(0, 1, 200); x[-600:] *= np.linspace(1, 0, 600)
     i = int(s * SR); fx[i:i + len(x)] += x[:n - i]
 sf.write('vo.wav', vo, SR); sf.write('chick.wav', fx, SR)
-cues = [[T['s1'], 'whoosh', {'len': 0.3}], [T['sh'], 'pop'], [T['rv'] + 0.15, 'stamp'], [T['tw'] - 0.3, 'whoosh', {'len': 0.4}], [T['tw'] + 0.2, 'tick'],
-        [T['why'] - 0.3, 'whoosh', {'len': 0.4}], [T['why'] + 0.3, 'pop'], [T['why'] + 1.2, 'pop'], [T['fix'] - 0.3, 'whoosh', {'len': 0.4}], [T['fix'] + 0.3, 'pop_hi'],
-        [T['fix'] + 1.2, 'chime'], [T['yell'] - 0.25, 'whoosh', {'len': 0.3}], [T['end'] - 0.3, 'whoosh', {'len': 0.4}], [T['end'] + 0.2, 'stamp']]
+cues = [[T['s1'], 'whoosh', {'len': 0.3}], [T['rv'] + 0.15, 'stamp'], [T['tw'] - 0.3, 'whoosh', {'len': 0.4}], [T['tw'] + 0.2, 'tick'],
+        [T['why'] - 0.3, 'whoosh', {'len': 0.4}], [T['why'] + 0.3, 'pop'], [T['why'] + 1.2, 'pop'], [T['tw'] + 0.45, 'pop'], [T['fix'] - 0.3, 'whoosh', {'len': 0.4}], [T['fix'] + 0.3, 'pop_hi'],
+        [T['fix'] + 1.0, 'pop'], [T['fix'] + 2.0, 'chime'], [T['yell'] - 0.25, 'whoosh', {'len': 0.3}], [T['end'] - 0.3, 'whoosh', {'len': 0.4}], [T['end'] + 0.2, 'stamp']]
 json.dump({'dur': D, 'bed': 'air', 'bed_db': -32, 'cues': [[round(c[0], 2)] + c[1:] for c in cues]}, open('sound.json', 'w'))
