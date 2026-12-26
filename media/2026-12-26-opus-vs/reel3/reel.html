@@ -15,7 +15,7 @@
 #end .nx{margin-top:46px;background:rgba(16,27,44,.94);border:3px solid var(--mint);border-radius:30px;padding:30px 40px}#end .k{font:30px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:12px}#end .w{font:72px/1.12 InterB;letter-spacing:-1.8px;color:#fff}
 #end .pr{margin-top:30px;font:46px InterB;letter-spacing:-1px;color:#fff;text-shadow:0 4px 20px #000}#code{left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#070b13;z-index:0}#code pre{margin:0;padding:0 60px;font:27px/1.55 DejaVu Sans Mono,monospace;color:#4fa894}.ser,#bit,#cap,#lab{z-index:5}#lab{position:absolute;left:60px;top:1512px;font:23px InterM;color:#d5deea;background:rgba(7,11,19,.75);padding:6px 14px;border-radius:10px}
 </style></head><body><canvas id="v" width="1080" height="1920"></canvas><div id="grad"></div>
-<div class="ser" data-nocount>AI VS AI · EXTRA</div><svg id="bit" width="76" height="70" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div class="ser" data-nocount>AI VS AI · JUST CODE</div><svg id="bit" width="76" height="70" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
 <div class="o tt" id="t0">THIS AI GREW <u class="hl">MOLD</u></div>
 <div class="o tt" id="t3">OUR PICK: <u class="hl">NEW</u></div>
 <div class="o lb" id="la">Claude Opus 5.5 · old</div><div class="o lb" id="lb">Claude Opus 5.6 · new</div>
@@ -68,7 +68,7 @@ window.seek=async t=>{
    const tk=eo((u-j*.42-.22)/.22);if(tk>0){x.save();x.translate(905,y+238);x.scale(tk*(1+.25*(1-tk)),tk);x.fillStyle='#3DF5C8';x.beginPath();x.arc(0,0,40,0,7);x.fill();x.strokeStyle='#06110e';x.lineWidth=11;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(-17,1);x.lineTo(-4,15);x.lineTo(19,-14);x.stroke();x.restore()}
    if(j==0){x.font='30px InterB';for(const [X,c,w] of [[60,'#ffb3ab','OLD 5.5'],[520,'#3DF5C8','NEW 5.6']]){x.fillStyle='rgba(7,11,19,.88)';x.beginPath();x.roundRect(X+14,y+14,170,50,12);x.fill();x.fillStyle=c;x.fillText(w,X+30,y+50)}}x.globalAlpha=1}}
  // labels ride on the panels
- const cd0=q.code?1-ez((t-S[8]-D[8]*.55)/.4):0;const lp=(id,r)=>{const f=cl((r[2]-504)/576);const X=r[0]+16+f*44,Y=r[1]+(16)*(1-f)+f*342;const on=r[0]<1000&&r[0]+r[2]>60;op(id,on&&!q.end&&!q.grid&&!(cd0>.02)?1:0,(m=='c'&&id=='la')?`translate(${r[0]}px,${r[1]-92}px) scale(1.45)`:`translate(${X}px,${Y}px) scale(${1+f*.45})`);$(id).style.transformOrigin='0 0';$(id).style.left=0;$(id).style.top=0};lp('la',ra);lp('lb',rb);
+ const cd0=q.code?1-ez((t-S[8]-D[8]*.7)/.4):0;const lp=(id,r)=>{const f=cl((r[2]-504)/576);const X=r[0]+16+f*44,Y=r[1]+(16)*(1-f)+f*342;const on=r[0]<1000&&r[0]+r[2]>60;op(id,on&&!q.end&&!q.grid&&!(cd0>.02)?1:0,(m=='c'&&id=='la')?`translate(${r[0]}px,${r[1]-92}px) scale(1.45)`:`translate(${X}px,${Y}px) scale(${1+f*.45})`);$(id).style.transformOrigin='0 0';$(id).style.left=0;$(id).style.top=0};lp('la',ra);lp('lb',rb);
  // titles only in split view
  const ti={0:'t0',6:'t3'}[i];for(const id of['t0','t3']){const on=id==ti&&m=='s';if(id=='t0'){const h=$('t0').querySelector('.hl');h.style.display='inline-block';h.style.transform=`scale(${1+.22*Math.sin(Math.PI*cl((t-1.05)/.35))})`}const p=i==0?1:eo((t-q.t0-.1)/.25);op(id,on?p:0,`translateY(${(1-p)*30}px)`)}
  // hand ring: mold, square sun, missing water
@@ -77,7 +77,7 @@ window.seek=async t=>{
  // captions
  let html='';if(!q.end&&i!=0)for(const l of T.W)if(t>=l.a-.12&&t<l.b+.3){let ci=0;l.w.forEach((w,j)=>{if(t>=w[1])ci=j});let g=[],c=[];l.w.forEach((w,j)=>{c.push(j);if(c.length==3||/[.…:]$/.test(w[0])){g.push(c);c=[]}});if(c.length)g.push(c);const G=g.find(z=>z.includes(ci));html=G.map(j=>j==ci?`<i>${l.w[j][0]}</i>`:l.w[j][0]).join(' ')}
  $('cap').innerHTML=html;$('cap').style.top=(i==3&&m=='b')?'560px':'1392px';$('cap').firstChild&&($('cap').innerHTML=((i==3&&m=='b')||q.code)?`<b style="font-weight:inherit;background:rgba(7,11,19,.82);border-radius:18px;padding:6px 26px">${html}</b>`:html);
- const cd=q.code?1-ez((t-S[8]-D[8]*.55)/.4):0;op('code',cd);$('code').firstChild.style.transform=`translateY(${330-(t-q.t0)*420}px)`;$('grad').style.zIndex=1;
+ const cd=q.code?1-ez((t-S[8]-D[8]*.7)/.4):0;op('code',cd);$('code').firstChild.style.transform=`translateY(${330-(t-q.t0)*420}px)`;$('grad').style.zIndex=1;
  const ek=q.end?eo((t-q.t0-.15)/.35):0;op('end',ek,`translateY(${(1-ek)*50}px)`);
  $('bit').style.transform=`translateY(${Math.sin(t*5)*5}px) rotate(${Math.sin(t*2.6)*5}deg)`;
 };window.READY=document.fonts.ready.then(()=>1);

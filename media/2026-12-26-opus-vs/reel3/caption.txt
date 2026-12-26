@@ -1,7 +1,7 @@
 Send this to the friend who says every AI is the same. 😅
 Follow for AI vs AI No. 2, Sunday 7:45 PM CT: can two AIs trust each other? All 3 prompts are below.
 
-We gave Claude Opus 5.5 (old) and Claude Opus 5.6 (new) the same three prompts. One try each, no fixes. No image generator: each AI wrote code that draws the scene.
+We gave Claude Opus 5.5 (old) and Claude Opus 5.6 (new) the same three prompts. One try each, no fixes. No image generator, no video generator: every scene is drawn with nothing but code the AI wrote.
 
 Our verdict: the new one won all three. That is our eyes on three prompts, not a benchmark. Not sponsored.
 
