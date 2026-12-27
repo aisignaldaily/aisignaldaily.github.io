@@ -40,15 +40,15 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 </style></head><body>
 <div id="bg"></div><div id="dots"></div><div id="glow"></div>
 <div id="clipw"><img id="clip" src="clip/0001.jpg"></div><div id="shade"></div>
-<div class="ser" data-nocount>AI VS YOUR SHOP · CHECKED</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div class="ser" data-nocount>AI VS AI EXTRA · CHECKED</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
 <div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
 <div class="o ring" id="r1"></div><div class="o ring" id="r2"></div>
 <div class="o call" id="call"><div class="k">INCOMING</div><div class="w">AI ASSISTANT</div></div>
 <div class="o card" id="gem" style="width:560px;text-align:center"><div class="k" data-nocount>GOOGLE · DEC 14</div><div class="w" style="font-size:110px">GEMINI</div></div>
-<div class="o chip m" id="muse">META MUSE</div>
+<div class="o chip m" id="muse"><span data-nocount>META</span> MUSE</div>
 <div class="o cnt" id="cnt"><div class="n" id="n">0</div><div class="s">A DAY</div></div>
 <div id="grid"></div>
-<div class="o pill2 chip" id="q" style="font-size:96px;padding:30px 50px">"I'M AN AI"</div>
+<div class="o pill2 chip" id="q" style="font-size:96px;padding:30px 50px">AI ASSISTANT</div>
 <div class="o chip" id="rl" style="font-size:64px">RECORDED LINE</div>
 <div class="o stamp" id="np">NO PAYMENTS</div>
 <div class="o step" id="s1"><b data-nocount>01</b><span>BUSINESS PROFILE</span></div>
@@ -56,7 +56,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="o step" id="s3" style="padding:40px 36px"><b data-nocount>03</b><span>AUTOMATED CALLS</span><div class="tg" id="tg" style="transform:scale(1.5);margin-right:40px"><i id="tk"></i></div></div>
 <div class="o stamp" id="offs" style="font-size:80px">OFF</div>
 <div class="o card" id="mf" style="width:760px;text-align:center"><div class="k" data-nocount>META</div><div class="w">OPT-OUT FORM</div></div>
-<div class="o mc" id="nx" style="width:900px"><div class="k">FOLLOW · SUN 7:45</div><div class="w">AI VS AI No. 2</div><div class="w" style="font-size:80px">CAN TWO AIs TRUST?</div></div>
+<div class="o mc" id="nx" style="width:900px"><div class="k">FOLLOW · SUN 7:45</div><div class="w">AI VS AI No. 2</div><div class="w" style="font-size:80px">CAN TWO AIs</div><div class="w" style="font-size:80px">TRUST EACH OTHER?</div></div>
 <div class="wipe" id="wipe"></div>
 <script src="timing.js"></script><script>
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
@@ -95,7 +95,7 @@ window.seek=async function(t){
  const E=CH[6]+.15;pose('nx',E,END+1,t,540,1080,-2,1.3);
  {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];let used=0;
   $('cap').innerHTML='<div>'+C.map(w=>{const on=i==0||t>=w[0]-.02,n=w[1].toLowerCase().replace(/[^a-z0-9.]/g,'').replace(/\.$/,'');const h=!used&&HL.includes(n);if(h)used=1;return `<span class="${on?'on':''}">${h?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
- $('lab').textContent=c==0?'Phone clip: Made with AI · caller ID drawn by us':c==1?'Gemini agent, rolling out since Dec 14, 2026':c==2?'Muse = Meta\'s AI app · Maximum plan · Meta Help':c==3?'What Gemini says on the call · Gemini Apps Help':c==4?'Google Business Profile Help · verified businesses':c==5?'Meta Help Center · Voice: AI-generated · steps in caption':'Not sponsored · we did not test the calls';
+ $('lab').textContent=c==0?'Phone clip: Made with AI · caller ID drawn by us':c==1?'Gemini agent, rolling out since Dec 14, 2026':c==2?'Muse = Meta\'s AI app · top (Maximum) plan · Meta Help':c==3?'What Gemini says on the call · Gemini Apps Help':c==4?'Google Business Profile Help · toggle drawn by us':c==5?'Meta Help Center · Voice: AI-generated · steps in caption':'Not sponsored · we did not test the calls';
  let wx=-900;[1,2,3,4,5,6].forEach(j=>{const z=(t-(CH[j]-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 (async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await $('clip').decode().catch(()=>0);await seek(0);window.READY=true})();
