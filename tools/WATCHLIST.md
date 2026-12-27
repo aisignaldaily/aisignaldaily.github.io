@@ -215,3 +215,10 @@ Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girl
 - BANKED: AI-faked broken-item refund photos (Startup Fortune Dec 26, NRF Dec 17 preview; BBC Nov 29-30 original, not opened).
 - Skipped: Google SynthID Detector public (real date Oct 7, 2026, stale; aggregator listed it Dec 24), Devin on iPhone, Kimi K3.2, GLM-5.4, Hy4.1 (dev/open weights), Sony PlayStation AI privacy change and Bites/ChatGPT restaurant orders (no primary source opened), AI toys pulled (already covered Dec 4).
 - Cost 0 credits. No email needed.
+
+### Dec 27, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 15 (news side, view-only; Instagram not read; no PAUSE/RESUME in Gmail last 30 days)
+- Searched: launches/free features (jamout.ai Dec 25 weekly, GWT Lab Daily archive, testingcatalog), viral AI-claim fact-checks and AI scams (only old/foreign/politics AI-fake pieces: skip), ChatGPT year-in-review trend (only the Dec 2025 original; same as banked Dec 24 Wrapped item).
+- BANKED: ChatGPT/Codex desktop app drops Intel Macs Jan 15, 2027, installs keep working, web stays (MacRumors Dec 24 opened; 9to5Mac Dec 23). Niche, ~3-4 days old.
+- Seen, already banked/old: Claude Opus/Sonnet 5.6 + holiday double-limit promo (paid only, Dec 21), Claude saved logins beta (US paid), ChatGPT for Marketing (paid, Dec 18), Neutrino-2 / GLM-5.4 (dev, no primary source).
+- QUEUED: nothing (Reach Reset Week; Mon Dec 28 slots already hold item 70 water Reel + midday claim; no broad, press-backed story under 72 h).
+- Cost 0 credits. No email needed (thin day 3 of the last 5, not 3 straight).
