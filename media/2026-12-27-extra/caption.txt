@@ -1,0 +1,19 @@
+Send this to the friend who still has the floor plan of their childhood home in their head.
+Follow + comment PROMPT and we'll DM you our exact prompt.
+
+How we made it No. 4: the teddy bear we never drew.
+
+1. A rough sketch. We drew a made-up childhood home like a notebook doodle: rooms named, a piano, bunk beds, a tree with a tire swing, sizes that don't add up.
+2. One prompt. A fresh Claude chat got the picture and: "Put everything I drew where I drew it." About 9 minutes later we could walk through it in a browser.
+3. We checked. 16 details listed before the run, 16 of 16 in the right place. But it also added a teddy bear, flowers, a rug and curtains. That's the silent-gap rule: where your sketch says nothing, AI guesses.
+
+How we made it: Claude (one picture + one prompt, plus technical notes so we could film it), one HTML file with Three.js, 0 edits to the house, 0 credits. First posted as We tested it No. 3 (Dec 17). This Reel: we moved the camera through the same file and added code-made cards; narration by a free open-source voice model (Qwen3-TTS). No image or video generator.
+
+Honest limit: it's a version of the house, not a record of it. Check what it filled in.
+
+How we made it No. 5, tomorrow (Mon) 3:15 PM CT: the bathroom door that opened into another world. Follow so you catch it.
+
+Source: our own test, one run, Dec 17, 2026.
+Made with AI. Voice: AI-generated.
+
+#madewithai #floorplan
