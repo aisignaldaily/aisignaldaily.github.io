@@ -10,7 +10,7 @@ for i,L in enumerate(W):
   else: print('WORD COUNT MISMATCH line',i,[w[1] for w in flat])
   ch=[];cur=[];n=0
   for t,w in flat:
-    if cur and n+len(w)+1>24: ch.append(cur);cur=[];n=0
+    if cur and n+len(w)+1>27: ch.append(cur);cur=[];n=0
     cur.append([t,w]);n+=len(w)+1
     if w[-1] in '.:?': ch.append(cur);cur=[];n=0
   if cur: ch.append(cur)
