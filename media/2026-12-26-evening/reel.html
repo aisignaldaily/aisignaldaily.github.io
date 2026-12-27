@@ -62,7 +62,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="wipe" id="wipe"></div>
 <script src="timing.js"></script><script>
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
-const {CH,CAP,END,H}=TIMING;const NF=window.NF||150;
+const {CH,CAP,END,H}=TIMING;const NF=156;
 $('bit').innerHTML=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"].map((r,y)=>[...r].map((c,x)=>c=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
 $('grid').innerHTML='<div></div>'.repeat(20);const G=[...$('grid').children];
 function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
@@ -77,8 +77,8 @@ window.seek=async function(t){
  if(co>0){const P=(NF-1)/30;let u=t%(2*P);if(u>P)u=2*P-u;const f=1+Math.round(u*30);const src='clip/'+String(f).padStart(4,'0')+'.jpg';const im=$('clip');
   im.style.transform=`scale(${1.04+t*.012})`;if(!im.src.endsWith(src)){im.src=src;await im.decode().catch(()=>0)}}
  // ch0: caller-ID card we drew over the AI clip + rings
- pose('call',-1,cut(1),t,540,1340,0,1.0,.3,4);
- [['r1',0],['r2',.6]].forEach(([id,o])=>{const e=$(id);const k=((t+o)%1.2)/1.2;const on=t<cut(1);e.style.opacity=on?(1-k)*.8:0;const s=200+k*700;e.style.width=e.style.height=s+'px';e.style.left=540-s/2+'px';e.style.top=1340-s/2+'px'});
+ pose("call",-1,cut(1),t,540,1580,0,1.0,.3,4);
+ [['r1',0],['r2',.6]].forEach(([id,o])=>{const e=$(id);const k=((t+o)%1.2)/1.2;const on=t<cut(1);e.style.opacity=on?(1-k)*.8:0;const s=200+k*700;e.style.width=e.style.height=s+'px';e.style.left=540-s/2+'px';e.style.top=1060-s/2+'px'});
  // ch1: Gemini card + what it asks
  pose('gem',CH[1]+.05,cut(2),t,540,1180,-2,1.3);pose('g1',CH[1]+.5,cut(2),t,330,1500,-4,1.5);pose('g2',CH[1]+.8,cut(2),t,690,1630,3,1.5);
  // ch2: Muse counter 0 -> 20 with 20 call tiles
