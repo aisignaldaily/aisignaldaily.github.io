@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Moto - version 1</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9ccbe8; touch-action: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud {
+    position: fixed; left: 0; right: 0; bottom: 7vh; text-align: center; pointer-events: none;
+    font-family: system-ui, sans-serif; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.45);
+  }
+  #speed { font-size: clamp(34px, 6vh, 110px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  #unit { font-size: clamp(13px, 1.7vh, 32px); font-weight: 600; margin-top: .3em; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="hud"><div id="speed">0</div><div id="unit">km/h</div></div>
+<script type="module">
+import * as THREE from 'three';
+
+const clamp = THREE.MathUtils.clamp;
+const UP = new THREE.Vector3(0, 1, 0);
+
+// ---------- renderer, scene, light ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9ccbe8);
+scene.fog = new THREE.Fog(0x9ccbe8, 150, 700);
+
+const camera = new THREE.PerspectiveCamera(65, 1, 0.3, 1200);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6f8f5a, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+const SUN_OFFSET = new THREE.Vector3(18, 34, 12);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 90 });
+scene.add(sun, sun.target);
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w < h ? 66 : 55;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---------- track: a closed loop, resampled to even steps ----------
+const ROAD_HALF = 6;
+const track = (() => {
+  const raw = [], M = 6000;
+  for (let i = 0; i <= M; i++) {
+    const a = (i / M) * Math.PI * 2;
+    const r = 400 + 95 * Math.sin(3 * a) + 30 * Math.sin(5 * a + 1);
+    raw.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r));
+  }
+  const cum = [0];
+  for (let i = 1; i <= M; i++) cum.push(cum[i - 1] + raw[i].distanceTo(raw[i - 1]));
+  const length = cum[M], n = Math.round(length / 2), step = length / n;
+  const pos = [], tan = [], right = [], curve = [];
+  for (let i = 0, j = 0; i < n; i++) {
+    const d = i * step;
+    while (cum[j + 1] < d) j++;
+    pos.push(raw[j].clone().lerp(raw[j + 1], (d - cum[j]) / (cum[j + 1] - cum[j])));
+  }
+  for (let i = 0; i < n; i++) {
+    const t = pos[(i + 1) % n].clone().sub(pos[(i - 1 + n) % n]).normalize();
+    tan.push(t);
+    right.push(t.clone().cross(UP));
+  }
+  // signed curvature: positive = the road bends right
+  for (let i = 0; i < n; i++) {
+    curve.push(tan[(i + 3) % n].clone().sub(tan[(i - 3 + n) % n]).dot(right[i]) / (6 * step));
+  }
+  return { length, n, step, pos, tan, right, curve };
+})();
+
+const here = { pos: new THREE.Vector3(), tan: new THREE.Vector3(), right: new THREE.Vector3(), curve: 0 };
+function sampleTrack(s, out) {
+  const f = (((s % track.length) + track.length) % track.length) / track.step;
+  const i = Math.floor(f) % track.n, j = (i + 1) % track.n, u = f - Math.floor(f);
+  out.pos.lerpVectors(track.pos[i], track.pos[j], u);
+  out.tan.lerpVectors(track.tan[i], track.tan[j], u).normalize();
+  out.right.crossVectors(out.tan, UP);
+  out.curve = track.curve[i] + (track.curve[j] - track.curve[i]) * u;
+  return out;
+}
+
+// flat strip that follows the road from side offset x0 to x1
+function strip(x0, x1, y, color, keep = () => true) {
+  const verts = [], normals = [], index = [];
+  for (let i = 0; i < track.n; i++) {
+    const p = track.pos[i], r = track.right[i];
+    verts.push(p.x + r.x * x0, y, p.z + r.z * x0, p.x + r.x * x1, y, p.z + r.z * x1);
+    normals.push(0, 1, 0, 0, 1, 0);
+    if (keep(i)) {
+      const a = i * 2, b = ((i + 1) % track.n) * 2;
+      index.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  g.setIndex(index);
+  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color }));
+  m.receiveShadow = true;
+  scene.add(m);
+}
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(4000, 4000),
+  new THREE.MeshLambertMaterial({ color: 0x6fa552 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.06;
+ground.receiveShadow = true;
+scene.add(ground);
+
+strip(-ROAD_HALF, ROAD_HALF, 0, 0x7b7e83);
+strip(-ROAD_HALF + 0.25, -ROAD_HALF + 0.45, 0.03, 0xf2f2f2);
+strip(ROAD_HALF - 0.45, ROAD_HALF - 0.25, 0.03, 0xf2f2f2);
+strip(-0.09, 0.09, 0.03, 0xf2f2f2, i => i % 6 < 2);
+
+// simple roadside posts, so you can feel the speed
+{
+  const every = 8, count = Math.floor(track.n / every) * 2;
+  const posts = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(0.16, 1, 0.16),
+    new THREE.MeshLambertMaterial({ color: 0xffffff }), count);
+  const m = new THREE.Matrix4();
+  for (let k = 0; k < count; k++) {
+    const i = Math.floor(k / 2) * every, x = (k % 2 ? 1 : -1) * (ROAD_HALF + 1.2);
+    const p = track.pos[i], r = track.right[i];
+    m.makeTranslation(p.x + r.x * x, 0.44, p.z + r.z * x);
+    posts.setMatrixAt(k, m);
+  }
+  posts.frustumCulled = false;
+  scene.add(posts);
+}
+
+// ---------- blocky bike and rider (front points to -Z) ----------
+const bike = new THREE.Group();
+bike.rotation.order = 'YXZ';
+scene.add(bike);
+
+const mat = c => new THREE.MeshLambertMaterial({ color: c });
+const RED = mat(0xd8322a), DARK = mat(0x24262b), METAL = mat(0xa9afb8), BLUE = mat(0x2b4a7d), WHITE = mat(0xf4f4f4);
+
+function box(parent, material, w, h, d, x, y, z, rx = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  m.position.set(x, y, z);
+  m.rotation.x = rx;
+  m.castShadow = true;
+  parent.add(m);
+  return m;
+}
+const WHEEL_R = 0.34;
+function wheel(parent, width, y, z) {
+  const g = new THREE.Group();
+  const tyre = new THREE.Mesh(new THREE.CylinderGeometry(WHEEL_R, WHEEL_R, width, 14).rotateZ(Math.PI / 2), DARK);
+  tyre.castShadow = true;
+  g.add(tyre);
+  box(g, METAL, width + 0.02, 0.44, 0.07, 0, 0, 0);
+  box(g, METAL, width + 0.02, 0.07, 0.44, 0, 0, 0);
+  g.position.set(0, y, z);
+  parent.add(g);
+  return g;
+}
+
+const rearWheel = wheel(bike, 0.22, WHEEL_R, 0.72);
+box(bike, DARK, 0.30, 0.38, 0.55, 0, 0.48, 0.00);          // engine
+box(bike, METAL, 0.10, 0.10, 0.75, 0.17, 0.38, 0.40);      // swing arm
+box(bike, METAL, 0.10, 0.10, 0.75, -0.17, 0.38, 0.40);
+box(bike, METAL, 0.12, 0.12, 0.60, 0.25, 0.52, 0.60, 0.2); // exhaust
+box(bike, RED, 0.34, 0.26, 0.60, 0, 0.82, -0.15);          // tank
+box(bike, DARK, 0.28, 0.10, 0.55, 0, 0.84, 0.38);          // seat
+box(bike, RED, 0.26, 0.16, 0.34, 0, 0.92, 0.72, 0.25);     // tail
+box(bike, mat(0xff5148), 0.18, 0.07, 0.04, 0, 0.93, 0.91); // tail light
+
+const front = new THREE.Group();                           // turns with the steering
+front.position.set(0, 0, -0.62);
+bike.add(front);
+const frontWheel = wheel(front, 0.16, WHEEL_R, -0.12);
+box(front, METAL, 0.06, 0.70, 0.07, 0.13, 0.66, -0.02, 0.2);
+box(front, METAL, 0.06, 0.70, 0.07, -0.13, 0.66, -0.02, 0.2);
+box(front, RED, 0.36, 0.34, 0.26, 0, 0.94, -0.06);
+box(front, DARK, 0.72, 0.05, 0.05, 0, 1.06, 0.12);
+
+box(bike, BLUE, 0.40, 0.56, 0.28, 0, 1.22, 0.24, -0.5);    // body
+box(bike, WHITE, 0.27, 0.27, 0.30, 0, 1.60, 0.00);         // helmet
+box(bike, DARK, 0.23, 0.11, 0.04, 0, 1.61, -0.16);         // visor
+for (const side of [-1, 1]) {
+  box(bike, BLUE, 0.12, 0.12, 0.56, side * 0.27, 1.20, -0.20, -0.35); // arm
+  box(bike, DARK, 0.15, 0.16, 0.50, side * 0.24, 0.84, 0.18, -0.25);  // thigh
+  box(bike, DARK, 0.13, 0.44, 0.14, side * 0.25, 0.56, 0.24, 0.35);   // shin
+}
+
+// ---------- input: arrow keys, or touch the left / right side ----------
+const keys = { ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false };
+window.addEventListener('keydown', e => { if (e.key in keys) { keys[e.key] = true; e.preventDefault(); } });
+window.addEventListener('keyup', e => { if (e.key in keys) { keys[e.key] = false; e.preventDefault(); } });
+window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+let touchSteer = 0;
+const onTouch = e => { touchSteer = e.clientX < window.innerWidth / 2 ? -1 : 1; };
+window.addEventListener('pointerdown', onTouch);
+window.addEventListener('pointermove', e => { if (touchSteer) onTouch(e); });
+for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, () => { touchSteer = 0; });
+
+// ---------- driving ----------
+const MAX_SPEED = 50;                 // metres per second (180 km/h)
+const state = { s: 0, x: 0, heading: 0, speed: 18, lean: 0, spin: 0, steer: 0, idle: 99, camYaw: null };
+const ahead = { pos: new THREE.Vector3(), tan: new THREE.Vector3(), right: new THREE.Vector3(), curve: 0 };
+
+// the fastest safe speed for the bends coming up
+function safeSpeed() {
+  let v = 44;
+  for (let d = 0; d <= 90; d += 10) {
+    const k = Math.abs(sampleTrack(state.s + d, ahead).curve);
+    const corner = Math.sqrt(13 / Math.max(k, 0.001));
+    v = Math.min(v, Math.sqrt(corner * corner + 2 * 9 * d));
+  }
+  return v;
+}
+
+function update(dt) {
+  sampleTrack(state.s, here);
+  const steerKey = clamp((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0) + touchSteer, -1, 1);
+  const touched = steerKey !== 0 || touchSteer !== 0 || keys.ArrowUp || keys.ArrowDown;
+  state.idle = touched ? 0 : state.idle + dt;
+  const auto = state.idle > 1.5;
+
+  let turn;                           // how fast the bike turns, positive = right
+  if (auto) {
+    const bend = sampleTrack(state.s + 25, ahead).curve;
+    const targetX = clamp(bend * 260, -2.6, 2.6);      // cut towards the inside of the bend
+    const wanted = clamp((targetX - state.x) * 0.05, -0.2, 0.2);
+    turn = here.curve * state.speed + (wanted - state.heading) * 3;
+    state.speed += clamp((safeSpeed() - state.speed) * 1.5, -14, 9) * dt;
+  } else {
+    state.steer += (steerKey - state.steer) * (1 - Math.exp(-8 * dt));
+    const grip = clamp(state.speed / 12, 0, 1);
+    turn = here.curve * state.speed * 0.7 + state.steer * 0.95 * grip - state.heading * 1.2;
+    const push = (keys.ArrowUp || touchSteer) ? 13 * (1 - state.speed / MAX_SPEED) : keys.ArrowDown ? -22 : -2;
+    state.speed += push * dt;
+  }
+  if (auto) state.steer = 0;
+  if (Math.abs(state.x) > ROAD_HALF && state.speed > 14) state.speed -= 20 * dt;  // grass is slow
+  state.speed = clamp(state.speed, 0, MAX_SPEED);
+
+  state.heading = clamp(state.heading + (turn - here.curve * state.speed) * dt, -0.7, 0.7);
+  state.x += Math.sin(state.heading) * state.speed * dt;
+  const edge = ROAD_HALF + 0.6;       // stop just before the posts
+  if (Math.abs(state.x) > edge) { state.x = clamp(state.x, -edge, edge); state.heading *= Math.exp(-6 * dt); }
+  state.s = (state.s + Math.cos(state.heading) * state.speed * dt / (1 - here.curve * state.x)) % track.length;
+
+  // place the bike
+  sampleTrack(state.s, here);
+  const yaw = Math.atan2(-here.tan.x, -here.tan.z) - state.heading;
+  const lean = clamp(Math.atan(turn * state.speed / 9.8), -0.8, 0.8);
+  state.lean += (lean - state.lean) * (1 - Math.exp(-6 * dt));
+  bike.position.copy(here.pos).addScaledVector(here.right, state.x);
+  bike.position.y = 0.03;
+  bike.rotation.set(0, yaw, -state.lean);
+  front.rotation.y = -clamp(turn * 0.25, -0.3, 0.3);
+  state.spin = (state.spin - state.speed / WHEEL_R * dt) % (Math.PI * 2);
+  rearWheel.rotation.x = frontWheel.rotation.x = state.spin;
+
+  // chase camera
+  if (state.camYaw === null) state.camYaw = yaw;
+  const diff = Math.atan2(Math.sin(yaw - state.camYaw), Math.cos(yaw - state.camYaw));
+  state.camYaw += diff * (1 - Math.exp(-5 * dt));
+  const fx = -Math.sin(state.camYaw), fz = -Math.cos(state.camYaw);
+  const back = 4.8 + state.speed * 0.025;
+  camera.position.set(bike.position.x - fx * back, 2.5, bike.position.z - fz * back);
+  camera.lookAt(bike.position.x + fx * 7, 1.0, bike.position.z + fz * 7);
+  camera.rotateZ(-state.lean * 0.12);
+
+  sun.target.position.copy(bike.position);
+  sun.position.copy(bike.position).add(SUN_OFFSET);
+}
+
+// ---------- loop ----------
+const speedText = document.getElementById('speed');
+let last = null;
+function frame(now) {
+  const dt = last === null ? 0 : clamp((now - last) / 1000, 0, 0.05);
+  last = now;
+  update(dt);
+  speedText.textContent = Math.round(state.speed * 3.6);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -238,6 +238,19 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
       <p><b>What made it work:</b> starting from our own real frame (so the AI part looks like your real object and room); naming what must NOT change ("stays exactly as in the first frame"); one action only (the camera pushes in); telling it what stays inside ("nothing spills"). Sound: free sea sound effects (Mixkit), no music.</p>
       <p><b>Honest limit:</b> it's a 5-second clip, and one take worked for us; you may need a second. Check every frame before you post: small details can change between frames. Label it "Made with AI".</p>
     </div>
+    <div class="card" id="moto1">
+      <h3 style="margin-top:0">Prompt by Prompt No. 1: the motorbike race, 6 prompts (Dec 2026)</h3>
+      <p><b>How:</b> one chat with Claude Opus 5.6, one prompt after the other. Each time it wrote the whole game again as one HTML file. No image or video generator, no code edited by hand. Send them in this order and look at each version before the next prompt.</p>
+      <p><b>Prompt 1:</b> "Make a 3D motorbike racing game in one HTML file with Three.js (from a CDN, no image or sound files). Just the basics first: a simple blocky bike, a grey road with curves, arrow keys to steer and speed up. If nobody touches the keys, the bike drives itself. Chase camera behind the bike. It must work on a tall phone screen."</p>
+      <p><b>Prompt 2:</b> "Now make the bike and the rider look real. A sleek sport bike with detailed wheels, chrome, exhaust and lights, and a rider in a full leather suit and helmet, tucked down. They lean deep into every turn."</p>
+      <p><b>Prompt 3:</b> "Now build the world. A coast road at golden sunset: glowing ocean on one side, cliffs and pine trees on the other, guard rails, road markings, mountains far away. Make the light beautiful."</p>
+      <p><b>Prompt 4:</b> "Now make it a race. Five rival riders in different colors fighting for position, passing and being passed. Show race position and speed on screen, small and clean."</p>
+      <p><b>Prompt 5:</b> "Now make it feel fast. Low camera, wide lens that stretches with speed, motion streaks, camera shake, sparks when the knee or footpeg touches the road, dust from the tires, hot exhaust glow."</p>
+      <p><b>Prompt 6:</b> "Final version. Go all in: the coast road dives through a tunnel and comes out in a huge neon city at night in the rain. Wet road with real reflections, glowing signs with made-up words, headlight beams, spray from the tires, light trails. Cut between movie cameras: a drone swooping over the rooftops down to the street, a low side shot next to the front wheel, and the chase view. Make it look like a finished console game."</p>
+      <p><b>If something breaks:</b> say what you see. After prompt 3 our screen went black; we told it "the whole screen is black" and described what was missing, and it fixed itself in one go.</p>
+      <p><b>Play our final version:</b> <a href="../media/2026-12-27-moto/v6.html">open it on a computer</a> (arrow keys). It is heavy, so an older phone may struggle.</p>
+      <p><b>Make it yours:</b> swap the motorbike for a boat, a delivery van, a dog on a skateboard. Keep the order: basics, the hero, the world, the rivals, the speed, the big finish. <b>Honest limit:</b> your versions will look different from ours, and the later ones take a few minutes each.</p>
+    </div>
     <div class="card" id="cant1">
       <h3 style="margin-top:0">We tested it: AI can't do this (yet) No. 1, the 5 kid-easy tests (Dec 26, 2026)</h3>
       <p><b>How:</b> each prompt went to a fresh chat (no tools, no memory) on Claude Haiku 5.5 and Claude Sonnet 5.6, twice each. We checked every answer against the known answer, and counted the letters with code.</p>

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Moto - version 3</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #d98a52; touch-action: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud {
+    position: fixed; left: 0; right: 0; bottom: 7vh; text-align: center; pointer-events: none;
+    font-family: system-ui, sans-serif; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.45);
+  }
+  #speed { font-size: clamp(34px, 6vh, 110px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  #unit { font-size: clamp(13px, 1.7vh, 32px); font-weight: 600; margin-top: .3em; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="hud"><div id="speed">0</div><div id="unit">km/h</div></div>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const clamp = THREE.MathUtils.clamp;
+const UP = new THREE.Vector3(0, 1, 0);
+
+// ---------- renderer, scene, post-processing ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const PIXELS = Math.min(window.devicePixelRatio || 1, 2);
+renderer.setPixelRatio(PIXELS);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(65, 1, 0.3, 9500);
+
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
+composer.setPixelRatio(PIXELS);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.38, 0.7, 1.0));
+composer.addPass(new OutputPass());
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  composer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.fov = w < h ? 66 : 55;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---------- track: a closed loop, resampled to even steps ----------
+const ROAD_HALF = 6;
+const track = (() => {
+  const raw = [], M = 24000;
+  for (let i = 0; i <= M; i++) {
+    const a = (i / M) * Math.PI * 2;
+    const r = 1200 + 75 * Math.sin(12 * a) + 20 * Math.sin(19 * a + 1);
+    raw.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r));
+  }
+  const cum = [0];
+  for (let i = 1; i <= M; i++) cum.push(cum[i - 1] + raw[i].distanceTo(raw[i - 1]));
+  const length = cum[M], n = Math.round(length / 2), step = length / n;
+  const pos = [], tan = [], right = [], curve = [];
+  for (let i = 0, j = 0; i < n; i++) {
+    const d = i * step;
+    while (cum[j + 1] < d) j++;
+    pos.push(raw[j].clone().lerp(raw[j + 1], (d - cum[j]) / (cum[j + 1] - cum[j])));
+  }
+  for (let i = 0; i < n; i++) {
+    const t = pos[(i + 1) % n].clone().sub(pos[(i - 1 + n) % n]).normalize();
+    tan.push(t);
+    right.push(t.clone().cross(UP));
+  }
+  // signed curvature: positive = the road bends right
+  for (let i = 0; i < n; i++) {
+    curve.push(tan[(i + 3) % n].clone().sub(tan[(i - 3 + n) % n]).dot(right[i]) / (6 * step));
+  }
+  return { length, n, step, pos, tan, right, curve };
+})();
+
+const here = { pos: new THREE.Vector3(), tan: new THREE.Vector3(), right: new THREE.Vector3(), curve: 0 };
+function sampleTrack(s, out) {
+  const f = (((s % track.length) + track.length) % track.length) / track.step;
+  const i = Math.floor(f) % track.n, j = (i + 1) % track.n, u = f - Math.floor(f);
+  out.pos.lerpVectors(track.pos[i], track.pos[j], u);
+  out.tan.lerpVectors(track.tan[i], track.tan[j], u).normalize();
+  out.right.crossVectors(out.tan, UP);
+  out.curve = track.curve[i] + (track.curve[j] - track.curve[i]) * u;
+  return out;
+}
+
+// ---------- helpers: repeatable random numbers and smooth noise ----------
+let seed = 20261;
+const rnd = (a = 0, b = 1) => a + (b - a) * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+function noise(x, y) {
+  const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j;
+  const a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
+  return (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) + (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b;
+}
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+// ---------- sunset: the sun sits low over the sea, down the first stretch of road ----------
+const SUN = new THREE.Vector3();
+for (let i = 0; i < 330; i++) SUN.add(track.tan[i]);
+SUN.setY(0).normalize().applyAxisAngle(UP, 0.08);
+const SUN_FLAT = SUN.clone();
+SUN.setY(Math.tan(0.15)).normalize();
+const LIGHT_DIR = SUN_FLAT.clone().setY(Math.tan(0.24)).normalize();
+const TIME = { value: 0 };
+const SEA = -16;
+
+const glVec = v => `vec3(${v.x.toFixed(6)},${v.y.toFixed(6)},${v.z.toFixed(6)})`;
+const GL_HAZE = `
+  float sunSide(vec3 d){ return clamp(0.5 + 0.5 * dot(vec3(d.x, 0.0, d.z) / max(length(d.xz), 1e-4), ${glVec(SUN_FLAT)}), 0.0, 1.0); }
+  vec3 hazeColor(vec3 d){ return mix(vec3(0.50, 0.33, 0.43), vec3(1.45, 0.66, 0.27), pow(sunSide(d), 5.0)); }`;
+const GL_SKY = GL_HAZE + `
+  vec3 skyBase(vec3 d){
+    float h = max(d.y, 0.0), s = pow(sunSide(d), 3.0), c = clamp(dot(d, ${glVec(SUN)}), 0.0, 1.0);
+    vec3 col = mix(hazeColor(d), mix(vec3(0.40, 0.25, 0.43), vec3(1.0, 0.44, 0.27), s), smoothstep(0.0, 0.20, h));
+    col = mix(col, vec3(0.10, 0.15, 0.37), smoothstep(0.10, 0.66, h));
+    return col + vec3(1.0, 0.48, 0.16) * pow(c, 12.0) * 0.40 + vec3(1.5, 0.85, 0.36) * pow(c, 160.0) * 0.9;
+  }`;
+const GL_NOISE = `
+  float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+    return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
+  float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a * vn(p); p = p * 2.03 + 17.1; a *= 0.5; } return s; }`;
+const GL_NOISE3 = `
+  float h31(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
+  float vn3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+    return mix(mix(mix(h31(i), h31(i+vec3(1,0,0)), f.x), mix(h31(i+vec3(0,1,0)), h31(i+vec3(1,1,0)), f.x), f.y),
+               mix(mix(h31(i+vec3(0,0,1)), h31(i+vec3(1,0,1)), f.x), mix(h31(i+vec3(0,1,1)), h31(i+vec3(1,1,1)), f.x), f.y), f.z); }`;
+
+// distance haze takes the colour of the sky behind it: gold towards the sun, violet away from it
+scene.fog = new THREE.Fog(0xffffff, 1, 9000);
+THREE.ShaderChunk.fog_pars_vertex = '#ifdef USE_FOG\n varying vec3 vFogDir;\n#endif';
+THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\n vFogDir = (vec4(mvPosition.xyz, 0.0) * viewMatrix).xyz;\n#endif';
+THREE.ShaderChunk.fog_pars_fragment = '#ifdef USE_FOG\n uniform vec3 fogColor;\n varying vec3 vFogDir;\n' + GL_HAZE + '\n#endif';
+THREE.ShaderChunk.fog_fragment = `#ifdef USE_FOG
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, hazeColor(vFogDir), 1.0 - exp(-pow(max(length(vFogDir) / 1500.0, 0.0), 1.25)));
+#endif`;
+
+const skyMaterial = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
+  uniforms: { uTime: TIME, uDisc: { value: 1 } },
+  vertexShader: `varying vec3 vDir;
+    void main(){ vDir = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }`,
+  fragmentShader: `uniform float uTime, uDisc; varying vec3 vDir; ${GL_SKY} ${GL_NOISE}
+    void main(){
+      vec3 d = normalize(vDir);
+      vec3 col = skyBase(d);
+      float c = clamp(dot(d, ${glVec(SUN)}), 0.0, 1.0);
+      vec2 p = d.xz / (max(d.y, 0.0) + 0.13);
+      p = vec2(dot(p, ${`vec2(${SUN_FLAT.x.toFixed(5)},${SUN_FLAT.z.toFixed(5)})`}) * 1.7, dot(p, ${`vec2(${(-SUN_FLAT.z).toFixed(5)},${SUN_FLAT.x.toFixed(5)})`}) * 0.62);
+      float f = fbm(p + vec2(uTime * 0.006, 3.0) + fbm(p * 1.6) * 0.7);
+      float cloud = smoothstep(0.46, 0.76, f) * smoothstep(0.025, 0.14, d.y) * (1.0 - smoothstep(0.45, 0.85, d.y));
+      float thin = 1.0 - smoothstep(0.55, 0.85, f);
+      vec3 lit = mix(vec3(0.62, 0.36, 0.46), vec3(1.75, 0.74, 0.32), pow(sunSide(d), 3.0));
+      col = mix(col, mix(vec3(0.33, 0.22, 0.36), lit, 0.35 + 0.65 * thin), cloud * 0.85);
+      col += vec3(16.0, 8.5, 3.4) * smoothstep(0.99950, 0.99972, c) * uDisc * (1.0 - cloud * 0.8);
+      if (d.y < 0.0) col = mix(col, hazeColor(d) * vec3(0.30, 0.30, 0.34), 1.0 - smoothstep(-0.12, 0.0, d.y));
+      gl_FragColor = vec4(col, 1.0);
+    }`
+});
+const skyGeometry = new THREE.SphereGeometry(10, 48, 32);
+{
+  const envScene = new THREE.Scene();                      // paint and chrome reflect this same sunset
+  const dome = new THREE.Mesh(skyGeometry, skyMaterial);
+  dome.frustumCulled = false;
+  envScene.add(dome);
+  skyMaterial.uniforms.uDisc.value = 0.25;
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(envScene, 0.01, 0.1, 100).texture;
+  skyMaterial.uniforms.uDisc.value = 1;
+}
+const sky = new THREE.Mesh(skyGeometry, skyMaterial);
+sky.frustumCulled = false;
+sky.renderOrder = -10;
+scene.add(sky);
+
+scene.add(new THREE.HemisphereLight(0xe9b7b0, 0x5a4a52, 1.5));
+const fill = new THREE.DirectionalLight(0xaab6ff, 0.9);    // soft sky light on the side facing the camera
+fill.position.copy(SUN_FLAT).multiplyScalar(-50).setY(45);
+scene.add(fill);
+const sun = new THREE.DirectionalLight(0xffa155, 7.5);
+const SHADOW_SIZE = 4096, SHADOW_HALF = 46;
+sun.castShadow = true;
+sun.shadow.mapSize.set(SHADOW_SIZE, SHADOW_SIZE);
+sun.shadow.normalBias = 0.03;
+sun.shadow.bias = -0.0003;
+Object.assign(sun.shadow.camera, { left: -SHADOW_HALF, right: SHADOW_HALF, top: SHADOW_HALF, bottom: -SHADOW_HALF, near: 1, far: 330 });
+scene.add(sun, sun.target);
+const lightX = new THREE.Vector3().crossVectors(UP, LIGHT_DIR).normalize();
+const lightY = new THREE.Vector3().crossVectors(LIGHT_DIR, lightX);
+const sunSpot = new THREE.Vector3();
+function placeSun(x, z) {                                  // move in whole shadow pixels, so edges do not shimmer
+  const c = sunSpot.set(x, 0, z), px = 2 * SHADOW_HALF / SHADOW_SIZE;
+  const a = c.dot(lightX), b = c.dot(lightY);
+  c.addScaledVector(lightX, Math.round(a / px) * px - a).addScaledVector(lightY, Math.round(b / px) * px - b);
+  sun.target.position.copy(c);
+  sun.position.copy(c).addScaledVector(LIGHT_DIR, 190);
+}
+
+// ---------- ocean ----------
+const ocean = new THREE.Mesh(new THREE.CircleGeometry(9000, 96).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+  uniforms: { uTime: TIME },
+  vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `uniform float uTime; varying vec3 vW; ${GL_SKY} ${GL_NOISE}
+    vec2 slope(vec2 p){ float e = 0.12, a = vn(p); return vec2(vn(p + vec2(e, 0.0)) - a, vn(p + vec2(0.0, e)) - a) / e; }
+    void main(){
+      vec3 V = cameraPosition - vW; float dist = length(V); V /= dist;
+      vec2 p = vW.xz; float t = uTime;
+      vec2 g = slope(p * 0.028 + vec2(t * 0.10, t * 0.05)) * 0.07 / (1.0 + dist * 0.0006)
+             + slope(p * vec2(0.10, 0.13) + vec2(-t * 0.16, t * 0.22)) * 0.10 / (1.0 + dist * 0.003)
+             + slope(p * 0.42 + vec2(t * 0.45, -t * 0.35)) * 0.12 / (1.0 + dist * 0.02);
+      vec3 N = normalize(vec3(-g.x, 1.0, -g.y));
+      vec3 R = reflect(-V, N); R.y = abs(R.y) + 0.02; R = normalize(R);
+      float fres = 0.03 + 0.97 * pow(clamp(1.0 - dot(N, V), 0.0, 1.0), 4.0);
+      vec3 deep = vec3(0.012, 0.075, 0.105) + vec3(0.05, 0.12, 0.10) * smoothstep(0.35, 0.75, vn(p * 0.012));
+      vec3 col = mix(deep, skyBase(R), clamp(fres, 0.0, 0.92));
+      float s = clamp(dot(R, ${glVec(SUN)}), 0.0, 1.0);
+      float sparkle = 0.55 + 1.5 * smoothstep(0.55, 0.85, vn(p * vec2(0.35, 0.35) + vec2(t * 0.9, -t * 0.7))) / (1.0 + dist * 0.002);
+      col += vec3(2.4, 1.15, 0.42) * pow(s, 46.0) * sparkle + vec3(10.0, 5.6, 2.2) * pow(s, 420.0) * sparkle;
+      col = mix(col, hazeColor(-V), 0.88 * (1.0 - exp(-pow(max(dist / 3600.0, 0.0), 1.5))));
+      gl_FragColor = vec4(col, 1.0);
+    }`
+}));
+ocean.position.y = SEA;
+ocean.frustumCulled = false;
+ocean.renderOrder = -5;
+scene.add(ocean);
+
+// ---------- mountains far away, in hazy layers ----------
+[[7600, 760, 0.16, 3], [6000, 560, 0.34, 11], [4700, 330, 0.55, 29]].forEach(([radius, height, solid, k], layer) => {
+  const pos = [], up = [], idx = [], N = 720;
+  for (let i = 0; i <= N; i++) {
+    const a = i / N * Math.PI * 2, x = Math.cos(a), z = Math.sin(a), q = 5 + layer * 3;
+    const away = Math.acos(clamp(x * SUN_FLAT.x + z * SUN_FLAT.z, -1, 1));
+    let h = 0, amp = 0.62;
+    for (let o = 0, f = q; o < 5; o++, f *= 2.1, amp *= 0.46) h += amp * (1 - Math.abs(2 * noise(x * f + k, z * f + k * 2) - 1));
+    h = height * h * (0.10 + 0.90 * smooth(0.22, 1.1, away));   // keep the sea open under the sun
+    for (const t of [0, 1]) { pos.push(x * radius, SEA - 20 + t * (h + 20), z * radius); up.push(t); }
+    if (i < N) { const b = i * 2; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('aUp', new THREE.Float32BufferAttribute(up, 1));
+  g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
+    side: THREE.DoubleSide,
+    vertexShader: `attribute float aUp; varying float vUp; varying vec3 vD; void main(){ vUp = aUp; vec4 w = modelMatrix * vec4(position, 1.0); vD = w.xyz - cameraPosition; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `varying float vUp; varying vec3 vD; ${GL_HAZE}
+      void main(){ vec3 z = hazeColor(vD); gl_FragColor = vec4(mix(z, vec3(0.13, 0.10, 0.20) + z * 0.16, ${solid.toFixed(2)} * (0.35 + 0.65 * vUp)), 1.0); }`
+  }));
+  m.frustumCulled = false;
+  scene.add(m);
+});
+
+// ---------- land: cliffs on the right, a rocky drop to the sea on the left ----------
+function groundY(i, x) {
+  const p = track.pos[i], r = track.right[i], wx = p.x + r.x * x, wz = p.z + r.z * x;
+  if (x > 0) {
+    const d = x - 9.5;
+    if (d < 0) return x < 7.4 ? -0.08 : -0.14;
+    const H = 7 + 35 * smooth(0.30, 0.74, noise(wx * 0.0052 + 9, wz * 0.0052));
+    const w = 6 + 13 * (1 - H / 42), face = smooth(0, w, d);
+    return -0.14 + H * face + (noise(wx * 0.10, wz * 0.10) - 0.5) * 9 * face + (noise(wx * 0.33, wz * 0.33) - 0.5) * 3 * Math.min(1, d * 0.4) + Math.max(0, d - w) * 0.30;
+  }
+  const d = -x - 8;
+  if (d < 0) return x > -7.4 ? -0.08 : -0.12;
+  return -0.12 - 21 * (1 - Math.exp(-d / 13)) + ((noise(wx * 0.09, wz * 0.09) - 0.5) * 7 + (noise(wx * 0.3, wz * 0.3) - 0.5) * 2.5) * Math.min(1, d * 0.14);
+}
+
+// rocks and earth get fine grain and bumps in the shader
+function earthy(material, scale, tint, bump) {
+  material.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vec4 wpos = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          wpos = instanceMatrix * wpos;
+        #endif
+        vWp = (modelMatrix * wpos).xyz;`);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;' + GL_NOISE3)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        { vec3 q = vWp * ${scale}; float near = 1.0 / (1.0 + length(vWp - cameraPosition) * 0.02);
+          float n = vn3(q) * 0.5 + vn3(q * 3.1) * 0.3 * (0.4 + near) + vn3(q * 9.0) * 0.35 * near;
+          diffuseColor.rgb *= ${(1 - tint).toFixed(2)} + ${(2 * tint).toFixed(2)} * n; }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        { vec3 q = vWp * ${scale} * 2.2; float e = 0.25, a = vn3(q);
+          vec3 gr = vec3(vn3(q + vec3(e,0,0)) - a, vn3(q + vec3(0,e,0)) - a, vn3(q + vec3(0,0,e)) - a) / e;
+          normal = normalize(normal - (viewMatrix * vec4(gr, 0.0)).xyz * ${bump.toFixed(2)} / (1.0 + length(vWp - cameraPosition) * 0.012)); }`);
+  };
+  material.customProgramCacheKey = () => 'earthy' + scale + tint + bump;
+  return material;
+}
+const LAND = earthy(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'vec3(0.55, 1.5, 0.55)', 0.55, 0.55);
+
+const CHUNK = 125;                                         // samples (about 250 m), so only what is in view is drawn
+const chunks = [];
+for (let i = 0; i < track.n; i += CHUNK) chunks.push([i, Math.min(i + CHUNK, track.n)]);
+const shore = [];
+{
+  const cols = [-46, -40, -35, -31, -27, -23.5, -20, -17, -14.5, -12, -10, -8.4, -7, 7, 8.4, 9.6, 10.8, 12, 13.3, 14.6, 16, 17.5, 19, 21, 24, 28, 33, 39, 46, 55];
+  const inland = [0.988, 0.965, 0.93, 0.87, 0.78], C = cols.length + inland.length;
+  const pos = new Float32Array(track.n * C * 3), color = new Float32Array(track.n * C * 3), index = [];
+  for (let i = 0; i < track.n; i++) {
+    const p = track.pos[i], r = track.right[i];
+    let ex = 0, ey = 0, ez = 0;
+    shore[i] = -26;
+    for (let c = 0; c < C; c++) {
+      let x, y, z;
+      if (c < cols.length) {
+        x = p.x + r.x * cols[c]; z = p.z + r.z * cols[c]; y = groundY(i, cols[c]);
+        if (c > 0 && c < 13 && ey < SEA && y >= SEA) shore[i] = cols[c - 1] + (cols[c] - cols[c - 1]) * (SEA - ey) / (y - ey);
+        ex = x; ey = y; ez = z;
+      } else {
+        const q = inland[c - cols.length];
+        x = ex * q; z = ez * q;
+        y = ey + (1 - q) * 420 * noise(x * 0.004, z * 0.004) + 6 * noise(x * 0.03, z * 0.03) * Math.min(1, (1 - q) * 30);
+      }
+      pos.set([x, y, z], (i * C + c) * 3);
+    }
+  }
+  for (let i = 0; i < track.n; i++) for (let c = 0; c < C - 1; c++) {
+    const a = i * C + c, b = ((i + 1) % track.n) * C + c;
+    index.push(a, a + 1, b, a + 1, b + 1, b);
+  }
+  const base = new THREE.BufferGeometry();
+  base.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  base.setIndex(index);
+  base.computeVertexNormals();
+  const nor = base.attributes.normal;
+  if (nor.getY(20) < 0) for (let k = 0; k < nor.array.length; k++) nor.array[k] *= -1;
+  const grass = new THREE.Color(0x6f7a34), dry = new THREE.Color(0xa88b4a), rock = new THREE.Color(0x8d6b55), pale = new THREE.Color(0xb98f6c), dark = new THREE.Color(0x4c3d3c), gravel = new THREE.Color(0x8b7a68);
+  const c1 = new THREE.Color(), c2 = new THREE.Color();
+  for (let v = 0; v < track.n * C; v++) {
+    const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2], c = v % C;
+    c1.copy(grass).lerp(dry, noise(x * 0.05, z * 0.05));
+    const band = noise(y * 0.55 + noise(x * 0.02, z * 0.02) * 6, 4.2);
+    c2.copy(rock).lerp(band > 0.5 ? pale : dark, Math.abs(band - 0.5) * 1.5);
+    c1.lerp(c2, 1 - smooth(0.62, 0.86, nor.getY(v)));
+    if (y < SEA + 3) c1.lerp(dark, smooth(SEA + 3, SEA, y) * 0.8);
+    if (c >= 11 && c <= 14) c1.copy(gravel);
+    color.set([c1.r, c1.g, c1.b], v * 3);
+  }
+  base.setAttribute('color', new THREE.BufferAttribute(color, 3));
+  for (const [i0, i1] of chunks) {
+    const g = new THREE.BufferGeometry(), per = (C - 1) * 6, box3 = new THREE.Box3(), v = new THREE.Vector3();
+    for (const name of ['position', 'normal', 'color']) g.setAttribute(name, base.attributes[name]);
+    g.setIndex(index.slice(i0 * per, i1 * per));
+    for (let i = i0; i <= i1; i++) for (let c = 0; c < C; c++) box3.expandByPoint(v.fromArray(pos, ((i % track.n) * C + c) * 3));
+    g.boundingBox = box3;
+    g.boundingSphere = box3.getBoundingSphere(new THREE.Sphere());
+    const m = new THREE.Mesh(g, LAND);
+    m.castShadow = m.receiveShadow = true;
+    scene.add(m);
+  }
+}
+
+// ---------- road, markings and guard rail ----------
+// sweep a cross-section [[side offset, height], ...] along the road
+function sweep(profile, material, keep = () => true) {
+  const pos = [], idx = [], uv = [], P = profile.length;
+  for (let i = 0; i <= track.n; i++) {
+    const p = track.pos[i % track.n], r = track.right[i % track.n];
+    profile.forEach(([x, y], k) => { pos.push(p.x + r.x * x, y, p.z + r.z * x); uv.push(k / (P - 1), i * track.step); });
+    if (i < track.n && keep(i)) for (let k = 0; k < P - 1; k++) {
+      const a = i * P + k, b = a + P;
+      idx.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, material);
+  m.receiveShadow = true;
+  scene.add(m);
+  return m;
+}
+const flat = (a, b, y) => [[a, y], [b, y]];
+sweep([[-6.9, -0.05], [-6.2, 0], [-2, 0.012], [0, 0.015], [2, 0.012], [6.2, 0], [6.9, -0.05]],
+  earthy(new THREE.MeshStandardMaterial({ color: 0x4b484c, roughness: 0.6, metalness: 0, side: THREE.DoubleSide }), 'vec3(4.0)', 0.28, 0.10));
+const LINE = earthy(new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: 0.5, side: THREE.DoubleSide }), 'vec3(5.0)', 0.18, 0.05);
+const YELLOW = earthy(new THREE.MeshStandardMaterial({ color: 0xf0a81c, roughness: 0.5, side: THREE.DoubleSide }), 'vec3(5.0)', 0.18, 0.05);
+sweep(flat(-5.75, -5.58, 0.032), LINE);
+sweep(flat(5.58, 5.75, 0.032), LINE);
+const bendy = track.curve.map((_, i) => Math.abs(track.curve[Math.floor(i / 20) * 20]) > 0.0035);
+sweep(flat(-0.20, -0.07, 0.042), YELLOW, i => bendy[i] || i % 6 < 3);      // broken line where you may pass
+sweep(flat(0.07, 0.20, 0.042), YELLOW, i => bendy[i]);
+
+const RAIL_X = -7.05;
+const railMetal = new THREE.MeshStandardMaterial({ color: 0xc9ccd2, metalness: 0.92, roughness: 0.34, side: THREE.DoubleSide });
+sweep([[0, 0.42], [0.05, 0.47], [0.05, 0.53], [0, 0.585], [0.05, 0.64], [0.05, 0.70], [0, 0.75]].map(([x, y]) => [RAIL_X + x, y]), railMetal).castShadow = true;
+
+// ---------- scattered things, grouped per chunk ----------
+const dummy = new THREE.Object3D(), tone = new THREE.Color();
+function scatter(geometry, material, perChunk, place, shadow = true) {
+  for (const [i0, i1] of chunks) {
+    const m = new THREE.InstancedMesh(geometry, material, perChunk);
+    let count = 0;
+    for (let k = 0; k < perChunk; k++) {
+      const i = i0 + Math.floor((k + rnd()) / perChunk * (i1 - i0));
+      dummy.position.set(0, 0, 0); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); tone.setRGB(1, 1, 1);
+      const spot = place(i, k, i0);
+      if (spot === false) continue;
+      const j = spot.i ?? i, p = track.pos[j], r = track.right[j];
+      dummy.position.set(p.x + r.x * spot.x, spot.y, p.z + r.z * spot.x);
+      dummy.updateMatrix();
+      m.setMatrixAt(count, dummy.matrix);
+      m.setColorAt(count++, tone);
+    }
+    if (!count) continue;
+    m.count = count;
+    m.castShadow = shadow;
+    m.receiveShadow = true;
+    m.computeBoundingSphere();
+    scene.add(m);
+  }
+}
+const alongRoad = j => { const t = track.tan[j]; return Math.atan2(-t.x, -t.z); };
+scatter(new THREE.BoxGeometry(0.11, 0.86, 0.14), railMetal, 63, (_, k, i0) => {
+  const j = (i0 + k * 2) % track.n;
+  dummy.rotation.y = alongRoad(j);
+  return { i: j, x: RAIL_X - 0.09, y: 0.30 };
+});
+scatter(new THREE.BoxGeometry(0.05, 0.07, 0.09), new THREE.MeshStandardMaterial({ color: 0xff9a2a, emissive: 0xff7a10, emissiveIntensity: 1.1 }), 16, (_, k, i0) => {
+  const j = (i0 + k * 8) % track.n;
+  dummy.rotation.y = alongRoad(j);
+  return { i: j, x: RAIL_X - 0.02, y: 0.80 };
+}, false);
+scatter(new THREE.CylinderGeometry(0.05, 0.06, 0.95, 10), new THREE.MeshStandardMaterial({ color: 0xf2efe8, roughness: 0.6 }), 8, (_, k, i0) => ({ i: (i0 + k * 16) % track.n, x: 7.25, y: 0.35 }));
+
+// geometry helper: paint every vertex with a colour that depends on its position
+function tinted(g, fn) {
+  g = g.index ? g.toNonIndexed() : g;
+  const p = g.attributes.position, out = [], c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { fn(c, p.getX(i), p.getY(i), p.getZ(i)); out.push(c.r, c.g, c.b); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(out, 3));
+  g.deleteAttribute('uv');
+  return g;
+}
+function pine(tiers, spread) {                             // one metre tall; scaled up when planted
+  const parts = [tinted(new THREE.CylinderGeometry(0.008, 0.024, 1, 7).translate(0, 0.5, 0), c => c.setHex(0x5b3d2c))];
+  for (let t = 0; t < tiers; t++) {
+    const f = t / (tiers - 1), y = 0.17 + 0.76 * f, R = spread * (1 - f * 0.86) * rnd(0.88, 1.12), h = 0.20 - 0.07 * f, N = 18;
+    const g = new THREE.ConeGeometry(R, h, N, 2, true), p = g.attributes.position;
+    const twist = rnd(0, 6), jag = Array.from({ length: N }, (_, k) => (k % 2 ? 0.62 : 1) * rnd(0.85, 1.12));
+    for (let v = 0; v < p.count; v++) {
+      const x = p.getX(v), z = p.getZ(v), d = Math.hypot(x, z) / R;
+      const k = Math.round((Math.atan2(x, z) / (Math.PI * 2) + 1) * N) % N, s = d > 0.1 ? jag[k] : 1;
+      p.setXYZ(v, x * s, p.getY(v) - 0.05 * d * d * s, z * s);
+    }
+    g.rotateY(twist).translate(rnd(-0.008, 0.008), y, rnd(-0.008, 0.008));
+    parts.push(tinted(g, (c, x, yy, z) => c.setHex(0x1d3a22).lerp(tone.setHex(0x7d8a3c), clamp(Math.hypot(x, z) / spread * 0.75 + f * 0.2, 0, 1))));
+  }
+  const g = mergeGeometries(parts);
+  g.computeVertexNormals();
+  return g;
+}
+const PINE = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+const plantTree = (i, big) => {
+  const x = rnd() < 0.35 ? rnd(10.5, 17) : rnd(15, 54), y = groundY(i, x);
+  if (Math.abs(groundY(i, x + 1) - groundY(i, x - 1)) > 3.2) return false;   // too steep for roots
+  const h = rnd(5.5, 13) * big;
+  dummy.scale.set(h * rnd(0.9, 1.15), h, h * rnd(0.9, 1.15));
+  dummy.rotation.set(rnd(-0.03, 0.03), rnd(0, 6.28), rnd(-0.03, 0.03));
+  tone.setHSL(0.10 + rnd() * 0.08, 0.25, rnd(0.62, 0.92));
+  return { x, y: y - 0.35 };
+};
+scatter(pine(7, 0.21), PINE, 46, i => plantTree(i, 1));
+scatter(pine(9, 0.17), PINE, 46, i => plantTree(i, 1.25));
+scatter(pine(6, 0.24), PINE, 5, i => {                     // a few lone pines against the sea
+  const x = -rnd(10.5, 17), h = rnd(5, 9);
+  dummy.scale.set(h, h, h);
+  dummy.rotation.set(rnd(-0.05, 0.05), rnd(0, 6.28), rnd(-0.08, 0.08));
+  return { x, y: groundY(i, x) - 0.4 };
+});
+
+const boulder = (() => {
+  const g = new THREE.IcosahedronGeometry(1, 3), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const s = 0.62 + 0.55 * noise(x * 1.4 + 5 + y * 0.8, z * 1.4 + 9 - y * 0.6) + 0.22 * noise(x * 4 + y * 3, z * 4 - y * 3 + 40);
+    p.setXYZ(i, x * s, y * s, z * s);
+  }
+  g.computeVertexNormals();
+  return tinted(g, (c, x, y) => c.setHex(0x7d6354).lerp(tone.setHex(0xb08c6e), clamp(y * 0.5 + 0.5, 0, 1)));
+})();
+scatter(boulder, LAND, 34, i => {
+  const left = rnd() < 0.45, x = left ? -rnd(9, 30) : rnd(9.4, 14), s = left ? rnd(0.5, 2.6) : rnd(0.25, 1.5);
+  dummy.scale.set(s * rnd(0.8, 1.4), s * rnd(0.6, 1.1), s * rnd(0.8, 1.4));
+  dummy.rotation.set(rnd(-0.4, 0.4), rnd(0, 6.28), rnd(-0.4, 0.4));
+  return { x, y: groundY(i, x) + s * 0.15 };
+});
+scatter(boulder, LAND, 6, i => {                           // sea stacks
+  const x = -rnd(62, 210), p = track.pos[i], r = track.right[i], wx = p.x + r.x * x, wz = p.z + r.z * x, s = rnd(5, 15);
+  for (let j = 0; j < track.n; j += 6) if (Math.hypot(track.pos[j].x - wx, track.pos[j].z - wz) < 40 + s) return false;
+  dummy.scale.set(s, s * rnd(0.9, 1.9), s * rnd(0.7, 1.2));
+  dummy.rotation.y = rnd(0, 6.28);
+  return { x, y: SEA + s * 0.1 };
+}, false);
+
+const tuft = (() => {
+  const pos = [], col = [];
+  for (let b = 0; b < 11; b++) {
+    const a = rnd(0, 6.28), d = rnd(0, 0.16), h = rnd(0.25, 0.62), l = rnd(0.05, 0.24), w = 0.018;
+    const x = Math.cos(a) * d, z = Math.sin(a) * d, q = a + rnd(-1, 1);
+    pos.push(x - Math.sin(q) * w, 0, z + Math.cos(q) * w, x + Math.sin(q) * w, 0, z - Math.cos(q) * w, x + Math.cos(q) * l, h, z + Math.sin(q) * l);
+    col.push(0.16, 0.15, 0.05, 0.16, 0.15, 0.05, 0.95, 0.66, 0.26);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => i % 3 === 1 ? 1 : 0), 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return g;
+})();
+scatter(tuft, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, emissive: 0x2a1606 }), 620, i => {
+  const x = rnd() < 0.5 ? -rnd(7.3, 11) : rnd(7.2, 11.5), s = rnd(0.6, 1.5);
+  dummy.scale.set(s, s * rnd(0.8, 1.3), s);
+  dummy.rotation.y = rnd(0, 6.28);
+  tone.setHSL(rnd(0.09, 0.17), 0.45, rnd(0.55, 0.85));
+  return { x, y: groundY(i, x) - 0.03 };
+}, false);
+
+// ---------- surf along the shore ----------
+{
+  const pos = [], uv = [], idx = [];
+  for (let i = 0; i <= track.n; i++) {
+    const j = i % track.n, p = track.pos[j], r = track.right[j];
+    for (const [d, v] of [[4, 0], [-15, 1]]) { const x = shore[j] + d; pos.push(p.x + r.x * x, SEA + 0.12, p.z + r.z * x); uv.push(i * track.step, v); }
+    if (i < track.n) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  const foam = new THREE.Mesh(g, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uTime: TIME },
+    vertexShader: `varying vec2 vUv; varying vec3 vW; void main(){ vUv = uv; vW = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform float uTime; varying vec2 vUv; varying vec3 vW; ${GL_HAZE} ${GL_NOISE}
+      void main(){
+        float n = fbm(vW.xz * 0.35), w = vUv.y + (n - 0.5) * 0.5;
+        float wave = pow(max(0.5 + 0.5 * sin((w * 2.6 + uTime * 0.11 + vn(vW.xz * 0.02) * 2.0) * 6.283), 0.0), 5.0);
+        float a = (wave * 0.8 + (1.0 - smoothstep(0.05, 0.35, w))) * smoothstep(0.32, 0.62, fbm(vW.xz * 1.3 + uTime * 0.1) + 0.12) * (1.0 - smoothstep(0.55, 1.0, vUv.y));
+        gl_FragColor = vec4(vec3(0.75, 0.62, 0.60) + hazeColor(vW - cameraPosition) * 0.35, clamp(a, 0.0, 0.9));
+      }`
+  }));
+  foam.frustumCulled = false;
+  scene.add(foam);
+}
+
+// ---------- sport bike and rider, all shaped in code (front points to -Z) ----------
+const bike = new THREE.Group();
+bike.rotation.order = 'YXZ';
+scene.add(bike);
+
+// fine grain for the leather, drawn in memory
+const grain = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#808080';
+  g.fillRect(0, 0, 128, 128);
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 2600; i++) {
+    const v = Math.floor(90 + rnd() * 80);
+    g.fillStyle = `rgb(${v},${v},${v})`;
+    g.beginPath();
+    g.arc(rnd() * 128, rnd() * 128, 0.6 + rnd() * 1.5, 0, 7);
+    g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(5, 5);
+  return t;
+})();
+
+const paint = c => new THREE.MeshPhysicalMaterial({ color: c, metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide });
+const std = (color, metalness, roughness) => new THREE.MeshStandardMaterial({ color, metalness, roughness, side: THREE.DoubleSide });
+const leather = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.46, metalness: 0, bumpMap: grain, bumpScale: 0.6, side: THREE.DoubleSide });
+const glow = (c, k) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k, roughness: 0.3 });
+
+const PAINT = paint(0xc90f1b), PEARL = paint(0xf3f3f1), GLOSS = paint(0x0b0c0f);
+const CHROME = std(0xf2f4f7, 1, 0.08), STEEL = std(0xa8adb5, 1, 0.3), GOLD = std(0xd39a32, 1, 0.25);
+const RIM = std(0x17181b, 0.8, 0.32), CARBON = std(0x1a1b1e, 0.35, 0.45), ENGINE = std(0x3d4046, 0.85, 0.42);
+const TYRE = std(0x121214, 0, 0.88), BLACKHOLE = std(0x020202, 0, 1);
+const SUIT = leather(0x131418), SUIT_RED = leather(0xb5121d), SUIT_WHITE = leather(0xe9e8e4), GLOVE = leather(0x0d0d0f);
+const SCREEN = new THREE.MeshPhysicalMaterial({ color: 0x1a222c, roughness: 0.04, clearcoat: 1, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
+const VISOR = new THREE.MeshPhysicalMaterial({ color: 0x0a1020, metalness: 0.9, roughness: 0.06, clearcoat: 1 });
+const TAIL_LIGHT = glow(0xff1a12, 2.2), HEAD_LIGHT = glow(0xf2f8ff, 2.5), AMBER = glow(0xff8a10, 0.7), DASH = glow(0x59c8ff, 0.8);
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function add(parent, geometry, material, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(geometry, material);
+  m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+// Smooth body through cross-sections [z, centreY, halfWidth, halfHeight].
+// o.t0..t1 limits the angle and o.u0..u1 the length, so panels can sit on top of a shape.
+function loft(parent, material, sections, o = {}) {
+  const { n = 2.4, t0 = 0, t1 = Math.PI * 2, u0 = 0, u1 = 1, grow = 0, rows = 44, cols = 36 } = o;
+  const at = (k, u) => {
+    const f = u * (sections.length - 1), i = Math.min(Math.floor(f), sections.length - 2), t = f - i;
+    const p = j => sections[clamp(j, 0, sections.length - 1)][k];
+    const a = p(i - 1), b = p(i), c = p(i + 1), d = p(i + 2);
+    return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+  };
+  const closed = t1 - t0 > 6.28, pos = [], uv = [], idx = [], ring = closed ? cols : cols + 1;
+  for (let i = 0; i <= rows; i++) {
+    const u = u0 + (u1 - u0) * i / rows;
+    const z = at(0, u), cy = at(1, u), w = Math.max(at(2, u), 0.001) + grow, h = Math.max(at(3, u), 0.001) + grow;
+    for (let j = 0; j < ring; j++) {
+      const a = t0 + (t1 - t0) * j / cols, c = Math.cos(a), s = Math.sin(a);
+      pos.push(w * Math.sign(c) * Math.abs(c) ** (2 / n), cy + h * Math.sign(s) * Math.abs(s) ** (2 / n), z);
+      uv.push(j / cols, u);
+    }
+  }
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+    const a = i * ring + j, b = i * ring + (j + 1) % ring;
+    idx.push(a, b, a + ring, b, b + ring, a + ring);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return add(parent, g, material);
+}
+
+// Rounded, tapered limb of length L that can be re-posed between two points.
+function limb(parent, material, ra, rb, L, bulge = 0) {
+  const pts = [];
+  for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + i / 8 * Math.PI / 2; pts.push(new THREE.Vector2(Math.max(ra * Math.cos(a), 0), ra * Math.sin(a))); }
+  for (let i = 1; i < 12; i++) { const t = i / 12; pts.push(new THREE.Vector2(ra + (rb - ra) * t + bulge * Math.sin(Math.PI * t), L * t)); }
+  for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI / 2; pts.push(new THREE.Vector2(Math.max(rb * Math.cos(a), 0), L + rb * Math.sin(a))); }
+  const m = add(parent, new THREE.LatheGeometry(pts, 20), material);
+  m.userData.L = L;
+  return m;
+}
+const dirTmp = new THREE.Vector3();
+function pose(m, a, b) {
+  dirTmp.subVectors(b, a);
+  const len = dirTmp.length();
+  m.position.copy(a);
+  m.quaternion.setFromUnitVectors(UP, dirTmp.divideScalar(len));
+  m.scale.y = len / m.userData.L;
+  return m;
+}
+const rod = (parent, material, a, b, ra, rb = ra) => pose(limb(parent, material, ra, rb, a.distanceTo(b)), a, b);
+const tube = (parent, material, points, r) =>
+  add(parent, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 40, r, 12), material);
+function box(parent, material, w, h, d, x, y, z, rx = 0) {
+  const m = add(parent, new THREE.BoxGeometry(w, h, d), material, x, y, z);
+  m.rotation.x = rx;
+  return m;
+}
+const axle = (parent, material, r, w, x, y, z, seg = 28) =>
+  add(parent, new THREE.CylinderGeometry(r, r, w, seg).rotateZ(Math.PI / 2), material, x, y, z);
+
+// ----- wheels -----
+const WHEEL_R = 0.32;
+function brakeDisc(parent, r, x) {
+  const s = new THREE.Shape().absarc(0, 0, r, 0, Math.PI * 2);
+  s.holes.push(new THREE.Path().absarc(0, 0, r * 0.66, 0, Math.PI * 2, true));
+  for (let i = 0; i < 24; i++) {
+    const a = i / 24 * Math.PI * 2, q = r * (i % 2 ? 0.76 : 0.89);
+    s.holes.push(new THREE.Path().absarc(Math.cos(a) * q, Math.sin(a) * q, 0.006, 0, Math.PI * 2, true));
+  }
+  add(parent, new THREE.ExtrudeGeometry(s, { depth: 0.005, bevelEnabled: false, curveSegments: 40 }).translate(0, 0, -0.0025).rotateY(Math.PI / 2), STEEL, x);
+  axle(parent, GOLD, r * 0.68, 0.006, x, 0, 0);
+}
+function wheel(parent, width, y, z) {
+  const g = new THREE.Group();
+  g.position.set(0, y, z);
+  parent.add(g);
+  const rimR = 0.225, tyre = [];
+  for (let i = 0; i <= 28; i++) {
+    const a = i / 28 * Math.PI;
+    tyre.push(new THREE.Vector2(rimR + (WHEEL_R - rimR) * Math.sin(a) ** 0.62, -Math.cos(a) * width / 2));
+  }
+  add(g, new THREE.LatheGeometry(tyre, 64).rotateZ(Math.PI / 2), TYRE);
+  // tread grooves
+  const cut = new THREE.BoxGeometry(width * 0.30, 0.006, 0.010);
+  for (let i = 0; i < 36; i++) {
+    const a = i / 36 * Math.PI * 2, side = i % 2 ? 1 : -1;
+    const m = new THREE.Mesh(cut, BLACKHOLE);
+    m.position.set(side * width * 0.19, Math.cos(a) * (WHEEL_R - 0.006), Math.sin(a) * (WHEEL_R - 0.006));
+    m.rotation.set(a, side * 0.6, -side * 0.28, 'XYZ');
+    g.add(m);
+  }
+  const w = width * 0.42, rim = [[0.232, -w], [0.236, -w * 0.9], [0.215, -w * 0.75], [0.200, 0], [0.215, w * 0.75], [0.236, w * 0.9], [0.232, w]];
+  add(g, new THREE.LatheGeometry(rim.map(p => new THREE.Vector2(p[0], p[1])), 64).rotateZ(Math.PI / 2), RIM);
+  for (const s of [-1, 1]) add(g, new THREE.TorusGeometry(0.234, 0.0035, 8, 72).rotateY(Math.PI / 2), PAINT, s * w * 0.98);
+  axle(g, RIM, 0.045, width * 0.8, 0, 0, 0);
+  axle(g, CHROME, 0.018, width * 1.5, 0, 0, 0);
+  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) {   // five split spokes
+    const a = i / 5 * Math.PI * 2, b = a + s * 0.17;
+    rod(g, RIM, V(0, Math.cos(a) * 0.035, Math.sin(a) * 0.035), V(0, Math.cos(b) * 0.21, Math.sin(b) * 0.21), 0.016, 0.010);
+  }
+  return g;
+}
+function fender(parent, material, r, width, x, y, z, start, length) {
+  const pts = [];
+  for (let i = 0; i <= 12; i++) { const t = i / 6 - 1; pts.push(new THREE.Vector2(r - 0.05 * t * t * t * t - 0.012 * t * t, t * width / 2)); }
+  return add(parent, new THREE.LatheGeometry(pts, 32, start, length).rotateZ(Math.PI / 2), material, x, y, z);
+}
+
+const rearWheel = wheel(bike, 0.20, WHEEL_R, 0.70);
+brakeDisc(rearWheel, 0.11, 0.095);
+axle(rearWheel, STEEL, 0.095, 0.008, -0.105, 0, 0, 40);     // sprocket
+fender(bike, CARBON, 0.345, 0.19, 0, WHEEL_R, 0.70, 1.5, 1.35);
+
+const FZ = -0.58;                                          // steering pivot
+const front = new THREE.Group();
+front.position.z = FZ;
+bike.add(front);
+const frontWheel = wheel(front, 0.13, WHEEL_R, -0.70 - FZ);
+for (const s of [-1, 1]) {
+  brakeDisc(frontWheel, 0.155, s * 0.068);
+  rod(front, GOLD, V(s * 0.105, 0.90, -0.45 - FZ), V(s * 0.105, 0.56, -0.59 - FZ), 0.027);
+  rod(front, CHROME, V(s * 0.105, 0.57, -0.585 - FZ), V(s * 0.105, 0.32, -0.69 - FZ), 0.021, 0.024);
+  box(front, GOLD, 0.045, 0.11, 0.055, s * 0.088, 0.41, -0.575 - FZ, 0.35);   // brake calipers
+  rod(front, STEEL, V(s * 0.10, 0.88, -0.45 - FZ), V(s * 0.30, 0.865, -0.40 - FZ), 0.012);
+  rod(front, GLOVE, V(s * 0.24, 0.868, -0.415 - FZ), V(s * 0.35, 0.86, -0.387 - FZ), 0.018);
+  rod(front, CHROME, V(s * 0.20, 0.872, -0.47 - FZ), V(s * 0.335, 0.862, -0.455 - FZ), 0.006);
+}
+fender(front, PAINT, 0.347, 0.145, 0, WHEEL_R, -0.70 - FZ, 0.75, 1.75);
+
+// ----- body -----
+const FAIRING = [[-0.88, 0.79, 0.02, 0.015], [-0.80, 0.80, 0.115, 0.07], [-0.68, 0.80, 0.17, 0.115], [-0.50, 0.75, 0.20, 0.165],
+                 [-0.30, 0.63, 0.205, 0.24], [-0.05, 0.56, 0.185, 0.24], [0.14, 0.52, 0.14, 0.17], [0.24, 0.50, 0.03, 0.05]];
+loft(bike, PAINT, FAIRING, { rows: 60 });
+for (const [a, b] of [[-0.62, -0.10], [Math.PI + 0.10, Math.PI + 0.62]]) {
+  loft(bike, PEARL, FAIRING, { t0: a, t1: b, u0: 0.16, u1: 0.80, grow: 0.003, cols: 10 });
+  for (let i = 0; i < 3; i++) {                            // dark side vents
+    const u = 0.60 + i * 0.075;
+    loft(bike, BLACKHOLE, FAIRING, { t0: a + 0.45, t1: b + 0.45, u0: u, u1: u + 0.03, grow: 0.005, rows: 4, cols: 10 });
+  }
+}
+loft(bike, CARBON, [[-0.34, 0.36, 0.02, 0.03], [-0.24, 0.32, 0.12, 0.10], [0.02, 0.29, 0.13, 0.095], [0.24, 0.29, 0.10, 0.07], [0.34, 0.30, 0.02, 0.02]]);
+const TANK = [[-0.38, 0.86, 0.03, 0.02], [-0.30, 0.87, 0.14, 0.08], [-0.16, 0.875, 0.17, 0.105], [0.00, 0.85, 0.15, 0.10], [0.12, 0.82, 0.10, 0.07], [0.20, 0.81, 0.03, 0.03]];
+loft(bike, PAINT, TANK);
+loft(bike, PEARL, TANK, { t0: Math.PI / 2 - 0.28, t1: Math.PI / 2 + 0.28, u0: 0.12, u1: 0.95, grow: 0.002, cols: 10 });
+add(bike, new THREE.CylinderGeometry(0.035, 0.035, 0.012, 28), CHROME, 0, 0.984, -0.17);
+const TAIL = [[0.10, 0.79, 0.07, 0.03], [0.22, 0.81, 0.13, 0.055], [0.42, 0.835, 0.135, 0.055], [0.60, 0.885, 0.115, 0.06], [0.78, 0.945, 0.085, 0.045], [0.90, 0.98, 0.062, 0.028], [0.94, 0.985, 0.05, 0.014]];
+loft(bike, PAINT, TAIL, { n: 2.8 });
+loft(bike, GLOVE, TAIL, { n: 2.8, t0: 0.35, t1: Math.PI - 0.35, u0: 0.08, u1: 0.55, grow: 0.007, cols: 14 });   // seat
+loft(bike, PEARL, TAIL, { n: 2.8, t0: Math.PI / 2 - 0.5, t1: Math.PI / 2 + 0.5, u0: 0.60, u1: 0.97, grow: 0.002, cols: 10 });
+loft(bike, CARBON, TAIL, { n: 2.8, t0: Math.PI + 0.35, t1: Math.PI * 2 - 0.35, u0: 0.2, u1: 0.97, grow: 0.003, cols: 14 });
+loft(bike, SCREEN, [[-0.76, 0.87, 0.08, 0.03], [-0.64, 0.91, 0.13, 0.08], [-0.50, 0.94, 0.15, 0.14], [-0.42, 0.95, 0.15, 0.165]], { t0: 0.15, t1: Math.PI - 0.15 }).castShadow = false;
+box(bike, DASH, 0.13, 0.06, 0.008, 0, 0.945, -0.52, -0.6);
+
+// lights, signals and mirrors
+const drop = (material, sx, sy, sz, x, y, z) => {
+  const m = add(bike, new THREE.SphereGeometry(1, 24, 16), material, x, y, z);
+  m.scale.set(sx, sy, sz);
+  return m;
+};
+drop(TAIL_LIGHT, 0.052, 0.013, 0.014, 0, 0.984, 0.942);
+for (const s of [-1, 1]) {
+  drop(TAIL_LIGHT, 0.010, 0.012, 0.055, s * 0.066, 0.978, 0.895);
+  drop(HEAD_LIGHT, 0.042, 0.016, 0.03, s * 0.072, 0.79, -0.808).rotation.z = s * 0.25;
+  rod(bike, CARBON, V(s * 0.05, 0.88, 0.80), V(s * 0.13, 0.875, 0.83), 0.006);
+  drop(AMBER, 0.028, 0.010, 0.013, s * 0.145, 0.875, 0.83);
+  rod(bike, CARBON, V(s * 0.14, 0.89, -0.62), V(s * 0.285, 1.00, -0.58), 0.008);
+  drop(PAINT, 0.062, 0.034, 0.03, s * 0.31, 1.01, -0.585);
+  drop(CHROME, 0.054, 0.028, 0.006, s * 0.31, 1.01, -0.556);
+}
+rod(bike, CARBON, V(0, 0.90, 0.80), V(0, 0.74, 0.93), 0.012);
+box(bike, CARBON, 0.13, 0.085, 0.006, 0, 0.73, 0.94, -0.3);
+
+// ----- engine, frame, swing arm, chain, exhaust -----
+box(bike, ENGINE, 0.26, 0.26, 0.34, 0, 0.47, 0.02);
+for (const s of [-1, 1]) {
+  axle(bike, ENGINE, 0.085, 0.05, s * 0.155, 0.40, 0.10);
+  axle(bike, STEEL, 0.055, 0.02, s * 0.185, 0.40, 0.10);
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * Math.PI * 2;
+    axle(bike, CHROME, 0.007, 0.012, s * 0.185, 0.40 + Math.cos(a) * 0.071, 0.10 + Math.sin(a) * 0.071, 8);
+  }
+  rod(bike, STEEL, V(s * 0.12, 0.78, -0.25), V(s * 0.145, 0.50, 0.24), 0.036, 0.042);
+  rod(bike, STEEL, V(s * 0.135, 0.42, 0.24), V(s * 0.135, 0.32, 0.72), 0.040, 0.027);
+  axle(bike, CHROME, 0.024, 0.02, s * 0.165, 0.32, 0.70, 6);
+  rod(bike, CARBON, V(s * 0.10, 0.74, 0.22), V(s * 0.08, 0.86, 0.62), 0.016);
+  rod(bike, CHROME, V(s * 0.14, 0.42, 0.30), V(s * 0.235, 0.41, 0.31), 0.011);        // foot pegs
+}
+tube(bike, STEEL, [V(0, 0.40, 0.44), V(0, 0.52, 0.36), V(0, 0.68, 0.28)], 0.018);
+for (let i = 0; i < 7; i++) add(bike, new THREE.TorusGeometry(0.034, 0.007, 8, 20).rotateX(Math.PI / 2 - 0.45), PAINT, 0, 0.43 + i * 0.032, 0.425 - i * 0.019);
+for (const y of [0.09, -0.09]) rod(bike, ENGINE, V(-0.105, 0.42 + y * 0.45, 0.20), V(-0.105, 0.32 + y, 0.70), 0.007);
+for (const x of [-0.06, 0.0, 0.06]) tube(bike, CHROME, [V(x, 0.44, -0.18), V(x, 0.30, -0.25), V(x * 0.8, 0.205, -0.10), V(0.05 + x * 0.3, 0.20, 0.16)], 0.018);
+tube(bike, CHROME, [V(0.05, 0.20, 0.12), V(0.12, 0.235, 0.28), V(0.18, 0.34, 0.40), V(0.205, 0.45, 0.50)], 0.027);
+{
+  const can = new THREE.Group();
+  can.position.set(0.205, 0.44, 0.49);
+  can.quaternion.setFromUnitVectors(UP, V(0.03, 0.14, 0.36).normalize());
+  bike.add(can);
+  const shell = [[0.028, 0], [0.05, 0.05], [0.056, 0.09], [0.058, 0.30]].map(p => new THREE.Vector2(p[0], p[1]));
+  const tip = [[0.060, 0.29], [0.060, 0.345], [0.050, 0.375], [0.034, 0.380], [0.031, 0.36], [0.030, 0.25]].map(p => new THREE.Vector2(p[0], p[1]));
+  add(can, new THREE.LatheGeometry(shell, 40), CHROME);
+  add(can, new THREE.LatheGeometry(tip, 40), CARBON);
+  add(can, new THREE.CircleGeometry(0.031, 24).rotateX(-Math.PI / 2), BLACKHOLE, 0, 0.30, 0);
+  for (const y of [0.10, 0.27]) add(can, new THREE.TorusGeometry(0.058, 0.004, 8, 40).rotateX(Math.PI / 2), STEEL, 0, y, 0);
+}
+
+// ----- rider: "upper" (back, head) pivots at the hips; arms and legs are re-posed every frame -----
+const HIP = V(0, 0.95, 0.42);
+const upper = new THREE.Group();
+upper.position.copy(HIP);
+bike.add(upper);
+const chest = new THREE.Group();                           // lets us use bike coordinates below
+chest.position.copy(HIP).negate();
+upper.add(chest);
+const TORSO = [[-0.21, 1.19, 0.05, 0.04], [-0.16, 1.20, 0.165, 0.085], [-0.05, 1.205, 0.215, 0.12], [0.10, 1.17, 0.20, 0.13],
+               [0.25, 1.10, 0.17, 0.125], [0.40, 1.03, 0.178, 0.13], [0.51, 0.99, 0.16, 0.105], [0.58, 0.97, 0.04, 0.04]];
+loft(chest, SUIT, TORSO, { rows: 56 });
+loft(chest, SUIT_RED, TORSO, { t0: 0.95, t1: Math.PI - 0.95, u0: 0.20, u1: 0.66, grow: 0.004, cols: 16 });
+for (const [a, b] of [[0.12, 0.62], [Math.PI - 0.62, Math.PI - 0.12]])
+  loft(chest, SUIT_WHITE, TORSO, { t0: a, t1: b, u0: 0.18, u1: 0.72, grow: 0.004, cols: 10 });
+loft(chest, SUIT_WHITE, TORSO, { t0: 0.5, t1: Math.PI - 0.5, u0: 0.70, u1: 0.725, grow: 0.006, rows: 3 });       // seams
+loft(chest, SUIT_RED, TORSO, { t0: 0.2, t1: Math.PI - 0.2, u0: 0.80, u1: 0.90, grow: 0.004, rows: 8 });
+loft(chest, SUIT, [[-0.20, 1.27, 0.02, 0.02], [-0.13, 1.30, 0.065, 0.055], [0.00, 1.30, 0.075, 0.06], [0.14, 1.255, 0.055, 0.045], [0.24, 1.20, 0.01, 0.01]]);
+rod(chest, SUIT, V(0, 1.22, -0.14), V(0, 1.29, -0.29), 0.075, 0.068);
+
+const head = new THREE.Group();
+head.position.set(0, 1.335, -0.36);
+chest.add(head);
+const HS = [0.128, 0.138, 0.162];
+const helmetPart = (geometry, material, k) => { const m = add(head, geometry, material); m.scale.set(HS[0] * k, HS[1] * k, HS[2] * k); return m; };
+helmetPart(new THREE.SphereGeometry(1, 48, 36), PEARL, 1);
+helmetPart(new THREE.SphereGeometry(1, 64, 6, 0, Math.PI * 2, Math.PI / 2 - 0.24, 0.48).rotateZ(Math.PI / 2), PAINT, 1.008);
+for (const s of [-1, 1]) helmetPart(new THREE.SphereGeometry(1, 64, 4, 0, Math.PI * 2, Math.PI / 2 + s * 0.36 - 0.05, 0.10).rotateZ(Math.PI / 2), GLOSS, 1.008);
+helmetPart(new THREE.SphereGeometry(1, 40, 16, Math.PI * 1.5 - 1.2, 2.4, 1.02, 0.62), VISOR, 1.03);
+helmetPart(new THREE.SphereGeometry(1, 48, 6, 0, Math.PI * 2, 2.25, 0.35), GLOSS, 1.012);
+for (const s of [-1, 1]) axle(head, CHROME, 0.018, 0.012, s * 0.127, 0.005, -0.03, 20);
+loft(head, GLOSS, [[0.05, 0.085, 0.05, 0.02], [0.13, 0.070, 0.075, 0.016], [0.20, 0.052, 0.06, 0.008]]);
+
+const arms = [], legs = [];
+for (const s of [-1, 1]) {
+  arms.push({
+    s,
+    top: limb(bike, SUIT, 0.082, 0.058, 0.28, 0.006), cuff: limb(bike, SUIT_RED, 0.085, 0.072, 0.09),
+    low: limb(bike, SUIT_WHITE, 0.060, 0.042, 0.33, 0.008), glove: limb(bike, GLOVE, 0.049, 0.040, 0.11),
+    hand: rod(bike, GLOVE, V(s * 0.255, 0.878, -0.418), V(s * 0.335, 0.87, -0.40), 0.036), elbow: limb(bike, CHROME, 0.034, 0.030, 0.04)
+  });
+  legs.push({
+    s,
+    thigh: limb(bike, SUIT, 0.105, 0.070, 0.46, 0.012), stripe: limb(bike, SUIT_RED, 0.088, 0.080, 0.12, 0.004),
+    shin: limb(bike, SUIT, 0.070, 0.050, 0.48, 0.012), boot: limb(bike, GLOVE, 0.066, 0.056, 0.22, 0.004),
+    foot: rod(bike, GLOVE, V(s * 0.215, 0.415, 0.42), V(s * 0.225, 0.40, 0.20), 0.046, 0.036),
+    puck: limb(bike, SUIT_WHITE, 0.040, 0.036, 0.05)
+  });
+}
+const mid = (a, b, t) => a.clone().lerp(b, t);
+
+// lean: -1 (left) .. 1 (right); rise: 0 tucked .. 1 sitting up under braking
+function poseRider(lean, rise) {
+  upper.position.set(HIP.x + lean * 0.11, HIP.y - Math.abs(lean) * 0.03, HIP.z);
+  upper.rotation.set(rise * 0.22, -lean * 0.10, -lean * 0.14);
+  upper.updateMatrix();
+  head.rotation.set(0.10 - rise * 0.2, -lean * 0.28, lean * 0.38);       // eyes stay level, looking into the bend
+  const place = v => v.sub(HIP).applyMatrix4(upper.matrix);
+  for (const a of arms) {
+    const inside = Math.max(0, a.s * lean);
+    const shoulder = place(V(a.s * 0.185, 1.20, -0.09));
+    const wrist = V(a.s * 0.29, 0.885, -0.375);
+    const elbow = mid(shoulder, wrist, 0.45).add(V(a.s * (0.085 + inside * 0.04), -0.055 + rise * 0.03, 0.075));
+    pose(a.top, shoulder, elbow);
+    pose(a.cuff, mid(shoulder, elbow, 0.30), mid(shoulder, elbow, 0.60));
+    pose(a.low, elbow, wrist);
+    pose(a.glove, mid(elbow, wrist, 0.62), wrist);
+    pose(a.elbow, elbow.clone().add(V(a.s * 0.032, -0.012, 0.012)), elbow.clone().add(V(a.s * 0.034, -0.022, -0.028)));
+  }
+  for (const l of legs) {
+    const inside = Math.max(0, l.s * lean);                // the inside knee opens towards the road
+    const hip = place(V(l.s * 0.105, 0.985, 0.40));
+    const knee = V(l.s * (0.235 + inside * 0.17), 0.745 - inside * 0.03, -0.02 + inside * 0.08);
+    const ankle = V(l.s * 0.215, 0.455, 0.41);
+    pose(l.thigh, hip, knee);
+    pose(l.stripe, mid(hip, knee, 0.45), mid(hip, knee, 0.72));
+    pose(l.shin, knee, ankle);
+    pose(l.boot, mid(knee, ankle, 0.52), ankle);
+    pose(l.puck, knee.clone().add(V(l.s * 0.040, -0.005, 0.025)), knee.clone().add(V(l.s * 0.040, -0.035, 0.055)));
+  }
+}
+poseRider(0, 0);
+
+// ---------- input: arrow keys, or touch the left / right side ----------
+const keys = { ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false };
+window.addEventListener('keydown', e => { if (e.key in keys) { keys[e.key] = true; e.preventDefault(); } });
+window.addEventListener('keyup', e => { if (e.key in keys) { keys[e.key] = false; e.preventDefault(); } });
+window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+let touchSteer = 0;
+const onTouch = e => { touchSteer = e.clientX < window.innerWidth / 2 ? -1 : 1; };
+window.addEventListener('pointerdown', onTouch);
+window.addEventListener('pointermove', e => { if (touchSteer) onTouch(e); });
+for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, () => { touchSteer = 0; });
+
+// ---------- driving ----------
+const MAX_LEAN = 0.9;                  // about 52 degrees
+const MAX_SPEED = 50;                 // metres per second (180 km/h)
+const state = { s: 0, x: 0, heading: 0, speed: 18, lean: 0, spin: 0, steer: 0, rise: 0, idle: 99, camYaw: null };
+const ahead = { pos: new THREE.Vector3(), tan: new THREE.Vector3(), right: new THREE.Vector3(), curve: 0 };
+
+// the fastest safe speed for the bends coming up
+function safeSpeed() {
+  let v = 44;
+  for (let d = 0; d <= 90; d += 10) {
+    const k = Math.abs(sampleTrack(state.s + d, ahead).curve);
+    const corner = Math.sqrt(14.5 / Math.max(k, 0.001));
+    v = Math.min(v, Math.sqrt(corner * corner + 2 * 9 * d));
+  }
+  return v;
+}
+
+function update(dt) {
+  const speedBefore = state.speed;
+  sampleTrack(state.s, here);
+  const steerKey = clamp((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0) + touchSteer, -1, 1);
+  const touched = steerKey !== 0 || touchSteer !== 0 || keys.ArrowUp || keys.ArrowDown;
+  state.idle = touched ? 0 : state.idle + dt;
+  const auto = state.idle > 1.5;
+
+  let turn;                           // how fast the bike turns, positive = right
+  if (auto) {
+    const bend = sampleTrack(state.s + 25, ahead).curve;
+    const targetX = clamp(bend * 260, -2.6, 2.6);      // cut towards the inside of the bend
+    const wanted = clamp((targetX - state.x) * 0.05, -0.2, 0.2);
+    turn = here.curve * state.speed + (wanted - state.heading) * 3;
+    state.speed += clamp((safeSpeed() - state.speed) * 1.5, -14, 9) * dt;
+  } else {
+    state.steer += (steerKey - state.steer) * (1 - Math.exp(-8 * dt));
+    const grip = clamp(state.speed / 12, 0, 1);
+    turn = here.curve * state.speed * 0.7 + state.steer * 0.95 * grip - state.heading * 1.2;
+    const push = (keys.ArrowUp || touchSteer) ? 13 * (1 - state.speed / MAX_SPEED) : keys.ArrowDown ? -22 : -2;
+    state.speed += push * dt;
+  }
+  if (auto) state.steer = 0;
+  if (Math.abs(state.x) > ROAD_HALF && state.speed > 14) state.speed -= 20 * dt;  // grass is slow
+  state.speed = clamp(state.speed, 0, MAX_SPEED);
+
+  state.heading = clamp(state.heading + (turn - here.curve * state.speed) * dt, -0.7, 0.7);
+  state.x += Math.sin(state.heading) * state.speed * dt;
+  const edge = ROAD_HALF + 0.15;      // stop just before the guard rail
+  if (Math.abs(state.x) > edge) { state.x = clamp(state.x, -edge, edge); state.heading *= Math.exp(-6 * dt); }
+  state.s = (state.s + Math.cos(state.heading) * state.speed * dt / (1 - here.curve * state.x)) % track.length;
+
+  // place the bike
+  sampleTrack(state.s, here);
+  const yaw = Math.atan2(-here.tan.x, -here.tan.z) - state.heading;
+  const lean = clamp(Math.atan(1.2 * turn * state.speed / 9.8), -MAX_LEAN, MAX_LEAN);
+  state.lean += (lean - state.lean) * (1 - Math.exp(-6 * dt));
+  bike.position.copy(here.pos).addScaledVector(here.right, state.x);
+  bike.position.y = 0.03 + 0.075 * Math.abs(Math.sin(state.lean));   // roll onto the side of the tyre
+  bike.rotation.set(0, yaw, -state.lean);
+  front.rotation.y = -clamp(turn * 0.25, -0.3, 0.3);
+  state.spin = (state.spin - state.speed / WHEEL_R * dt) % (Math.PI * 2);
+  rearWheel.rotation.x = frontWheel.rotation.x = state.spin;
+
+  // rider and brake light
+  const braking = dt > 0 ? clamp((speedBefore - state.speed) / dt / 12, 0, 1) : 0;
+  state.rise += (braking - state.rise) * (1 - Math.exp(-5 * dt));
+  poseRider(clamp(state.lean / 0.8, -1, 1), state.rise);
+  TAIL_LIGHT.emissiveIntensity = 2 + state.rise * 5;
+
+  // chase camera
+  if (state.camYaw === null) state.camYaw = yaw;
+  const diff = Math.atan2(Math.sin(yaw - state.camYaw), Math.cos(yaw - state.camYaw));
+  state.camYaw += diff * (1 - Math.exp(-4 * dt));
+  const fx = -Math.sin(state.camYaw), fz = -Math.cos(state.camYaw);
+  const back = 3.3 + state.speed * 0.018;
+  camera.position.set(bike.position.x - fx * back, 1.85, bike.position.z - fz * back);
+  camera.lookAt(bike.position.x + fx * 6, 0.85, bike.position.z + fz * 6);
+  camera.rotateZ(-state.lean * 0.16);
+
+  placeSun(bike.position.x + fx * 24, bike.position.z + fz * 24);
+  ocean.position.x = camera.position.x;
+  ocean.position.z = camera.position.z;
+}
+
+// ---------- loop ----------
+const speedText = document.getElementById('speed');
+let last = null;
+function frame(now) {
+  const dt = last === null ? 0 : clamp((now - last) / 1000, 0, 0.05);
+  last = now;
+  TIME.value += dt;
+  update(dt);
+  speedText.textContent = Math.round(state.speed * 3.6);
+  composer.render(dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

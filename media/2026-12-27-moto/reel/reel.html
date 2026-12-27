@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#v{position:absolute;left:0;top:0}#grad{position:absolute;inset:0;background:linear-gradient(rgba(7,11,19,.62),rgba(7,11,19,0) 27%,rgba(7,11,19,0) 66%,rgba(7,11,19,.72) 86%)}
+.ser{position:absolute;left:60px;top:250px;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;left:868px;top:246px}.o{position:absolute;opacity:0;white-space:nowrap}
+.hl{text-decoration:none;position:relative;display:inline-block;isolation:isolate;padding:0 16px;color:#06110e;text-shadow:none}.hl::before{content:"";position:absolute;inset:-4px -2px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
+#pn{left:60px;top:330px;font:118px/1.1 Anton;color:#fff;letter-spacing:2px;text-shadow:0 8px 34px rgba(0,0,0,.75)}
+#dots{position:absolute;left:62px;top:480px;display:flex;gap:12px}#dots i{width:62px;height:12px;border-radius:6px;background:rgba(255,255,255,.28)}
+#hud{left:62px;top:520px;color:#fff;font:34px InterM;text-shadow:0 2px 14px rgba(0,0,0,.8)}#hud b{font:64px InterB}
+#hook{left:60px;top:330px;font:112px/1.16 Anton;color:#fff;letter-spacing:2px;text-shadow:0 8px 34px rgba(0,0,0,.85)}
+.tag{top:1180px;font:44px InterB;color:#fff;background:rgba(7,11,19,.85);padding:12px 24px;border-radius:14px}
+#cap{position:absolute;left:40px;width:900px;top:1392px;text-align:center;font:78px/1.15 InterB;letter-spacing:-2px;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.5),0 6px 30px rgba(0,0,0,.95)}#cap i{font-style:normal;color:var(--mint)}
+#end{left:60px;top:330px;white-space:normal;width:880px}#end .big{font:150px/1.1 Anton;color:#fff;letter-spacing:2px;text-shadow:0 8px 34px rgba(0,0,0,.85)}#end .nx{display:inline-block;margin-top:34px;background:rgba(16,27,44,.92);border:3px solid var(--mint);border-radius:26px;padding:24px 36px;font:58px/1.2 InterB;letter-spacing:-1px;color:#fff}
+#lab{position:absolute;left:60px;top:1504px;font:24px InterM;color:#e3eaf3;background:rgba(7,11,19,.72);padding:6px 14px;border-radius:10px}
+</style></head><body><canvas id="v" width="1080" height="1920"></canvas><div id="grad"></div>
+<div class="ser" data-nocount>PROMPT BY PROMPT · No. 1</div><svg id="bit" width="76" height="70" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div class="o" id="hook">WAIT FOR <u class="hl">PROMPT 6</u></div><div class="o tag" id="ta" style="left:120px" data-nocount>Prompt 1</div><div class="o tag" id="tb" style="left:640px" data-nocount>Prompt 6 ?</div>
+<div class="o" id="pn" data-nocount></div><div id="dots" data-nocount><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="o" id="hud" data-nocount></div>
+<div id="cap" data-nocount></div><div class="o" id="end"><div class="big"><u class="hl">FOLLOW</u></div><div class="nx">Comment PROMPT</div></div>
+<div id="lab" data-nocount>Made with AI · Voice: AI-generated · Source: our own build, Dec 26, 2026</div>
+<script src="timing.js"></script><script src="hud.js"></script><script>
+const $=i=>document.getElementById(i),x=$('v').getContext('2d');
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];$('bit').innerHTML=BIT.map((r,y)=>[...r].map((c,k)=>c=='X'?`<rect x="${k}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=v=>{v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},eo=v=>1-Math.pow(1-cl(v),3);
+// [start, clip, frames, first frame, speed, prompt no]
+const SG=[[0,'v1',102,0,.8,1],[3.95,'v2',120,6,1,2],[6.85,'v3',132,14,1,3],[9.95,'v4',132,6,1,4],[12.95,'v5',132,6,1,5],[16.05,'v6a',114,0,1,6],[19.8,'v6b',108,0,1,6],[22.9,'v6c',69,0,1,6],[25.1,'v6d',111,0,.86,6]];
+const HOOK=3.0,IM={};const load=s=>IM[s]||(IM[s]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s}));
+const fr=(g,t)=>{const k=Math.round(cl(g[3]+(t-g[0])*30*g[4],0,g[2]-1));return[load(`mf/${g[1]}_${String(k).padStart(4,'0')}.jpg`),k]};
+const op=(id,o,tf)=>{$(id).style.opacity=o;if(tf!=null)$(id).style.transform=tf};
+window.seek=async t=>{for(const k in IM)if(Object.keys(IM).length>40){delete IM[k]}
+ let i=0;SG.forEach((g,k)=>{if(t>=g[0]-1e-6)i=k});const g=SG[i],[pi,k]=fr(g,t),im=await pi;x.setTransform(1,0,0,1,0,0);const z=1+.03*cl((t-g[0])/3);
+ const full=(m,z=1)=>m&&x.drawImage(m,540-540*z,960-960*z,1080*z,1920*z);full(im,z);
+ if(i&&t-g[0]<.3&&!(i>6)){const p=ez((t-g[0])/.3),o=await fr(SG[i-1],g[0]-.034)[0];x.save();x.beginPath();const e=-300+p*1700;x.moveTo(e+220,0);x.lineTo(1080,0);x.lineTo(1080,1920);x.lineTo(e-220,1920);x.clip();full(o,1.03);x.restore();x.strokeStyle='#3DF5C8';x.lineWidth=26;x.beginPath();x.moveTo(e+220,0);x.lineTo(e-220,1920);x.stroke()}
+ if(i==0){const p=ez((t-HOOK+.1)/.4),e=540+p*760;if(p<1){const m=await load(`mf/v6d_${String(12+Math.round(t*30)).padStart(4,'0')}.jpg`);if(m){const n=26-Math.round(8*cl(t/HOOK));window.tc=window.tc||document.createElement('canvas');const w=Math.max(8,Math.round(1080/ (n*2.1))),h=Math.round(w*16/9);tc.width=w;tc.height=h;tc.getContext('2d').drawImage(m,0,0,w,h);x.save();x.beginPath();x.moveTo(e+110,0);x.lineTo(1080,0);x.lineTo(1080,1920);x.lineTo(e-110,1920);x.clip();x.imageSmoothingEnabled=false;x.drawImage(tc,150,0,1080,1920);x.restore();x.imageSmoothingEnabled=true;x.strokeStyle='#3DF5C8';x.lineWidth=16;x.beginPath();x.moveTo(e+110,-10);x.lineTo(e-110,1930);x.stroke()}}}
+ const hk=t<HOOK;op('hook',hk?1:0,`scale(${1+.05*Math.sin(Math.PI*cl((t-.9)/.3))})`);$('hook').style.transformOrigin='0 50%';op('ta',hk?1:0);op('tb',hk?1:0,`rotate(${Math.sin(t*9)*2.5}deg)`);
+ const q=eo((t-(i?SG.find(s=>s[5]==g[5])[0]:HOOK))/.25),end=t>T.s[8]-.1;$('pn').innerHTML=`PROMPT <u class="hl">${g[5]}</u>`;op('pn',!hk&&!end?q:0,`translateY(${(1-q)*-30}px) scale(${1+.12*(1-q)})`);$('pn').style.transformOrigin='0 50%';
+ $('dots').style.opacity=hk||end?0:1;[...$('dots').children].forEach((d,j)=>d.style.background=j<g[5]?'#3DF5C8':'rgba(255,255,255,.28)');
+ const hd=(HUD[g[1]]||[])[k],m=hd&&hd.match(/^(\d)\s?(\w\w)\s*\/ 6\s*(\d+)/);if(m&&!end&&g[5]>=4){$('hud').innerHTML=`<b>${m[1]}</b>${m[2]} / 6 &nbsp; ${m[3]} km/h`;op('hud',.95)}else op('hud',0);
+ let html='';if(!end)for(const l of T.W)if(t>=l.a-.05&&t<l.b+.35&&!(hk&&l==T.W[0])){let ci=0;l.w.forEach((w,j)=>{if(t>=w[1])ci=j});let G=[],c=[];l.w.forEach((w,j)=>{c.push(j);if(c.length==3||/[.,:]$/.test(w[0])){G.push(c);c=[]}});if(c.length)G.push(c);html=G.find(z=>z.includes(ci)).map(j=>j==ci?`<i>${l.w[j][0]}</i>`:l.w[j][0]).join(' ')}
+ $('cap').innerHTML=html;const ek=end?eo((t-T.s[8]+.1)/.3):0;op('end',ek,`translateY(${(1-ek)*40}px)`);$('bit').style.transform=`translateY(${Math.sin(t*5)*5}px) rotate(${Math.sin(t*2.6)*5}deg)`;
+};window.READY=document.fonts.ready.then(()=>1);
+</script></body></html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Moto - version 2</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9ccbe8; touch-action: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud {
+    position: fixed; left: 0; right: 0; bottom: 7vh; text-align: center; pointer-events: none;
+    font-family: system-ui, sans-serif; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.45);
+  }
+  #speed { font-size: clamp(34px, 6vh, 110px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  #unit { font-size: clamp(13px, 1.7vh, 32px); font-weight: 600; margin-top: .3em; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="hud"><div id="speed">0</div><div id="unit">km/h</div></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const clamp = THREE.MathUtils.clamp;
+const UP = new THREE.Vector3(0, 1, 0);
+
+// ---------- renderer, scene, light ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9ccbe8);
+scene.fog = new THREE.Fog(0x9ccbe8, 150, 700);
+
+const camera = new THREE.PerspectiveCamera(65, 1, 0.3, 1200);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6f8f5a, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+const SUN_OFFSET = new THREE.Vector3(18, 34, 12);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 90 });
+scene.add(sun, sun.target);
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w < h ? 66 : 55;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---------- track: a closed loop, resampled to even steps ----------
+const ROAD_HALF = 6;
+const track = (() => {
+  const raw = [], M = 6000;
+  for (let i = 0; i <= M; i++) {
+    const a = (i / M) * Math.PI * 2;
+    const r = 400 + 95 * Math.sin(3 * a) + 30 * Math.sin(5 * a + 1);
+    raw.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r));
+  }
+  const cum = [0];
+  for (let i = 1; i <= M; i++) cum.push(cum[i - 1] + raw[i].distanceTo(raw[i - 1]));
+  const length = cum[M], n = Math.round(length / 2), step = length / n;
+  const pos = [], tan = [], right = [], curve = [];
+  for (let i = 0, j = 0; i < n; i++) {
+    const d = i * step;
+    while (cum[j + 1] < d) j++;
+    pos.push(raw[j].clone().lerp(raw[j + 1], (d - cum[j]) / (cum[j + 1] - cum[j])));
+  }
+  for (let i = 0; i < n; i++) {
+    const t = pos[(i + 1) % n].clone().sub(pos[(i - 1 + n) % n]).normalize();
+    tan.push(t);
+    right.push(t.clone().cross(UP));
+  }
+  // signed curvature: positive = the road bends right
+  for (let i = 0; i < n; i++) {
+    curve.push(tan[(i + 3) % n].clone().sub(tan[(i - 3 + n) % n]).dot(right[i]) / (6 * step));
+  }
+  return { length, n, step, pos, tan, right, curve };
+})();
+
+const here = { pos: new THREE.Vector3(), tan: new THREE.Vector3(), right: new THREE.Vector3(), curve: 0 };
+function sampleTrack(s, out) {
+  const f = (((s % track.length) + track.length) % track.length) / track.step;
+  const i = Math.floor(f) % track.n, j = (i + 1) % track.n, u = f - Math.floor(f);
+  out.pos.lerpVectors(track.pos[i], track.pos[j], u);
+  out.tan.lerpVectors(track.tan[i], track.tan[j], u).normalize();
+  out.right.crossVectors(out.tan, UP);
+  out.curve = track.curve[i] + (track.curve[j] - track.curve[i]) * u;
+  return out;
+}
+
+// flat strip that follows the road from side offset x0 to x1
+function strip(x0, x1, y, color, keep = () => true) {
+  const verts = [], normals = [], index = [];
+  for (let i = 0; i < track.n; i++) {
+    const p = track.pos[i], r = track.right[i];
+    verts.push(p.x + r.x * x0, y, p.z + r.z * x0, p.x + r.x * x1, y, p.z + r.z * x1);
+    normals.push(0, 1, 0, 0, 1, 0);
+    if (keep(i)) {
+      const a = i * 2, b = ((i + 1) % track.n) * 2;
+      index.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  g.setIndex(index);
+  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color }));
+  m.receiveShadow = true;
+  scene.add(m);
+}
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(4000, 4000),
+  new THREE.MeshLambertMaterial({ color: 0x6fa552 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.06;
+ground.receiveShadow = true;
+scene.add(ground);
+
+strip(-ROAD_HALF, ROAD_HALF, 0, 0x7b7e83);
+strip(-ROAD_HALF + 0.25, -ROAD_HALF + 0.45, 0.03, 0xf2f2f2);
+strip(ROAD_HALF - 0.45, ROAD_HALF - 0.25, 0.03, 0xf2f2f2);
+strip(-0.09, 0.09, 0.03, 0xf2f2f2, i => i % 6 < 2);
+
+// simple roadside posts, so you can feel the speed
+{
+  const every = 8, count = Math.floor(track.n / every) * 2;
+  const posts = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(0.16, 1, 0.16),
+    new THREE.MeshLambertMaterial({ color: 0xffffff }), count);
+  const m = new THREE.Matrix4();
+  for (let k = 0; k < count; k++) {
+    const i = Math.floor(k / 2) * every, x = (k % 2 ? 1 : -1) * (ROAD_HALF + 1.2);
+    const p = track.pos[i], r = track.right[i];
+    m.makeTranslation(p.x + r.x * x, 0.44, p.z + r.z * x);
+    posts.setMatrixAt(k, m);
+  }
+  posts.frustumCulled = false;
+  scene.add(posts);
+}
+
+// ---------- sport bike and rider, all shaped in code (front points to -Z) ----------
+{
+  const pmrem = new THREE.PMREMGenerator(renderer);      // soft studio reflections for paint and chrome
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+}
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.normalBias = 0.02;
+Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 });
+
+const bike = new THREE.Group();
+bike.rotation.order = 'YXZ';
+scene.add(bike);
+
+// fine grain for the leather, drawn in memory
+const grain = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#808080';
+  g.fillRect(0, 0, 128, 128);
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 2600; i++) {
+    const v = Math.floor(90 + rnd() * 80);
+    g.fillStyle = `rgb(${v},${v},${v})`;
+    g.beginPath();
+    g.arc(rnd() * 128, rnd() * 128, 0.6 + rnd() * 1.5, 0, 7);
+    g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(5, 5);
+  return t;
+})();
+
+const paint = c => new THREE.MeshPhysicalMaterial({ color: c, metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide });
+const std = (color, metalness, roughness) => new THREE.MeshStandardMaterial({ color, metalness, roughness, side: THREE.DoubleSide });
+const leather = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.46, metalness: 0, bumpMap: grain, bumpScale: 0.6, side: THREE.DoubleSide });
+const glow = (c, k) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k, roughness: 0.3 });
+
+const PAINT = paint(0xc90f1b), PEARL = paint(0xf3f3f1), GLOSS = paint(0x0b0c0f);
+const CHROME = std(0xf2f4f7, 1, 0.08), STEEL = std(0xa8adb5, 1, 0.3), GOLD = std(0xd39a32, 1, 0.25);
+const RIM = std(0x17181b, 0.8, 0.32), CARBON = std(0x1a1b1e, 0.35, 0.45), ENGINE = std(0x3d4046, 0.85, 0.42);
+const TYRE = std(0x121214, 0, 0.88), BLACKHOLE = std(0x020202, 0, 1);
+const SUIT = leather(0x131418), SUIT_RED = leather(0xb5121d), SUIT_WHITE = leather(0xe9e8e4), GLOVE = leather(0x0d0d0f);
+const SCREEN = new THREE.MeshPhysicalMaterial({ color: 0x1a222c, roughness: 0.04, clearcoat: 1, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
+const VISOR = new THREE.MeshPhysicalMaterial({ color: 0x0a1020, metalness: 0.9, roughness: 0.06, clearcoat: 1 });
+const TAIL_LIGHT = glow(0xff1a12, 2.2), HEAD_LIGHT = glow(0xf2f8ff, 2.5), AMBER = glow(0xff8a10, 0.7), DASH = glow(0x59c8ff, 0.8);
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function add(parent, geometry, material, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(geometry, material);
+  m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+// Smooth body through cross-sections [z, centreY, halfWidth, halfHeight].
+// o.t0..t1 limits the angle and o.u0..u1 the length, so panels can sit on top of a shape.
+function loft(parent, material, sections, o = {}) {
+  const { n = 2.4, t0 = 0, t1 = Math.PI * 2, u0 = 0, u1 = 1, grow = 0, rows = 44, cols = 36 } = o;
+  const at = (k, u) => {
+    const f = u * (sections.length - 1), i = Math.min(Math.floor(f), sections.length - 2), t = f - i;
+    const p = j => sections[clamp(j, 0, sections.length - 1)][k];
+    const a = p(i - 1), b = p(i), c = p(i + 1), d = p(i + 2);
+    return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+  };
+  const closed = t1 - t0 > 6.28, pos = [], uv = [], idx = [], ring = closed ? cols : cols + 1;
+  for (let i = 0; i <= rows; i++) {
+    const u = u0 + (u1 - u0) * i / rows;
+    const z = at(0, u), cy = at(1, u), w = Math.max(at(2, u), 0.001) + grow, h = Math.max(at(3, u), 0.001) + grow;
+    for (let j = 0; j < ring; j++) {
+      const a = t0 + (t1 - t0) * j / cols, c = Math.cos(a), s = Math.sin(a);
+      pos.push(w * Math.sign(c) * Math.abs(c) ** (2 / n), cy + h * Math.sign(s) * Math.abs(s) ** (2 / n), z);
+      uv.push(j / cols, u);
+    }
+  }
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+    const a = i * ring + j, b = i * ring + (j + 1) % ring;
+    idx.push(a, b, a + ring, b, b + ring, a + ring);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return add(parent, g, material);
+}
+
+// Rounded, tapered limb of length L that can be re-posed between two points.
+function limb(parent, material, ra, rb, L, bulge = 0) {
+  const pts = [];
+  for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + i / 8 * Math.PI / 2; pts.push(new THREE.Vector2(Math.max(ra * Math.cos(a), 0), ra * Math.sin(a))); }
+  for (let i = 1; i < 12; i++) { const t = i / 12; pts.push(new THREE.Vector2(ra + (rb - ra) * t + bulge * Math.sin(Math.PI * t), L * t)); }
+  for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI / 2; pts.push(new THREE.Vector2(Math.max(rb * Math.cos(a), 0), L + rb * Math.sin(a))); }
+  const m = add(parent, new THREE.LatheGeometry(pts, 20), material);
+  m.userData.L = L;
+  return m;
+}
+const dirTmp = new THREE.Vector3();
+function pose(m, a, b) {
+  dirTmp.subVectors(b, a);
+  const len = dirTmp.length();
+  m.position.copy(a);
+  m.quaternion.setFromUnitVectors(UP, dirTmp.divideScalar(len));
+  m.scale.y = len / m.userData.L;
+  return m;
+}
+const rod = (parent, material, a, b, ra, rb = ra) => pose(limb(parent, material, ra, rb, a.distanceTo(b)), a, b);
+const tube = (parent, material, points, r) =>
+  add(parent, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 40, r, 12), material);
+function box(parent, material, w, h, d, x, y, z, rx = 0) {
+  const m = add(parent, new THREE.BoxGeometry(w, h, d), material, x, y, z);
+  m.rotation.x = rx;
+  return m;
+}
+const axle = (parent, material, r, w, x, y, z, seg = 28) =>
+  add(parent, new THREE.CylinderGeometry(r, r, w, seg).rotateZ(Math.PI / 2), material, x, y, z);
+
+// ----- wheels -----
+const WHEEL_R = 0.32;
+function brakeDisc(parent, r, x) {
+  const s = new THREE.Shape().absarc(0, 0, r, 0, Math.PI * 2);
+  s.holes.push(new THREE.Path().absarc(0, 0, r * 0.66, 0, Math.PI * 2, true));
+  for (let i = 0; i < 24; i++) {
+    const a = i / 24 * Math.PI * 2, q = r * (i % 2 ? 0.76 : 0.89);
+    s.holes.push(new THREE.Path().absarc(Math.cos(a) * q, Math.sin(a) * q, 0.006, 0, Math.PI * 2, true));
+  }
+  add(parent, new THREE.ExtrudeGeometry(s, { depth: 0.005, bevelEnabled: false, curveSegments: 40 }).translate(0, 0, -0.0025).rotateY(Math.PI / 2), STEEL, x);
+  axle(parent, GOLD, r * 0.68, 0.006, x, 0, 0);
+}
+function wheel(parent, width, y, z) {
+  const g = new THREE.Group();
+  g.position.set(0, y, z);
+  parent.add(g);
+  const rimR = 0.225, tyre = [];
+  for (let i = 0; i <= 28; i++) {
+    const a = i / 28 * Math.PI;
+    tyre.push(new THREE.Vector2(rimR + (WHEEL_R - rimR) * Math.sin(a) ** 0.62, -Math.cos(a) * width / 2));
+  }
+  add(g, new THREE.LatheGeometry(tyre, 64).rotateZ(Math.PI / 2), TYRE);
+  // tread grooves
+  const cut = new THREE.BoxGeometry(width * 0.30, 0.006, 0.010);
+  for (let i = 0; i < 36; i++) {
+    const a = i / 36 * Math.PI * 2, side = i % 2 ? 1 : -1;
+    const m = new THREE.Mesh(cut, BLACKHOLE);
+    m.position.set(side * width * 0.19, Math.cos(a) * (WHEEL_R - 0.006), Math.sin(a) * (WHEEL_R - 0.006));
+    m.rotation.set(a, side * 0.6, -side * 0.28, 'XYZ');
+    g.add(m);
+  }
+  const w = width * 0.42, rim = [[0.232, -w], [0.236, -w * 0.9], [0.215, -w * 0.75], [0.200, 0], [0.215, w * 0.75], [0.236, w * 0.9], [0.232, w]];
+  add(g, new THREE.LatheGeometry(rim.map(p => new THREE.Vector2(p[0], p[1])), 64).rotateZ(Math.PI / 2), RIM);
+  for (const s of [-1, 1]) add(g, new THREE.TorusGeometry(0.234, 0.0035, 8, 72).rotateY(Math.PI / 2), PAINT, s * w * 0.98);
+  axle(g, RIM, 0.045, width * 0.8, 0, 0, 0);
+  axle(g, CHROME, 0.018, width * 1.5, 0, 0, 0);
+  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) {   // five split spokes
+    const a = i / 5 * Math.PI * 2, b = a + s * 0.17;
+    rod(g, RIM, V(0, Math.cos(a) * 0.035, Math.sin(a) * 0.035), V(0, Math.cos(b) * 0.21, Math.sin(b) * 0.21), 0.016, 0.010);
+  }
+  return g;
+}
+function fender(parent, material, r, width, x, y, z, start, length) {
+  const pts = [];
+  for (let i = 0; i <= 12; i++) { const t = i / 6 - 1; pts.push(new THREE.Vector2(r - 0.05 * t * t * t * t - 0.012 * t * t, t * width / 2)); }
+  return add(parent, new THREE.LatheGeometry(pts, 32, start, length).rotateZ(Math.PI / 2), material, x, y, z);
+}
+
+const rearWheel = wheel(bike, 0.20, WHEEL_R, 0.70);
+brakeDisc(rearWheel, 0.11, 0.095);
+axle(rearWheel, STEEL, 0.095, 0.008, -0.105, 0, 0, 40);     // sprocket
+fender(bike, CARBON, 0.345, 0.19, 0, WHEEL_R, 0.70, 1.5, 1.35);
+
+const FZ = -0.58;                                          // steering pivot
+const front = new THREE.Group();
+front.position.z = FZ;
+bike.add(front);
+const frontWheel = wheel(front, 0.13, WHEEL_R, -0.70 - FZ);
+for (const s of [-1, 1]) {
+  brakeDisc(frontWheel, 0.155, s * 0.068);
+  rod(front, GOLD, V(s * 0.105, 0.90, -0.45 - FZ), V(s * 0.105, 0.56, -0.59 - FZ), 0.027);
+  rod(front, CHROME, V(s * 0.105, 0.57, -0.585 - FZ), V(s * 0.105, 0.32, -0.69 - FZ), 0.021, 0.024);
+  box(front, GOLD, 0.045, 0.11, 0.055, s * 0.088, 0.41, -0.575 - FZ, 0.35);   // brake calipers
+  rod(front, STEEL, V(s * 0.10, 0.88, -0.45 - FZ), V(s * 0.30, 0.865, -0.40 - FZ), 0.012);
+  rod(front, GLOVE, V(s * 0.24, 0.868, -0.415 - FZ), V(s * 0.35, 0.86, -0.387 - FZ), 0.018);
+  rod(front, CHROME, V(s * 0.20, 0.872, -0.47 - FZ), V(s * 0.335, 0.862, -0.455 - FZ), 0.006);
+}
+fender(front, PAINT, 0.347, 0.145, 0, WHEEL_R, -0.70 - FZ, 0.75, 1.75);
+
+// ----- body -----
+const FAIRING = [[-0.88, 0.79, 0.02, 0.015], [-0.80, 0.80, 0.115, 0.07], [-0.68, 0.80, 0.17, 0.115], [-0.50, 0.75, 0.20, 0.165],
+                 [-0.30, 0.63, 0.205, 0.24], [-0.05, 0.56, 0.185, 0.24], [0.14, 0.52, 0.14, 0.17], [0.24, 0.50, 0.03, 0.05]];
+loft(bike, PAINT, FAIRING, { rows: 60 });
+for (const [a, b] of [[-0.62, -0.10], [Math.PI + 0.10, Math.PI + 0.62]]) {
+  loft(bike, PEARL, FAIRING, { t0: a, t1: b, u0: 0.16, u1: 0.80, grow: 0.003, cols: 10 });
+  for (let i = 0; i < 3; i++) {                            // dark side vents
+    const u = 0.60 + i * 0.075;
+    loft(bike, BLACKHOLE, FAIRING, { t0: a + 0.45, t1: b + 0.45, u0: u, u1: u + 0.03, grow: 0.005, rows: 4, cols: 10 });
+  }
+}
+loft(bike, CARBON, [[-0.34, 0.36, 0.02, 0.03], [-0.24, 0.32, 0.12, 0.10], [0.02, 0.29, 0.13, 0.095], [0.24, 0.29, 0.10, 0.07], [0.34, 0.30, 0.02, 0.02]]);
+const TANK = [[-0.38, 0.86, 0.03, 0.02], [-0.30, 0.87, 0.14, 0.08], [-0.16, 0.875, 0.17, 0.105], [0.00, 0.85, 0.15, 0.10], [0.12, 0.82, 0.10, 0.07], [0.20, 0.81, 0.03, 0.03]];
+loft(bike, PAINT, TANK);
+loft(bike, PEARL, TANK, { t0: Math.PI / 2 - 0.28, t1: Math.PI / 2 + 0.28, u0: 0.12, u1: 0.95, grow: 0.002, cols: 10 });
+add(bike, new THREE.CylinderGeometry(0.035, 0.035, 0.012, 28), CHROME, 0, 0.984, -0.17);
+const TAIL = [[0.10, 0.79, 0.07, 0.03], [0.22, 0.81, 0.13, 0.055], [0.42, 0.835, 0.135, 0.055], [0.60, 0.885, 0.115, 0.06], [0.78, 0.945, 0.085, 0.045], [0.90, 0.98, 0.062, 0.028], [0.94, 0.985, 0.05, 0.014]];
+loft(bike, PAINT, TAIL, { n: 2.8 });
+loft(bike, GLOVE, TAIL, { n: 2.8, t0: 0.35, t1: Math.PI - 0.35, u0: 0.08, u1: 0.55, grow: 0.007, cols: 14 });   // seat
+loft(bike, PEARL, TAIL, { n: 2.8, t0: Math.PI / 2 - 0.5, t1: Math.PI / 2 + 0.5, u0: 0.60, u1: 0.97, grow: 0.002, cols: 10 });
+loft(bike, CARBON, TAIL, { n: 2.8, t0: Math.PI + 0.35, t1: Math.PI * 2 - 0.35, u0: 0.2, u1: 0.97, grow: 0.003, cols: 14 });
+loft(bike, SCREEN, [[-0.76, 0.87, 0.08, 0.03], [-0.64, 0.91, 0.13, 0.08], [-0.50, 0.94, 0.15, 0.14], [-0.42, 0.95, 0.15, 0.165]], { t0: 0.15, t1: Math.PI - 0.15 }).castShadow = false;
+box(bike, DASH, 0.13, 0.06, 0.008, 0, 0.945, -0.52, -0.6);
+
+// lights, signals and mirrors
+const drop = (material, sx, sy, sz, x, y, z) => {
+  const m = add(bike, new THREE.SphereGeometry(1, 24, 16), material, x, y, z);
+  m.scale.set(sx, sy, sz);
+  return m;
+};
+drop(TAIL_LIGHT, 0.052, 0.013, 0.014, 0, 0.984, 0.942);
+for (const s of [-1, 1]) {
+  drop(TAIL_LIGHT, 0.010, 0.012, 0.055, s * 0.066, 0.978, 0.895);
+  drop(HEAD_LIGHT, 0.042, 0.016, 0.03, s * 0.072, 0.79, -0.808).rotation.z = s * 0.25;
+  rod(bike, CARBON, V(s * 0.05, 0.88, 0.80), V(s * 0.13, 0.875, 0.83), 0.006);
+  drop(AMBER, 0.028, 0.010, 0.013, s * 0.145, 0.875, 0.83);
+  rod(bike, CARBON, V(s * 0.14, 0.89, -0.62), V(s * 0.285, 1.00, -0.58), 0.008);
+  drop(PAINT, 0.062, 0.034, 0.03, s * 0.31, 1.01, -0.585);
+  drop(CHROME, 0.054, 0.028, 0.006, s * 0.31, 1.01, -0.556);
+}
+rod(bike, CARBON, V(0, 0.90, 0.80), V(0, 0.74, 0.93), 0.012);
+box(bike, CARBON, 0.13, 0.085, 0.006, 0, 0.73, 0.94, -0.3);
+
+// ----- engine, frame, swing arm, chain, exhaust -----
+box(bike, ENGINE, 0.26, 0.26, 0.34, 0, 0.47, 0.02);
+for (const s of [-1, 1]) {
+  axle(bike, ENGINE, 0.085, 0.05, s * 0.155, 0.40, 0.10);
+  axle(bike, STEEL, 0.055, 0.02, s * 0.185, 0.40, 0.10);
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * Math.PI * 2;
+    axle(bike, CHROME, 0.007, 0.012, s * 0.185, 0.40 + Math.cos(a) * 0.071, 0.10 + Math.sin(a) * 0.071, 8);
+  }
+  rod(bike, STEEL, V(s * 0.12, 0.78, -0.25), V(s * 0.145, 0.50, 0.24), 0.036, 0.042);
+  rod(bike, STEEL, V(s * 0.135, 0.42, 0.24), V(s * 0.135, 0.32, 0.72), 0.040, 0.027);
+  axle(bike, CHROME, 0.024, 0.02, s * 0.165, 0.32, 0.70, 6);
+  rod(bike, CARBON, V(s * 0.10, 0.74, 0.22), V(s * 0.08, 0.86, 0.62), 0.016);
+  rod(bike, CHROME, V(s * 0.14, 0.42, 0.30), V(s * 0.235, 0.41, 0.31), 0.011);        // foot pegs
+}
+tube(bike, STEEL, [V(0, 0.40, 0.44), V(0, 0.52, 0.36), V(0, 0.68, 0.28)], 0.018);
+for (let i = 0; i < 7; i++) add(bike, new THREE.TorusGeometry(0.034, 0.007, 8, 20).rotateX(Math.PI / 2 - 0.45), PAINT, 0, 0.43 + i * 0.032, 0.425 - i * 0.019);
+for (const y of [0.09, -0.09]) rod(bike, ENGINE, V(-0.105, 0.42 + y * 0.45, 0.20), V(-0.105, 0.32 + y, 0.70), 0.007);
+for (const x of [-0.06, 0.0, 0.06]) tube(bike, CHROME, [V(x, 0.44, -0.18), V(x, 0.30, -0.25), V(x * 0.8, 0.205, -0.10), V(0.05 + x * 0.3, 0.20, 0.16)], 0.018);
+tube(bike, CHROME, [V(0.05, 0.20, 0.12), V(0.12, 0.235, 0.28), V(0.18, 0.34, 0.40), V(0.205, 0.45, 0.50)], 0.027);
+{
+  const can = new THREE.Group();
+  can.position.set(0.205, 0.44, 0.49);
+  can.quaternion.setFromUnitVectors(UP, V(0.03, 0.14, 0.36).normalize());
+  bike.add(can);
+  const shell = [[0.028, 0], [0.05, 0.05], [0.056, 0.09], [0.058, 0.30]].map(p => new THREE.Vector2(p[0], p[1]));
+  const tip = [[0.060, 0.29], [0.060, 0.345], [0.050, 0.375], [0.034, 0.380], [0.031, 0.36], [0.030, 0.25]].map(p => new THREE.Vector2(p[0], p[1]));
+  add(can, new THREE.LatheGeometry(shell, 40), CHROME);
+  add(can, new THREE.LatheGeometry(tip, 40), CARBON);
+  add(can, new THREE.CircleGeometry(0.031, 24).rotateX(-Math.PI / 2), BLACKHOLE, 0, 0.30, 0);
+  for (const y of [0.10, 0.27]) add(can, new THREE.TorusGeometry(0.058, 0.004, 8, 40).rotateX(Math.PI / 2), STEEL, 0, y, 0);
+}
+
+// ----- rider: "upper" (back, head) pivots at the hips; arms and legs are re-posed every frame -----
+const HIP = V(0, 0.95, 0.42);
+const upper = new THREE.Group();
+upper.position.copy(HIP);
+bike.add(upper);
+const chest = new THREE.Group();                           // lets us use bike coordinates below
+chest.position.copy(HIP).negate();
+upper.add(chest);
+const TORSO = [[-0.21, 1.19, 0.05, 0.04], [-0.16, 1.20, 0.165, 0.085], [-0.05, 1.205, 0.215, 0.12], [0.10, 1.17, 0.20, 0.13],
+               [0.25, 1.10, 0.17, 0.125], [0.40, 1.03, 0.178, 0.13], [0.51, 0.99, 0.16, 0.105], [0.58, 0.97, 0.04, 0.04]];
+loft(chest, SUIT, TORSO, { rows: 56 });
+loft(chest, SUIT_RED, TORSO, { t0: 0.95, t1: Math.PI - 0.95, u0: 0.20, u1: 0.66, grow: 0.004, cols: 16 });
+for (const [a, b] of [[0.12, 0.62], [Math.PI - 0.62, Math.PI - 0.12]])
+  loft(chest, SUIT_WHITE, TORSO, { t0: a, t1: b, u0: 0.18, u1: 0.72, grow: 0.004, cols: 10 });
+loft(chest, SUIT_WHITE, TORSO, { t0: 0.5, t1: Math.PI - 0.5, u0: 0.70, u1: 0.725, grow: 0.006, rows: 3 });       // seams
+loft(chest, SUIT_RED, TORSO, { t0: 0.2, t1: Math.PI - 0.2, u0: 0.80, u1: 0.90, grow: 0.004, rows: 8 });
+loft(chest, SUIT, [[-0.20, 1.27, 0.02, 0.02], [-0.13, 1.30, 0.065, 0.055], [0.00, 1.30, 0.075, 0.06], [0.14, 1.255, 0.055, 0.045], [0.24, 1.20, 0.01, 0.01]]);
+rod(chest, SUIT, V(0, 1.22, -0.14), V(0, 1.29, -0.29), 0.075, 0.068);
+
+const head = new THREE.Group();
+head.position.set(0, 1.335, -0.36);
+chest.add(head);
+const HS = [0.128, 0.138, 0.162];
+const helmetPart = (geometry, material, k) => { const m = add(head, geometry, material); m.scale.set(HS[0] * k, HS[1] * k, HS[2] * k); return m; };
+helmetPart(new THREE.SphereGeometry(1, 48, 36), PEARL, 1);
+helmetPart(new THREE.SphereGeometry(1, 64, 6, 0, Math.PI * 2, Math.PI / 2 - 0.24, 0.48).rotateZ(Math.PI / 2), PAINT, 1.008);
+for (const s of [-1, 1]) helmetPart(new THREE.SphereGeometry(1, 64, 4, 0, Math.PI * 2, Math.PI / 2 + s * 0.36 - 0.05, 0.10).rotateZ(Math.PI / 2), GLOSS, 1.008);
+helmetPart(new THREE.SphereGeometry(1, 40, 16, Math.PI * 1.5 - 1.2, 2.4, 1.02, 0.62), VISOR, 1.03);
+helmetPart(new THREE.SphereGeometry(1, 48, 6, 0, Math.PI * 2, 2.25, 0.35), GLOSS, 1.012);
+for (const s of [-1, 1]) axle(head, CHROME, 0.018, 0.012, s * 0.127, 0.005, -0.03, 20);
+loft(head, GLOSS, [[0.05, 0.085, 0.05, 0.02], [0.13, 0.070, 0.075, 0.016], [0.20, 0.052, 0.06, 0.008]]);
+
+const arms = [], legs = [];
+for (const s of [-1, 1]) {
+  arms.push({
+    s,
+    top: limb(bike, SUIT, 0.082, 0.058, 0.28, 0.006), cuff: limb(bike, SUIT_RED, 0.085, 0.072, 0.09),
+    low: limb(bike, SUIT_WHITE, 0.060, 0.042, 0.33, 0.008), glove: limb(bike, GLOVE, 0.049, 0.040, 0.11),
+    hand: rod(bike, GLOVE, V(s * 0.255, 0.878, -0.418), V(s * 0.335, 0.87, -0.40), 0.036), elbow: limb(bike, CHROME, 0.034, 0.030, 0.04)
+  });
+  legs.push({
+    s,
+    thigh: limb(bike, SUIT, 0.105, 0.070, 0.46, 0.012), stripe: limb(bike, SUIT_RED, 0.088, 0.080, 0.12, 0.004),
+    shin: limb(bike, SUIT, 0.070, 0.050, 0.48, 0.012), boot: limb(bike, GLOVE, 0.066, 0.056, 0.22, 0.004),
+    foot: rod(bike, GLOVE, V(s * 0.215, 0.415, 0.42), V(s * 0.225, 0.40, 0.20), 0.046, 0.036),
+    puck: limb(bike, SUIT_WHITE, 0.040, 0.036, 0.05)
+  });
+}
+const mid = (a, b, t) => a.clone().lerp(b, t);
+
+// lean: -1 (left) .. 1 (right); rise: 0 tucked .. 1 sitting up under braking
+function poseRider(lean, rise) {
+  upper.position.set(HIP.x + lean * 0.11, HIP.y - Math.abs(lean) * 0.03, HIP.z);
+  upper.rotation.set(rise * 0.22, -lean * 0.10, -lean * 0.14);
+  upper.updateMatrix();
+  head.rotation.set(0.10 - rise * 0.2, -lean * 0.28, lean * 0.38);       // eyes stay level, looking into the bend
+  const place = v => v.sub(HIP).applyMatrix4(upper.matrix);
+  for (const a of arms) {
+    const inside = Math.max(0, a.s * lean);
+    const shoulder = place(V(a.s * 0.185, 1.20, -0.09));
+    const wrist = V(a.s * 0.29, 0.885, -0.375);
+    const elbow = mid(shoulder, wrist, 0.45).add(V(a.s * (0.085 + inside * 0.04), -0.055 + rise * 0.03, 0.075));
+    pose(a.top, shoulder, elbow);
+    pose(a.cuff, mid(shoulder, elbow, 0.30), mid(shoulder, elbow, 0.60));
+    pose(a.low, elbow, wrist);
+    pose(a.glove, mid(elbow, wrist, 0.62), wrist);
+    pose(a.elbow, elbow.clone().add(V(a.s * 0.032, -0.012, 0.012)), elbow.clone().add(V(a.s * 0.034, -0.022, -0.028)));
+  }
+  for (const l of legs) {
+    const inside = Math.max(0, l.s * lean);                // the inside knee opens towards the road
+    const hip = place(V(l.s * 0.105, 0.985, 0.40));
+    const knee = V(l.s * (0.235 + inside * 0.17), 0.745 - inside * 0.03, -0.02 + inside * 0.08);
+    const ankle = V(l.s * 0.215, 0.455, 0.41);
+    pose(l.thigh, hip, knee);
+    pose(l.stripe, mid(hip, knee, 0.45), mid(hip, knee, 0.72));
+    pose(l.shin, knee, ankle);
+    pose(l.boot, mid(knee, ankle, 0.52), ankle);
+    pose(l.puck, knee.clone().add(V(l.s * 0.040, -0.005, 0.025)), knee.clone().add(V(l.s * 0.040, -0.035, 0.055)));
+  }
+}
+poseRider(0, 0);
+
+// ---------- input: arrow keys, or touch the left / right side ----------
+const keys = { ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false };
+window.addEventListener('keydown', e => { if (e.key in keys) { keys[e.key] = true; e.preventDefault(); } });
+window.addEventListener('keyup', e => { if (e.key in keys) { keys[e.key] = false; e.preventDefault(); } });
+window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+let touchSteer = 0;
+const onTouch = e => { touchSteer = e.clientX < window.innerWidth / 2 ? -1 : 1; };
+window.addEventListener('pointerdown', onTouch);
+window.addEventListener('pointermove', e => { if (touchSteer) onTouch(e); });
+for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, () => { touchSteer = 0; });
+
+// ---------- driving ----------
+const MAX_LEAN = 0.9;                  // about 52 degrees
+const MAX_SPEED = 50;                 // metres per second (180 km/h)
+const state = { s: 0, x: 0, heading: 0, speed: 18, lean: 0, spin: 0, steer: 0, rise: 0, idle: 99, camYaw: null };
+const ahead = { pos: new THREE.Vector3(), tan: new THREE.Vector3(), right: new THREE.Vector3(), curve: 0 };
+
+// the fastest safe speed for the bends coming up
+function safeSpeed() {
+  let v = 44;
+  for (let d = 0; d <= 90; d += 10) {
+    const k = Math.abs(sampleTrack(state.s + d, ahead).curve);
+    const corner = Math.sqrt(14.5 / Math.max(k, 0.001));
+    v = Math.min(v, Math.sqrt(corner * corner + 2 * 9 * d));
+  }
+  return v;
+}
+
+function update(dt) {
+  const speedBefore = state.speed;
+  sampleTrack(state.s, here);
+  const steerKey = clamp((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0) + touchSteer, -1, 1);
+  const touched = steerKey !== 0 || touchSteer !== 0 || keys.ArrowUp || keys.ArrowDown;
+  state.idle = touched ? 0 : state.idle + dt;
+  const auto = state.idle > 1.5;
+
+  let turn;                           // how fast the bike turns, positive = right
+  if (auto) {
+    const bend = sampleTrack(state.s + 25, ahead).curve;
+    const targetX = clamp(bend * 260, -2.6, 2.6);      // cut towards the inside of the bend
+    const wanted = clamp((targetX - state.x) * 0.05, -0.2, 0.2);
+    turn = here.curve * state.speed + (wanted - state.heading) * 3;
+    state.speed += clamp((safeSpeed() - state.speed) * 1.5, -14, 9) * dt;
+  } else {
+    state.steer += (steerKey - state.steer) * (1 - Math.exp(-8 * dt));
+    const grip = clamp(state.speed / 12, 0, 1);
+    turn = here.curve * state.speed * 0.7 + state.steer * 0.95 * grip - state.heading * 1.2;
+    const push = (keys.ArrowUp || touchSteer) ? 13 * (1 - state.speed / MAX_SPEED) : keys.ArrowDown ? -22 : -2;
+    state.speed += push * dt;
+  }
+  if (auto) state.steer = 0;
+  if (Math.abs(state.x) > ROAD_HALF && state.speed > 14) state.speed -= 20 * dt;  // grass is slow
+  state.speed = clamp(state.speed, 0, MAX_SPEED);
+
+  state.heading = clamp(state.heading + (turn - here.curve * state.speed) * dt, -0.7, 0.7);
+  state.x += Math.sin(state.heading) * state.speed * dt;
+  const edge = ROAD_HALF + 0.6;       // stop just before the posts
+  if (Math.abs(state.x) > edge) { state.x = clamp(state.x, -edge, edge); state.heading *= Math.exp(-6 * dt); }
+  state.s = (state.s + Math.cos(state.heading) * state.speed * dt / (1 - here.curve * state.x)) % track.length;
+
+  // place the bike
+  sampleTrack(state.s, here);
+  const yaw = Math.atan2(-here.tan.x, -here.tan.z) - state.heading;
+  const lean = clamp(Math.atan(1.2 * turn * state.speed / 9.8), -MAX_LEAN, MAX_LEAN);
+  state.lean += (lean - state.lean) * (1 - Math.exp(-6 * dt));
+  bike.position.copy(here.pos).addScaledVector(here.right, state.x);
+  bike.position.y = 0.03 + 0.075 * Math.abs(Math.sin(state.lean));   // roll onto the side of the tyre
+  bike.rotation.set(0, yaw, -state.lean);
+  front.rotation.y = -clamp(turn * 0.25, -0.3, 0.3);
+  state.spin = (state.spin - state.speed / WHEEL_R * dt) % (Math.PI * 2);
+  rearWheel.rotation.x = frontWheel.rotation.x = state.spin;
+
+  // rider and brake light
+  const braking = dt > 0 ? clamp((speedBefore - state.speed) / dt / 12, 0, 1) : 0;
+  state.rise += (braking - state.rise) * (1 - Math.exp(-5 * dt));
+  poseRider(clamp(state.lean / 0.8, -1, 1), state.rise);
+  TAIL_LIGHT.emissiveIntensity = 2 + state.rise * 5;
+
+  // chase camera
+  if (state.camYaw === null) state.camYaw = yaw;
+  const diff = Math.atan2(Math.sin(yaw - state.camYaw), Math.cos(yaw - state.camYaw));
+  state.camYaw += diff * (1 - Math.exp(-4 * dt));
+  const fx = -Math.sin(state.camYaw), fz = -Math.cos(state.camYaw);
+  const back = 3.3 + state.speed * 0.018;
+  camera.position.set(bike.position.x - fx * back, 1.85, bike.position.z - fz * back);
+  camera.lookAt(bike.position.x + fx * 6, 0.85, bike.position.z + fz * 6);
+  camera.rotateZ(-state.lean * 0.16);
+
+  sun.target.position.copy(bike.position);
+  sun.position.copy(bike.position).add(SUN_OFFSET);
+}
+
+// ---------- loop ----------
+const speedText = document.getElementById('speed');
+let last = null;
+function frame(now) {
+  const dt = last === null ? 0 : clamp((now - last) / 1000, 0, 0.05);
+  last = now;
+  update(dt);
+  speedText.textContent = Math.round(state.speed * 3.6);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
