@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Sun Dec 27, 2026 3:15 PM: HOW WE MADE IT No. 4 (childhood home sketch -> 3D). Footage = We tested it No. 3 (Dec 17): builds/old-house (fresh Claude session, one picture + one prompt, 0 edits), filmed through media/2026-12-17-evening/reel.html with its overlays hidden; this page only re-cuts its camera timeline and adds new cards. window.seek(t). Serve repo root on :8766. 0 credits. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+iframe{position:absolute;inset:0;width:1080px;height:1920px;border:0;z-index:1}
+#grad{position:absolute;inset:0;z-index:3;background:linear-gradient(rgba(7,11,19,.72) 0%,rgba(7,11,19,0) 24%,rgba(7,11,19,0) 64%,rgba(7,11,19,.8) 100%)}
+#dim{position:absolute;inset:0;background:#070b13;z-index:2;opacity:0}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:950px;top:246px}
+.o{position:absolute;opacity:0}
+.big{z-index:18;color:#fff;font:132px/1.08 Anton;letter-spacing:2px;text-shadow:0 10px 40px rgba(0,0,0,.75);white-space:nowrap}
+.big u,.cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 14px;color:#06110e}
+.big u::before,.cap u::before{content:"";position:absolute;inset:8px -2px 6px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
+#hook{left:62px;top:1010px}
+#q{left:62px;top:1010px}
+#rv{left:62px;top:330px;font-size:118px}
+.cap{z-index:18;color:#fff;font:84px/1.08 InterB;letter-spacing:-2.4px;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.85);left:200px;top:440px}
+.num{z-index:19;left:62px;top:430px;width:118px;height:118px;border-radius:50%;background:var(--mint);color:#06110e;font:84px/118px Anton;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+#ring{position:absolute;z-index:11;border:10px solid var(--mint);border-radius:50%;box-shadow:0 0 0 4px rgba(0,0,0,.35);opacity:0}
+.stamp{font:104px/1.12 Anton;letter-spacing:2px;border:11px solid;border-radius:22px;padding:2px 30px;background:rgba(10,14,22,.94);z-index:15;box-shadow:0 22px 50px rgba(0,0,0,.6);white-space:nowrap}
+.red{color:var(--red);border-color:var(--red)}.mnt{color:var(--mint);border-color:var(--mint)}
+#sk{left:70px;top:640px;width:560px;height:440px;z-index:12;background:#fffdf6;border:6px solid #fffdf6;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+#sk img{width:100%;height:100%;object-fit:cover}
+#sk b{position:absolute;left:0;bottom:0;padding:8px 16px;background:rgba(7,11,19,.85);font:26px InterB;letter-spacing:2px;color:var(--mint)}
+#pc{left:70px;top:1110px;width:880px;background:#fffdf6;border-radius:30px;padding:26px 38px 30px;z-index:12;box-shadow:0 30px 70px rgba(0,0,0,.65);box-sizing:border-box}
+#pc .k{font:26px InterB;letter-spacing:2px;color:#5b6577;margin-bottom:6px}
+#pc .p{font:56px/1.25 InterB;letter-spacing:-1.4px;color:#0b1018;white-space:nowrap}
+#pc u{text-decoration:none;position:relative;isolation:isolate;padding:0 8px}
+#pc u::before{content:"";position:absolute;inset:6px -2px 4px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#rule{left:62px;top:1040px;z-index:16;background:var(--mint);color:#06110e;border-radius:26px;padding:20px 34px 24px;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+#rule .k{font:28px InterB;letter-spacing:2px}#rule .w{font:96px/1.05 Anton;letter-spacing:1px;white-space:nowrap}
+#end{left:60px;top:620px;width:960px;z-index:16}
+#end .b{font:108px/1 Anton;letter-spacing:2px;color:#fff;margin-bottom:20px;text-shadow:0 8px 30px rgba(0,0,0,.7)}
+#end .b u{text-decoration:none;position:relative;isolation:isolate;padding:0 16px;color:#06110e}
+#end .b u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.5deg)}
+#end .sub{font:56px/1.15 InterB;letter-spacing:-1.4px;color:#e9f1ff;margin-bottom:56px;text-shadow:0 6px 24px rgba(0,0,0,.8)}
+#end .nx{background:#101b2c;border:3px solid var(--mint);border-radius:30px;padding:30px 40px}
+#end .nx .k{font:26px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:14px}
+#end .nx .w{font:72px/1.1 InterB;letter-spacing:-1.8px;color:#fff}
+#lab{position:absolute;z-index:21;left:62px;top:1400px;background:rgba(7,11,19,.9);border:2px solid var(--mint);color:var(--mint);font:24px InterB;letter-spacing:2px;padding:8px 18px;border-radius:12px;white-space:nowrap}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
+</style></head><body>
+<script src="timing.js"></script><iframe id="f" src="../2026-12-17-evening/reel.html"></iframe><div id="dim"></div><div id="grad"></div>
+<div class="ser" data-nocount>HOW WE MADE IT · No. 4</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="ring"></div>
+<div class="o big" id="hook">WE NEVER<br>DREW <u>THIS.</u></div>
+<div class="o big" id="q">OR <u>THIS.</u></div>
+<div class="o stamp red" id="nis" style="left:470px;top:640px;font-size:64px;transform-origin:center">NOT IN OUR SKETCH</div>
+<div class="o big" id="rv">AI <u>BUILT IT.</u></div>
+<div class="o num" id="n1" data-nocount>1</div><div class="o num" id="n2" data-nocount>2</div><div class="o num" id="n3" data-nocount>3</div>
+<div class="o cap" id="cap"></div>
+<div class="o" id="sk"><img src="sketch.png"></div>
+<div class="o" id="pc"><div class="p">Put everything I drew</div><div class="p"><u>where I drew it.</u></div></div>
+<div class="o stamp mnt" id="s16" style="left:200px;top:1060px">16 OF 16 ✓</div>
+<div class="o" id="rule"><div class="w">SILENT-GAP RULE</div></div>
+<div class="o" id="end"><div class="b">COMMENT <u>PROMPT</u></div><div style="height:40px"></div><div class="nx"><div class="k">FOLLOW · No. 5 TOMORROW 3:15</div><div class="w">The bathroom door.</div></div></div>
+<div id="lab" data-nocount>MADE WITH AI · VOICE: AI-GENERATED</div>
+<div id="wipe"></div>
+<script>
+const $=id=>document.getElementById(id);
+const T=window.TM;
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+$('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const ease=x=>1-Math.pow(1-cl(x),3);const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let t_=0,W;
+$('f').addEventListener('load',async()=>{W=$('f').contentWindow;const d=W.document;const s=d.createElement('style');s.textContent='body>*:not(iframe){visibility:hidden!important}';d.head.appendChild(s);
+ await new Promise(r=>{const c=()=>W.READY===true?r():setTimeout(c,200);c()});await document.fonts.ready;window.READY=true});
+function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.25)*cl((b-t_)/.2);e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t_-a)/.35))*dy}px)`;return k}
+// new time -> old Reel time (camera timeline of We tested it No. 3)
+function oldT(t){const L=T.l;
+ if(t<L[1]-.1)return 16.2+t*.9;            // teddy close-up
+ if(t<L[2]-.1)return 18.1+(t-(L[1]-.1))*.9; // flowers on the table
+ if(t<L[3]-.1)return Math.min(2.9,(t-(L[2]-.1))*1.0); // house rises out of the sketch
+ if(t<L[4]-.1)return 3.0+(t-(L[3]-.1))*1.0; // walk inside -> piano
+ if(t<L[5]-.1)return 12.1+(t-(L[4]-.1))*.95; // whole house over the paper
+ if(t<L[6]-.1)return 8.25+(t-(L[5]-.1))*.42; // bunk room (teddy) -> tire swing
+ return 20.7+(t-(L[6]-.1))*.8;               // house at night
+}
+window.seek=function(t){t_=t;const L=T.l;W.seek(oldT(t));
+ const inA=t<L[2]-.1;
+ show('hook',-1,L[1]-.15,30);show('q',L[1]-.05,L[2]-.15,30);
+ const nk=show('nis',.6,L[2]-.15,0);$('nis').style.transform=`rotate(${-6+Math.sin(t*2)*1.5}deg) scale(${1.4-.4*back((t-.6)/.3)})`;
+ // ring on teddy / flowers
+ const r=$('ring');let ro=0,rx=0,ry=0,rs=0;
+ if(t<L[1]-.1){ro=cl((t-.25)/.2);rx=655;ry=770;rs=320}else if(inA){ro=cl((t-L[1]-.1)/.2);rx=540;ry=1010;rs=300}
+ r.style.opacity=ro*(inA?1:0);r.style.left=(rx-rs/2)+'px';r.style.top=(ry-rs/2)+'px';r.style.width=rs+'px';r.style.height=rs+'px';r.style.transform=`scale(${1+.04*Math.sin(t*5)})`;
+ show('rv',L[2],L[3]-.15,30);
+ let cap='';if(t>=L[3]&&t<L[4])cap='Rough <u>sketch.</u>';else if(t>=L[4]&&t<L[5])cap='We <u>checked.</u>';else if(t>=L[5]&&t<L[6])cap='It <u>filled gaps.</u>';
+ const c=$('cap');if(c.innerHTML!==cap)c.innerHTML=cap;c.style.opacity=cap?1:0;c.style.transform=`translateY(${Math.sin(t*2.4)*5}px)`;
+ [['n1',L[3],L[4]],['n2',L[4],L[5]],['n3',L[5],L[6]]].forEach(([id,a,b])=>{const e=$(id);const on=t>=a&&t<b;e.style.opacity=on?1:0;e.style.transform=`scale(${on?back((t-a)/.3):1}) rotate(${Math.sin(t*2.2)*5}deg)`});
+ show('sk',L[3]+.1,L[4]-.1,40);$('sk').style.transform+=` rotate(${-3+Math.sin(t*1.6)*.8}deg)`;
+ show('pc',L[3]+.6,L[4]-.1,40);$('pc').style.transform+=` rotate(${Math.sin(t*1.9)*1}deg)`;
+ show('s16',L[4]+1.3,L[5]-.1,0);$('s16').style.transform=`rotate(${-4+Math.sin(t*2)*1.2}deg) scale(${1.5-.5*back((t-L[4]-1.3)/.3)})`;
+ show('rule',L[5]+1.2,L[6]-.1,40);$('rule').style.transform+=` rotate(${-2+Math.sin(t*2.1)*1.2}deg)`;
+ show('end',L[6]+.1,T.dur+1,40);$('end').querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.6}deg) translateY(${Math.sin(t*3.3)*10}px)`;$('end').querySelector('.b').style.transform=`scale(${1+0.02*Math.sin(t*4)})`;
+ $('dim').style.opacity=t>=L[6]?.25:0;
+ $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
+ const w=$('wipe');let wk=0;for(const a of [L[2],L[3],L[6]]){const d=t-a+.18;if(d>0&&d<.36)wk=d<.18?d/.18:1-(d-.18)/.18}w.style.transform=`scaleX(${wk})`;
+};
+</script></body></html>
