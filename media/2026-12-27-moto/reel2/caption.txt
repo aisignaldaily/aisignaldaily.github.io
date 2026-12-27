@@ -1,0 +1,24 @@
+Send this to the friend who still thinks AI only writes emails. 🏍️
+Follow + comment PROMPT and we'll send you all 6 prompts, word for word.
+
+It started as boxes on a grey road. Then we asked the new Claude Opus 5.6 for one upgrade at a time. No image or video generator: the whole race is code it wrote, using the free 3D library Three.js.
+
+How we made it:
+1. The basics: a blocky bike and a road
+2. A real bike and rider that lean into turns
+3. A coast road at sunset
+4. Five rivals
+5. Speed: low camera, sparks, streaks
+6. The big finish
+
+Here is prompt 5 in full, so you can try one now:
+"Now make it feel fast. Low camera, wide lens that stretches with speed, motion streaks, camera shake, sparks when the knee or footpeg touches the road, dust from the tires, hot exhaust glow."
+
+The honest part: after prompt 3 the screen went black. We told it what we saw and our best guess why, and it fixed the code. We also gave it a few setup notes. Nobody edited the code by hand, and we filmed it frame by frame, so it won't run this smoothly on a phone.
+
+Opus 5.6 needs a paid Claude plan. We haven't tested these prompts on the free one.
+
+Next, No. 2: a coffee maker that comes apart in mid-air and snaps back together.
+
+Source: our own build, Dec 26, 2026. Model: Anthropic, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6", Dec 21, 2026.
+Made with AI. Voice: AI-generated.
