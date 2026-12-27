@@ -43,7 +43,7 @@ iframe{position:absolute;inset:0;width:1080px;height:1920px;border:0;z-index:1}
 #skb img{position:absolute;inset:0;width:420px;height:315px}#skb svg{position:absolute;inset:0}
 #skb b{position:absolute;left:0;bottom:0;padding:6px 14px;background:rgba(7,11,19,.85);font:22px InterB;letter-spacing:2px;color:var(--mint)}
 #chips{left:62px;top:1000px;z-index:18}#chips div{font:86px/1.08 Anton;letter-spacing:2px;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.8);opacity:0;white-space:nowrap}
-#chips i{font-style:normal;display:inline-block;width:84px;height:84px;margin-right:22px;border-radius:18px;background:var(--red);color:#fff;font:64px/84px InterB;text-align:center;vertical-align:8px}
+#chips i{font-style:normal;display:inline-block;width:84px;height:84px;margin-right:22px;border-radius:18px;background:var(--mint);color:#06110e;font:64px/84px InterB;text-align:center;vertical-align:8px}
 #end .nx .k{font-size:34px!important}
 #lab{position:absolute;z-index:21;left:62px;top:1400px;background:rgba(7,11,19,.9);border:2px solid var(--mint);color:var(--mint);font:24px InterB;letter-spacing:2px;padding:8px 18px;border-radius:12px;white-space:nowrap}
 #wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
@@ -54,7 +54,7 @@ iframe{position:absolute;inset:0;width:1080px;height:1920px;border:0;z-index:1}
 <div class="o big" id="hook">WE NEVER<br>DREW <u>THIS.</u></div>
 <div class="o" id="skb"><img id="skbi" src="sk_bunk.jpg"><svg width="420" height="315" viewBox="0 0 460 345"><ellipse id="skr" cx="198" cy="205" rx="92" ry="112" fill="none" stroke="#ff4438" stroke-width="10" stroke-dasharray="700" stroke-dashoffset="0"/></svg><b data-nocount>OUR SKETCH</b></div>
 <div class="o stamp red" id="nis" style="left:62px;top:672px;font-size:50px;transform-origin:left center">NOT IN OUR SKETCH</div>
-<div id="chips" style="position:absolute"><div id="c0"><i>✗</i>TEDDY</div><div id="c1"><i>✗</i>FLOWERS</div><div id="c2"><i>✗</i>RUG</div><div id="c3"><i>✗</i>CURTAINS</div></div>
+<div id="chips" style="position:absolute"><div id="c0"><i>+</i>TEDDY</div><div id="c1"><i>+</i>FLOWERS</div><div id="c2"><i>+</i>RUG</div><div id="c3"><i>+</i>CURTAINS</div></div>
 <div class="o big" id="rv">AI <u>BUILT IT.</u></div>
 <div class="o num" id="n1" data-nocount>1</div><div class="o num" id="n2" data-nocount>2</div><div class="o num" id="n3" data-nocount>3</div>
 <div class="o cap" id="cap"></div>
@@ -89,9 +89,9 @@ function oldT(t){const L=T.l,w=T.w;
 }
 window.seek=function(t){t_=t;const L=T.l;W.seek(oldT(t));
  const inA=t<L[2]-.1;
- show('hook',-1,L[1]-.15,30);const w=T.w;
+ show('hook',-1,2.55,30);const w=T.w;
  show('skb',-1,w.rug-.1,0);$('skb').style.transform=`rotate(${-3+Math.sin(t*1.6)*.8}deg)`;const tb=t>=L[1]-.1;const src=tb?'sk_table.jpg':'sk_bunk.jpg';if(!$('skbi').src.endsWith(src))$('skbi').src=src;const sr=$('skr');if(tb){sr.setAttribute('cx',232);sr.setAttribute('cy',162);sr.setAttribute('rx',80);sr.setAttribute('ry',80)}else{sr.setAttribute('cx',198);sr.setAttribute('cy',205);sr.setAttribute('rx',92);sr.setAttribute('ry',112)}sr.setAttribute('stroke-dashoffset',700*(1-ease((t-(tb?L[1]:0))/.35)));
- [['c0',L[1]-.05],['c1',w.flo],['c2',w.rug],['c3',w.cur]].forEach(([id,a])=>{const e=$(id);const k=cl((t-a)/.15)*cl((L[2]-.15-t)/.2);e.style.opacity=k;e.style.transform=`translateX(${(1-back((t-a)/.3))*-60}px)`});
+ [['c0',2.6],['c1',Math.max(w.flo,2.8)],['c2',w.rug],['c3',w.cur]].forEach(([id,a])=>{const e=$(id);const k=cl((t-a)/.15)*cl((L[2]-.15-t)/.2);e.style.opacity=k;e.style.transform=`translateX(${(1-back((t-a)/.3))*-60}px)`});
  const nk=show('nis',-1,w.rug-.1,0);$('nis').style.transform=`rotate(${-4+Math.sin(t*2)*1.2}deg) scale(${1.15-.15*back(t/.3)})`;
  // ring on teddy / flowers
  const r=$('ring');let ro=0,rx=0,ry=0,rs=0;
