@@ -1,10 +1,10 @@
 Send this to the friend who runs a salon, shop or repair business 📞🤖
 Follow for AI vs AI No. 2 tomorrow, 7:45 PM CT: can two AIs trust each other?
 
-The next call to your shop might not be a person.
+Your shop's next caller might be an AI. Soon, your shop's AI may be the one answering it.
 
-📞 Google: since Dec 14, the Gemini app's new agent can phone businesses for its users (bookings, "is it in stock?"). It only calls verified US businesses.
-📞 Meta: Muse subscribers in the US can have it call businesses too, up to 20 calls a day on the Maximum plan.
+📞 Google: the Gemini app's new agent, rolling out since Dec 14, can phone businesses for its users. Gemini only calls Google-verified US businesses.
+📞 Meta: its AI app Muse can call businesses too for US subscribers, up to 20 calls a day on the Maximum plan (max 5 a day to the same business).
 
 What Gemini says on the call: "an AI assistant from Google calling on a recorded line on your behalf." Google says it won't make payments, emergency calls or sales calls.
 
@@ -14,7 +14,7 @@ How to say no (steps from the official help pages):
 
 Honest limit: we did not test these calls or the opt-outs ourselves, and the rules differ by country and state. Not sponsored by Google or Meta.
 
-Would you pick up for an AI caller? Yes or no 👇
+Most owners never open this setting. Now you know where it is.
 
 Sources: Gemini Apps Help "Ask Gemini to make phone calls to businesses"; Google Business Profile Help "About automated calls and texts from Google to your business"; Meta Help Center "How to make phone calls with Muse" + "Information for people who don't use Muse" (all read Dec 26, 2026); Engadget, Dec 14, 2026.
 
