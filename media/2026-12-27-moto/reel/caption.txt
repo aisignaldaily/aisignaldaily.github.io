@@ -1,0 +1,19 @@
+Send this to the friend who still thinks AI only writes emails. 🏍️
+Follow + comment PROMPT and we'll send you all 6 prompts, word for word.
+
+It started as boxes on a grey road. Then we asked the new Claude Opus 5.6 for one upgrade at a time. No image or video generator: the whole race is code it wrote.
+
+How we made it:
+1. The basics: a blocky bike and a road
+2. A real bike and rider that lean into turns
+3. A coast road at sunset
+4. Five rivals
+5. Speed: low camera, sparks, streaks
+6. Everything: a tunnel, a neon city, rain
+
+The honest part: after prompt 3 the screen went black. We told it, and it fixed itself. We also gave it a few setup notes so we could film it. Nobody edited the code by hand.
+
+What should we build next, prompt by prompt?
+
+Source: our own build with Claude Opus 5.6, Dec 26, 2026. Model released Dec 21, 2026 (Anthropic).
+Made with AI. Voice: AI-generated.

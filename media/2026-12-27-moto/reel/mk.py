@@ -1,6 +1,6 @@
 import json,soundfile as sf
 L=json.load(open('/home/claude/qtts/moto/lines.json')); d=[sf.info(f'/home/claude/ovs/mk/k{i}.wav').duration for i in range(9)]
-s=[.1,4.05,6.95,10.05,13.05,16.2,20.4,23.1,25.75]; W=[]
+s=[.1,4.05,6.95,10.05,13.05,16.2,20.4,22.95,25.85]; W=[]
 for (txt,_),a,x in zip(L,s,d):
     txt=txt.replace('comment prompt','comment PROMPT'); ws=txt.split(); n=[len(w)+1.5+(3 if w[-1] in '.,' else 0) for w in ws]; c=a; line=[]
     for w,k in zip(ws,n): line.append([w,round(c,3)]); c+=x*k/sum(n)
