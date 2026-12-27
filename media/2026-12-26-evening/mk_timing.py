@@ -1,7 +1,7 @@
 # Sat Dec 26 evening: "This caller is an AI." 6 voiced lines. Reads words.json, writes timing.js, voice.json, sound.json.
 import json
 W=json.load(open('words.json'))
-PAUSE=[.6,.45,.6,.5,.5,.45,0];V=.08;TAIL=2.1;N=7
+PAUSE=[.6,.45,.6,.5,.5,.45,0];V=.08;TAIL=2.6;N=7
 CH=[0];CAP=[]
 for i,L in enumerate(W):
   for c in L['chunks']: CAP.append([i,[[round(CH[i]+V+t,2),w] for t,w in c]])
