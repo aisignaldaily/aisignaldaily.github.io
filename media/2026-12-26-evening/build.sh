@@ -2,9 +2,10 @@
 set -e; S=${1:-all}; cd "$(dirname "$0")"
 if [ $S = voice ] || [ $S = all ]; then
  mkdir -p v; rm -f v/*.wav
- for i in 0 1 2 3 4 5; do ffmpeg -v error -y -i $HOME/qtts/e26/line$i.wav -af "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-45dB,atempo=1.08" -ar 44100 -ac 1 v/$i.wav; done
+ cp $HOME/qtts/e26/new0.wav $HOME/qtts/e26/L0.wav; cp $HOME/qtts/e26/new1.wav $HOME/qtts/e26/L6.wav; for i in 1 2 3 4 5; do cp $HOME/qtts/e26/line$i.wav $HOME/qtts/e26/L$i.wav; done
+ for i in 0 1 2 3 4 5 6; do ffmpeg -v error -y -i $HOME/qtts/e26/L$i.wav -af "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-45dB,atempo=1.08" -ar 44100 -ac 1 v/$i.wav; done
  (unset PYTHONPATH; python3 words.py > /dev/null) || python3 words.py > /dev/null
- python3 mk_timing.py
+ python3 fixwords.py; python3 mk_timing.py
 fi
 if [ $S = render ] || [ $S = all ]; then
  END=$(python3 -c "import json;print(json.load(open('voice.json'))['end'])"); N=$(python3 -c "print(int($END*30))")

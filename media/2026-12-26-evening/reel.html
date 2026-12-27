@@ -40,25 +40,23 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 </style></head><body>
 <div id="bg"></div><div id="dots"></div><div id="glow"></div>
 <div id="clipw"><img id="clip" src="clip/0001.jpg"></div><div id="shade"></div>
-<div class="ser" data-nocount>AI NEWS · CHECKED</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div class="ser" data-nocount>AI VS YOUR SHOP · CHECKED</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
 <div id="cap" data-nocount></div><div id="lab" class="credit" data-nocount></div>
 <div class="o ring" id="r1"></div><div class="o ring" id="r2"></div>
-<div class="o call" id="call"><div class="k">INCOMING CALL</div><div class="w">AI ASSISTANT</div><div class="bt"><i style="background:#ff4438"></i><i style="background:#3DF5C8"></i></div></div>
-<div class="o card" id="gem" style="width:860px"><div class="k" data-nocount>GOOGLE · SINCE DEC 14</div><div class="w">GEMINI CALLS SHOPS FOR YOU</div></div>
-<div class="o chip" id="g1">BOOKINGS</div><div class="o chip" id="g2">"IS IT IN STOCK?"</div>
+<div class="o call" id="call"><div class="k">INCOMING CALL</div><div class="w">AI ASSISTANT</div></div>
+<div class="o card" id="gem" style="width:560px;text-align:center"><div class="k" data-nocount>GOOGLE · DEC 14</div><div class="w" style="font-size:110px">GEMINI</div></div>
 <div class="o chip m" id="muse">META MUSE</div>
-<div class="o cnt" id="cnt"><div class="n" id="n">0</div><div class="s">CALLS A DAY</div></div>
+<div class="o cnt" id="cnt"><div class="n" id="n">0</div><div class="s">A DAY</div></div>
 <div id="grid"></div>
-<div class="o quote" id="q">"<em>an AI assistant from Google</em> calling on a <em>recorded line</em> on your behalf"<span class="src credit">What Gemini says on the call · Gemini Apps Help</span></div>
-<div class="o stamp" id="np">NO PAYMENTS</div><div class="o chip" id="ns">NO SALES CALLS</div>
-<div class="o chip m" id="say" style="font-size:60px">HOW TO SAY NO</div>
-<div class="o step" id="s1"><b>01</b><span>BUSINESS PROFILE</span></div>
-<div class="o step" id="s2"><b>02</b><span>ADVANCED SETTINGS</span></div>
-<div class="o step" id="s3"><b>03</b><span>AUTOMATED CALLS</span><div class="tg" id="tg"><i id="tk"></i></div></div>
-<div class="o card" id="mf" style="width:860px;text-align:center"><div class="k" data-nocount>META</div><div class="w">ONE OPT-OUT FORM</div></div>
-<div class="o chip m" id="bl" style="font-size:60px">STEPS IN CAPTION ↓</div>
-<div class="o mc" id="nx" style="width:900px"><div class="k">AI VS AI No. 2 · SUN 7:45 PM</div><div class="w">CAN TWO AIs TRUST EACH OTHER?</div></div>
-<div class="o chip" id="fo" style="font-size:50px">FOLLOW SO YOU DON'T MISS IT</div>
+<div class="o pill2 chip" id="q" style="font-size:96px;padding:30px 50px">"I'M AN AI"</div>
+<div class="o chip" id="rl" style="font-size:64px">RECORDED LINE</div>
+<div class="o stamp" id="np">NO PAYMENTS</div>
+<div class="o step" id="s1"><b data-nocount>01</b><span>BUSINESS PROFILE</span></div>
+<div class="o step" id="s2"><b data-nocount>02</b><span>ADVANCED SETTINGS</span></div>
+<div class="o step" id="s3" style="padding:40px 36px"><b data-nocount>03</b><span>AUTOMATED CALLS</span><div class="tg" id="tg" style="transform:scale(1.5);margin-right:40px"><i id="tk"></i></div></div>
+<div class="o stamp" id="offs" style="font-size:80px">OFF</div>
+<div class="o card" id="mf" style="width:760px;text-align:center"><div class="k" data-nocount>META</div><div class="w">OPT-OUT FORM</div></div>
+<div class="o mc" id="nx" style="width:900px"><div class="k">FOLLOW · SUN 7:45 PM</div><div class="w">AI VS AI No. 2</div><div class="w" style="font-size:80px">CAN TWO AIs TRUST?</div></div>
 <div class="wipe" id="wipe"></div>
 <script src="timing.js"></script><script>
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
@@ -67,38 +65,38 @@ $('bit').innerHTML=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X.
 $('grid').innerHTML='<div></div>'.repeat(20);const G=[...$('grid').children];
 function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
  e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
-const HL=['ai','ai.','gemini','twenty','20','recorded','no','meta'];
+const HL=['ai','ai.','shop\'s','gemini','twenty','20','recorded','no','meta','answer'];
 window.seek=async function(t){
  let c=0;CH.forEach((v,k)=>{if(t>=v)c=k});const cut=i=>(i<CH.length?CH[i]:END+1)-.06;
  $('dots').style.transform=`translate(${-t*22%64}px,${-t*30%64}px)`;
  $('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 60%,${c==3?'rgba(255,68,56,.14)':'rgba(61,245,200,.14)'},transparent)`;
- // clip: full-bleed in ch0-ch1 (ping-pong so it never freezes), fades out at CH[2]
- const co=1-cl((t-(CH[2]-.25))/.3);$('clipw').style.opacity=co;$('shade').style.opacity=co;
- if(co>0){const P=(NF-1)/30;let u=t%(2*P);if(u>P)u=2*P-u;const f=1+Math.round(u*30);const src='clip/'+String(f).padStart(4,'0')+'.jpg';const im=$('clip');
-  im.style.transform=`scale(${1.04+t*.012})`;if(!im.src.endsWith(src)){im.src=src;await im.decode().catch(()=>0)}}
- // ch0: caller-ID card we drew over the AI clip + rings
- pose("call",-1,cut(1),t,540,1580,0,1.0,.3,4);
+ // clip: full in ch0-ch1, then stays as a dim stage behind the cards (ping-pong, never freezes)
+ const dk=cl((t-(CH[2]-.25))/.3);$('clipw').style.opacity=1-.62*dk;$('shade').style.opacity=1;$('shade').style.background=dk>0?`rgba(7,11,19,${.55*dk})`:'';
+ {const P=(NF-1)/30;let u=t%(2*P);if(u>P)u=2*P-u;const f=1+Math.round(u*30);const src='clip/'+String(f).padStart(4,'0')+'.jpg';const im=$('clip');
+  im.style.transform=`scale(${1.04+t*.008})`;if(!im.src.endsWith(src)){im.src=src;await im.decode().catch(()=>0)}}
+ if(!dk)$('shade').style.background='linear-gradient(#070b13ee 0,#070b1399 30%,transparent 48%,transparent 70%,#070b13cc 100%)';
+ // ch0: caller-ID card we drew over the AI clip + rings on the phone
+ pose('call',-1,cut(1),t,540,1330,0,1.0,.3,4);
  [['r1',0],['r2',.6]].forEach(([id,o])=>{const e=$(id);const k=((t+o)%1.2)/1.2;const on=t<cut(1);e.style.opacity=on?(1-k)*.8:0;const s=200+k*700;e.style.width=e.style.height=s+'px';e.style.left=540-s/2+'px';e.style.top=1060-s/2+'px'});
- // ch1: Gemini card + what it asks
- pose('gem',CH[1]+.05,cut(2),t,540,1180,-2,1.3);pose('g1',CH[1]+.5,cut(2),t,330,1500,-4,1.5);pose('g2',CH[1]+.8,cut(2),t,690,1630,3,1.5);
+ // ch1: Gemini card (phone still ringing behind)
+ pose('gem',CH[1]+.05,cut(2),t,540,1300,-3,1.4);
  // ch2: Muse counter 0 -> 20 with 20 call tiles
- pose('muse',CH[2]+.05,cut(3),t,540,700,-2,1.3);pose('cnt',CH[2]+.15,cut(3),t,540,1020,0,1.2);
+ pose('muse',CH[2]+.05,cut(3),t,540,690,-2,1.3);pose('cnt',CH[2]+.15,cut(3),t,540,960,0,1.2);
  {const k=cl((t-(CH[2]+.3))/Math.max(.5,H.twenty-CH[2]-.3));const n=Math.round(20*ease(k));$('n').textContent=n;$('n').style.color=n>=20?'#3DF5C8':'#fff';
-  const go=t>=CH[2]+.15&&t<cut(3);$('grid').style.opacity=go?1:0;G.forEach((g,i)=>g.className=i<n?'on':'');$('grid').style.transform=`translateY(${Math.sin(t*2)*4}px)`}
- // ch3: the exact words + limits
- pose('q',CH[3]+.05,cut(4),t,540,960,-1.5,1.2);pose('np',H.pay-.1,cut(4),t,540,1390,-5,1.8);pose('ns',H.pay+.35,cut(4),t,560,1590,3,1.5);
- // ch4: opt-out steps, toggle switches off
- pose('say',CH[4]+.03,cut(5),t,540,690,-2,1.3);pose('s1',H.bp-.1,cut(5),t,540,930,0,1.25);pose('s2',H.adv-.1,cut(5),t,540,1130,0,1.25);pose('s3',H.off-.45,cut(5),t,540,1330,0,1.25);
+  const go=t>=CH[2]+.15&&t<cut(3);$('grid').style.opacity=go?1:0;$('grid').style.top='1230px';G.forEach((g,i)=>g.className=i<n?'on':'');$('grid').style.transform=`translateY(${Math.sin(t*2)*4}px)`}
+ // ch3: what it says + limit
+ pose('q',CH[3]+.05,cut(4),t,540,780,-3,1.5);pose('rl',H.rec-.15,cut(4),t,540,1010,2,1.4);pose('np',H.pay-.25,cut(4),t,540,1260,-5,1.8);
+ // ch4: opt-out steps, big toggle flips ON -> OFF
+ pose('s1',CH[4]+.05,cut(5),t,540,720,0,1.25);pose('s2',H.adv-.35,cut(5),t,540,920,0,1.25);pose('s3',H.adv+.25,cut(5),t,540,1150,0,1.25);
  {const k=ease((t-H.off)/.3);$('tk').style.left=mix(78,8,k)+'px';$('tg').style.background=k>.5?'#55627a':'#3DF5C8'}
- // ch5: Meta form, then end card
- const E=CH[5]+H.w5+.25;
- pose('mf',CH[5]+.05,E,t,540,980,-2,1.3);pose('bl',H.form+.2,E,t,540,1260,2,1.5);
- pose('nx',E+.1,END+1,t,540,1000,-2,1.3);pose('fo',E+.45,END+1,t,540,1340,2,1.5);
- {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];let used=0;const endc=t>=E;
-  $('cap').style.opacity=endc?0:1;
+ pose('offs',H.off+.05,cut(5),t,800,1370,6,1.9);
+ // ch5: Meta form; ch6: bridge line + end card (follow + next episode)
+ pose('mf',CH[5]+.05,cut(6),t,540,980,-3,1.4);
+ const E=CH[6]+.15;pose('nx',E,END+1,t,540,1080,-2,1.3);
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][1][0][0]-.04)i--;const C=CAP[i][1];let used=0;
   $('cap').innerHTML='<div>'+C.map(w=>{const on=i==0||t>=w[0]-.02,n=w[1].toLowerCase().replace(/[^a-z0-9.]/g,'').replace(/\.$/,'');const h=!used&&HL.includes(n);if(h)used=1;return `<span class="${on?'on':''}">${h?'<u>'+w[1]+'</u>':w[1]}</span>`}).join(' ')+'</div>'}
- $('lab').textContent=c==0?'Phone clip: Made with AI · caller ID drawn by us':c==1?'Gemini agent, launched Dec 14, 2026 · US':c==2?'Meta Muse, Maximum plan · Meta Help Center':c==3?'Gemini Apps Help, read Dec 26':c==4?'Google Business Profile Help · verified businesses':t<E?'Meta Help Center · Voice: AI-generated':'Not sponsored · we did not test the calls';
- let wx=-900;[1,2,3,4,5].forEach(j=>{const z=(t-(CH[j]-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+ $('lab').textContent=c==0?'Phone clip: Made with AI · caller ID drawn by us':c==1?'Gemini agent, rolling out since Dec 14, 2026':c==2?'Muse = Meta\'s AI app · Maximum plan · Meta Help':c==3?'What Gemini says on the call · Gemini Apps Help':c==4?'Google Business Profile Help · verified businesses':c==5?'Meta Help Center · Voice: AI-generated · steps in caption':'Not sponsored · we did not test the calls';
+ let wx=-900;[1,2,3,4,5,6].forEach(j=>{const z=(t-(CH[j]-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 (async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await $('clip').decode().catch(()=>0);await seek(0);window.READY=true})();
 </script></body></html>
