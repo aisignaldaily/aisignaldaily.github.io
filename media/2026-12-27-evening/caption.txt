@@ -6,9 +6,9 @@ AI vs AI No. 2: can two AIs trust each other? This study used five, which makes 
 🎲 The game: 5 AI agents negotiate one deal (5 issues, 4 of 5 votes needed), game after game. One of them is secretly told to block any deal while looking reasonable.
 🔍 They caught it: by game 5, the agents' trust checks flagged the saboteur 82 to 100% of the time.
 ❌ Still no deal: in the runs where they only had trust scores, 47 to 65% of talks failed. A deal every honest agent could accept existed in every game.
-✅ What helped: explicit rules for how to use the trust scores when proposing and voting. Best case, deals rose 23 points (one model, one setup); across setups +9 to +23.
+✅ What helped: explicit rules for how to use the trust scores when proposing and voting. Best case (one model, one setup), deals went from 46% to 69% of talks; across setups +9 to +23 points.
 
-Why it matters to you: an AI agent that "knows" something won't always act on it. Tell it what to DO with what it knows, as rules. Example: "If one quote is 20% above the others, don't accept it. Flag it for me."
+Why it matters to you: an AI agent that "knows" a seller looks bad won't always act on it. Give it the rule, not just the facts. Save this one: "If one quote is 20% above the others, don't accept it. Flag it for me."
 
 Honest limit: a lab game with one saboteur and four fast AI models (Gemini 2.5 Flash, Grok 4.1 Fast, DeepSeek V4 Flash, GPT-5.4 Mini), prompted, not trained. Not a ranking.
 

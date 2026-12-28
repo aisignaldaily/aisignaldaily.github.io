@@ -1,0 +1,23 @@
+Send this to the friend letting an AI agent haggle, book or buy for them 🤖🤝
+Follow + comment AI and we'll DM you our free AI toolkit (beginner AI tools, each one checked by us).
+
+AI vs AI No. 2: can two AIs trust each other? This study used five, which makes it harder. The answer: they can tell who to trust. They just don't act on it, so the saboteur still gets its way.
+
+🎲 The game: 5 AI agents negotiate one deal (5 issues, 4 of 5 votes needed), game after game. One of them is secretly told to block any deal while looking reasonable.
+🔍 They caught it: by game 5, the agents' trust checks flagged the saboteur 82 to 100% of the time.
+❌ Still no deal: in the runs where they only had trust scores, 47 to 65% of talks failed. A deal every honest agent could accept existed in every game.
+✅ What helped: explicit rules for how to use the trust scores when proposing and voting. Best case, deals rose 23 points (one model, one setup); across setups +9 to +23.
+
+Why it matters to you: an AI agent that "knows" something won't always act on it. Tell it what to DO with what it knows, as rules. Example: "If one quote is 20% above the others, don't accept it. Flag it for me."
+
+Honest limit: a lab game with one saboteur and four fast AI models (Gemini 2.5 Flash, Grok 4.1 Fast, DeepSeek V4 Flash, GPT-5.4 Mini), prompted, not trained. Not a ranking.
+
+Source: Sarker, Choudhury, Mahmud, Zilberstein (UMass Amherst), "Knowing Whom to Trust is not Enough: The Trust-Agreement Gap in Repeated Multi-Party LLM Negotiation", arXiv 2610.31971, Oct 2026.
+
+How we made it: robots and table drawn in code with Three.js (no AI images or video); narration by a free open-source voice model (Qwen3-TTS).
+
+Would you let an AI agent close a deal for you? Yes or no 👇
+AI vs AI No. 3, tomorrow (Mon) 7:45 PM CT: can one bad AI corrupt a whole team? Follow so you don't miss it.
+
+Voice: AI-generated. Visuals: made with code.
+#AIagents #AInews

@@ -49,24 +49,24 @@ const pos=i=>[Math.cos(ang(i))*RR,Math.sin(ang(i))*RR];
 const [sx,sz]=pos(SB);
 const lerpA=(a,b,u)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*u};
 // how much the others "know" (turn toward the saboteur) and red-eye level, per chapter
-function know(t,c,i){if(c==0)return clamp((t-.15-i*.15)/.45);if(c==1)return 0;if(c==2)return clamp((t-HIT.caught+.6-i*.22)/.5);if(c==3||c==4)return 1;return 0}
-function red(t,c){if(c==0)return 1;if(c==1)return 0;if(c==2)return clamp((t-HIT.caught+.4)/.4);if(c>=3&&c<=5)return 1;return 0}
+function know(t,c,i){if(c==0)return clamp((t-.1-i*.12)/.4);if(c==1)return 0;if(c==2)return clamp((t-HIT.spot+.3-i*.15)/.45);return c<=6?1:0}
+function red(t,c){if(c==0)return 1;if(c==1)return 0;if(c==2)return clamp((t-HIT.spot)/.35);return c<=6?1:0}
+function kick(t,c){if(c==5)return out3((t-HIT.flag+.3)/.9);if(c==6)return 1;return 0}
 function robot(i,t,c){const [x,z]=pos(i);const s={x,z,y:Math.abs(Math.sin(t*3.1+i))*.03,ry:0,arm:0,blink:((t*.6+rnd(i)*3)%2.2)<.07?.12:1,eye:1,red:0,sc:1,show:1,tint:0};
  const face=Math.atan2(-x,-z),look=Math.atan2(sx-x,sz-z);
- if(i==SB){s.red=red(t,c);s.ry=face+Math.sin(t*1.3)*.15;if(c==1&&t>HIT.secret-.1)s.ry=face+Math.sin(t*6)*.25;s.arm=c==3?.25+.25*Math.sin(t*5):0;}
- else{const u=io(know(t,c,i));s.ry=lerpA(face+Math.sin(t*.9+i)*.12,look,u);if(c==2&&u>.9)s.arm=.35;if(c==5&&t>HIT.pts-.3)s.arm=.5+.5*Math.sin(t*6+i);if(c==3)s.y=0}
+ if(i==SB){s.red=red(t,c);const kk=kick(t,c);s.x*=1+kk*.9;s.z*=1+kk*.9;s.ry=face+Math.sin(t*1.3)*.15;if(c==1&&t>HIT.secret-.1)s.ry=face+Math.sin(t*6)*.25;s.arm=c==3?.25+.25*Math.sin(t*5):0;if(c==5||c==6)s.ry=face+Math.PI*kick(t,c);}
+ else{const u=io(know(t,c,i));s.ry=lerpA(face+Math.sin(t*.9+i)*.12,look,u);if(c==2&&u>.9)s.arm=.35;if(c==6&&t>HIT.p69-.3)s.arm=.5+.5*Math.sin(t*6+i);if(c==3)s.y=0}
  if(c>=6)s.ry=face+Math.sin(t*.9+i)*.12;
  return s}
 const dm=new T.Matrix4(),ro=new T.Matrix4(),eu=new T.Euler(),v=new T.Vector3(),q=new T.Quaternion(),one=new T.Vector3(1,1,1);
 const K=[
  [[.9,3.9,5.4],[-.3,1.0,-.9],[.7,3.3,4.6],[-.35,1.1,-1.0]],
- [[0,8,8.6],[0,.6,0],[0,6.4,7.4],[0,.7,0]],
- [[4.6,3.2,4.6],[sx*.5,1.1,sz*.5],[3.6,2.8,3.6],[sx*.6,1.1,sz*.6]],
- [[0,3.2,4.4],[0,1.4,0],[0,4.2,5.4],[0,1.2,0]],
- [[-4.8,4.2,4.2],[0,1.2,0],[-3.8,3.6,3.6],[0,1.3,0]],
- [[0,2.4,4.0],[0,1.5,0],[0,3.4,5.4],[0,1.3,0]],
- [[3.8,5.2,5.6],[0,1,0],[2.4,4.4,5.4],[0,1,0]],
- [[0,6,7.6],[0,.8,0],[0,5,6.6],[0,.8,0]],
+ [[2.6,3.4,2.0],[sx,1.2,sz],[1.4,2.4,.4],[sx,1.3,sz]],
+ [[4.2,3.0,4.2],[sx*.5,1.1,sz*.5],[2.2,2.4,1.6],[sx*.8,1.2,sz*.8]],
+ [[0,3.2,4.4],[0,1.4,0],[0,4.4,5.6],[0,1.2,0]],
+ [[0,8.5,3.5],[0,.6,-.3],[0,7.2,3.0],[0,.6,-.3]],
+ [[-3.6,3.0,4.6],[-.4,1.1,-1],[-2.6,3.6,5.8],[-.6,1.1,-1.6]],
+ [[3.8,4.6,5.6],[0,1.1,-.6],[2.6,4.0,5.2],[0,1.1,-.6]],
  [[-3,5,7],[0,1,0],[-1.6,4.2,6.4],[0,1,0]]];
 function camera(t,c){const a=CH[c],b=CH[c+1],k=K[c];let u=io((t-a)/(b-a));const l=(p,q)=>p.map((x,i)=>x+(q[i]-x)*u);
  const p=l(k[0],k[2]),g=l(k[1],k[3]);cam.position.set(p[0]+Math.sin(t*.8)*.06,p[1]+Math.sin(t*.6)*.04,p[2]);cam.lookAt(...g)}
@@ -74,15 +74,15 @@ function draw(t,c){
  for(let i=0;i<M;i++){const s=robot(i,t,c);eu.set(0,s.ry,0);ro.compose(v.set(s.x,s.y,s.z),q.setFromEuler(eu),one);
   for(const p of P){dm.multiplyMatrices(ro,p.off(s));p.m.setMatrixAt(i,dm);
    if(p.role=='body')tmp.copy(C.w);else if(p.role=='eye')tmp.copy(C.m).lerp(C.r,s.red);else tmp.copy(C.f);p.m.setColorAt(i,tmp)}
-  const b=badges[i];const bo=c==5&&i!=SB?back((t-HIT.rules+.2-i*.08)/.4):0;b.visible=bo>0;if(bo>0){b.position.set(s.x*.9,1.95+Math.sin(t*3+i)*.04,s.z*.72);b.scale.setScalar(Math.max(bo,.01));b.lookAt(cam.position)}}
+  const b=badges[i];const bo=(c==5||c==6)&&i!=SB?back((t-(c==5?HIT.rule:CH[6]-1)+.2-i*.08)/.4):0;b.visible=bo>0;if(bo>0){b.position.set(s.x*.9,1.95+Math.sin(t*3+i)*.04,s.z*.72);b.scale.setScalar(Math.max(bo,.01));b.lookAt(cam.position)}}
  for(const p of P){p.m.instanceMatrix.needsUpdate=true;p.m.instanceColor.needsUpdate=true}
- const rd=red(t,c);redL.position.set(sx,.3,sz);redL.intensity=14*rd*(.8+.2*Math.sin(t*8));redRing.position.set(sx,.02,sz);redRing.material.opacity=rd*.9;redRing.scale.setScalar(1+.08*Math.sin(t*5));
+ const rd=red(t,c),kf=1+kick(t,c)*.9;redL.position.set(sx*kf,.3,sz*kf);redL.intensity=14*rd*(.8+.2*Math.sin(t*8));redRing.position.set(sx*kf,.02,sz*kf);redRing.material.opacity=rd*.9;redRing.scale.setScalar(1+.08*Math.sin(t*5));
  // deal hologram: 0 whole, 1 broken (flying apart)
- let br=0;if(c==0)br=clamp((t-HIT.nodeal+.2)/.5);if(c==3)br=clamp((t-HIT.nod+.3)/.5);if(c==4)br=1;if(c==5)br=1-clamp((t-HIT.rules)/.8);
- const hc=tmp.copy(C.m).lerp(C.r,Math.min(1,br*1.5));holoM.color.copy(hc);ringM.color.copy(C.m).lerp(C.r,c>=3&&c<=4?.8:0);lakeL.color.copy(hc);
+ let br=0;if(c==0)br=clamp((t-.3)/.5);if(c==3)br=clamp((t-HIT.up65+.3)/.5);if(c==4)br=1;if(c==5)br=1-clamp((t-HIT.flag)/.8);
+ const hc=tmp.copy(C.m).lerp(C.r,Math.min(1,br*1.5));holoM.color.copy(hc);ringM.color.copy(C.m).lerp(C.r,(c>=3&&c<=4)||(c==0&&t>.3)?.8:0);lakeL.color.copy(hc);
  panels.forEach((g,k)=>{const a=t*.6+k/5*Math.PI*2,r=.45+br*1.4*(1+rnd(k)),y=1.12+Math.sin(t*2+k)*.04+br*(rnd(k+2)-.3)*1.2;g.position.set(Math.cos(a)*r,y,Math.sin(a)*r);g.lookAt(0,y,0);g.rotation.z+=br*(rnd(k)*3);holoM.opacity=.9-br*.5});
  core.position.set(0,1.15+Math.sin(t*2)*.06,0);core.rotation.set(t*.7,t,0);core.scale.setScalar(1-br*.7);
- const gh=c==4?clamp((t-CH[4]-.3)/.5):0;ghost.visible=gh>0;ghost.position.set(0,1.3,0);ghost.rotation.set(0,t*.8,0);ghost.scale.setScalar(.6+.4*out3(gh));ghostM.opacity=.6*gh;
+ const gh=c==3?clamp((t-HIT.fair+.2)/.5):0;ghost.visible=gh>0;ghost.position.set(0,1.3,0);ghost.rotation.set(0,t*.8,0);ghost.scale.setScalar(.6+.4*out3(gh));ghostM.opacity=.6*gh;
  lakeL.intensity=22*(1-br*.4);
 }
 function pose(id,t0,t1,t,{x,y,rot=0,from=1.35,dur=.36,dx=0}){const e=$(id);let o=t<t0?0:clamp((t-t0)/.1);o*=1-clamp((t-t1)/.14);e.style.opacity=o;if(!o)return;const s=from+(1-from)*back((t-t0)/dur);
@@ -95,16 +95,16 @@ window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
  camera(t,c);draw(t,c);R.render(S,cam);
  $('lab').innerHTML=c==7?'Voice: AI-generated · 3D made with code':SRC;
  $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*5}deg)`;
- head('h0',-1,CH[1]-.12,t);pose('s0',HIT.nodeal-.15,CH[1]-.1,t,{x:540,y:1120,rot:-3,from:2});
-  pose('pp',CH[1]+.1,HIT.game-.2,t,{x:540,y:560,rot:1.5,dx:200});
- pose('s2',HIT.game-.15,CH[3]-.1,t,{x:540,y:480,rot:-3,from:2});pose('c2',HIT.pct-.15,CH[3]-.1,t,{x:540,y:1120,rot:2,dx:200});
- pose('s3',HIT.nod-.25,CH[4]-.1,t,{x:540,y:480,rot:-4,from:2});pose('c3',HIT.up65-.25,CH[4]-.1,t,{x:540,y:1120,rot:2,dx:-200});
- pose('c4',CH[4]+.1,CH[5]-.1,t,{x:540,y:520,rot:-2,dx:200});
- pose('c5',CH[5]+.1,CH[6]-.1,t,{x:540,y:520,rot:-2,dx:-200});pose('s5',HIT.pts-.2,CH[6]-.1,t,{x:540,y:1120,rot:-3,from:2});
- pose('c6',HIT.agent-.2,CH[7]-1.5,t,{x:540,y:560,rot:-2,dx:200});
- pose('sd',CH[7]-1.45,CH[7]-.1,t,{x:540,y:560,rot:-2});pose('nx',CH[7]+.06,END+1,t,{x:540,y:600,rot:1.5});
+ head('h0',-1,CH[1]-.12,t);
+ pose('pp',HIT.secret-.2,CH[2]-.1,t,{x:540,y:520,rot:1.5,dx:200});
+ pose('s2',HIT.spot-.15,CH[3]-.1,t,{x:540,y:480,rot:-3,from:2});
+ pose('c3',HIT.up65-.25,CH[4]-.1,t,{x:540,y:520,rot:2,dx:-200});
+ pose('c4',HIT.agent-.2,CH[5]-.1,t,{x:540,y:520,rot:-2,dx:200});
+ pose('c6',HIT.rule-.1,CH[6]-.1,t,{x:540,y:540,rot:-2,dx:-200});
+ pose('s5',HIT.lift-.1,CH[7]-.1,t,{x:540,y:500,rot:-3,from:2});pose('c5',HIT.lift+.1,CH[7]-.1,t,{x:540,y:660,rot:1,dx:120});
+pose('nx',CH[7]+.06,END+1,t,{x:540,y:600,rot:1.5});
  {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const A=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=A[0][0]-.02&&t<Math.min(nx,A[A.length-1][0]+.85);let k=0;A.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+A.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
- {const p=new T.Vector3(sx,1.85,sz).project(cam);const X=(p.x+1)/2*1080,Y=(1-p.y)/2*1920;const on=(c==0&&t>.15&&t<HIT.nodeal-.2)||(c==2&&t>HIT.caught)?1:0;const e=$('tag'),tx=Math.min(X+175,710),ty=Y+95;e.style.opacity=on;e.style.left=(tx)+'px';e.style.top=(ty-25)+'px';const L=$('lnl');L.setAttribute('x1',X+75);L.setAttribute('y1',Y+95);L.setAttribute('x2',tx);L.setAttribute('y2',ty);L.style.opacity=on}
- let wx=-900;[CH[3],CH[5],CH[6]].forEach(x=>{const z=(t-(x-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+ {const p=new T.Vector3(sx,1.85,sz).project(cam);const X=(p.x+1)/2*1080,Y=(1-p.y)/2*1920;const on=(c==0)||(c==2&&t>HIT.spot)?1:0;const e=$('tag'),tx=Math.min(X+175,710),ty=Y+95;e.style.opacity=on;e.style.left=(tx)+'px';e.style.top=(ty-25)+'px';const L=$('lnl');L.setAttribute('x1',X+75);L.setAttribute('y1',Y+95);L.setAttribute('x2',tx);L.setAttribute('y2',ty);L.style.opacity=on}
+ let wx=-900;[CH[3],CH[5],CH[7]].forEach(x=>{const z=(t-(x-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await seek(0);window.READY=true;
