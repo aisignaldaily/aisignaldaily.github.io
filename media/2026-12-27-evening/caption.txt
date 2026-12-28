@@ -1,7 +1,7 @@
 Send this to the friend letting an AI agent haggle, book or buy for them 🤖🤝
 Follow + comment AI and we'll DM you our free AI toolkit (beginner AI tools, each one checked by us).
 
-AI vs AI No. 2: can two AIs trust each other? A new study says: they can tell who to trust. They just don't act on it.
+AI vs AI No. 2: can two AIs trust each other? This study used five, which makes it harder. The answer: they can tell who to trust. They just don't act on it, so the saboteur still gets its way.
 
 🎲 The game: 5 AI agents negotiate one deal (5 issues, 4 of 5 votes needed), game after game. One of them is secretly told to block any deal while looking reasonable.
 🔍 They caught it: by game 5, the agents' trust checks flagged the saboteur 82 to 100% of the time.
