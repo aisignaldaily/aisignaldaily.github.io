@@ -2210,8 +2210,9 @@ function gate(dist, parent, word) {
   for (let i = 0; i < 32; i++) for (let j = 0; j < 4; j++) if (i < 9 || i > 22) { x.fillStyle = (i + j) % 2 ? '#fff' : '#111'; x.fillRect(i * 32, j * 32, 32, 32); }
   x.fillStyle = '#3DF5C8'; x.font = '900 104px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(word, 512, 70);
   const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace;
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 1.7), new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide }));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 1.7), new THREE.MeshBasicMaterial({ map }));
   sign.position.y = 5.6; g.add(sign);
+  const back = sign.clone(); back.rotation.y = Math.PI; back.position.z = -0.03; g.add(back);
   const steel = new THREE.MeshStandardMaterial({ color: 0x3DF5C8, emissive: 0x3DF5C8, emissiveIntensity: 0.55, roughness: 0.4 });
   for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 6.4, 10), steel); m.position.set(s * 6.85, 3.2, 0.08); g.add(m); }
   g.position.copy(p.pos); g.rotation.y = Math.atan2(-p.tan.x, -p.tan.z);

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#v{position:absolute;left:0;top:0}#grad{position:absolute;inset:0;background:linear-gradient(rgba(7,11,19,.55),rgba(7,11,19,0) 34%,rgba(7,11,19,0) 66%,rgba(7,11,19,.5) 86%)}
+.o{position:absolute;opacity:0;white-space:nowrap}.hl{text-decoration:none;position:relative;display:inline-block;isolation:isolate;padding:0 16px;color:#06110e;text-shadow:none}.hl::before{content:"";position:absolute;inset:-4px -2px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
+.big{left:60px;top:452px;font:122px/1.14 Anton;color:#fff;letter-spacing:2px;text-shadow:0 8px 34px rgba(0,0,0,.85);transform-origin:0 50%}
+#cap{position:absolute;left:40px;width:900px;top:1346px;text-align:center;font:78px/1.15 InterB;letter-spacing:-2px;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.5),0 6px 30px rgba(0,0,0,.95)}#cap i{font-style:normal;color:var(--mint)}
+#lab{position:absolute;left:60px;top:1452px;font:24px InterM;color:#e3eaf3;background:rgba(7,11,19,.72);padding:6px 14px;border-radius:10px}
+#bit{position:absolute;left:868px;top:1350px;opacity:.95}
+</style></head><body><canvas id="v" width="1080" height="1920"></canvas><div id="grad"></div>
+<div class="o big" id="h0">BEAT THE <u class="hl">AI</u></div><div class="o big" id="h1">NO <u class="hl">DOWNLOAD</u></div><div class="o big" id="h3">DON'T <u class="hl">CRASH</u></div><div class="o big" id="h4">THE AI'S RUN</div><div class="o big" id="h6"><u class="hl">1:23.5</u><br>CAN YOU?</div>
+<svg id="bit" width="76" height="70" viewBox="0 0 8 8" shape-rendering="crispEdges" data-nocount></svg>
+<div id="cap" data-nocount></div><div id="lab" data-nocount>Made with AI · Voice: AI-generated · Source: our own game, Dec 28, 2026</div>
+<script src="timing.js"></script><script>
+const $=i=>document.getElementById(i),x=$('v').getContext('2d');
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];$('bit').innerHTML=BIT.map((r,y)=>[...r].map((c,k)=>c=='X'?`<rect x="${k}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=v=>{v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},eo=v=>1-Math.pow(1-cl(v),3);
+// start, clip, frames, playback speed
+const SG=[[0,'a',84,.84],[3.3,'b',108,1.12],[6.5,'c1',42,1.7],[7.2,'c2',42,1.7],[7.9,'c3',45,1.7],[8.7,'d',72,1],[11.0,'e',135,1],[15.5,'f',84,1],[18.3,'g',114,1]];
+const HD=[['h0',-1,3.2],['h1',3.4,6.45],['h3',8.8,10.95],['h4',11.1,14.0],['h6',18.4,99]];
+const IM={};const load=s=>IM[s]||(IM[s]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s}));
+const fr=(g,t)=>load(`shots/${g[1]}_${String(Math.round(cl((t-g[0])*30*g[3],0,g[2]-1))).padStart(4,'0')}.jpg`);
+window.seek=async t=>{if(Object.keys(IM).length>40)for(const k in IM)delete IM[k];let i=0;SG.forEach((g,k)=>{if(t>=g[0]-1e-6)i=k});const g=SG[i],im=await fr(g,t);const z=1+(g[1]=='d'?.06*cl((t-g[0])/2):0);x.drawImage(im,540-540*z,960-960*z,1080*z,1920*z);
+ if(i&&t-g[0]<.24&&!/c[23]|f/.test(g[1])){const p=ez((t-g[0])/.24),o=await fr(SG[i-1],g[0]-.034);x.save();x.beginPath();const e=-300+p*1700;x.moveTo(e+220,0);x.lineTo(1080,0);x.lineTo(1080,1920);x.lineTo(e-220,1920);x.clip();x.drawImage(o,0,0);x.restore();x.strokeStyle='#3DF5C8';x.lineWidth=26;x.beginPath();x.moveTo(e+220,0);x.lineTo(e-220,1920);x.stroke()}
+ for(const[id,a,b]of HD){const q=a<0?1:eo((t-a)/.25);$(id).style.opacity=t>=a&&t<b?q:0;$(id).style.transform=`translateY(${(1-q)*-30}px) scale(${1+.12*(1-q)+(a<0?.05*Math.sin(Math.PI*cl((t-.6)/.3)):0)})`}
+ let html='';for(const l of T.W)if(t>=l.a-.05&&t<l.b+.35){let ci=0;l.w.forEach((w,j)=>{if(t>=w[1])ci=j});let G=[],c=[];l.w.forEach((w,j)=>{c.push(j);if(c.length==3||/[.,?]$/.test(w[0])){G.push(c);c=[]}});if(c.length)G.push(c);html=G.find(z=>z.includes(ci)).map(j=>j==ci?`<i>${l.w[j][0]}</i>`:l.w[j][0]).join(' ')}
+ $('cap').innerHTML=html;$('bit').style.top=(g[1]=='f'?1250:1250)+'px';$('bit').style.transform=`translateY(${Math.sin(t*5)*3}px) rotate(${Math.sin(t*2.6)*5}deg)`;
+};window.READY=document.fonts.ready.then(()=>1);
+</script></body></html>
