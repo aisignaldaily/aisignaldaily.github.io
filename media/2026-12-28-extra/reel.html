@@ -15,7 +15,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 .big u::before,.mid u::before{content:"";position:absolute;inset:8px -2px 6px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
 .mid{color:#fff;font:84px/1.1 InterB;letter-spacing:-2.4px;text-shadow:0 6px 30px rgba(0,0,0,.85);white-space:nowrap}
 #hook{left:62px;top:1060px;z-index:18}
-#door{left:62px;top:1120px;z-index:18}
+#door{left:62px;top:1030px;z-index:18}
 #rv{left:62px;top:345px;z-index:18}
 #lab{position:absolute;z-index:21;left:62px;top:1386px;background:rgba(7,11,19,.9);border:2px solid var(--mint);color:var(--mint);font:24px InterB;letter-spacing:2px;padding:8px 18px;border-radius:12px;white-space:nowrap}
 #cred{position:absolute;z-index:20;left:50px;top:1440px;width:930px;font:21px/1.35 InterM;color:#c9d4e4;background:rgba(7,11,19,.72);padding:6px 12px;border-radius:10px}
@@ -47,7 +47,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div class="ser" data-nocount>HOW WE MADE IT · No. 5</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
 <div class="o big" id="hook">A WORLD<br>IN A <u>BOWL?</u></div>
 <div class="o big" id="door">BEHIND MY<br><u>BATHROOM</u> DOOR.</div>
-<div class="o mid" id="rv">Normal door.<br><u>Impossible</u> room.</div>
+<div class="o mid" id="rv">Only the <u>door</u><br>is real.</div>
 <div class="o tk" id="cR"><canvas id="kr" width="430" height="690"></canvas><b>REAL</b></div>
 <div class="o tk" id="cA"><canvas id="ka" width="430" height="690"></canvas><b>AI</b></div>
 <div class="o stamp" id="st">MADE WITH AI</div>
@@ -59,9 +59,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div id="ring"></div>
 <div class="o" id="rule">REAL-DOOR RULE</div>
 <div class="o mid" id="les">Keep <u>one</u> real thing.</div>
-<div class="o" id="end"><div class="bg2">COMMENT <u>PROMPT</u></div><div class="nx"><div class="k">FOLLOW · No. 6 TOMORROW 3:15</div><div class="w">The one-prompt website.</div></div></div>
+<div class="o" id="end"><div class="bg2">COMMENT <u>PROMPT</u></div><div class="nx"><div class="k">No. 6 TOMORROW</div><div class="w">The one-prompt website.</div></div></div>
 <div id="lab" data-nocount>MADE WITH AI · VOICE: AI-GENERATED</div>
-<div id="cred" data-nocount>Real door + bathroom: our own phone clip (hand only). World: Seedance 2.5 via Higgsfield, 4 AI clips. First posted Dec 7 as Normal → AI No. 1.</div>
+<div id="cred" data-nocount>Phone clip (hand only) + Seedance 2.5 via Higgsfield, 4 AI clips. First posted Dec 7 as Normal → AI No. 1.</div>
 <div id="wipe"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -77,17 +77,17 @@ const pp=(t,a,b,sp=1)=>{const L=b-a;const k=Math.floor(t*30*sp)%(2*L);return a+(
 const fr=i=>F[Math.max(1,Math.min(N,Math.round(i)))];
 let t_=0;
 function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.25)*cl((b-t_)/.2);e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t_-a)/.35))*dy}px)`;return k}
-// full-bleed background from a posted frame, cropped below the old caption band (y >= 470)
-function bg(im,z,blur,br){const v=$('v').getContext('2d');if(!im)return;const sh=1920-470,sw=sh*1080/1920,sx=(1080-sw)/2;v.save();v.filter=`blur(${blur}px) brightness(${br})`;v.translate(540,960);v.scale(z,z);v.translate(-540,-960);v.drawImage(im,sx,470,sw,sh,0,0,1080,1920);v.restore()}
+// full-bleed background from a posted frame, cropped below the old caption band (y >= 560)
+function bg(im,z,blur,br){const v=$('v').getContext('2d');if(!im)return;const sh=1920-560,sw=sh*1080/1920,sx=(1080-sw)/2;v.save();v.filter=`blur(${blur}px) brightness(${br})`;v.translate(540,960);v.scale(z,z);v.translate(-540,-960);v.drawImage(im,sx,560,sw,sh,0,0,1080,1920);v.restore()}
 function card(cv,im,sx,sy,sw,sh){if(!im)return;const c=$(cv);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height)}
 window.seek=function(t){t_=t;
  // ---- background per section ----
  if(t<T.a1){bg(fr(268+(t/T.a1)*34),1.12-0.06*(t/T.a1),0,1)}                       // inside the bowl: the tiny world
  else if(t<T.a2){bg(fr(205+(t-T.a1)/(T.a2-T.a1)*55),1.04,0,1)}                       // throne + bowl above the clouds
- else if(t<T.a3){bg(fr(14+(t-T.a2)*30*1.3),1.0,0,1)}                                  // the real door opens onto the valley
+ else if(t<T.a3){bg(fr(1+(t-T.a2)/(T.a3-T.a2)*70),1.0,0,1)}                                  // the real door opens onto the valley
  else if(t<T.b1){bg(fr(pp(t-T.a3,70,190,.8)),1.0,10,.5)}
  else if(t<T.les){bg(fr(pp(t-T.b1,60,280,1.2)),1.0,12,.45)}
- else if(t<T.end){bg(fr(pp(t-T.les,20,110,1)),1.0,0,.85)}
+ else if(t<T.end){bg(fr(pp(t-T.les,30,75,.5)),1.0,0,.85)}
  else{bg(fr(pp(t-T.end,300,335,.6)),1.0,4,.55)}
  $('dim').style.opacity=0;
  show('hook',-1,T.a1-.05,30);
@@ -96,7 +96,7 @@ window.seek=function(t){t_=t;
  show('rv',T.a3+.05,T.b1-.05,30);
  const r1=show('cR',T.a3+.2,T.b1-.05,50);$('cR').style.transform+=` rotate(${-3.5+Math.sin(t*1.6)*1}deg)`;
  const r2=show('cA',T.a3+.55,T.b1-.05,50);$('cA').style.transform+=` rotate(${3.5+Math.sin(t*1.9)*1}deg)`;
- if(t>=T.a3&&t<T.b1){const i=pp(t-T.a3,392,440,.7);card('kr',fr(i),58,690,462,740);card('ka',fr(i),560,690,462,740)}
+ if(t>=T.a3&&t<T.b1){card('kr',fr(pp(t-T.a3,1,26,.5)),180,620,700,1123);card('ka',fr(pp(t-T.a3,90,170,.8)),180,620,700,1123)}
  const sk=show('st',T.st,T.b1-.05,0);$('st').style.transform=`rotate(-6deg) scale(${1+(1-back((t-T.st)/.3))*0.6})`;
  // ---- 3 beats ----
  let n=0;if(t>=T.b1&&t<T.b2)n=1;else if(t>=T.b2&&t<T.b3)n=2;else if(t>=T.b3&&t<T.les)n=3;
