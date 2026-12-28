@@ -110,9 +110,12 @@ window.seek=function(t){t_=t;
  if(t>=T.b2&&t<T.b3){const k=cl((t-T.b2)/(T.b3-T.b2-.2));card('c2',fr(45+k*290),60,560,960,984)}
  // beat 3: the real door edge hides the join
  show('k3',T.b3+.1,T.les-.05,40);$('k3').style.transform+=` rotate(${-2+Math.sin(t*1.6)*.7}deg)`;
- if(t>=T.b3&&t<T.les){card('c3',fr(pp(t-T.b3,24,50,.5)),0,560,1000,1025)}
+ const E3=t=>pp(t-T.b3,28,40,.35);
+ if(t>=T.b3&&t<T.les){card('c3',fr(E3(t)),0,560,1000,1025)}
+ // ring follows the real door's moving edge (measured on frames 30-40 of the posted clip)
  const rg=$('ring');const ro=t>=T.b3+.7&&t<T.les-.05?cl((t-T.b3-.7)/.25):0;rg.style.opacity=ro;
- if(ro){const i=pp(t-T.b3,24,50,.5);const ex=140+ (i-24)/26*330;rg.style.left=(ex-150)+'px';rg.style.top='720px';rg.style.width='300px';rg.style.height='520px';rg.style.transform=`rotate(${Math.sin(t*2)*4}deg)`}
+ if(ro){const i=E3(t);const KS=[28,30,32,34,36,38,40],XS=[200,230,260,310,420,580,690];let sx=XS[0];for(let j=0;j<KS.length-1;j++)if(i>=KS[j]&&i<=KS[j+1])sx=XS[j]+(XS[j+1]-XS[j])*(i-KS[j])/(KS[j+1]-KS[j]);
+  const ex=140+0.8*sx;rg.style.left=(ex-110)+'px';rg.style.top='700px';rg.style.width='220px';rg.style.height='520px';rg.style.transform=`rotate(${Math.sin(t*2)*4}deg)`}
  // ---- lesson ----
  show('rule',T.les+.05,T.end-.05,20);show('les',T.les+.35,T.end-.05,30);
  // ---- end ----
