@@ -1,0 +1,25 @@
+Send this to the friend who never lets you win. 🏍️
+We tested it: can you beat the AI's 1:26.6? Follow for the next version. Comment your time and one thing to add, and we'll have AI build our favorite in.
+
+An AI built this motorbike game from plain-English requests. It runs in your phone's browser: no app, no sign-up, no cost. Tap the link in our bio, then "Play the game".
+
+How to play:
+1. Hold the left or right side of the screen to steer. Hold both to brake
+2. Tap HIT when a rider is next to you. A few punches or kicks and they fly off
+3. Stay off the other bikes and the cars. Some cars come straight at you
+
+Time to beat: 1:26.6, with 5 rivals knocked off. That run was driven by a small bot, also written by the AI.
+
+How we made it:
+1. Claude Opus 5.6 wrote all the code (Three.js, a free 3D toolkit), one request at a time: a bike, a rider, a race, a city, then a version you can play, then the HIT button and crashes
+2. The bike body is one AI-made 3D model from Higgsfield, repainted by code for all 6 riders
+3. The road and rock textures are free photos from Poly Haven
+4. The engine sounds and the voice are computer-made too
+
+Want to build your own? Start with this and keep asking for changes:
+"Build a small racing game I can play on my phone in the browser. One HTML file, using Three.js. Hold left or right to steer. Show my position, my speed and a timer."
+
+The honest part: the bot crashed once and still won, and we steered into that white car on purpose for the video. In the video the HIT button sits on the left so you can see it; in the game it's in the middle. It runs best on a newer phone.
+
+Source: our own game, built and tested Dec 27-28, 2026.
+Made with AI. Voice: AI-generated.
