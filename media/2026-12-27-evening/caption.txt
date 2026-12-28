@@ -19,5 +19,5 @@ How we made it: robots and table drawn in code with Three.js (no AI images or vi
 Would you let an AI agent close a deal for you? Yes or no 👇
 AI vs AI No. 3, tomorrow (Mon) 7:45 PM CT: can one bad AI corrupt a whole team? Follow so you don't miss it.
 
-Voice: AI-generated. Visuals: made with code.
+Made with AI (voice). Voice: AI-generated. Visuals: made with code.
 #AIagents #AInews
