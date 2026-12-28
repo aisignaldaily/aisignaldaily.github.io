@@ -59,3 +59,16 @@ Week 3 verdict (Dec 14): Reels Spearman +0.65 (p 0.04, n=10): the three 7.1-7.25
 | Dec 14-20 | 10 other Reels (6.6-7.0; mug 5.25 owner draft) | 5.25-7.00 | 2-9 | 3.0-15.9 s | 0 | 0 | 6 of 10 at 12:30 |
 
 Week 4 verdict (Dec 21): Spearman score vs reach on 18 Reels = +0.30 (p 0.22): weak, not significant. Posting time explains far more (7:45 PM tested 5 of 6, 12:30 PM 1 of 7). FINAL CALL after 4 weeks: our checker is a QUALITY FLOOR, not a reach predictor; keep it as the gate, never rank ideas by it. Higgsfield predictor stays removed (0 credits spent).
+
+## Week Dec 21-27 (logged Dec 28; Buffer metrics as of Dec 28, 5:42 AM CT; final posted-version score, w/o save where the log used it)
+
+| Week | Post | Our virality score | Real reach | Avg watch | Saves | Sends | Notes |
+|---|---|---|---|---|---|---|---|
+| Dec 21-27 | AI vs AI extra "This AI grew mold" (Sun 12:33 PM, voiced) | 6.86 flex | 222 | 7.2 s | 0 | 0 | 2 likes, own head-to-head |
+| Dec 21-27 | Viral claim No. 5 water bottle (Mon 7:02 PM, silent) | 6.57 flex | 102 | 6.1 s | 0 | 0 | posted 43 min early |
+| Dec 21-27 | JFK "You vs AI" bonus (Mon 3:15 PM, voiced) | 6.71 flex | 64 | 7.3 s | 0 | 0 | |
+| Dec 21-27 | How we made it No. 4 childhood home (Sun 3:15 PM) | 6.9 flex | 62 | 6.2 s | 1 | 0 | |
+| Dec 21-27 | "He doesn't exist" Daniel (Tue 12:33 PM) | 7.29 medium-high | 4 | 14.2 s | 0 | 0 | highest score |
+| Dec 21-27 | 10 other Reels | 6.6-6.9 | 0-13 | 2.3-24.3 s | 0 | 0 | business-framed ones 0-3 |
+
+Week 5 verdict (Dec 28): Spearman score vs reach on 15 Reels = -0.08 (p 0.77). No relation again; highest-scored Reel (7.29) got 4. Quality floor only, unchanged.
