@@ -87,8 +87,8 @@ window.seek=function(t){t_=t;
  else if(t<T.a3){bg(fr(1+(t-T.a2)/(T.a3-T.a2)*70),1.0,0,1)}                                  // the real door opens onto the valley
  else if(t<T.b1){bg(fr(pp(t-T.a3,70,190,.8)),1.0,10,.5)}
  else if(t<T.les){bg(fr(pp(t-T.b1,60,280,1.2)),1.0,12,.45)}
- else if(t<T.end){bg(fr(pp(t-T.les,30,75,.5)),1.0,0,.85)}
- else{bg(fr(pp(t-T.end,300,335,.6)),1.0,4,.55)}
+ else if(t<T.end){bg(fr(pp(t-T.les,30,46,.3)),1.0,0,.85)}
+ else{bg(fr(pp(t-T.end,290,322,.6)),1.0,4,.55)}
  $('dim').style.opacity=0;
  show('hook',-1,T.a1-.05,30);
  show('door',T.a2+.05,T.a3-.05,30);

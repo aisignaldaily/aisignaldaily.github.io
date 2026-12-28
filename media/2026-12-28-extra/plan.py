@@ -2,12 +2,12 @@
 import subprocess, json, soundfile as sf, numpy as np
 SR=44100; L=[]
 for i in range(9):
-    subprocess.run(['ffmpeg','-v','error','-y','-i',f'/home/user/qtts/e28_{i}.wav','-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,aresample=44100','-ac','1',f'l{i}.wav'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',f'/home/user/qtts/e28_{i}.wav','-af','atempo=1.07,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,aresample=44100','-ac','1',f'l{i}.wav'],check=True)
     w,_=sf.read(f'l{i}.wav'); L.append(w)
 d=[len(w)/SR for w in L]; s=[0]*9; T={}
 s[0]=0.1; T['a1']=s[1]=s[0]+d[0]+0.65; T['a2']=s[2]=s[1]+d[1]+0.25; T['a3']=s[3]=s[2]+d[2]+1.0
-T['st']=s[3]+d[3]*0.62; T['b1']=s[3]+d[3]+0.6; s[4]=T['b1']+0.2; T['b2']=s[4]+d[4]+0.35; s[5]=T['b2']+0.2
-T['b3']=s[5]+d[5]+0.35; s[6]=T['b3']+0.2; T['les']=s[6]+d[6]+0.35; s[7]=T['les']+0.2; T['end']=s[7]+d[7]+0.35; s[8]=T['end']+0.3; T['dur']=round(s[8]+d[8]+1.4,2)
+T['st']=s[3]+d[3]*0.62; T['b1']=s[3]+d[3]+0.4; s[4]=T['b1']+0.2; T['b2']=s[4]+d[4]+0.25; s[5]=T['b2']+0.2
+T['b3']=s[5]+d[5]+0.25; s[6]=T['b3']+0.2; T['les']=s[6]+d[6]+0.25; s[7]=T['les']+0.2; T['end']=s[7]+d[7]+0.25; s[8]=T['end']+0.3; T['dur']=round(s[8]+d[8]+2.3,2)
 out=np.zeros(int(SR*T['dur'])+SR)
 for i in range(9): a=int(s[i]*SR); out[a:a+len(L[i])]+=L[i]
 sf.write('vo.wav',out[:int(SR*T['dur'])],SR)
