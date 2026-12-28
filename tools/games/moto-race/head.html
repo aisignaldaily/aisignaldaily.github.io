@@ -1,0 +1,73 @@
+<title>Coast to Neon - a motorbike fight race built by AI</title>
+<meta name="description" content="A free motorbike race that runs in your browser. Built with Claude Opus 5.6 and Three.js. Can you beat our time?">
+<meta name="theme-color" content="#070b13">
+<style>
+  :root { --mint: #3DF5C8; --ink: #07131a; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070b13; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  body { font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: #fff; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .layer { position: fixed; inset: 0; pointer-events: none; padding: calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px); box-sizing: border-box; }
+  .layer[hidden] { display: none; }
+  #hud { text-shadow: 0 1px 10px rgba(5, 10, 20, .7); }
+  #bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.22); position: relative; margin-right: 52px; }
+  #bar i { position: absolute; top: -3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid rgba(5,10,20,.55); box-sizing: border-box; }
+  #top { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 16px; }
+  #rank { font-weight: 900; font-size: 58px; line-height: .9; font-variant-numeric: tabular-nums; }
+  #rank small { font-size: 22px; font-weight: 700; }
+  #clock { font-weight: 800; font-size: 28px; font-variant-numeric: tabular-nums; text-align: right; }
+  #pace { font-size: 17px; font-weight: 700; text-align: right; opacity: .92; font-variant-numeric: tabular-nums; }
+  #note { position: absolute; left: 0; right: 0; top: 27%; text-align: center; font-weight: 900; font-size: 34px; letter-spacing: .3px; opacity: 0; transition: opacity .15s; }
+  #count { position: absolute; left: 0; right: 0; top: 24%; text-align: center; font-weight: 900; font-size: 150px; line-height: 1; }
+  #pads { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 30px); display: flex; justify-content: space-between; padding: 0 22px; opacity: .55; }
+  #pads b { width: 84px; height: 84px; border-radius: 50%; border: 2px solid rgba(255,255,255,.75); display: grid; place-items: center; font-size: 34px; background: rgba(7,11,19,.28); }
+  #pads b.on { background: var(--mint); color: var(--ink); border-color: var(--mint); }
+  #hit { pointer-events: auto; position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); width: 104px; height: 104px; margin-left: -52px; border-radius: 50%; border: 3px solid #fff; background: rgba(214, 30, 34, .82); color: #fff; font: 900 27px/1 system-ui, -apple-system, Arial, sans-serif; letter-spacing: .5px; padding: 0; touch-action: none; }
+  #hit.near { background: #ff2b2f; box-shadow: 0 0 0 7px rgba(255, 60, 50, .35); }
+  #hit.on { background: #fff; color: #c3141a; }
+  #health { width: 104px; height: 9px; border-radius: 5px; background: rgba(5,10,20,.5); margin-top: 11px; overflow: hidden; }
+  #health i, #foe i { display: block; height: 100%; background: var(--mint); border-radius: 5px; }
+  #foe { position: absolute; left: 0; top: 0; width: 78px; height: 9px; border-radius: 5px; background: rgba(5,10,20,.6); overflow: hidden; opacity: 0; }
+  #foe i { background: #ff4a3d; }
+  #sound { position: fixed; right: 12px; top: calc(env(safe-area-inset-top) + 6px); width: 44px; height: 44px; border: 0; background: none; color: #fff; padding: 11px; opacity: .85; z-index: 3; }
+  .panel { display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(rgba(7,11,19,.45), rgba(7,11,19,0) 30%, rgba(7,11,19,0) 45%, rgba(7,11,19,.86) 82%); }
+  .panel h1 { font-size: clamp(44px, 13.5vw, 84px); line-height: .95; margin: 0 0 10px; font-weight: 900; letter-spacing: -1.5px; text-wrap: balance; }
+  .panel p { font-size: 18px; line-height: 1.4; margin: 0 0 14px; max-width: 34em; }
+  .panel .small { font-size: 14px; opacity: .85; margin: 12px 0 0; }
+  button.go { pointer-events: auto; font: 800 21px/1 system-ui, -apple-system, Arial, sans-serif; border: 0; border-radius: 16px; padding: 21px 24px; min-height: 60px; background: var(--mint); color: var(--ink); width: 100%; max-width: 460px; cursor: pointer; }
+  button.go.alt { background: rgba(7,11,19,.55); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.75); margin-top: 10px; }
+  #page { pointer-events: auto; color: #fff; font-size: 15px; font-weight: 600; margin-top: 16px; padding: 8px 0; max-width: 460px; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  #big { font-size: clamp(64px, 21vw, 128px); font-weight: 900; line-height: .9; letter-spacing: -3px; font-variant-numeric: tabular-nums; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #070b13; font-weight: 800; font-size: 22px; z-index: 5; text-align: center; padding: 30px; }
+  @media (min-width: 900px) { .panel { padding-left: 7vw; padding-bottom: 7vh; } #pads { display: none; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/" } }
+</script>
+</head>
+<body>
+<div id="loading">Building the road...</div>
+<button id="sound" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path id="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path id="cross" d="M16 9.5l5 5M21 9.5l-5 5" style="display:none"/></svg></button>
+<div id="hud" class="layer" hidden>
+  <div id="bar"></div>
+  <div id="top"><div id="rank"><span id="place">6</span><small id="ordinal">th</small><div id="health"><i></i></div></div><div><div id="clock">0:00.0</div><div id="pace"><span id="speed">0</span> km/h</div></div></div>
+  <div id="note"></div><div id="count"></div>
+  <div id="pads"><b id="padL">&#9664;</b><b id="padR">&#9654;</b></div>
+  <button id="hit" aria-label="Punch or kick">HIT</button>
+  <div id="foe"><i></i></div>
+</div>
+<div id="menu" class="layer panel" hidden>
+  <h1>Coast to Neon</h1>
+  <p id="how">Hold left or right to steer, both to brake. Ride beside a rival and tap HIT to knock them off.</p>
+  <button class="go" id="play">Race</button>
+  <p class="small" id="bestLine"></p>
+  <p class="small">Every line of code by AI (Claude Opus 5.6), using the free Three.js library. Made by AI Signal Daily.</p>
+</div>
+<div id="done" class="layer panel" hidden>
+  <p id="verdict" style="font-weight:800;font-size:22px;margin:0 0 4px"></p>
+  <div id="big"></div>
+  <p id="detail" style="margin-top:12px"></p>
+  <button class="go" id="again">Race again</button>
+  <button class="go alt" id="share">Challenge a friend</button>
+  <a id="page" href="https://www.instagram.com/aisignaldaily.news/" target="_blank" rel="noopener">AI built this game. See what it builds next: @aisignaldaily.news</a>
+</div>

@@ -1,0 +1,6 @@
+// node gt.js page.html-dir mode : test the game headless
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs'),path=require('path');
+module.exports=async(q='?film',vp={width:390,height:844})=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const c=await b.newContext({viewport:vp,deviceScaleFactor:vp.width>400?2:1,hasTouch:true,isMobile:true}),p=await c.newPage(),D='/home/claude/aisignaldaily.github.io/builds/moto-race/';p.on('pageerror',e=>console.log('PAGEERR',e.message,(e.stack||'').split('\n')[1]));p.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.type(),m.text().slice(0,300))});
+await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!='s.local')return r.abort();let f=path.join(D,u.pathname=='/'?'index.html':u.pathname);return fs.existsSync(f)?r.fulfill({path:f,contentType:f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':f.endsWith('.jpg')?'image/jpeg':undefined}):r.fulfill({status:404})});
+await p.goto('http://s.local/'+q);await p.waitForFunction(()=>window.READY,null,{timeout:240000});return{b,p}};
