@@ -1,7 +1,7 @@
 Send this to the friend who overthinks everything. 🤖
-Follow + comment one rule for our next robot. We'll have AI build one from your ideas and put it in the ring with DOORSTOP.
+Follow for the next AI vs AI robot fight + comment one rule. We'll have AI build a robot from your ideas and put it in the ring with DOORSTOP.
 
-We asked Claude Opus 5.6 to write a sumo robot's brain. Then we asked it again in a fresh chat, with the same prompt and the same rules. Each got one try and no testing.
+We asked Claude Opus 5.6 to write a sumo robot's brain. Then we asked it again in a fresh Claude session, with the same prompt and the same rules. One try each under the final rules, no testing.
 
 BUTTERCUP came out a planner. Before its first move it tests 63 possible futures, about one second ahead. Those trails in the video are its real ones.
 DOORSTOP came out simple: hold the middle, face the other robot, save the big push for the last moment.
@@ -9,15 +9,15 @@ DOORSTOP came out simple: hold the middle, face the other robot, save the big pu
 100 fights: DOORSTOP 62, BUTTERCUP 38.
 We ran 900 more to check it wasn't luck: DOORSTOP won 58% of those.
 
-Try it yourself: when AI hands you a clever plan, open a new chat, ask for the simplest version, and test both.
+Try it yourself. When AI hands you a clever plan, type: "Now give me the simplest version." Then test both.
 
 How we made it:
 1. We wrote the ring rules with Claude: the floor shrinks until someone falls
-2. This prompt, twice: "Write the brain for a sumo robot. Another AI is writing the brain of the robot you will fight. Push it out of the ring and stay in yourself."
+2. Same prompt, twice. It starts: "Write the brain for a sumo robot. Another AI is writing the brain of the robot you will fight. Push it out of the ring and stay in yourself."
 3. A computer ran every fight. We picked which ones to show, but changed no result
 4. The arena is code too (Three.js). No image or video generator
 
-The honest part: our first rules always ended in a draw, so we changed them before the first real fight. BUTTERCUP's brain was written again for the new rules. This is one game, not proof that simple always wins.
+The honest part: our first rules always ended in a draw, so we changed them before the first real fight, and BUTTERCUP's brain was written again for the final rules. This is one game, not proof that simple always wins.
 
 Source: our own test, Dec 26-27, 2026. All code and all 100 results are on our GitHub.
 Made with AI. Voice: AI-generated.

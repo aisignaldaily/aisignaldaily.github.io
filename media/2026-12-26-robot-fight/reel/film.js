@@ -3,15 +3,15 @@ const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('f
 const L=(a,b,u)=>a+(b-a)*u,ez=u=>u<.5?2*u*u:1-2*(1-u)*(1-u);
 const orb=(cx,cz,d,h,a,ly=.9)=>[cx+Math.cos(a)*d,h,cz+Math.sin(a)*d,cx,ly,cz];
 const C={
- a:[79,66,i=>{const u=i/30;return u<.5?.52+u*.32:.68+(u-.5)*.34},(i)=>({cam:orb(-.95,.4,14.6-Math.min(i,18)*.19,3.6,1.42+i*.005,1)})],
- b:[1,129,i=>2.45+i/30,i=>({cam:orb(.72,.25,12.6,5,.62+i*.005,.7)})],
- c:[79,141,i=>.0,i=>{const u=ez(Math.min(1,i/120));return{trail:Math.max(0,Math.min(1,(i-22)/85)),cam:[L(8.6,8.8,u),L(3.2,11.5,u),L(5.2,8.2,u),L(4.3,3.0,u),L(1.2,.2,u),L(-1,-.7,u)]}}],
+ a:[79,78,i=>{const u=i/30;return u<.5?.52+u*.32:.68+(u-.5)*.34},(i)=>({cam:orb(-.95,.4,14.6-Math.min(i,18)*.19,3.6,1.42+i*.005,1)})],
+ b:[79,111,i=>4.95+i/30*1.25,i=>({cam:orb(-.55,.35,12.2,5.6,1.25+i*.004,.9)})],
+ c:[79,120,i=>.0,i=>{const u=ez(Math.min(1,i/100));return{trail:Math.max(0,Math.min(1,(i-10)/72)),cam:[L(8.6,8.8,u),L(3.2,11.5,u),L(5.2,8.2,u),L(4.3,3.0,u),L(1.2,.2,u),L(-1,-.7,u)]}}],
  d:[79,69,i=>.0,i=>{const u=i/68;return{beam:ez(Math.min(1,Math.max(0,(i-14)/24))),cam:[L(-9.6,-9.4,u),L(4.2,6.4,u),L(6.2,7.4,u),L(-4.2,-3.2,u),.9,L(.8,.5,u)]}}],
- e:[79,81,i=>5.0+i/30*1.9,i=>({cam:orb(0,.3,17-i*.03,10,.9+i*.008,-1.2)})],
- f:[79,99,i=>10.3+i/30,i=>({cam:orb(-.2,-.3,11.6,5.4,.75+i*.004,i>50?L(.6,1.7,ez(Math.min(1,(i-50)/25))):.6)})],
- g:[3,90,i=>8.45+i/30,i=>({cam:orb(-.1,.5,15.5,8,.3+i*.006,2.3)})],
- h:[79,111,i=>13.6+i/30,i=>({cam:orb(-.7,-.4,9.2-i*.01,3.3,1.2+i*.008,1.5)})],
- i:[79,84,i=>17.3+i/30,i=>({cam:orb(-.7,-.4,10.2,4.2,.4+i*.007,1.35)})]};
+ e:[79,81,i=>5.2+i/30*1.9,i=>({cam:orb(0,.3,17-i*.03,9,1.05+i*.006,.9)})],
+ f:[79,117,i=>10.3+i/30,i=>({cam:orb(-.2,-.3,11.6,5.4,.75+i*.004,i>50?L(.6,1.2,ez(Math.min(1,(i-50)/25))):.6)})],
+ g:[3,105,i=>8.0+i/30,i=>({cam:orb(-.1,.5,15.5,8,3.45+i*.006,2.3)})],
+ h:[79,87,i=>12.05+i/30*.4,i=>({cam:orb(.9,-.5,8.4,3.4,.95-i*.004,L(2.1,1.2,ez(Math.min(1,i/70))))})],
+ i:[79,96,i=>14.3+i/30,i=>({cam:orb(-.7,-.4,10.2,4.2,.4+i*.007,1.35)})]};
 (async()=>{const which=process.argv[2]=='all'?Object.keys(C):process.argv[2].split(','),ev=+process.argv[3]||1;
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 for(const k of which){const[seed,n,ft,vw]=C[k],p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));
