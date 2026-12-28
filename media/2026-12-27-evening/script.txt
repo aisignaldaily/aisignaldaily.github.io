@@ -1,0 +1,11 @@
+VOICE SCRIPT (free Qwen3-TTS narrator; word captions burned in, 3-4 words at a time):
+0.1 s  These AIs caught the saboteur. Still no deal.
+3.7 s  Five AIs. One deal. One was secretly told to wreck it.
+8.0 s  By game five, they had caught it in 82 to 100 percent of checks.
+11.9 s But up to 65 percent of talks still ended with no deal.
+14.9 s And a deal every honest AI could accept was there every time.
+18.6 s Deals only rose when they got rules for using that trust: up to 23 points.
+23.3 s Using an AI agent? Give it rules for what to do with what it knows.
+27.0 s (silent card) SEND THIS TO THE FRIEND letting AI make deals
+28.6 s AI versus AI, number three, tomorrow: can one bad AI corrupt a team?
+END 34.6 s
