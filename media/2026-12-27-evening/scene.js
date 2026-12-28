@@ -50,7 +50,7 @@ const [sx,sz]=pos(SB);
 const lerpA=(a,b,u)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*u};
 // how much the others "know" (turn toward the saboteur) and red-eye level, per chapter
 function know(t,c,i){if(c==0)return clamp((t-.1-i*.12)/.4);if(c==1)return 0;if(c==2)return clamp((t-HIT.spot+.3-i*.15)/.45);return c<=6?1:0}
-function red(t,c){if(c==0)return 1;if(c==1)return 0;if(c==2)return clamp((t-HIT.spot)/.35);return c<=6?1:0}
+function red(t,c){if(c<=2)return 1;return c<=6?1:0}
 function kick(t,c){if(c==5)return out3((t-HIT.flag+.3)/.9);if(c==6)return 1;return 0}
 function robot(i,t,c){const [x,z]=pos(i);const s={x,z,y:Math.abs(Math.sin(t*3.1+i))*.03,ry:0,arm:0,blink:((t*.6+rnd(i)*3)%2.2)<.07?.12:1,eye:1,red:0,sc:1,show:1,tint:0};
  const face=Math.atan2(-x,-z),look=Math.atan2(sx-x,sz-z);
@@ -104,7 +104,7 @@ window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
  pose('s5',HIT.lift-.1,CH[7]-.1,t,{x:540,y:500,rot:-3,from:2});pose('c5',HIT.lift+.1,CH[7]-.1,t,{x:540,y:660,rot:1,dx:120});
 pose('nx',CH[7]+.06,END+1,t,{x:540,y:600,rot:1.5});
  {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const A=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=A[0][0]-.02&&t<Math.min(nx,A[A.length-1][0]+.85);let k=0;A.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+A.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
- {const p=new T.Vector3(sx,1.85,sz).project(cam);const X=(p.x+1)/2*1080,Y=(1-p.y)/2*1920;const on=(c==0)||(c==2&&t>HIT.spot)?1:0;const e=$('tag'),tx=Math.min(X+175,710),ty=Y+95;e.style.opacity=on;e.style.left=(tx)+'px';e.style.top=(ty-25)+'px';const L=$('lnl');L.setAttribute('x1',X+75);L.setAttribute('y1',Y+95);L.setAttribute('x2',tx);L.setAttribute('y2',ty);L.style.opacity=on}
+ {const p=new T.Vector3(sx,1.85,sz).project(cam);const X=(p.x+1)/2*1080,Y=(1-p.y)/2*1920;const on=c<=2?1:0;const e=$('tag'),tx=Math.min(X+175,710),ty=Y+95;e.style.opacity=on;e.style.left=(tx)+'px';e.style.top=(ty-25)+'px';const L=$('lnl');L.setAttribute('x1',X+75);L.setAttribute('y1',Y+95);L.setAttribute('x2',tx);L.setAttribute('y2',ty);L.style.opacity=on}
  let wx=-900;[CH[3],CH[5],CH[7]].forEach(x=>{const z=(t-(x-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await seek(0);window.READY=true;

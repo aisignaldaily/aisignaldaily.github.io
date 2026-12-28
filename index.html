@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 27, 2026', tag:'AI vs AI', title:'AI vs AI No. 2: five AIs caught the saboteur. It still won.',
+     note:"UMass Amherst study (Oct 2026): AI negotiators flagged a secret deal-wrecker in 82-100% of trust checks by game 5, yet up to 65% of talks still failed. Rules for using that trust lifted deals from 46% to 69% in the best case. Lesson: give your AI agent rules, not just facts.",
+     links:[
+       {label:'The study (arXiv 2610.31971)', sub:'Sarker, Choudhury, Mahmud, Zilberstein, UMass Amherst', url:'https://arxiv.org/abs/2610.31971'},
+       {label:'PDF', sub:'Knowing Whom to Trust is not Enough', url:'https://arxiv.org/pdf/2610.31971'}
+     ]},
     {date:'Dec 26, 2026', tag:'AI News', title:'Your shop\'s next caller might be an AI: Gemini and Muse now phone businesses. How to say no.',
      note:"Google's Gemini agent (rolling out since Dec 14) calls verified US businesses for its users and says it is an AI on a recorded line; Meta's Muse calls too (up to 20 a day on its top plan). Both have an opt-out for businesses. We did not test the calls ourselves.",
      links:[
@@ -324,14 +330,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
      links:[
        {label:'Open the free chore chart', sub:'No sign-up, saves on your device', url:'https://aisignaldaily.github.io/builds/chore-chart/'},
        {label:'Make your own with Claude', sub:'Paste the prompt above', url:'https://claude.ai/'}
-     ]},
-    {date:'Dec 15, 2026', tag:'Wild but true', title:'Wild but true No. 4: AI caught 87% of osteoporosis on ordinary chest X-rays, but 6 in 10 of its alarms were false',
-     note:"One chest X-ray AI, tested on 5,873 X-rays from 5,495 patients who also had a bone density scan (DXA) within 6 months. It caught 87% of people with osteoporosis. Its 'yes' was right only 39% of the time; its 'no' was right 92% of the time. The study lead calls it more useful for screening than as a replacement for DXA. The US Preventive Services Task Force recommends screening for women 65+ and younger postmenopausal women at higher risk. Question to ask a doctor: 'Am I due for a bone density scan?' News, not medical advice. Next: No. 5, Mon Dec 21.",
-     links:[
-       {label:'Read the RSNA report', sub:'AI Detects Bone Loss on Routine Chest X-Rays (Dec 2, 2026)', url:'https://dailybulletin.rsna.org/en/2026/wed/wed13'},
-       {label:'Who should be screened', sub:'US Preventive Services Task Force (Jan 14, 2025)', url:'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening'},
-       {label:'The example X-ray', sub:'Wikimedia Commons, CC0 (not from the study)', url:'https://commons.wikimedia.org/wiki/File:Chest_Xray_PA_3-8-2010.png'}
-     ]},
+     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
