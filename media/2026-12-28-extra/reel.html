@@ -65,7 +65,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13
 <div id="wipe"></div>
 <script>
 const $=id=>document.getElementById(id);
-const T=Object.assign({a1:2.4,a2:4.5,a3:6.3,b1:11.4,b2:15.2,b3:19.6,les:23.4,end:26.3,dur:29.0},window.T||{});
+const T=Object.assign({a1:2.4,a2:4.5,a3:6.3,b1:11.4,b2:15.2,b3:19.6,les:23.4,end:26.3,dur:29.0,st:9.5},window.T||{});
 const caps={1:'Real <u>phone</u> clip.',2:'Same-frame <u>joins.</u>',3:'Trace the <u>edge.</u>'};
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 $('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
@@ -97,7 +97,7 @@ window.seek=function(t){t_=t;
  const r1=show('cR',T.a3+.2,T.b1-.05,50);$('cR').style.transform+=` rotate(${-3.5+Math.sin(t*1.6)*1}deg)`;
  const r2=show('cA',T.a3+.55,T.b1-.05,50);$('cA').style.transform+=` rotate(${3.5+Math.sin(t*1.9)*1}deg)`;
  if(t>=T.a3&&t<T.b1){const i=pp(t-T.a3,392,440,.7);card('kr',fr(i),58,690,462,740);card('ka',fr(i),560,690,462,740)}
- const sk=show('st',T.a3+3.2,T.b1-.05,0);$('st').style.transform=`rotate(-6deg) scale(${1+(1-back((t-T.a3-3.2)/.3))*0.6})`;
+ const sk=show('st',T.st,T.b1-.05,0);$('st').style.transform=`rotate(-6deg) scale(${1+(1-back((t-T.st)/.3))*0.6})`;
  // ---- 3 beats ----
  let n=0;if(t>=T.b1&&t<T.b2)n=1;else if(t>=T.b2&&t<T.b3)n=2;else if(t>=T.b3&&t<T.les)n=3;
  const c=$('cap2');const want=n?caps[n]:'';if(c.innerHTML!==want)c.innerHTML=want;c.style.opacity=n?1:0;
