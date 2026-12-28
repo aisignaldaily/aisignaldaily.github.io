@@ -222,3 +222,10 @@ Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girl
 - Seen, already banked/old: Claude Opus/Sonnet 5.6 + holiday double-limit promo (paid only, Dec 21), Claude saved logins beta (US paid), ChatGPT for Marketing (paid, Dec 18), Neutrino-2 / GLM-5.4 (dev, no primary source).
 - QUEUED: nothing (Reach Reset Week; Mon Dec 28 slots already hold item 70 water Reel + midday claim; no broad, press-backed story under 72 h).
 - Cost 0 credits. No email needed (thin day 3 of the last 5, not 3 straight).
+
+### Dec 28, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 16 (news side, view-only; Instagram not read; no PAUSE/RESUME in Gmail last 30 days)
+- Searched: launches/free features, AI scams/lawsuits/rules, viral claims. Opened MarketingProfs Dec 24 digest, Momentic AI updates (latest entry Dec 22), Digital Trends Dec 20.
+- BANKED: Meta Muse "Interests" shares chat-interest summaries with Facebook/Instagram (Digital Trends Dec 20; on by default for new users, ads not before Mar 31, 2027; off via Interests connector). Needs Meta primary page check; 8 days old.
+- Seen, skipped: ChatGPT for Marketing (paid), Gemini Helium and Meta Muse Glimmer 1.5 (dev/open weights), YouTube Effect Maker (not EU/UK, creators), NY AI laws and White House task force Dec 22 (no primary opened), Adobe Cyber Monday stat (company-reported).
+- QUEUED: nothing (nothing under 72 h with press backing; Reach Reset Week).
+- Cost 0 credits. No email needed (thin day 4 of the last 6, not 3 straight; one banked idea).
