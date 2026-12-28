@@ -1,0 +1,20 @@
+Send this to the friend who always says "you can tell it's AI."
+Follow + comment PROMPT and we'll DM you our fill-in prompt template for all 4 clips.
+
+How we made it No. 5: a world in a bowl, next to a throne, behind a bathroom door.
+
+1. A real phone clip. We filmed our own bathroom door opening on a phone: hand only, no faces, no mirrors.
+2. Same-frame joins. We made 4 short AI clips of a world with no people in it. The joining clips start on the exact last frame of the clip before, so the camera never cuts.
+3. Trace the edge. The AI world only shows in the gap behind the real door. We traced the door edge frame by frame, so the real edge hides the join. That took longer than making the AI clips.
+
+The rule we're keeping: keep one real thing and change what's behind it. People stop when something normal opens onto something impossible.
+
+How we made it: our phone clip + Seedance 2.5 in Higgsfield (720p, 9:16, 5-second clips, "no people" in every prompt), about 250 Higgsfield credits in total with our test takes, Dec 6. First posted Dec 7 as Normal → AI No. 1. This Reel: code-made cards over that video, narration by a free open-source voice model (Qwen3-TTS), 0 credits.
+
+Honest limit: AI can't follow a shaky phone camera on its own, and a fast-moving door edge needs extra blur work before the join disappears.
+
+How we made it No. 6, tomorrow (Tue) 3:15 PM CT: one prompt built a whole website. Follow so you catch it.
+
+Made with AI. Voice: AI-generated.
+
+#aivideo #madewithai

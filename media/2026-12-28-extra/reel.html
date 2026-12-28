@@ -82,9 +82,9 @@ function bg(im,z,blur,br){const v=$('v').getContext('2d');if(!im)return;const sh
 function card(cv,im,sx,sy,sw,sh){if(!im)return;const c=$(cv);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height)}
 window.seek=function(t){t_=t;
  // ---- background per section ----
- if(t<T.a1){bg(fr(286+(t/T.a1)*40),1.12-0.06*(t/T.a1),0,1)}                       // inside the bowl: the tiny world
+ if(t<T.a1){bg(fr(268+(t/T.a1)*34),1.12-0.06*(t/T.a1),0,1)}                       // inside the bowl: the tiny world
  else if(t<T.a2){bg(fr(205+(t-T.a1)/(T.a2-T.a1)*55),1.04,0,1)}                       // throne + bowl above the clouds
- else if(t<T.a3){bg(fr(1+(t-T.a2)*30*1.15),1.0,0,1)}                                  // the real door opens onto the valley
+ else if(t<T.a3){bg(fr(14+(t-T.a2)*30*1.3),1.0,0,1)}                                  // the real door opens onto the valley
  else if(t<T.b1){bg(fr(pp(t-T.a3,70,190,.8)),1.0,10,.5)}
  else if(t<T.les){bg(fr(pp(t-T.b1,60,280,1.2)),1.0,12,.45)}
  else if(t<T.end){bg(fr(pp(t-T.les,20,110,1)),1.0,0,.85)}
