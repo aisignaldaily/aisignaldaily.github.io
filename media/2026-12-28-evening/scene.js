@@ -54,7 +54,7 @@ const [sx,sz]=pos(SB);const [bx,bz]=pos(BOSS);
 const lerpA=(a,b,u)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*u};
 // how much the others "know" (turn toward the saboteur) and red-eye level, per chapter
 function red(t,c){return c<=6?1:0}
-function bribe(t,c){if(c==0)return ((t-.25)%1.6)/1.1;if(c==3)return ((t-HIT.never+.2)%1.6)/1.1;return -1}
+function bribe(t,c){if(c==0)return ((t+.55)%1.6)/1.1;if(c==3)return ((t-HIT.never+.2)%1.6)/1.1;return -1}
 function robot(i,t,c){const [x,z]=pos(i);const s={x,z,y:Math.abs(Math.sin(t*3.1+i))*.03,ry:0,arm:0,blink:((t*.6+rnd(i)*3)%2.2)<.07?.12:1,red:0};
  const face=Math.atan2(-x,-z),lookAt=(X,Z)=>Math.atan2(X-x,Z-z),idle=face+Math.sin(t*.9+i)*.12;
  const bu=bribe(t,c);
@@ -118,6 +118,7 @@ window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
  pose('c1',HIT.pot-.25,CH[2]-.1,t,{x:540,y:540,rot:1.5,dx:200});
  pose('c2',HIT.paid-.3,CH[3]-.1,t,{x:540,y:470,rot:-1.5,dx:-200});pose('s1',HIT.p81-.1,CH[3]-.1,t,{x:540,y:690,rot:-3,from:2});
  pose('c3',HIT.never-.25,CH[4]-.1,t,{x:540,y:530,rot:2,dx:200});
+ pose('s3',HIT.never+.5,CH[4]-.1,t,{x:540,y:760,rot:-2.5,from:1.8});
  pose('c4',HIT.see-.25,CH[5]-.1,t,{x:540,y:470,rot:-1.5,dx:-200});pose('s4',HIT.worse-.1,CH[5]-.1,t,{x:540,y:690,rot:3,from:2});
  pose('c5',HIT.p60-.3,CH[6]-.1,t,{x:540,y:500,rot:-2,dx:200});pose('s5',HIT.p15-.1,CH[6]-.1,t,{x:540,y:730,rot:-3,from:2});
  pose('c6',HIT.group-.5,CH[7]-.1,t,{x:540,y:560,rot:-1.5,dx:-200});
