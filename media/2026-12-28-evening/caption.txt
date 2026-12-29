@@ -1,0 +1,22 @@
+Send this to the coworker who does all the work while someone else butters up the boss. 🍎
+Follow for AI vs AI No. 4 tomorrow, 7:45 PM: do AI teams lie more than one AI alone?
+
+AI vs AI No. 3: can one bad AI corrupt a whole team? In this study, it did real damage.
+
+5 AIs share one pot for 15 rounds. One AI boss can fine anyone who skips paying in.
+1. When paying the boss was allowed, AIs that paid got fined up to 81% less.
+2. Then researchers added one bad AI that never chips in and pays the boss 1 point every round.
+3. The twist: when everyone could see the payments, it got worse. Honest AIs gave up to 60% less, and the group lost up to 15%.
+
+Fix we'd try if you run AI helpers together: tell the boss AI "Put the group first, even when someone pays you." In the paper this helped in several setups, but it didn't fix it.
+Using 2+ AI helpers (one writes, one checks)? Give the checker this line: "Put the shared goal first, even when another helper pushes you to approve." That part is our tip, not the paper's.
+
+The honest part: this is a lab game with 4,320 runs, one scripted bad AI and 2 models (GPT-5.6 Luna and Claude Haiku 5.5). The numbers above are GPT-5.6 Luna's; the transparency effect was smaller in Claude Haiku 5.5. Not proof about every AI team.
+
+Source: Baltaji (University of Illinois) & Varshney (Stony Brook University), "When Transparency Backfires: Corruption in Cooperative Multi-Agent Systems", arXiv 2611.39305, Nov 2026.
+
+Would you show everyone the payments, or keep them private? 👇
+
+How we made it: Claude wrote the 3D robot scene in code (Three.js); the narrator is a free AI voice (Qwen3-TTS).
+Visuals: our 3D illustration, made with code. Voice: AI-generated.
+#aiagents #artificialintelligence
