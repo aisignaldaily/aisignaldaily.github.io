@@ -229,3 +229,10 @@ Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girl
 - Seen, skipped: ChatGPT for Marketing (paid), Gemini Helium and Meta Muse Glimmer 1.5 (dev/open weights), YouTube Effect Maker (not EU/UK, creators), NY AI laws and White House task force Dec 22 (no primary opened), Adobe Cyber Monday stat (company-reported).
 - QUEUED: nothing (nothing under 72 h with press backing; Reach Reset Week).
 - Cost 0 credits. No email needed (thin day 4 of the last 6, not 3 straight; one banked idea).
+
+### Dec 29, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 17 (news side, view-only; Instagram not read; no PAUSE/RESUME in Gmail last 30 days)
+- Searched: launches/free features, AI scams/lawsuits/rules, viral claims (generic searches returned old items); opened explainx.ai Dec 28 and RIO Rundown Dec 28 digests, then KFF Health News via dnyuz Dec 26.
+- QUEUED (item 77, Thu Dec 31 12:30 PM AI news, worry + fix): doctors' AI scribes can create false billable visits (KFF Health News Dec 26: MGB $700+ for a test never had, Optum $324; both orgs deny overbilling). Run must open the KFF original.
+- BANKED: Mistral Vibe sandbox intrusion (Mistral Dec 24, dev niche, primary not opened).
+- Skipped: Codex Cloud iOS preview (paid), MAGI-2 / Meta sphere-t2i open weights (non-commercial, dev), chip export law and China AI law (no consumer angle), Springer Nature outage, AI-detector audit of The Rumpus, Kotaku "Claude kill" claim (deleted post, unverified).
+- Cost 0 credits. No email needed.
