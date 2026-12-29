@@ -40,6 +40,8 @@ const coinG=new T.CylinderGeometry(.12,.12,.035,28);
 const stack=[];for(let k=0;k<24;k++){const m=new T.Mesh(coinG,goldM);m.castShadow=true;S.add(m);stack.push(m)}
 const fly=[];for(let k=0;k<6;k++){const m=new T.Mesh(coinG,goldM);m.castShadow=true;S.add(m);fly.push(m)}
 fly[0].material=new T.MeshBasicMaterial({color:'#ffcf33',toneMapped:false});
+const pile=[];for(let k=0;k<10;k++){const m=new T.Mesh(coinG,goldM);m.castShadow=true;S.add(m);pile.push(m)}
+const spot=new T.SpotLight('#ffd75e',0,9,.38,.5,1.2);S.add(spot);S.add(spot.target);
 const crown=new T.Group();{const band=new T.Mesh(new T.CylinderGeometry(.27,.27,.12,24,1,true),goldM);crown.add(band);for(let k=0;k<5;k++){const sp=new T.Mesh(new T.ConeGeometry(.06,.18,8),goldM);const a=k/5*Math.PI*2;sp.position.set(Math.cos(a)*.25,.14,Math.sin(a)*.25);crown.add(sp)}}S.add(crown);
 const holoM={color:new T.Color(),opacity:1};
 const redRing=new T.Mesh(new T.RingGeometry(.45,.62,48),new T.MeshBasicMaterial({color:'#ff4d4d',toneMapped:false,transparent:true,side:T.DoubleSide}));redRing.rotation.x=-Math.PI/2;S.add(redRing);
@@ -74,7 +76,7 @@ const K=[
  [[0,4.6,6.0],[0,.9,0],[0,4.0,5.2],[0,1.0,0]],
  [[-vx*3.4,2.8,-vz*3.4],[bx,1.15,bz],[-vx*2.7,2.5,-vz*2.7],[bx,1.2,bz]],
  [[-ux*4.4+uz*1.2,3.0,-uz*4.4-ux*1.2],[mx,1.0,mz],[-ux*3.8+uz*.8,2.8,-uz*3.8-ux*.8],[mx,1.05,mz]],
- [[0,8.5,3.5],[0,.6,-.3],[0,7.2,3.0],[0,.6,-.3]],
+ [[-vx*3.4+vz*1.2,4.4,-vz*3.4-vx*1.2],[bx*.55,.95,bz*.55],[-vx*2.8+vz*.9,3.8,-vz*2.8-vx*.9],[bx*.6,1.0,bz*.6]],
  [[-3.6,2.4,4.6],[-.2,1.0,-.6],[-2.6,3.0,5.6],[-.4,1.0,-1.0]],
  [[3.8,4.6,5.6],[0,1.1,-.6],[2.6,4.0,5.2],[0,1.1,-.6]],
  [[-3,5,7],[0,1,0],[-1.6,4.2,6.4],[0,1,0]]];
@@ -93,6 +95,9 @@ function draw(t,c){
  const bad=c==5?clamp((t-HIT.p15+.2)/.4):0;goldM.emissive.set(bad>0?'#5a0a00':'#5a3a00');lakeL.color.copy(C.m).lerp(C.r,bad);ringM.color.copy(C.m).lerp(C.r,c==4||c==5?.85:0);lakeL.intensity=16;
  // crown on boss
  {const s2=robot(BOSS,t,c);crown.position.set(s2.x,1.48+s2.y+Math.sin(t*2)*.01,s2.z);crown.rotation.y=t*.3}
+ // boss's pile of bribes: grows in c3, lit for all to see in c4-c5
+ {const n=c<3?0:c==3?Math.round(clamp((t-HIT.never)/(CH[4]-HIT.never))*6):c<=5?10:0;const px=bx*.62,pz=bz*.62;pile.forEach((m,k)=>{m.visible=k<n;m.position.set(px+(k%2)*.05,.9+k*.05,pz);m.rotation.set(0,k,0);m.scale.set(1.5,1.4,1.5)});
+ const L=c==4?io((t-HIT.see+.3)/.5):c==5?1:0;spot.intensity=60*L;spot.position.set(px*.4,4.2,pz*.4);spot.target.position.set(px,.9,pz);goldM.emissiveIntensity=.35+.5*L}
  // flying coins
  fly.forEach(m=>{m.visible=false;m.scale.setScalar(1)});
  const bu=bribe(t,c);if(bu>=0&&bu<=1){const m=fly[0];m.visible=true;const u=io(bu);const A=[sx*.8,1.05,sz*.8],B=[bx*.8,1.05,bz*.8];m.position.set(A[0]+(B[0]-A[0])*u,A[1]+Math.sin(u*Math.PI)*.75,A[2]+(B[2]-A[2])*u);m.rotation.set(Math.PI/2,u*6,0);m.scale.setScalar(2.2)}
@@ -103,7 +108,7 @@ function pose(id,t0,t1,t,{x,y,rot=0,from=1.35,dur=.36,dx=0}){const e=$(id);let o
 function head(id,t0,t1,t){const e=$(id),o=(t0<0?1:clamp((t-t0)/.12))*(1-clamp((t-t1)/.12));e.style.opacity=o;e.style.transform=`translate(${(1-out3(t0<0?1:(t-t0)/.35))*-90}px,${Math.sin(t*2)*4}px)`}
 const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
 $('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#f3f5f7"/>`:'').join('')).join('')+'<rect x="2" y="2" width="1" height="1" fill="#3DF5C8"/><rect x="5" y="2" width="1" height="1" fill="#3DF5C8"/>';
-const SRC='Source: Baltaji (UIUC) & Varshney (Stony Brook), arXiv 2611.39305, Nov 2026<br>Our 3D illustration, made with code';
+const SRC='Source: Baltaji (UIUC) & Varshney (Stony Brook),<br>arXiv 2611.39305, Nov 2026 · Our 3D illustration, made with code';
 window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
  camera(t,c);draw(t,c);R.render(S,cam);
  $('lab').innerHTML=c==7?'Voice: AI-generated · 3D made with code':SRC;
@@ -119,7 +124,7 @@ window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
  pose('nx',CH[7]+.06,END+1,t,{x:540,y:600,rot:1.5});
  {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const A=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=A[0][0]-.02&&t<Math.min(nx,A[A.length-1][0]+.85);let k=0;A.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+A.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
  {const p=new T.Vector3(sx,1.85,sz).project(cam);const X=(p.x+1)/2*1080,Y=(1-p.y)/2*1920;const on=(c==0||c==3)?1:0;const e=$('tag'),tx=Math.min(X+175,710),ty=Y+95;e.style.opacity=on;e.style.left=(tx)+'px';e.style.top=(ty-25)+'px';const L=$('lnl');L.setAttribute('x1',X+75);L.setAttribute('y1',Y+95);L.setAttribute('x2',tx);L.setAttribute('y2',ty);L.style.opacity=on}
- {const p=new T.Vector3(bx,.55,bz).project(cam);const X=(p.x+1)/2*1080,Y=(1-p.y)/2*1920;const on=(c==0||c==2)?1:0;const e=$('tag2');e.style.opacity=on;e.style.left=Math.max(40,Math.min(X-e.offsetWidth/2,1000-e.offsetWidth))+'px';e.style.top=(Y-25)+'px'}
+ {const p=new T.Vector3(bx,.55,bz).project(cam);const X=(p.x+1)/2*1080,Y=(1-p.y)/2*1920;const on=c==0?1:0;const e=$('tag2');e.style.opacity=on;e.style.left=Math.max(40,Math.min(X-e.offsetWidth/2,1000-e.offsetWidth))+'px';e.style.top=(Y-25)+'px'}
  let wx=-900;[CH[3],CH[4],CH[7]].forEach(x=>{const z=(t-(x-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await seek(0);window.READY=true;
