@@ -1,0 +1,27 @@
+Send this to your family, then pick your secret word together. 📞
+We tested it: AI's 2027, on the record. Follow to see what it gets wrong. First update: February 1.
+
+We asked Claude Opus 5.6 the same questions 10 separate times, then took the average:
+
+🧺 A robot under $5,000 folds laundry with no remote human help: 5%
+🔥 2027 is the hottest year ever recorded: 86%
+🔓 One confirmed hack hits 100 million people or more: 43%
+📱 The next iPhone Pro starts above $1,199: 31%
+👽 The US government confirms alien life: 1%
+🌑 Total solar eclipse on August 2: certain. That's astronomy, not AI. You'll need to be on the path across southern Spain, North Africa or the Middle East to see it go fully dark
+
+We also asked what most people won't see coming. Bleached coral reefs came up most (4 of 10). The one you can act on: 3 of 10 warned about cloned voices that sound like your family.
+
+Your secret word, in 3 steps:
+1. Pick a word that isn't on your social media
+2. Tell your family in person
+3. Strange call asking for help? Ask for the word, or hang up and call back on the number you know
+
+All 10 questions, every answer and the exact prompt are saved on our page before the year starts. Tap the link in our bio.
+
+How we made it: Claude Opus 5.6 gave the predictions and wrote every island in code (Three.js, a free 3D toolkit). No video generator. The voice is a free AI voice, and the sounds are made with code.
+
+The honest part: these are guesses, not facts. We gave the AI current facts first, and it can still be wrong. That's why we grade each one when its result is in.
+
+Sources: our own test, Dec 28, 2026. Met Office 2027 forecast, Dec 10, 2026. NASA eclipse page. More links on our page.
+Made with AI. Voice: AI-generated.

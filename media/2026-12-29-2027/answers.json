@@ -1,0 +1,202 @@
+[
+{
+"copy": 1,
+"gas": 56,
+"heat": 88,
+"phone": 30,
+"hack": 45,
+"robot": 5,
+"crew": 48,
+"moon": 1,
+"quake": 62,
+"storm": 14,
+"aliens": 1,
+"surprise": "Coral reefs could suffer record bleaching from ocean heat, making some famous snorkeling spots look ghostly white.",
+"why": {
+"gas": "Summer prices usually beat December, but 2026's spike may still be fading.",
+"hack": "Giant breaches are common; official confirmation above 100 million is rarer.",
+"robot": "Today's folding robots still need remote humans, and cheap ones struggle.",
+"aliens": "No verified evidence exists, and official confirmation would need extraordinary proof."
+}
+},
+{
+"copy": 2,
+"gas": 60,
+"heat": 86,
+"phone": 27,
+"hack": 42,
+"robot": 5,
+"crew": 48,
+"moon": 1,
+"quake": 62,
+"storm": 27,
+"aliens": 1,
+"surprise": "Many people will start asking family for a secret code word, because cloned voices on phone calls sound completely real.",
+"why": {
+"gas": "Summer usually costs more than December, but prices have been falling.",
+"hack": "Giant breaches happen often, but confirmed counts above 100 million are rarer.",
+"robot": "Today's robots still need remote humans, and full independence is hard.",
+"aliens": "No solid evidence exists, and official confirmation would need extraordinary proof."
+}
+},
+{
+"copy": 3,
+"gas": 52,
+"heat": 83,
+"phone": 33,
+"hack": 42,
+"robot": 4,
+"crew": 45,
+"moon": 1,
+"quake": 62,
+"storm": 18,
+"aliens": 1,
+"surprise": "Many people will casually let AI make phone calls for them, and businesses will answer with AI too.",
+"why": {
+"gas": "Summer usually lifts prices, but 2026's spike may still be fading.",
+"hack": "Huge claims are common; official confirmation at that size is rare.",
+"robot": "Folding alone is hard, and today's robots still need human helpers.",
+"aliens": "No verified evidence exists, and confirming it would take years."
+}
+},
+{
+"copy": 4,
+"gas": 50,
+"heat": 87,
+"phone": 35,
+"hack": 46,
+"robot": 4,
+"crew": 42,
+"moon": 1,
+"quake": 62,
+"storm": 22,
+"aliens": 1,
+"surprise": "Record ocean heat bleaches coral reefs so badly that some famous dive spots close to let them recover.",
+"why": {
+"gas": "Summer usually lifts prices, but they have been falling since the $4 peak.",
+"hack": "Huge breaches happen often, but companies rarely confirm numbers that big.",
+"robot": "Cheap robots still need remote human help; one year is too short.",
+"aliens": "No confirmed evidence exists, and proof would take years of checking."
+}
+},
+{
+"copy": 5,
+"gas": 52,
+"heat": 85,
+"phone": 35,
+"hack": 38,
+"robot": 4,
+"crew": 50,
+"moon": 1,
+"quake": 63,
+"storm": 27,
+"aliens": 1,
+"surprise": "Many people will talk to AI phone agents for everyday errands and never realize it was not a person.",
+"why": {
+"gas": "Summer usually lifts prices, but they have been falling from $4.",
+"hack": "Giant breaches happen, but confirmed counts above 100 million are rare.",
+"robot": "Today's cheap folding robots still need remote humans; one year is short.",
+"aliens": "No verified evidence exists, and official confirmation would need extraordinary proof."
+}
+},
+{
+"copy": 6,
+"gas": 57,
+"heat": 88,
+"phone": 30,
+"hack": 42,
+"robot": 6,
+"crew": 40,
+"moon": 1,
+"quake": 64,
+"storm": 36,
+"aliens": 1,
+"surprise": "Many people will start using a family code word because cloned voices sound exactly like their relatives.",
+"why": {
+"gas": "Summer prices usually rise from December, but 2026's spike is still fading.",
+"hack": "Huge breaches happen often, but confirmed counts above 100 million are rare.",
+"robot": "Laundry is hard; today's cheapest robots still need remote human help.",
+"aliens": "No verified evidence exists, and official confirmation would need extraordinary proof."
+}
+},
+{
+"copy": 7,
+"gas": 55,
+"heat": 86,
+"phone": 30,
+"hack": 42,
+"robot": 5,
+"crew": 38,
+"moon": 1,
+"quake": 62,
+"storm": 30,
+"aliens": 1,
+"surprise": "Coral reefs suffer another massive worldwide bleaching as record ocean heat lingers, even after El Nino fades.",
+"why": {
+"gas": "Summer driving usually lifts prices, but they are falling from 2026 highs.",
+"hack": "Huge breaches are common, but officially confirmed 100 million counts are rarer.",
+"robot": "Today's cheap folding robots still need remote humans; one year is short.",
+"aliens": "No verified evidence exists, and official confirmation would need extraordinary proof."
+}
+},
+{
+"copy": 8,
+"gas": 49,
+"heat": 88,
+"phone": 30,
+"hack": 42,
+"robot": 4,
+"crew": 45,
+"moon": 1,
+"quake": 64,
+"storm": 13,
+"aliens": 1,
+"surprise": "Many people will start asking for proof that a caller is human, even when the voice sounds like family.",
+"why": {
+"gas": "Summer demand lifts prices, but they have been falling since last summer.",
+"hack": "Huge breaches are common, but officially confirmed 100 million counts are rare.",
+"robot": "Cheap folding robots still need remote humans; one year is too short.",
+"aliens": "No verified evidence exists, and official confirmation would need extraordinary proof."
+}
+},
+{
+"copy": 9,
+"gas": 57,
+"heat": 84,
+"phone": 27,
+"hack": 52,
+"robot": 4,
+"crew": 45,
+"moon": 1,
+"quake": 64,
+"storm": 42,
+"aliens": 1,
+"surprise": "The Atlantic hurricane season could turn busy again, because El Nino may fade before its late-summer peak.",
+"why": {
+"gas": "Summer usually costs more than December, but prices are still falling.",
+"hack": "Huge breaches are common, but confirmed counts above 100 million are rarer.",
+"robot": "Cheap robots still need human help, and laundry is surprisingly hard.",
+"aliens": "No verified evidence exists, and official confirmation would need extraordinary proof."
+}
+},
+{
+"copy": 10,
+"gas": 57,
+"heat": 88,
+"phone": 30,
+"hack": 42,
+"robot": 4,
+"crew": 45,
+"moon": 1,
+"quake": 62,
+"storm": 15,
+"aliens": 1,
+"surprise": "Coral reefs worldwide bleach so badly in the record heat that some famous dive spots close to visitors.",
+"why": {
+"gas": "Summer usually lifts prices, but they have been falling since the peak.",
+"hack": "Giant breaches happen often, but companies rarely confirm numbers that big.",
+"robot": "Today's cheap ones still need remote humans; one year is short.",
+"aliens": "No confirmed evidence exists, and official proof would take years."
+}
+}
+]

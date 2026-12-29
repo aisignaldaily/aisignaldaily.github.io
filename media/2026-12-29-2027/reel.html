@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#v{position:absolute;left:0;top:0}#grad{position:absolute;inset:0;background:linear-gradient(rgba(16,10,44,.42),rgba(16,10,44,0) 26%,rgba(16,10,44,0) 62%,rgba(16,10,44,.36) 76%,rgba(16,10,44,.2))}
+.o{position:absolute;opacity:0;white-space:nowrap}.hl{text-decoration:none;position:relative;display:inline-block;isolation:isolate;padding:0 16px;color:#06110e;text-shadow:none}.hl::before{content:"";position:absolute;inset:-4px -2px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
+.big{left:40px;width:900px;text-align:center;top:262px;font:92px/1.14 Anton;color:#fff;letter-spacing:1px;text-shadow:0 5px 0 rgba(20,12,50,.55),0 8px 30px rgba(20,12,50,.75);transform-origin:50% 50%}#h_robot,#h_hack{font-size:78px}
+#cap{position:absolute;left:40px;width:900px;top:1346px;text-align:center;font:78px/1.15 InterB;letter-spacing:-2px;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.5),0 6px 30px rgba(0,0,0,.95)}#cap i{font-style:normal;color:var(--mint)}
+#lab{position:absolute;left:60px;top:1452px;font:22px InterM;color:#e3eaf3;background:rgba(7,11,19,.72);padding:6px 14px;border-radius:10px}
+#bit{position:absolute;left:868px;top:1350px;opacity:.95}
+</style></head><body><canvas id="v" width="1080" height="1920" style="filter:saturate(1.16) contrast(1.05)"></canvas><div id="grad"></div>
+<div class="o big" id="h0">AI <u class="hl">PREDICTS</u></div><div class="o big" id="h0b">LAST ONE: <u class="hl">YOUR FAMILY</u></div><div class="o big" id="h_heat">HOTTEST YEAR <u class="hl">EVER?</u></div><div class="o big" id="h_phone">PRICIER <u class="hl">IPHONE PRO?</u></div><div class="o big" id="h_hack">ONE HACK, <u class="hl">100M</u> PEOPLE?</div><div class="o big" id="h_robot">ROBOT LAUNDRY, <u class="hl">NO HELP?</u></div><div class="o big" id="h_eclipse">TOTAL ECLIPSE <u class="hl">AUG 2</u></div><div class="o big" id="h_aliens">ALIENS <u class="hl">CONFIRMED?</u></div><div class="o big" id="h8a">FAKE <u class="hl">FAMILY</u> CALLS</div><div class="o big" id="h8">PICK A <u class="hl">SECRET WORD</u></div><div class="o big" id="h9">FOLLOW. WE <u class="hl">GRADE IT</u></div>
+<svg id="bit" width="76" height="70" viewBox="0 0 8 8" shape-rendering="crispEdges" data-nocount></svg>
+<div id="cap" data-nocount></div><div id="lab" data-nocount>Made with AI · Voice: AI-generated · Claude Opus 5.6, 10 answers, Dec 28, 2026</div>
+<script src="timing.js"></script><script>
+const $=i=>document.getElementById(i),x=$('v').getContext('2d');
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];$('bit').innerHTML=BIT.map((r,y)=>[...r].map((c,k)=>c=='X'?`<rect x="${k}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=v=>{v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},eo=v=>1-Math.pow(1-cl(v),3);
+// start, clip, frames, playback speed
+const HD=T.H;
+const IM={};const load=s=>IM[s]||(IM[s]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s}));
+const fr=t=>load(`f/${String(Math.round(cl(t*30,0,Math.round(T.dur*30)-1))).padStart(4,'0')}.jpg`);
+window.seek=async t=>{if(Object.keys(IM).length>40)for(const k in IM)delete IM[k];const im=await fr(t);if(im)x.drawImage(im,0,0);
+ $('bit').style.opacity=.95;
+ for(const[id,a,b]of HD){const q=a<0?1:eo((t-a)/.25);$(id).style.opacity=t>=a&&t<b?q:0;$(id).style.transform=`translateY(${(1-q)*-30}px) scale(${1+.12*(1-q)+(a<0?.05*Math.sin(Math.PI*cl((t-.6)/.3)):0)})`}
+ let html='';for(const l of T.W)if(t>=l.a-.05&&t<l.b+.35){let ci=0;l.w.forEach((w,j)=>{if(t>=w[1])ci=j});let G=[],c=[];l.w.forEach((w,j)=>{c.push(j);if(c.length==3||/[.,?]$/.test(w[0])){G.push(c);c=[]}});if(c.length)G.push(c);html=G.find(z=>z.includes(ci)).map(j=>j==ci?`<i>${l.w[j][0]}</i>`:l.w[j][0]).join(' ')}
+ $('cap').innerHTML=html;$('bit').style.top=1236+'px';$('bit').style.transform=`translateY(${Math.sin(t*5)*3}px) rotate(${Math.sin(t*2.6)*5}deg)`;
+};window.READY=document.fonts.ready.then(()=>1);
+</script></body></html>
