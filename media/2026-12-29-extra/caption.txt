@@ -1,0 +1,25 @@
+Send this to the friend who's been "making a website someday" for 3 years. 🐶
+Follow + comment PROMPT for the fill-in-the-blank template and our settings.
+
+How we made it No. 6: a page you can play with.
+
+1️⃣ One prompt. We made up a mobile dog groomer with only a phone number, gave Claude (Opus 5.5) the prices, hours and area, and asked for one HTML file. 4 min 47 s later the page was done. We edited 0 lines of code.
+2️⃣ The surprise: zero reviews. The prompt said "Only use facts I gave you," so it wrote no reviews at all and asked us for real ones instead.
+3️⃣ One line did the fun part: "a big slider where people drag to set their dog's weight… the price changes live." Drag the paw, the dog grows, the price follows.
+
+The play-the-price rule: people scroll past a price list, but they stop to play with a price.
+
+How we made it:
+- Tool: Claude Opus 5.5, one prompt, fresh chat (Dec 18, 2026)
+- The video: the live page filmed today, the paw moved by code
+- No image or video generator, 0 credits
+- To put it online free: drag the folder onto Netlify Drop, then log in right away to claim it
+
+The honest part: the business is made up. Check every price and tap the button on your own phone before you share yours. The button opens a text, and the customer still presses send.
+
+Try the dog yourself: it's on our links page (link in bio).
+
+How we made it is our 3:15 PM CT series. Follow for No. 7.
+
+Source: our own run, Dec 18, 2026. Made with AI. Voice: AI-generated. No music.
+#claudeai #smallbusiness

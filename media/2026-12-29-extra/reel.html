@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- Tue Dec 29, 2026 3:15 PM: HOW WE MADE IT No. 6 (one prompt built this website). Footage = the live page builds/dog-groomer (START IT WITH AI No. 1, Dec 18: Claude Opus 5.5, one prompt, 4 min 47 s, 0 edits), filmed fresh here: the paw slider is driven frame by frame and the page's own spring physics run on Playwright's fake clock. window.seek(t) then clock.runFor(1000/30). Serve repo root on :8766. 0 credits. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#fw{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1;transform-origin:50% 50%;border-radius:0;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+iframe{position:absolute;left:0;top:0;width:432px;height:768px;border:0;transform:scale(2.5);transform-origin:0 0}
+#dim{position:absolute;inset:0;background:#070b13;z-index:2;opacity:0}
+#grad{position:absolute;inset:0;z-index:3;background:linear-gradient(rgba(7,11,19,.55) 0%,rgba(7,11,19,0) 14%)}
+.ser{position:absolute;left:62px;top:150px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:28px InterB;letter-spacing:1.5px}
+#bit{position:absolute;z-index:20;left:950px;top:146px}
+.o{position:absolute;opacity:0}
+.panel{z-index:17;left:30px;top:128px;width:1020px;height:412px;border-radius:34px;background:rgba(10,14,22,.99);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.big{z-index:18;color:#fff;font:120px/1.08 Anton;letter-spacing:2px;white-space:nowrap}
+.big u,.cap u{text-decoration:none;position:relative;isolation:isolate;padding:0 14px;color:#06110e}
+.big u::before,.cap u::before{content:"";position:absolute;inset:8px -2px 6px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
+#hook,#rv,#rv2,#lo{left:84px;top:252px}
+.cap{z-index:18;color:#fff;font:84px/1.08 InterB;letter-spacing:-2.4px;white-space:nowrap;left:210px;top:318px}
+.num{z-index:19;left:70px;top:300px;width:118px;height:118px;border-radius:50%;background:var(--mint);color:#06110e;font:84px/118px Anton;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.stamp{font:96px/1.12 Anton;letter-spacing:2px;border:11px solid;border-radius:22px;padding:2px 30px;background:rgba(10,14,22,.95);z-index:15;box-shadow:0 22px 50px rgba(0,0,0,.6);white-space:nowrap}
+.red{color:var(--red);border-color:var(--red)}.mnt{color:var(--mint);border-color:var(--mint)}
+.pc{left:70px;top:1090px;width:900px;background:#fffdf6;border-radius:30px;padding:26px 38px 30px;z-index:12;box-shadow:0 30px 70px rgba(0,0,0,.65);box-sizing:border-box}
+.pc .k{font:26px InterB;letter-spacing:2px;color:#5b6577;margin-bottom:8px}
+.pc .p{font:58px/1.25 InterB;letter-spacing:-1.4px;color:#0b1018;white-space:nowrap}
+.pc u{text-decoration:none;position:relative;isolation:isolate;padding:0 8px}
+.pc u::before{content:"";position:absolute;inset:6px -2px 4px;background:var(--mint);z-index:-1;border-radius:10px;transform:rotate(-1deg)}
+#rule{left:84px;top:252px}
+#end{left:60px;top:660px;width:960px;z-index:16}
+#end .b{font:116px/1 Anton;letter-spacing:2px;color:#fff;margin-bottom:22px;text-shadow:0 8px 30px rgba(0,0,0,.7)}
+#end .b u{text-decoration:none;position:relative;isolation:isolate;padding:0 16px;color:#06110e}
+#end .b u::before{content:"";position:absolute;inset:6px -2px 2px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.5deg)}
+#end .sub{font:58px/1.15 InterB;letter-spacing:-1.4px;color:#e9f1ff;margin-bottom:56px}
+#end .nx{background:#101b2c;border:3px solid var(--mint);border-radius:30px;padding:30px 40px}
+#end .nx .k{font:34px InterB;letter-spacing:2px;color:var(--mint);margin-bottom:14px}
+#end .nx .w{font:68px/1.1 InterB;letter-spacing:-1.8px;color:#fff}
+#lab{position:absolute;z-index:21;left:62px;top:556px;background:rgba(7,11,19,.9);border:2px solid var(--mint);color:var(--mint);font:24px InterB;letter-spacing:2px;padding:8px 18px;border-radius:12px;white-space:nowrap}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--mint);z-index:30;transform:scaleX(0);transform-origin:0 50%}
+#paw{position:absolute;z-index:14;width:150px;height:150px;border-radius:50%;border:8px solid var(--mint);box-shadow:0 0 0 4px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+</style></head><body>
+<script src="timing.js"></script>
+<div id="fw"><iframe id="f" src="../../builds/dog-groomer/index.html"></iframe></div><div id="dim"></div><div id="grad"></div>
+<div class="ser" data-nocount>HOW WE MADE IT · No. 6 ↓</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="paw"></div>
+<div class="o panel" id="pan"></div>
+<div class="o big" id="hook">SAME BATH.<br><u>$65 → $140.</u></div>
+<div class="o big" id="rv2">ONE PROMPT.<br><u>AI BUILT IT.</u></div>
+<div class="o stamp mnt" id="s47" style="left:70px;top:650px">4:47 · 0 EDITS</div>
+<div class="o big" id="lo">ZERO<br><u>REVIEWS.</u></div>
+<div class="o num" id="n1" data-nocount>1</div><div class="o num" id="n2" data-nocount>2</div><div class="o num" id="n3" data-nocount>3</div>
+<div class="o pc" id="p2" style="top:650px"><div class="k" data-nocount>OUR PROMPT SAID</div><div class="p">"Only use facts</div><div class="p"><u>I gave you."</u></div></div>
+<div class="o stamp mnt" id="nfr" style="left:200px;top:930px;font-size:72px">IT ASKED FOR REAL ONES</div>
+<div class="o big" id="rule">PLAY-THE-PRICE<br><u>RULE</u></div>
+<div class="o" id="end"><div class="b">COMMENT <u>PROMPT</u></div><div class="nx"><div class="k" data-nocount>HOW WE MADE IT · DAILY</div><div class="w">Follow for No. 7.</div></div></div>
+<div id="lab" data-nocount>MADE WITH AI · VOICE: AI-GENERATED</div>
+<div id="wipe"></div>
+<script>
+const $=id=>document.getElementById(id);
+const T=window.TM;
+const BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];
+$('bit').innerHTML=BIT.map((r,y)=>[...r].map((ch,x)=>ch=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const ease=x=>1-Math.pow(1-cl(x),3);const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const sm=x=>{x=cl(x);return x*x*(3-2*x)};
+let t_=0,W,R;
+$('f').addEventListener('load',async()=>{W=$('f').contentWindow;R=W.document.getElementById('range');
+ await document.fonts.ready;window.READY=true});
+function show(id,a,b,dy=40){const e=$(id);const k=cl((t_-a)/.25)*cl((b-t_)/.2);e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t_-a)/.35))*dy}px)`;return k}
+// slider path: key times -> position 0..1 (smoothstep between keys)
+const TT=window.TM;
+function sl(t){const L=TT.l,k=TT.k;const K=[[0,1],[.5,1],[k.s65-.5,.04],[k.s65+.3,.04],[k.s140-.2,1],[L[1]+1.2,.15],[L[1]+2.6,1],[L[2],.3],[L[2]+1.6,1],[L[3],.08],[L[3]+1.4,1],[k.end,.5],[TT.dur,.9],[TT.dur+1,.9]];
+ for(let i=0;i<K.length-1;i++){const[a,p]=K[i],[b,q]=K[i+1];if(t<b)return p+(q-p)*sm((t-a)/(b-a))}return K[K.length-1][1]}
+window.seek=function(t){t_=t;const L=TT.l,k=TT.k,EC=k.end;
+ const p=sl(t);if(R){R.value=Math.round(p*1000);R.dispatchEvent(new W.Event('input',{bubbles:true}))}
+ $('fw').style.transform=`scale(${1.03+.03*Math.sin(t*.9)})`;
+ $('dim').style.opacity=t>=EC?.78*cl((t-EC)/.3):0;
+ const pw=$('paw');const px=130+p*820;pw.style.left=(px-75)+'px';pw.style.top=(1365-75)+'px';pw.style.opacity=t<EC?.95:0;pw.style.transform=`scale(${1+.06*Math.sin(t*7)})`;
+ show('pan',-1,EC,0);
+ show('hook',-1,L[1]-.05,30);
+ show('rv2',L[1]-.05,L[2]-.1,30);
+ show('s47',k.s47,L[2]-.1,0);$('s47').style.transform=`rotate(${-4+Math.sin(t*2)*1.2}deg) scale(${1.4-.4*back((t-k.s47)/.3)})`;
+ show('lo',L[2]-.05,L[3]-.1,30);
+ show('p2',k.said,L[3]-.1,40);$('p2').style.transform+=` rotate(${-1.5+Math.sin(t*1.9)*1}deg)`;
+ show('nfr',k.asked,L[3]-.1,0);$('nfr').style.transform=`rotate(${-4+Math.sin(t*2)*1.2}deg) scale(${1.4-.4*back((t-k.asked)/.3)})`;
+ [['n1',L[1]-.05,L[2]-.05],['n2',L[2]-.05,L[3]-.05],['n3',L[3],EC]].forEach(([n,a,b])=>{const on=t>=a&&t<b;const e=$(n);e.style.opacity=on?1:0;e.style.left='820px';e.style.top='560px';e.style.transform=`scale(${on?back((t-a)/.3):1}) rotate(${Math.sin(t*2.2)*5}deg)`});
+ show('rule',L[3],EC-.05,30);
+ show('end',EC,TT.dur+1,40);$('end').querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.6}deg) translateY(${Math.sin(t*3.3)*10}px)`;$('end').querySelector('.b').style.transform=`scale(${1+0.03*Math.sin(t*4)})`;
+ $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
+ const wp=$('wipe');let wk=0;for(const a of [L[2],EC]){const d=t-a+.18;if(d>0&&d<.36)wk=d<.18?d/.18:1-(d-.18)/.18}wp.style.transform=`scaleX(${wk})`;
+};
+</script></body></html>
