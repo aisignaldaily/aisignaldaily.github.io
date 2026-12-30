@@ -1,7 +1,7 @@
 Send this to whoever's hosting New Year's Eve 🎆
 Follow for AI vs AI No. 5 tonight, 7:45 PM: can 11 good AIs fix 1 rogue AI?
 
-Same prompt. 1 minute vs 4.5 minutes.
+One prompt, fireworks for your TV at midnight. One AI took 1 minute. The other took 4.5.
 
 We gave two Claude models the exact same request: Claude Haiku 5.5 (Anthropic's fast model) and Claude Opus 5.5 (from its top Opus line). One try each, no fixes. We didn't even open the files before filming.
 
@@ -16,7 +16,7 @@ How we made it:
 3. No image or video generator. Everything you see is code the AIs wrote.
 4. We filmed both pages and put them side by side. Times are from our run.
 
-Try it tomorrow: paste the prompt into Claude, save the answer as a .html file, open it in your browser, go full screen and cast that tab to your TV at midnight. Your result will look different from ours. Both of our versions are on our links page (link in bio).
+Try it tomorrow: paste the prompt into Claude, save the answer as a .html file, open it in Chrome, go full screen and cast the tab to your TV at midnight (iPhone: open it, then AirPlay screen mirroring). Your result will look different from ours. Both of our versions are on our links page (link in bio).
 
 Which one goes on your TV: fast or top?
 
