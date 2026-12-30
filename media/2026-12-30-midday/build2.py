@@ -75,20 +75,23 @@ im, d = base(4, N); hl_text(d, 60, 322, [("Open in Chrome. ", False), ("Cast it.
 im.save(f"{HERE}/ov2/b4.png"); beats.append((S[3], S[4] - 0.1, "b4", ["Open in Chrome. Cast it."]))
 # 5 end: next episode (line 4)
 im, d = base(0, N, labels=False)
-d.rectangle((0, PT, W, PB + PH), fill=(6, 9, 15, 120))
-d.rounded_rectangle((60, 720, 1020, 1110), radius=28, fill=(10, 14, 22, 240), outline=ACC, width=5)
+d.rectangle((0, PT, W, PB + PH), fill=(6, 9, 15, 140))
+d.rounded_rectangle((60, 720, 1020, 1210), radius=28, fill=(10, 14, 22, 240), outline=ACC, width=5)
 d.text((104, 756), "NEXT · AI VS AI No. 5 · TONIGHT 7:45 PM CT", font=F(IB, 32), fill=ACC)
 hl_text(d, 104, 830, [("11 good AIs", False)], 104); hl_text(d, 104, 950, [("vs ", False), ("1 rogue", True)], 104)
 d.text((104, 1140), "Follow so you don't miss it", font=F(IB, 40), fill=WHITE)
-im.save(f"{HERE}/ov2/b5.png"); beats.append((S[4] - 0.1, END, "b5", ["11 good AIs", "vs 1 rogue"]))
+im.save(f"{HERE}/ov2/b6.png")
+im, d = base(0, N); hl_text(d, 60, 322, [("AI vs AI ", False), ("No. 5", True)], 80)
+im.save(f"{HERE}/ov2/b5.png"); E2 = S[4] + 3.2
+beats.append((S[4] - 0.1, E2, "b5", ["AI vs AI No. 5"])); beats.append((E2, END, "b6", ["11 good AIs", "vs 1 rogue"]))
 gate = [w for x in beats for w in x[3]]
 open(f"{HERE}/gate.html", "w").write("<html><body>" + "".join(f"<div>{g}</div>" for g in gate) + "".join(
     f"<div class='credit'>{c}</div>" for c in [LABEL, "AI VS AI · EXTRA", "FAST AI · Claude Haiku 5.5", "TOP AI · Claude Opus 5.5",
     "NEXT · AI VS AI No. 5 · TONIGHT 7:45 PM CT", "Follow so you don't miss it"]) + "</body></html>")
 
 # panel tracks: (source start, duration[, zoom]) segments, back to back
-h1 = S[1]; seg_h = [(1.0, 1.1), (6.75, 1.0), (13.25, 1.0), (19.25, 1.05), (31.0, 9.9)]
-seg_o = [(2.5, 1.1), (7.0, 1.1), (12.0, 0.9), (17.25, 1.35), (23.6, 9.9)]
+h1 = S[1]; seg_h = [(1.3, 0.9), (7.0, 0.85), (13.5, 0.85), (19.5, 0.9), (31.0, 9.9)]
+seg_o = [(2.75, 0.85), (7.25, 1.0), (12.0, 0.9), (17.25, 1.35), (24.0, 9.9)]
 def trim_to(segs, total):
     out, t = [], 0
     for s0, du in segs:
@@ -100,7 +103,7 @@ rest = END - h1
 tail_h = [(23.5, rest)]                     # haiku 2027 lands ~1 s into "the fast one"
 b3s, b3d = S[2], S[3] - S[2]
 o_after = hook_o[-1][0] + hook_o[-1][1]         # opus keeps playing through "the fast one"
-tail_o = [(o_after, b3s - h1), (30.0, b3d, "zoom"), (o_after + b3s - h1, END - S[3])]
+tail_o = [(o_after, b3s - h1), (30.0, b3d, "zoom"), (19.0, END - S[3])]
 def track(inp, segs, name):
     parts, labs = [f"[{inp}:v]split={len(segs)}" + "".join(f"[{name}s{i}]" for i in range(len(segs)))], []
     for i, sg in enumerate(segs):
@@ -120,7 +123,8 @@ for i, (st, en, n, _) in enumerate(beats):
     fin = f"fade=t=in:st={st:.2f}:d={fi}:alpha=1," if st > 0 else ""
     fout = f",fade=t=out:st={en - fi:.2f}:d={fi}:alpha=1" if en < END else ""
     fc.append(f"[{k}:v]format=rgba,{fin.rstrip(',')}{fout}[ov{i}]".replace("rgba,[", "rgba[").replace("rgba,,", "rgba,"))
-    fc.append(f"[{last}][ov{i}]overlay=0:0:enable='between(t,{st:.2f},{en:.2f})'[c{i}]"); last = f"c{i}"
+    yy = f"'-14*(t-{st:.2f})'" if n == "b6" else "0"
+    fc.append(f"[{last}][ov{i}]overlay=0:{yy}:enable='between(t,{st:.2f},{en:.2f})'[c{i}]"); last = f"c{i}"
 args += ["-filter_complex", ";".join(fc), "-map", f"[{last}]", "-t", str(END), "-r", "30",
          "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", f"{HERE}/silent.mp4"]
 subprocess.run(args, check=True); print("silent.mp4", END, [(round(a, 2), round(c, 2), n) for a, c, n, _ in beats])
