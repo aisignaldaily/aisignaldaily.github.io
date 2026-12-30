@@ -59,7 +59,6 @@ def base(n, total, dim=None, labels=True):
 N = 4; beats = []
 # 1 hook (line 0)
 im, d = base(1, N); hl_text(d, 60, 296, [("Same prompt.", False)], 62); hl_text(d, 60, 370, [("One wins your ", False), ("TV.", True)], 62)
-d.text((350, 264), "FOR YOUR TV AT MIDNIGHT", font=F(IB, 28), fill=ACC)
 put(im, stamp("1 MIN", 54, 4), 870, PT + 370); put(im, stamp("4.5 MIN", 54, -4), 600, PB + 360)
 im.save(f"{HERE}/ov3/b1.png"); beats.append((0, S[1], "b1", ["Same prompt.", "One wins your TV.", "1 MIN", "4.5 MIN"]))
 # 2 the fast one (line 1)
@@ -77,15 +76,14 @@ im.save(f"{HERE}/ov3/b4.png"); beats.append((S[3], S[4] - 0.1, "b4", ["Open in C
 # 5 end: next episode (line 4)
 im, d = base(0, N, labels=False)
 d.rectangle((0, PT, W, PB + PH), fill=(6, 9, 15, 140))
-d.rounded_rectangle((60, 720, 1020, 1210), radius=28, fill=(10, 14, 22, 252), outline=ACC, width=5)
+d.rounded_rectangle((60, 720, 1020, 1120), radius=28, fill=(10, 14, 22, 252), outline=ACC, width=5)
 d.text((104, 756), "NEXT · AI VS AI No. 5 · TONIGHT 7:45 PM CT", font=F(IB, 32), fill=ACC)
 hl_text(d, 104, 830, [("11 good AIs", False)], 104); hl_text(d, 104, 950, [("vs ", False), ("1 rogue", True)], 104)
-d.text((104, 1140), "Follow so you don't miss it", font=F(IB, 40), fill=WHITE)
 im.save(f"{HERE}/ov3/b6.png"); beats.append((S[4] - 0.1, END, "b6", ["11 good AIs", "vs 1 rogue"]))
 gate = [w for x in beats for w in x[3]]
 open(f"{HERE}/gate.html", "w").write("<html><body>" + "".join(f"<div>{g}</div>" for g in gate) + "".join(
     f"<div class='credit'>{c}</div>" for c in [LABEL, "AI VS AI · EXTRA", "FAST AI · Claude Haiku 5.5", "SLOW AI · Claude Opus 5.5",
-    "NEXT · AI VS AI No. 5 · TONIGHT 7:45 PM CT", "Follow so you don't miss it"]) + "</body></html>")
+    "NEXT · AI VS AI No. 5 · TONIGHT 7:45 PM CT"]) + "</body></html>")
 
 # panel tracks: (source start, duration[, zoom]) segments, back to back
 h1 = S[1]; seg_h = [(1.3, 0.9), (7.0, 0.85), (13.5, 0.85), (19.5, 0.9), (31.0, 9.9)]
