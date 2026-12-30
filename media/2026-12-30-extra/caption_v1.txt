@@ -1,0 +1,23 @@
+Send this to the friend who sends voice memos instead of making ads. 🧽
+Follow + comment PROMPT for our exact prompt, our filming specs and the AI's full step log.
+
+How we made it No. 7: an AI edits a voice memo.
+
+1️⃣ The input: a raw 23-second voice memo from a made-up mobile car detailer, "Marco" (his voice is AI-generated too), with dead air between every sentence.
+2️⃣ One prompt to a fresh Claude helper (Opus 5.5): "Edit this into a promo. Don't change a word." We only added filming specs (size, where text may sit, and a log of every step). It cut 4.82 seconds of silence, kept all 46 words in order, and built the moving text as one HTML file in about 3 minutes.
+3️⃣ The surprise: it added a squeegee that wipes "Dog hair? Coffee spills?" off the screen. We never asked for it. Its own log line: "Adding a squeegee wipe to clear 'Dog hair? Coffee spills?'."
+
+The trick to steal: make the words do what they say. Mess gets wiped, "worse." shakes, a time gets a clock ring.
+
+How we made it:
+- Voice memo: Kokoro (free, open-source text-to-speech), script written by us
+- Editor: Claude Opus 5.5, one prompt, fresh helper, 0 edits by us
+- The video: the AI's edit filmed frame by frame by our code, plus our cards
+- 0 credits, no music
+
+The honest part: the AI guessed each word's timing from the text, so the sync is close, not frame-exact. The business is made up: check every detail before you post your own.
+
+How we made it is our 3:15 PM CT series. Follow for No. 8.
+
+Source: our own run, Dec 30, 2026. Made with AI. Voice: AI-generated. No music.
+#claudeai #smallbusiness

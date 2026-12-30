@@ -22,7 +22,8 @@ Honesty: the reveal must say it's AI before the end (and the caption "Made with 
 4. "Draw your childhood home. Walk back in." (We tested it No. 3, Dec 17; builds/old-house/) beats: 1 the sketch, 2 the one prompt to Claude, 3 the teddy it added that we never drew.
 5. RETIRED Dec 28 (skipped, 2 tries, virality 6.3/6.4, attention 6; re-cut of a posted Reel reads as a rerun; never retry; go to 6). "POV: bathroom break." (Normal -> AI No. 1, Dec 7) beats: 1 the real door clip, 2 the start/end frame trick, 3 cost.
 6. RETIRED Dec 29 (skipped, 2 tries, virality 6.4/6.0, attention 6; a cute price slider is not strange, and the same story as the Dec 18 post; never retry; go to 7+). "One prompt built this website." (START IT WITH AI No. 1, Dec 18; builds/dog-groomer/) beats: 1 the prompt, 2 4 min 47 s, 0 edits, 3 how to put it online free.
-7+. New material only: a new hand-only clip/photo from Raheel or a new 0-credit build. If none, SKIP the day quietly (no email; this is an extra slot) and log "skipped: no new material".
+7. USED Dec 30 (item 71 "Watch Claude edit it": AI edits a raw voice memo; skipped, 2 tries, virality 5.4/5.6; never retry; draft + lessons media/2026-12-30-extra/notes.md).
+8+. New material only: a new hand-only clip/photo from Raheel or a new 0-credit build. If none, SKIP the day quietly (no email; this is an extra slot) and log "skipped: no new material".
 Never reuse one of the 6 above.
 
 ## The Reel (15-25 s, 9:16, voiced)

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Promo</title>
+<style>
+html,body{margin:0;padding:0;background:#071526;}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 35%,#12345a 0%,#0a1f38 55%,#050f1d 100%);
+  font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;}
+.bead{position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85) 0 12%,rgba(160,235,255,.35) 22%,rgba(90,200,240,.10) 60%,rgba(90,200,240,0) 72%);
+  box-shadow:inset -2px -3px 6px rgba(0,30,60,.35);}
+#shine{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(200,250,255,.18) 50%,rgba(255,255,255,0) 60%);}
+.grp{position:absolute;left:70px;top:280px;width:880px;height:1200px;}
+.line{position:absolute;left:0;width:880px;text-align:center;white-space:nowrap;font-weight:900;
+  color:#f4fbff;letter-spacing:-0.02em;line-height:1;}
+.w{display:inline-block;transform-origin:50% 80%;}
+.acc{color:#5ff2e2;}
+.soft{color:#9fc4e0;font-weight:700;}
+#ring{position:absolute;left:0;top:0;}
+#bar{position:absolute;left:70px;top:1600px;width:880px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);}
+#barfill{position:absolute;left:0;top:0;height:8px;border-radius:4px;background:#5ff2e2;}
+#squeegee{position:absolute;top:300px;width:26px;height:1160px;border-radius:13px;
+  background:linear-gradient(90deg,#2a4a6a,#cfe9f5 45%,#7fa9c4);box-shadow:0 0 40px rgba(95,242,226,.55);}
+#pin{position:absolute;}
+</style></head>
+<body>
+<div id="stage">
+  <div id="beads"></div>
+  <div id="shine"></div>
+  <svg id="ring" width="1080" height="1920"><circle id="ringc" cx="540" cy="0" r="0" fill="none" stroke="#5ff2e2" stroke-width="10" stroke-linecap="round"/>
+</svg>
+  <div id="groups"></div>
+  <div id="squeegee"></div>
+  <div id="bar"><div id="barfill"></div></div>
+</div>
+<script>
+(function(){
+var DUR=18.381;
+window.DURATION=DUR;
+// Sentence timings in promo.wav (seconds)
+var S=[
+ {t:"Hey, it's Marco.",s:0.2,e:1.352},
+ {t:"Mobile car detailing.",s:1.702,e:3.025},
+ {t:"I come to you.",s:3.405,e:4.407},
+ {t:"Your driveway, your office, wherever you are.",s:4.717,e:6.957},
+ {t:"Inside and out, about two hours.",s:7.387,e:9.158},
+ {t:"Dog hair?",s:9.588,e:10.399},
+ {t:"Coffee spills?",s:10.709,e:11.69},
+ {t:"I've seen worse.",s:12.2,e:13.203},
+ {t:"Text me a photo of your car, and I'll send you a price the same day.",s:13.783,e:17.601}
+];
+// Screens: lines = [sentenceIndex, text, maxFontPx, class(es) per word via *word*]
+var G=[
+ {lines:[[0,"Hey, it's",120,"soft"],[0,"*Marco.*",250]]},
+ {lines:[[1,"Mobile",190],[1,"car",190],[1,"*detailing.*",190]],shine:true},
+ {lines:[[2,"I come",150],[2,"*to you.*",210],[3,"Your driveway,",96,"soft"],[3,"your office,",96,"soft"],[3,"wherever you are.",96]],pin:true},
+ {lines:[[4,"Inside and out,",130],[4,"about",90,"soft"],[4,"*two hours.*",150]],clock:true},
+ {lines:[[5,"Dog hair?",170],[6,"Coffee spills?",170]],wipe:true},
+ {lines:[[7,"I've seen",150,"soft"],[7,"*worse.*",280]],shake:true},
+ {lines:[[8,"Text me a photo",110],[8,"of your car,",110],[8,"and I'll send you",96,"soft"],[8,"a *price*",150],[8,"*the same day.*",130]]}
+];
+// seeded RNG
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+var R=rng(20261230);
+var beads=[],bd=document.getElementById('beads');
+for(var i=0;i<34;i++){var b=document.createElement('div');b.className='bead';var r=10+R()*46;
+ var o={el:b,x:R()*1080,y:R()*1920,r:r,sp:12+R()*30,ph:R()*6.28,op:.15+R()*.35};
+ b.style.width=b.style.height=(2*r)+'px';bd.appendChild(b);beads.push(o);}
+// word onset estimate: proportional to character position inside its sentence
+var sentWords=S.map(function(x){return x.t.split(' ');});
+var sentCursor=S.map(function(){return 0;});
+function onsetOf(si,wi){var ws=sentWords[si],tot=0,before=0;for(var k=0;k<ws.length;k++){tot+=ws[k].length+1;if(k<wi)before+=ws[k].length+1;}
+ var d=S[si].e-S[si].s;return S[si].s+d*(before/tot)*0.97;}
+var gEl=document.getElementById('groups'),screens=[];
+G.forEach(function(g,gi){var el=document.createElement('div');el.className='grp';gEl.appendChild(el);
+ var lines=[];
+ g.lines.forEach(function(L){var si=L[0],div=document.createElement('div');div.className='line';
+  var size=L[2];div.style.fontSize=size+'px';var inner=document.createElement('span');div.appendChild(inner);
+  var words=[];
+  L[1].split(' ').forEach(function(raw,k){var acc=raw.indexOf('*')>=0||(words.length&&words[words.length-1].accOpen);
+   var open=acc&&raw[raw.length-1]!=='*';var txt=raw.replace(/\*/g,'');
+   var sp=document.createElement('span');sp.className='w'+(acc?' acc':'')+(L[3]&&!acc?' '+L[3]:'');sp.textContent=txt;
+   if(k>0)inner.appendChild(document.createTextNode(' '));inner.appendChild(sp);
+   var wi=sentCursor[si]++;if(sentWords[si][wi]!==txt)console.error('word mismatch',txt,sentWords[si][wi]);
+   words.push({el:sp,t:onsetOf(si,wi),accOpen:open});});
+  el.appendChild(div);lines.push({el:div,inner:inner,size:size,words:words});});
+ screens.push({el:el,g:g,lines:lines,start:S[g.lines[0][0]].s-0.12});});
+// fit each line to 880px wide, then stack vertically centred in the 1200px box
+screens.forEach(function(sc){var gap=0.18,tot=0;
+ sc.lines.forEach(function(l){var f=l.size;l.el.style.fontSize=f+'px';while(l.inner.getBoundingClientRect().width>(sc.g.shake?780:840)&&f>30){f-=2;l.el.style.fontSize=f+'px';}l.size=f;l.h=f*1.05;tot+=l.h;});
+ tot+=gap*sc.lines.reduce(function(a,l){return a+l.size;},0)/sc.lines.length*(sc.lines.length-1);
+ var avg=sc.lines.reduce(function(a,l){return a+l.size;},0)/sc.lines.length;
+ var y=(1200-tot)/2;sc.lines.forEach(function(l){l.el.style.top=y+'px';l.y=y;y+=l.h+gap*avg;});});
+screens.forEach(function(sc,i){sc.end=i+1<screens.length?screens[i+1].start:DUR+1;});
+function clamp(x){return x<0?0:x>1?1:x;}
+function easeOut(x){return 1-Math.pow(1-x,3);}
+function back(x){var c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+var ringc=document.getElementById('ringc'),sq=document.getElementById('squeegee'),
+ shine=document.getElementById('shine'),fill=document.getElementById('barfill');
+function seek(t){t=Math.max(0,Math.min(DUR,+t||0));
+ beads.forEach(function(b){var y=((b.y-b.sp*t)%1920+1920)%1920;var x=b.x+Math.sin(t*0.6+b.ph)*14;
+  b.el.style.transform='translate('+(x-b.r)+'px,'+(y-b.r)+'px)';b.el.style.opacity=b.op;});
+ fill.style.width=(880*t/DUR)+'px';
+ shine.style.opacity=0;sq.style.display='none';ringc.setAttribute('r',0);
+ screens.forEach(function(sc){var vis=t>=sc.start-0.05&&t<sc.end+0.001;sc.el.style.display=vis?'block':'none';if(!vis)return;
+  var outT=sc.end-0.22,o=1,dy=0,clip='none';
+  if(sc.g.wipe){var p=clamp((t-(sc.end-0.42))/0.36);if(p>0){clip='inset(0 0 0 '+(p*100)+'%)';sq.style.display='block';sq.style.left=(70+p*880-13)+'px';}}
+  else if(t>outT){var p2=easeOut(clamp((t-outT)/0.22));o=1-p2;dy=-90*p2;}
+  var sx=0;if(sc.g.shake){var k=sc.lines[1].words[0].t,d=t-k;if(d>0&&d<0.35){sx=Math.sin(d*70)*16*(1-d/0.35);}}
+  sc.el.style.opacity=o;sc.el.style.clipPath=clip;sc.el.style.transform='translate('+sx+'px,'+dy+'px)';
+  sc.lines.forEach(function(l){l.words.forEach(function(w){var p=clamp((t-w.t)/0.2);var s=p>=1?1:0.6+0.4*back(p);
+   w.el.style.opacity=clamp(p*2.5);w.el.style.transform='translateY('+(1-easeOut(p))*50+'px) scale('+s+')';});});
+  if(sc.g.shine){var p3=clamp((t-sc.start-0.6)/0.9);shine.style.opacity=p3>0&&p3<1?1:0;shine.style.transform='translateX('+(-1100+2200*p3)+'px)';}
+  if(sc.g.clock){var L=sc.lines[2],cy=280+L.y+L.size*0.5,p4=easeOut(clamp((t-L.words[0].t)/0.5));
+   ringc.setAttribute('cy',cy);ringc.setAttribute('r',p4*430);ringc.setAttribute('stroke-dasharray',(2*Math.PI*430)+'');
+   ringc.setAttribute('stroke-dashoffset',(2*Math.PI*430)*(1-p4*0.75)+'');ringc.setAttribute('opacity',0.35*o);}
+ });
+}
+window.seek=seek;seek(0);
+})();
+</script>
+</body></html>

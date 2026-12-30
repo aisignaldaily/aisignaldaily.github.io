@@ -1,0 +1,25 @@
+function editTime(t){const L=TT.l;
+ if(t<L[1])return 11.64+t*0.15;              // hook: the squeegee wipe, slow motion, words readable on frame 1
+ if(t<L[2])return 0.2;                       // BEFORE: footage hidden under the raw memo card
+ if(t<L[3])return 0.15+(t-L[2]);             // AFTER: the edit from its start, with its own audio
+ if(t<15.8)return 3.1+(t-L[3])*0.9;          // dimmed under the prompt card
+ if(t<L[5])return 11.6+(t-15.8)*0.17;        // the wipe again while the narrator says "drew the squeegee"
+ if(t<L[6])return 12.12+(t-L[5])*0.3;        // "I've seen worse." under the rule
+ return 13.2}
+window.seek=function(t){t_=t;const L=TT.l,k=TT.k,EC=L[6];
+ if(W&&W.seek)W.seek(Math.min(18.3,editTime(t)));
+ const zoom=t<L[1]?1.07-0.03*t/L[1]:1.03+.02*Math.sin(t*.9);$('fw').style.transform=`scale(${zoom})`;
+ let d=0;if(t>=L[1]&&t<L[2])d=.96;else if(t>=L[3]&&t<15.8)d=.9;else if(t>=15.8&&t<L[5])d=.15;else if(t>=L[5]&&t<EC)d=.5;else if(t>=EC)d=.5+.5*cl((t-EC)/.4);
+ $('dim').style.opacity=d;
+ show('hook',-1,L[1]-.05,30);stamp('hst',-1,L[1]-.05,-5);$('hst').style.opacity=t<L[1]-.05?1:0;
+ show('raw',L[1],L[2]-.05,30);show('aft',L[2],L[3]-.05,30);stamp('cut',k.cut,L[3]-.05,4);
+ show('memo',L[1],L[2]-.05,60);$('memo').style.transform+=` rotate(${-1.2+Math.sin(t*1.7)*.8}deg)`;
+ const pp=cl((t-L[1])/(L[2]-L[1]));$('ph').style.left=(40+(0.55+pp*3.45)/4.2*880)+'px';
+ show('pr',L[3],L[4]-.05,40);$('pr').style.transform+=` rotate(${-1.5+Math.sin(t*1.9)*1}deg)`;
+ stamp('nask',k.own,L[5]-.05);
+ {const a=L[3],b=L[4]-.05,on=t>=a&&t<b,e=$('n1');e.style.opacity=on?1:0;e.style.left='870px';e.style.top='1290px';e.style.transform=`scale(${on?back((t-a)/.3):1}) rotate(${Math.sin(t*2.2)*5}deg)`}
+ show('rule',L[5],EC-.05,30);
+ show('end',EC,TT.dur+1,40);$('end').querySelector('.nx').style.transform=`rotate(${Math.sin(t*2.4)*1.6}deg) translateY(${Math.sin(t*3.3)*10}px)`;$('end').querySelector('.b').style.transform=`scale(${1+0.03*Math.sin(t*4)})`;
+ $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*6}deg)`;
+ const wp=$('wipe');let wk=0;for(const a of [L[1],L[3],L[5],EC]){const dd=t-a+.18;if(dd>0&&dd<.36)wk=dd<.18?dd/.18:1-(dd-.18)/.18}wp.style.transform=`scaleX(${wk})`;
+};

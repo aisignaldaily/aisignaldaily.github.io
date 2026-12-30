@@ -1,0 +1,50 @@
+{
+ "duration": 18.381,
+ "sentences": [
+  {
+   "text": "Hey, it's Marco.",
+   "start": 0.2,
+   "end": 1.352
+  },
+  {
+   "text": "Mobile car detailing.",
+   "start": 1.702,
+   "end": 3.025
+  },
+  {
+   "text": "I come to you.",
+   "start": 3.405,
+   "end": 4.407
+  },
+  {
+   "text": "Your driveway, your office, wherever you are.",
+   "start": 4.717,
+   "end": 6.957
+  },
+  {
+   "text": "Inside and out, about two hours.",
+   "start": 7.387,
+   "end": 9.158
+  },
+  {
+   "text": "Dog hair?",
+   "start": 9.588,
+   "end": 10.399
+  },
+  {
+   "text": "Coffee spills?",
+   "start": 10.709,
+   "end": 11.69
+  },
+  {
+   "text": "I've seen worse.",
+   "start": 12.2,
+   "end": 13.203
+  },
+  {
+   "text": "Text me a photo of your car, and I'll send you a price the same day.",
+   "start": 13.783,
+   "end": 17.601
+  }
+ ]
+}
