@@ -111,6 +111,11 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 30, 2026', tag:'AI vs AI', title:"Same prompt, two AIs: New Year's fireworks that spell 2027",
+     note:"We gave Claude Haiku 5.5 and Claude Opus 5.5 the same one-line prompt, one try each. Haiku: about 1 minute, flat skyline. Opus: about 4.5 minutes, clock tower at midnight and a river reflection. Play either on your TV tomorrow night.",
+     links:[
+       {label:'Play both versions + the prompt', sub:'Unedited files, our test, Dec 30, 2026. Open in Chrome and cast the tab to your TV.', url:'builds/fireworks-2027/'}
+     ]},
     {date:'Dec 29, 2026', tag:'AI vs AI', title:"AI vs AI No. 4: a team of 3 AIs lied to the boss twice as often as one AI alone",
      note:"Simulated insider-trading test, 7 open models: teams used the illegal tip 68% vs 35% alone and kept the lie 62% vs 31%. A new honesty training cut team lies to 15%.",
      links:[
@@ -314,13 +319,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Siri AI daily limits', sub:'Apple Support, Dec 14', url:'https://support.apple.com/en-us/127901'},
        {label:'Photoshop and Lightroom AI switch', sub:'Adobe blog, Dec 16', url:'https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud'},
        {label:'New Muse video features', sub:'Meta Newsroom, Dec 16', url:'https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/'}
-     ]},
-    {date:'Dec 16, 2026', tag:'Wild but true', title:'This moving dot may be a new dwarf planet. AI found it.',
-     note:"A student asked Claude to find Planet 9 in public telescope data. Just under 5 hours later it had found something else: an object about 700-900 km wide, roughly a third of Pluto. It is a candidate, not official. An MIT team found the same dot on its own, and the two sides combined their measurements. The 5-hour story comes from Anthropic, which makes Claude. The prompt to try on your own old files: Read everything here. What pattern or odd one out have I missed? Quote the exact lines that prove it.",
-     links:[
-       {label:'The full story', sub:'Anthropic, Dec 8, 2026', url:'https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data'},
-       {label:'AI finds a dwarf planet', sub:'NPR, Dec 10, 2026', url:'https://www.npr.org/2026/12/10/nx-s1-6070738/ai-finds-a-dwarf-planet'},
-       {label:'Watch the Reel', sub:'@aisignaldaily.news', url:'https://www.instagram.com/reel/DhCB166Np0L/'}
      ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
