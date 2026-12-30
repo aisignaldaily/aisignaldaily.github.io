@@ -79,7 +79,7 @@ function camera(t,c){const a=CH[c],b=CH[c+1],k=K[c];let u=io((t-a)/(b-a));const 
  const p=l(k[0],k[2]),g=l(k[1],k[3]);cam.position.set(p[0]+Math.sin(t*.8)*.06,p[1]+Math.sin(t*.6)*.04,p[2]);cam.lookAt(...g)}
 // bar values (0..1) per chapter
 function bars(t,c){let A=0,B=0;if(c==2){A=.35*out3((t-HIT.p35+.1)/.5);B=.68*out3((t-HIT.p68+.1)/.6)}
- else if(c==3){A=0;B=0}else if(c==4){A=.35+(.31-.35)*io((t-HIT.p62+.4)/.5);B=.68+(.62-.68)*io((t-HIT.p62+.4)/.5)}
+ else if(c==3){A=0;B=0}else if(c==4){A=.35+(.31-.35)*io((t-CH[4]-.1)/.4);B=.68+(.62-.68)*io((t-CH[4]-.1)/.4)}
  else if(c==5){A=.31;B=.62+(.15-.62)*io((t-HIT.p15+.4)/.7)}else if(c==0){A=.31;B=.62}return [A,B]}
 const BH=2.6;
 function draw(t,c){
@@ -109,18 +109,18 @@ window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
  camera(t,c);const [A,B]=draw(t,c);R.render(S,cam);
  $('lab').innerHTML=c==7?'Voice: AI-generated · 3D made with code':SRC;
  $('bit').style.transform=`translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*2)*5}deg)`;
- head('h0',-1,CH[1]-.12,t);
+ head('h0',-1,CH[1]-.12,t);head('k0',-1,CH[1]-.12,t);
  pose('c1',HIT.desk-.25,CH[2]-.1,t,{x:540,y:520,rot:1.5,dx:200});
  pose('c2',HIT.p35-.3,CH[3]-.1,t,{x:540,y:500,rot:-1.5,dx:-200});
- pose('c3',HIT.asked-.25,CH[4]-.1,t,{x:540,y:480,rot:2,dx:200});pose('s3',HIT.kept-.1,CH[4]-.1,t,{x:540,y:700,rot:-3,from:2});
+ pose('c3',HIT.asked-.25,CH[4]-.1,t,{x:540,y:480,rot:2,dx:200});pose('s3',HIT.kept-.1,CH[4]-.1,t,{x:540,y:665,rot:-3,from:2});
  pose('c4',HIT.p62-.3,CH[5]-.1,t,{x:540,y:500,rot:-2,dx:-200});
- pose('c5',HIT.train-.3,CH[6]-.1,t,{x:540,y:470,rot:1.5,dx:200});pose('s5',HIT.p15-.1,CH[6]-.1,t,{x:540,y:640,rot:-3,from:2});
- pose('c6',HIT.check-.5,CH[7]-.1,t,{x:540,y:560,rot:-1.5,dx:-200});
+ pose('c5',HIT.train-.3,HIT.p15+2.6,t,{x:540,y:470,rot:1.5,dx:200});pose('s5',HIT.p15-.1,HIT.p15+2.6,t,{x:540,y:640,rot:-3,from:2});
+ pose('c6',HIT.p15+2.6,CH[7]-.1,t,{x:540,y:560,rot:-1.5,dx:-200});
  pose('nx',CH[7]+.06,END+1,t,{x:540,y:600,rot:1.5});
  {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.02)i--;const Q=CAP[i],nx=CAP[i+1]?CAP[i+1][0][0]:END;const show=t>=Q[0][0]-.02&&t<Math.min(nx,Q[Q.length-1][0]+.85);let k=0;Q.forEach((w,j)=>{if(t>=w[0])k=j});$('cap').innerHTML=show?'<div>'+Q.map((w,j)=>`<b class="${j==k?'on':''}">${w[1]}</b>`).join(' ')+'</div>':''}
- {const on=(c==0||c==1||c==2)?1:0;let p=prj(pos(0)[0],2.05,pos(0)[1]);tagAt('tA',p[0],p[1],on);p=prj(TC[0]+.9,.15,TC[1]+1.15);tagAt('tT',p[0],p[1],on);p=prj(pos(BOSS)[0],2.2,pos(BOSS)[1]);tagAt('tB',p[0],p[1],c==3?1:0)}
- {const on=(c==2||c==4||c==5)?1:0;let p=prj(AD[0]+.85,.95+A*BH,AD[1]+.05);const a=$('vA');a.textContent=Math.round(A*100)+'%';tagAt('vA',p[0],p[1]-50,on&&A>.02?1:0);
-  p=prj(TC[0]+.15,.95+B*BH,TC[1]+.2);const b=$('vT');b.textContent=Math.round(B*100)+'%';b.style.color=c==5&&t>HIT.p15?'#3DF5C8':'#fff';tagAt('vT',p[0],p[1]-50,on&&B>.02?1:0)}
+ {const on=(c==0||c==1||c==2)?1:0;let p=prj(pos(0)[0],2.05,pos(0)[1]);tagAt('tA',p[0],p[1],on);p=prj(TC[0]+.9,.15,TC[1]+1.15);tagAt('tT',p[0]-80,p[1],on);p=prj(pos(BOSS)[0],2.2,pos(BOSS)[1]);tagAt('tB',p[0],p[1],c==3&&t<HIT.asked-.35?1:0)}
+ {const on=(c==0||c==2||c==4||c==5)?1:0;let p=prj(AD[0]+.85,.95+A*BH,AD[1]+.05);const a=$('vA');a.textContent=Math.round(A*100)+'%';tagAt('vA',Math.max(150,p[0]),Math.min(1180,p[1]-50),on&&c!=5&&A>.02?1:0);
+  p=prj(TC[0]+.15,.95+B*BH,TC[1]+.2);const b=$('vT');b.textContent=Math.round(B*100)+'%';b.style.color=c==5&&t>HIT.p15?'#3DF5C8':'#fff';tagAt('vT',p[0],Math.max(760,Math.min(1180,p[1]-50)),on&&B>.02?1:0)}
  let wx=-900;[CH[3],CH[4],CH[5],CH[7]].forEach(x=>{const z=(t-(x-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await seek(0);window.READY=true;
