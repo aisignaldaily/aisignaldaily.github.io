@@ -236,3 +236,10 @@ Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girl
 - BANKED: Mistral Vibe sandbox intrusion (Mistral Dec 24, dev niche, primary not opened).
 - Skipped: Codex Cloud iOS preview (paid), MAGI-2 / Meta sphere-t2i open weights (non-commercial, dev), chip export law and China AI law (no consumer angle), Springer Nature outage, AI-detector audit of The Rumpus, Kotaku "Claude kill" claim (deleted post, unverified).
 - Cost 0 credits. No email needed.
+
+### Dec 30, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 18 (news side, view-only; Instagram not read; no PAUSE/RESUME in Gmail last 30 days)
+- Searched: launches/free features, AI scams/consumer alerts, viral AI-claim fact-checks (only AI-fake politics/war videos and old consumer alerts: skip), ChatGPT/Gemini/Claude feature news. Opened Let's Data Science Dec 21 (Gemini chat import); Yahoo Claude-voice page failed to load.
+- BANKED: Gemini imports ChatGPT/Claude chats + memory (Google help page, via LDS Dec 21; 9 days old; primary must be opened by the run).
+- Skipped: Claude voice emails/tasks (Yahoo, unopened, undated), Google Gemini crypto pledge (Engadget, dev/security niche), generic holiday-scam pieces (old).
+- QUEUED: nothing (nothing under 72 h with press backing and a broad send person; Dec 31 12:30 already holds item 77).
+- Cost 0 credits. No email needed (thin day 5 of the last 7, not 3 straight; one banked idea).
