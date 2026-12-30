@@ -3,7 +3,7 @@ Follow for AI vs AI No. 5 tonight, 7:45 PM: can 11 good AIs fix 1 rogue AI?
 
 One prompt, fireworks for your TV at midnight. One AI took 1 minute. The other took 4.5.
 
-We gave two Claude models the exact same request: Claude Haiku 5.5 (Anthropic's fast model) and Claude Opus 5.5 (from its top Opus line). One try each, no fixes. We didn't even open the files before filming.
+We gave two Claude models the exact same request: Claude Haiku 5.5 (Anthropic's fast model) and Claude Opus 5.5 (its bigger model). One try each, no fixes. We didn't even open the files before filming.
 
 ⚡ Haiku 5.5: about 1 minute. A flat skyline and a dotted 2027. It works.
 🌃 Opus 5.5: about 4.5 minutes and more than 2x the code (658 lines vs 299). A moon, a clock tower at midnight, a river that reflects the fireworks, and HAPPY NEW YEAR over a big 2027.
@@ -18,7 +18,7 @@ How we made it:
 
 Try it tomorrow: paste the prompt into Claude, save the answer as a .html file, open it in Chrome, go full screen and cast the tab to your TV at midnight (iPhone: open it, then AirPlay screen mirroring). Your result will look different from ours. Both of our versions are on our links page (link in bio).
 
-Which one goes on your TV: fast or top?
+Which one goes on your TV: fast or slow?
 
 Source: our own test, Dec 30, 2026 (Claude Haiku 5.5 and Claude Opus 5.5, Anthropic).
 Visuals: Made with AI. Voice: AI-generated.

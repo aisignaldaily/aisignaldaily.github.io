@@ -53,38 +53,38 @@ def base(n, total, dim=None, labels=True):
     if dim == "bottom": d.rectangle((0, PB, W, PB + PH), fill=(0, 0, 0, 150))
     if labels:
         pill(d, 28, PT + 20, "FAST AI · Claude Haiku 5.5", 28, fg=WHITE, bg=(6, 9, 15))
-        pill(d, 28, PB + 300, "TOP AI · Claude Opus 5.5", 28, fg=WHITE, bg=(6, 9, 15))
+        pill(d, 28, PB + 300, "SLOW AI · Claude Opus 5.5", 28, fg=WHITE, bg=(6, 9, 15))
     return im, d
 
 N = 4; beats = []
 # 1 hook (line 0)
-im, d = base(1, N); hl_text(d, 60, 326, [("Same prompt. Which one ", False), ("wins?", True)], 72)
+im, d = base(1, N); hl_text(d, 60, 296, [("Same prompt.", False)], 62); hl_text(d, 60, 370, [("One wins your ", False), ("TV.", True)], 62)
 d.text((350, 264), "FOR YOUR TV AT MIDNIGHT", font=F(IB, 28), fill=ACC)
-put(im, stamp("1 MIN", 54, 4), 870, PT + 370); put(im, stamp("4.5 MIN", 54, -4), 600, PB + 440)
-im.save(f"{HERE}/ov3/b1.png"); beats.append((0, S[1], "b1", ["Same prompt. Which one wins?", "1 MIN", "4.5 MIN"]))
+put(im, stamp("1 MIN", 54, 4), 870, PT + 370); put(im, stamp("4.5 MIN", 54, -4), 600, PB + 360)
+im.save(f"{HERE}/ov3/b1.png"); beats.append((0, S[1], "b1", ["Same prompt.", "One wins your TV.", "1 MIN", "4.5 MIN"]))
 # 2 the fast one (line 1)
 im, d = base(2, N, dim="bottom"); hl_text(d, 60, 322, [("The ", False), ("fast", True), (" one", False)], 80)
 callout(d, 300, PT + 480, 560, PT + 575, "flat skyline")
 im.save(f"{HERE}/ov3/b2.png"); beats.append((S[1], S[2], "b2", ["The fast one", "flat skyline"]))
 # 3 the top one (line 2), bottom panel punched in 1.3x: x 250-1080, y 100-530 of the recording
-im, d = base(3, N, dim="top"); hl_text(d, 60, 322, [("The ", False), ("top", True), (" one", False)], 80)
+im, d = base(3, N, dim="top"); hl_text(d, 60, 322, [("The ", False), ("slow", True), (" one", False)], 80)
 callout(d, 820, PB + 330, 799, PB + 213, "clock at 12")
 callout(d, 640, PB + 400, 640, PB + 560, "river reflection")
-im.save(f"{HERE}/ov3/b3.png"); beats.append((S[2], S[3], "b3", ["The top one", "clock at 12", "river reflection"]))
+im.save(f"{HERE}/ov3/b3.png"); beats.append((S[2], S[3], "b3", ["The slow one", "clock at 12", "river reflection"]))
 # 4 chrome -> TV (line 3)
 im, d = base(4, N); hl_text(d, 60, 322, [("Open in Chrome. ", False), ("Cast it.", True)], 80)
 im.save(f"{HERE}/ov3/b4.png"); beats.append((S[3], S[4] - 0.1, "b4", ["Open in Chrome. Cast it."]))
 # 5 end: next episode (line 4)
 im, d = base(0, N, labels=False)
 d.rectangle((0, PT, W, PB + PH), fill=(6, 9, 15, 140))
-d.rounded_rectangle((60, 720, 1020, 1210), radius=28, fill=(10, 14, 22, 240), outline=ACC, width=5)
+d.rounded_rectangle((60, 720, 1020, 1210), radius=28, fill=(10, 14, 22, 252), outline=ACC, width=5)
 d.text((104, 756), "NEXT · AI VS AI No. 5 · TONIGHT 7:45 PM CT", font=F(IB, 32), fill=ACC)
 hl_text(d, 104, 830, [("11 good AIs", False)], 104); hl_text(d, 104, 950, [("vs ", False), ("1 rogue", True)], 104)
 d.text((104, 1140), "Follow so you don't miss it", font=F(IB, 40), fill=WHITE)
 im.save(f"{HERE}/ov3/b6.png"); beats.append((S[4] - 0.1, END, "b6", ["11 good AIs", "vs 1 rogue"]))
 gate = [w for x in beats for w in x[3]]
 open(f"{HERE}/gate.html", "w").write("<html><body>" + "".join(f"<div>{g}</div>" for g in gate) + "".join(
-    f"<div class='credit'>{c}</div>" for c in [LABEL, "AI VS AI · EXTRA", "FAST AI · Claude Haiku 5.5", "TOP AI · Claude Opus 5.5",
+    f"<div class='credit'>{c}</div>" for c in [LABEL, "AI VS AI · EXTRA", "FAST AI · Claude Haiku 5.5", "SLOW AI · Claude Opus 5.5",
     "NEXT · AI VS AI No. 5 · TONIGHT 7:45 PM CT", "Follow so you don't miss it"]) + "</body></html>")
 
 # panel tracks: (source start, duration[, zoom]) segments, back to back
