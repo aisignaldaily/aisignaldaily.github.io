@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Fireworks 2027</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#03040d}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="fx"></canvas>
+<script>
+(function () {
+  var bg = document.getElementById('bg');
+  var fx = document.getElementById('fx');
+  var bctx = bg.getContext('2d');
+  var fctx = fx.getContext('2d');
+
+  var W = 0, H = 0, dpr = 1;
+  var targets = [];
+  var rockets = [];
+  var particles = [];
+
+  var CYCLE = 16;          // seconds per loop
+  var DIGIT_END = 8.5;     // after this phase, the 2027 pattern has faded; random finale bursts follow
+  var PALETTE = ['#ff5e5e', '#ffd36b', '#7fd6ff', '#ff7fb0', '#8dff9e', '#c9a7ff', '#ffffff'];
+  var DIGIT_COLORS = ['#ffd36b', '#7fd6ff', '#ff7fb0', '#8dff9e'];
+
+  // 5x7 pixel font for the digits we need
+  var FONT = {
+    '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
+    '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+    '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000']
+  };
+
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function buildTargets() {
+    targets = [];
+    var text = '2027';
+    var cols = text.length * 5 + (text.length - 1) * 2;
+    var cell = Math.min((W * 0.8) / cols, (H * 0.36) / 7);
+    var totalW = cols * cell;
+    var x0 = (W - totalW) / 2;
+    var y0 = H * 0.12;
+    for (var d = 0; d < text.length; d++) {
+      var glyph = FONT[text[d]];
+      var ox = d * 7;
+      for (var r = 0; r < 7; r++) {
+        for (var c = 0; c < 5; c++) {
+          if (glyph[r].charAt(c) === '1') {
+            targets.push({
+              x: x0 + (ox + c) * cell + cell / 2,
+              y: y0 + r * cell + cell / 2,
+              color: DIGIT_COLORS[d]
+            });
+          }
+        }
+      }
+    }
+    targets.sort(function (a, b) { return a.x - b.x; });
+  }
+
+  function drawBackground() {
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var g = bctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#03040d');
+    g.addColorStop(0.6, '#0b1030');
+    g.addColorStop(1, '#1d1733');
+    bctx.fillStyle = g;
+    bctx.fillRect(0, 0, W, H);
+
+    // stars
+    var rs = rng(7);
+    for (var i = 0; i < 180; i++) {
+      bctx.fillStyle = 'rgba(255,255,255,' + (0.2 + rs() * 0.6).toFixed(2) + ')';
+      bctx.fillRect(rs() * W, rs() * H * 0.6, 1.5, 1.5);
+    }
+
+    // skyline of buildings with lit windows
+    var base = H * 0.97;
+    var rnd = rng(2027);
+    var x = -10;
+    while (x < W + 10) {
+      var bw = 30 + rnd() * 70;
+      var bh = H * (0.08 + rnd() * 0.22);
+      var shade = Math.floor(12 + rnd() * 10);
+      var col = 'rgb(' + shade + ',' + (shade + 6) + ',' + (shade + 22) + ')';
+      bctx.fillStyle = col;
+      bctx.fillRect(x, base - bh, bw, bh + H * 0.05);
+      if (rnd() < 0.3) {
+        bctx.fillRect(x + bw / 2 - 1, base - bh - H * 0.04, 2, H * 0.04);
+      }
+      for (var wy = base - bh + 10; wy < base - 8; wy += 14) {
+        for (var wx = x + 6; wx < x + bw - 8; wx += 10) {
+          if (rnd() < 0.28) {
+            bctx.fillStyle = 'rgba(255,214,130,' + (0.45 + rnd() * 0.4).toFixed(2) + ')';
+            bctx.fillRect(wx, wy, 4, 6);
+          }
+        }
+      }
+      x += bw + rnd() * 6;
+    }
+    // ground
+    bctx.fillStyle = '#06070d';
+    bctx.fillRect(0, base, W, H - base);
+  }
+
+  function burst(x, y, o) {
+    for (var i = 0; i < o.count; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var v = o.vMin + Math.random() * (o.vMax - o.vMin);
+      var L = o.life * (0.7 + Math.random() * 0.5);
+      particles.push({
+        x: x, y: y,
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        life: L, max: L,
+        color: o.color || PALETTE[(Math.random() * PALETTE.length) | 0],
+        drag: o.drag, g: o.g, size: o.size
+      });
+    }
+  }
+
+  // one rocket per digit dot, launched left to right so the numbers write themselves
+  function scheduleCycle(t0) {
+    for (var i = 0; i < targets.length; i++) {
+      var tg = targets[i];
+      rockets.push({
+        sx: Math.random() * W, sy: H,
+        tx: tg.x, ty: tg.y,
+        t0: t0 + 0.3 + i * 0.035 + Math.random() * 0.03,
+        dur: 0.85 + Math.random() * 0.25,
+        color: tg.color,
+        digit: true,
+        p: 0, live: false
+      });
+    }
+  }
+
+  // finale: random bursts after the 2027 pattern fades
+  function randomShow(now) {
+    var tx = W * (0.12 + Math.random() * 0.76);
+    var ty = H * (0.08 + Math.random() * 0.35);
+    rockets.push({
+      sx: Math.random() * W, sy: H,
+      tx: tx, ty: ty,
+      t0: now,
+      dur: 0.9 + Math.random() * 0.4,
+      color: PALETTE[(Math.random() * PALETTE.length) | 0],
+      digit: false,
+      p: 0, live: false
+    });
+  }
+
+  function updateRockets(now) {
+    for (var i = rockets.length - 1; i >= 0; i--) {
+      var r = rockets[i];
+      if (now < r.t0) continue;
+      r.live = true;
+      var p = Math.min(1, (now - r.t0) / r.dur);
+      r.p = p;
+      var e = 1 - Math.pow(1 - p, 2.2);
+      r.x = r.sx + (r.tx - r.sx) * e;
+      r.y = r.sy + (r.ty - r.sy) * e;
+      if (p < 1 && Math.random() < 0.9) {
+        particles.push({
+          x: r.x, y: r.y,
+          vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.5) * 12 + 10,
+          life: 0.5, max: 0.5, color: '#ffe9b0',
+          drag: 3, g: 20, size: 1.4
+        });
+      }
+      if (p >= 1) {
+        if (r.digit) {
+          burst(r.tx, r.ty, { count: 14, vMin: 3, vMax: 16, life: 5, drag: 1.4, g: 4, size: 2.4, color: r.color });
+        } else {
+          burst(r.tx, r.ty, { count: 70, vMin: 90, vMax: 230, life: 2.2, drag: 2.0, g: 70, size: 2, color: r.color });
+        }
+        rockets.splice(i, 1);
+      }
+    }
+  }
+
+  function updateParticles(dt) {
+    for (var i = particles.length - 1; i >= 0; i--) {
+      var p = particles[i];
+      p.life -= dt;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      var k = Math.exp(-p.drag * dt);
+      p.vx *= k;
+      p.vy *= k;
+      p.vy += p.g * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+    }
+  }
+
+  function render(now) {
+    // fade the fireworks layer for trails
+    fctx.setTransform(1, 0, 0, 1, 0, 0);
+    fctx.globalCompositeOperation = 'destination-out';
+    fctx.fillStyle = 'rgba(0,0,0,0.25)';
+    fctx.fillRect(0, 0, fx.width, fx.height);
+    fctx.globalCompositeOperation = 'lighter';
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // rocket heads
+    for (var i = 0; i < rockets.length; i++) {
+      var r = rockets[i];
+      if (r.live && r.p < 1) {
+        fctx.globalAlpha = 1;
+        fctx.fillStyle = '#ffffff';
+        fctx.beginPath();
+        fctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+        fctx.fill();
+      }
+    }
+
+    // particles
+    for (var j = 0; j < particles.length; j++) {
+      var q = particles[j];
+      var a = Math.min(1, (q.life / q.max) * 1.5);
+      fctx.globalAlpha = a;
+      fctx.fillStyle = q.color;
+      fctx.beginPath();
+      fctx.arc(q.x, q.y, q.size * (0.6 + 0.4 * a), 0, Math.PI * 2);
+      fctx.fill();
+    }
+    fctx.globalAlpha = 1;
+    fctx.globalCompositeOperation = 'source-over';
+  }
+
+  var T0 = 0;
+  var nextCycleAt = 0;
+  var nextRandom = 0;
+  var last = 0;
+
+  function frame() {
+    var now = performance.now() / 1000;
+    var dt = Math.min(0.05, Math.max(0, now - last));
+    last = now;
+
+    // keep the next loop scheduled about 1.5 s ahead
+    while (nextCycleAt - now < 1.5) {
+      scheduleCycle(nextCycleAt);
+      nextCycleAt += CYCLE;
+    }
+
+    // phase inside the 16-second loop
+    var phase = (((now - T0) % CYCLE) + CYCLE) % CYCLE;
+    if (phase >= DIGIT_END && now >= nextRandom) {
+      randomShow(now);
+      nextRandom = now + 0.7 + Math.random() * 0.6;
+    }
+
+    updateRockets(now);
+    updateParticles(dt);
+    render(now);
+    requestAnimationFrame(frame);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    bg.width = Math.floor(W * dpr);
+    bg.height = Math.floor(H * dpr);
+    fx.width = Math.floor(W * dpr);
+    fx.height = Math.floor(H * dpr);
+    buildTargets();
+    drawBackground();
+    rockets.length = 0;
+    particles.length = 0;
+    var now = performance.now() / 1000;
+    T0 = now;
+    nextCycleAt = now + 0.2;
+    nextRandom = now;
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  last = performance.now() / 1000;
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

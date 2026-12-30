@@ -1,0 +1,25 @@
+Send this to whoever's hosting New Year's Eve 🎆
+Follow for AI vs AI No. 5 tonight, 7:45 PM: can 11 good AIs fix 1 rogue AI?
+
+Same prompt. 1 minute vs 4.5 minutes.
+
+We gave two Claude models the exact same request: Claude Haiku 5.5 (Anthropic's fast model) and Claude Opus 5.5 (from its top Opus line). One try each, no fixes. We didn't even open the files before filming.
+
+⚡ Haiku 5.5: about 1 minute. A flat skyline and a dotted 2027. It works.
+🌃 Opus 5.5: about 4.5 minutes and more than 2x the code (658 lines vs 299). A moon, a clock tower at midnight, a river that reflects the fireworks, and HAPPY NEW YEAR over a big 2027.
+
+Our verdict: Opus for the TV, Haiku when you need it in a minute. That's our eyes on one prompt, not a benchmark.
+
+How we made it:
+1. The prompt, word for word: "Make a single HTML file (no external libraries, no images) that shows fireworks over a city skyline at midnight on New Year's Eve. The fireworks should spell out 2027. It must fill the screen and loop forever."
+2. Each AI wrote its own file in one go.
+3. No image or video generator. Everything you see is code the AIs wrote.
+4. We filmed both pages and put them side by side. Times are from our run.
+
+Try it tomorrow: paste the prompt into Claude, save the answer as a .html file, open it in your browser, go full screen and cast that tab to your TV at midnight. Your result will look different from ours. Both of our versions are on our links page (link in bio).
+
+Which one goes on your TV: fast or top?
+
+Source: our own test, Dec 30, 2026 (Claude Haiku 5.5 and Claude Opus 5.5, Anthropic).
+Visuals: Made with AI. Voice: AI-generated.
+#newyearseve #claudeai
