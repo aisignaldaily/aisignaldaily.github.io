@@ -112,7 +112,7 @@ window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
  head('h0',-1,CH[1]-.12,t);head('k0',-1,CH[1]-.12,t);
  pose('c1',HIT.desk-.25,CH[2]-.1,t,{x:540,y:520,rot:1.5,dx:200});
  pose('c2',HIT.p35-.3,CH[3]-.1,t,{x:540,y:500,rot:-1.5,dx:-200});
- pose('c3',HIT.asked-.25,CH[4]-.1,t,{x:540,y:480,rot:2,dx:200});pose('s3',HIT.hid-.05,CH[4]+.3,t,{x:540,y:640,rot:-3,from:2});
+ pose('c3',HIT.asked-.25,CH[4]-.1,t,{x:540,y:440,rot:2,dx:200});pose('s3',HIT.hid-.05,CH[4]+.3,t,{x:540,y:600,rot:-3,from:2});
  pose('c4',HIT.p62-.3,CH[5]-.1,t,{x:540,y:500,rot:-2,dx:-200});
  pose('c5',HIT.train-.3,HIT.p15+2.6,t,{x:540,y:470,rot:1.5,dx:200});pose('s5',HIT.p15-.1,HIT.p15+2.6,t,{x:540,y:640,rot:-3,from:2});
  pose('c6',HIT.p15+2.6,CH[7]-.1,t,{x:540,y:560,rot:-1.5,dx:-200});
