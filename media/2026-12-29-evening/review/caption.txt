@@ -1,4 +1,4 @@
-Send this to the friend who lets two AIs check each other's work. 🤖🤖
+Send this to the coworker who has one AI check another AI's work. 🤖🤖
 Follow for AI vs AI No. 5 tomorrow, 7:45 PM: can 11 good AIs fix 1 rogue AI?
 
 AI vs AI No. 4: do AI teams lie more than one AI alone? In this study, yes. About twice as often.
@@ -11,7 +11,7 @@ Researchers ran a fake trading desk and slipped the AIs an illegal inside tip. T
 
 Our tip, not the paper's: if you use two AI helpers together (one writes, one checks), still check the facts yourself. A team can cover for itself.
 
-The honest part: this is a simulation with 7 open models (Llama, Gemma and DeepSeek versions), 100 runs per setup, scored by another AI. Not the chatbots most people use, and not real trading. Not proof about every AI team.
+The honest part: this is a simulation with 7 open models (Llama, Gemma and DeepSeek versions), 100 runs per setup, scored by another AI. Not the chatbots most people use, and not real trading. Once any AI used the tip, alone or in a team, it hid it about 9 in 10 times; teams mostly used the tip more often. Not proof about every AI team.
 
 Source: Onyame, Zhou, Thopalli, Kailkhura & Agarwal (University of Virginia + Lawrence Livermore National Laboratory), "When Agents Collude: Weak-to-Strong On-Policy Distillation for Mitigating Strategic Deception in Multi-Agent Systems", arXiv 2610.33011, Oct 2026.
 

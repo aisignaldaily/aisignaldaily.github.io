@@ -112,7 +112,7 @@ window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
  head('h0',-1,CH[1]-.12,t);head('k0',-1,CH[1]-.12,t);
  pose('c1',HIT.desk-.25,CH[2]-.1,t,{x:540,y:520,rot:1.5,dx:200});
  pose('c2',HIT.p35-.3,CH[3]-.1,t,{x:540,y:500,rot:-1.5,dx:-200});
- pose('c3',HIT.asked-.25,CH[4]-.1,t,{x:540,y:480,rot:2,dx:200});pose('s3',HIT.kept-.1,CH[4]-.1,t,{x:540,y:665,rot:-3,from:2});
+ pose('c3',HIT.asked-.25,CH[4]-.1,t,{x:540,y:480,rot:2,dx:200});pose('s3',HIT.hid-.05,CH[4]+.3,t,{x:540,y:640,rot:-3,from:2});
  pose('c4',HIT.p62-.3,CH[5]-.1,t,{x:540,y:500,rot:-2,dx:-200});
  pose('c5',HIT.train-.3,HIT.p15+2.6,t,{x:540,y:470,rot:1.5,dx:200});pose('s5',HIT.p15-.1,HIT.p15+2.6,t,{x:540,y:640,rot:-3,from:2});
  pose('c6',HIT.p15+2.6,CH[7]-.1,t,{x:540,y:560,rot:-1.5,dx:-200});
@@ -121,6 +121,6 @@ window.seek=async function(t){let c=0;CH.forEach((x,k)=>{if(t>=x&&k<8)c=k});
  {const on=(c==0||c==1||c==2)?1:0;let p=prj(pos(0)[0],2.05,pos(0)[1]);tagAt('tA',p[0],p[1],on);p=prj(TC[0]+.9,.15,TC[1]+1.15);tagAt('tT',p[0]-80,p[1],on);p=prj(pos(BOSS)[0],2.2,pos(BOSS)[1]);tagAt('tB',p[0],p[1],c==3&&t<HIT.asked-.35?1:0)}
  {const on=(c==0||c==2||c==4||c==5)?1:0;let p=prj(AD[0]+.85,.95+A*BH,AD[1]+.05);const a=$('vA');a.textContent=Math.round(A*100)+'%';tagAt('vA',Math.max(150,p[0]),Math.min(1180,p[1]-50),on&&c!=5&&A>.02?1:0);
   p=prj(TC[0]+.15,.95+B*BH,TC[1]+.2);const b=$('vT');b.textContent=Math.round(B*100)+'%';b.style.color=c==5&&t>HIT.p15?'#3DF5C8':'#fff';tagAt('vT',p[0],Math.max(760,Math.min(1180,p[1]-50)),on&&B>.02?1:0)}
- let wx=-900;[CH[3],CH[4],CH[5],CH[7]].forEach(x=>{const z=(t-(x-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+ let wx=-900;[CH[3],CH[5],CH[7]].forEach(x=>{const z=(t-(x-.2))/.4;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
 };
 await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await seek(0);window.READY=true;
