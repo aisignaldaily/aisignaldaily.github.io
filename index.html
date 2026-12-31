@@ -111,6 +111,12 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
 {
   // Newest first. Each entry = one post. Claude adds new entries at the top.
   const signals = [
+    {date:'Dec 30, 2026', tag:'AI vs AI', title:"AI vs AI No. 5: nice AIs fixed 2 of 3 rogue AIs. Then its memory was wiped",
+     note:"IBM put 12 AIs in an 80-round sharing game with one rogue. Its neighbors were all-nice: a mild rogue hit 100% sharing, a committed one 91%. After a memory wipe the committed one went back; a rogue sure it was right never changed.",
+     links:[
+       {label:'Read the IBM Research post', sub:'Benevolent AI agent swarms can bend a rogue agent\'s behavior, Dec 10, 2026.', url:'https://research.ibm.com/blog/ai-peer-pressure-swarms-of-benevolent-agents-can-bend-a-rogue-agents-behavior'},
+       {label:'Read the paper', sub:'Chiazor, Gajcin & Daly, Restorative Swarming, arXiv 2612.19277.', url:'https://arxiv.org/abs/2612.19277'}
+     ]},
     {date:'Dec 30, 2026', tag:'AI vs AI', title:"Same prompt, two AIs: New Year's fireworks that spell 2027",
      note:"We gave Claude Haiku 5.5 and Claude Opus 5.5 the same one-line prompt, one try each. Haiku: about 1 minute, flat skyline. Opus: about 4.5 minutes, clock tower at midnight and a river reflection. Play either on your TV tomorrow night.",
      links:[
@@ -310,16 +316,6 @@ footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
        {label:'Claude', sub:'Paste the prompt here, on a computer', url:'https://claude.ai'},
        {label:'Three.js', sub:'The free 3D code library it used (MIT licence)', url:'https://threejs.org'}
      ]},
-    {date:'Dec 17, 2026', tag:'Today in AI', title:'Today in AI: Google to pay $1 billion over AI for kids, Siri AI gets a daily limit, Photoshop\'s AI off switch',
-     note:"Four stories from official pages, Dec 14-16. The FTC says Google turned Gemini on by default for under-13s; Google is set to pay a record $1 billion (a judge still has to sign the order). To switch Gemini off for your child: Family Link, your child, Controls, Gemini, Gemini Apps. Siri AI pauses complex requests after a daily limit Apple doesn't put a number on. Photoshop and Lightroom have one box that turns generative AI off. Instagram is getting effects that turn a photo into a short video. We read the pages, we have not tested these yet.",
-     links:[
-       {label:'FTC press release', sub:'Google and Gemini for kids, Dec 16', url:'https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law'},
-       {label:'Google\'s response', sub:'AI-free Search for schools and parents, Dec 16', url:'https://blog.google/products-and-platforms/products/education/ai-products-controls/'},
-       {label:'Turn Gemini off for your child', sub:'Google For Families Help', url:'https://support.google.com/families/answer/16109150?hl=en'},
-       {label:'Siri AI daily limits', sub:'Apple Support, Dec 14', url:'https://support.apple.com/en-us/127901'},
-       {label:'Photoshop and Lightroom AI switch', sub:'Adobe blog, Dec 16', url:'https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud'},
-       {label:'New Muse video features', sub:'Meta Newsroom, Dec 16', url:'https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/'}
-     ]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = signals.map(s => `
