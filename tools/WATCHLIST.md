@@ -243,3 +243,10 @@ Income-bait ("make money with AI"), trading/crypto, GTA/game-clip pages, AI-girl
 - Skipped: Claude voice emails/tasks (Yahoo, unopened, undated), Google Gemini crypto pledge (Engadget, dev/security niche), generic holiday-scam pieces (old).
 - QUEUED: nothing (nothing under 72 h with press backing and a broad send person; Dec 31 12:30 already holds item 77).
 - Cost 0 credits. No email needed (thin day 5 of the last 7, not 3 straight; one banked idea).
+
+### Dec 31, 2026, 7:41 AM CT: DAILY CLOUD SCAN No. 19 (news side, view-only; Instagram not read; no PAUSE/RESUME in Gmail last 30 days)
+- Searched: free features, AI scams/consumer alerts, Dec 30 digests. Opened aienews.org and explainx.ai Dec 30 digests; checked TechCrunch "turn off Gemini in Docs".
+- BANKED: Google Maps Timeline viral map-video trend with privacy caveats (TechJuice Dec 30; primary not opened). Anthropic ended a Claude Desktop device-data test, deleting data after apology (CNET/CNBC Dec 29; Anthropic-related, check tone before use).
+- Skipped: TechCrunch Gemini-in-Docs (real date Jun 18, 2026, stale; digest relisted), Opus 5.6 30-day retention (API/business), Pixel Camera Coach shutdown, Gemini code theft (dev), Spotify AI artists -66% (one tracker), Reed graduate-jobs claim (unseparated cause), Taelin refund claim (unverified).
+- QUEUED: nothing (nothing under 72 h with press backing and a broad send person; Dec 31 12:30 holds item 77, 7:45 holds AI vs AI No. 6).
+- Cost 0 credits. No email needed (thin day 6 of the last 8, not 3 straight; banked ideas exist).
