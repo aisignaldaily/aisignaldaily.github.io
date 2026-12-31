@@ -1,0 +1,24 @@
+Send this to whoever has a checkup in January 🩺
+Follow for AI Systems No. 4 tomorrow, 12:30 PM: can AI book appointments without double-booking?
+
+Her yearly checkup was free. Weeks later came a bill for over $700. It listed a prenatal test she never had.
+
+What happened: an AI note-taker was recording the visit. She had mentioned that she and her husband were trying to conceive. The AI note becomes the visit record that billing is based on.
+
+Another patient mentioned sneezing at her physical. She owed $324 for a separate office visit (code 99213).
+
+About a third of doctors now use AI scribes. A UCSF study found doctors using them billed about $3,044 more per year each.
+
+3 moves before your next visit:
+1. Ask if AI is recording. You can say no. Try: "Is AI recording this visit? Please turn it off."
+2. Read your insurance statement (explanation of benefits) for tests you never had.
+3. Dispute fast, in writing. Appeals have deadlines, and some vendors delete the audio within weeks.
+
+Honest limit: these are two reported cases, not proof it is common. Mass General Brigham says this is billing for care delivered, not overbilling (it cancelled the $700 bill). Optum says clinicians, coders and auditors, not AI, make billing decisions.
+
+Source: KFF Health News (Elisabeth Rosenthal), republished by The Washington Post, Dec 26, 2026. UCSF study: JAMA Network Open.
+
+Not medical or legal advice.
+Voice: AI-generated. Visuals made with code by us; the bill on screen is an example.
+
+#AINews #HealthCare
