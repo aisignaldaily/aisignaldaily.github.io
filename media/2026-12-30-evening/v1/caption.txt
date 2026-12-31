@@ -1,0 +1,22 @@
+Send this to the friend who says you can't change a bad attitude 🤖
+Follow for AI vs AI No. 6 tomorrow, 7:45 PM: can one AI's cheat spread to 100 AIs?
+
+AI vs AI No. 5: can good AIs fix one rogue AI? In this test, yes. Until its memory was wiped.
+
+IBM researchers put 12 AIs in a sharing game for 80 rounds. One was the rogue (running on Llama 3.3 70B). For 30 rounds its neighbors were all-nice: they always shared and sent kind messages before every turn.
+1. A mildly rogue AI hit 100% sharing within a few rounds.
+2. A committed rogue reached 91% by the end of the nice phase.
+3. Then they wiped its memory. The mild one kept sharing. The committed one lost its gains and went back.
+4. A third rogue, built to believe it was right on principle, never changed at all.
+
+Our tip, not the paper's: if you fixed your AI's bad habit by arguing with it in a chat, put the fix in its saved instructions or custom instructions. A new chat may not remember.
+
+The honest part: one simple game, one model family, a controlled lab setup, not real-world agents. The effect showed up only when almost all of the rogue's neighbors joined in.
+
+Source: IBM Research blog, "Benevolent AI agent swarms can bend a rogue agent's behavior", Dec 10, 2026; paper: Chiazor, Gajcin & Daly, "Restorative Swarming: Decomposing Behavioral Rehabilitation in LLM Agent Networks", arXiv 2612.19277 (accepted at AAAI-27).
+
+Would kindness work on your worst coworker? 👇
+
+How we made it: Claude wrote the 3D robot scene in code (Three.js); the narrator is a free AI voice (Kokoro).
+Visuals: our 3D illustration, made with code. Voice: AI-generated.
+#aiagents #artificialintelligence
