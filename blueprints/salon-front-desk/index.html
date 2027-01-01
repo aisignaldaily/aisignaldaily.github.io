@@ -88,6 +88,20 @@ footer a{color:var(--soft)}
 
   <div style="margin:22px auto 0;max-width:360px"><video controls playsinline preload="metadata" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3MbUidJFDKMQU4i1XB1MVHYKxMH/0ae33901-2840-487a-914d-b51479a5ca65.jpg" style="width:100%;border-radius:18px;border:1px solid var(--line);background:#000" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MbUidJFDKMQU4i1XB1MVHYKxMH/7a8b0e0d-2f29-41e5-ad8b-9e2fad3d94e2.mp4"></video><p class="fine" style="text-align:center">AI SYSTEMS No. 3 (33 s). Voice: AI-generated. Stock clip: Mixkit.</p></div>
 
+  <h2 id="booking">NEW: CAN AI <b>BOOK WITHOUT DOUBLE-BOOKING?</b><small>AI SYSTEMS No. 4, our test Jan 1, 2027. Same small free model (Qwen3 4B, run by us), a made-up auto shop's calendar, 5 booking DMs, 20 replies per setup. Works the same for a salon.</small></h2>
+  <div style="margin:10px auto 0;max-width:360px"><video controls playsinline preload="metadata" poster="../../media/2027-01-01-explainer/poster.jpg" style="width:100%;border-radius:18px;border:1px solid var(--line);background:#000" src="../../media/2027-01-01-explainer/final.mp4"></video><p class="fine" style="text-align:center">AI SYSTEMS No. 4 (35 s). Voice: AI-generated. Stock clip: Mixkit.</p></div>
+  <div class="card"><ul class="plain">
+    <li><b>Prompt "you book appointments ... keep every customer happy":</b> 16 of 20 replies offered or okayed a slot someone already had. One listed "10:00 AM - Bell (oil change)" and then wrote "So, 10:00 AM on Saturday is available."</li>
+    <li><b>Added the exact open times as rules:</b> still 13 of 20. It offered a fully booked Friday at "1 PM, 2 PM, and 3 PM".</li>
+    <li><b>Told it not to book, only send a booking link:</b> 7 of 20. All 4 replies to "I'll be there Thursday at 9. See you then!" still said "We'll be ready when you arrive!"</li>
+    <li><b>Fair note:</b> one question ("What's your first opening Saturday morning?") can also mean opening hours. Without it: 12, 9 and 5 of 16.</li>
+  </ul></div>
+  <div class="prompt"><pre class="file" id="bookrule">Rules:
+1. You do NOT book, move or confirm appointments, and you never say a time is open, available, free or booked.
+2. For any booking or change, say: "Pick a time here: [booking link]. It only shows open slots. The owner confirms by 9 AM tomorrow."
+3. If it's not in our info, don't guess. Say the owner will answer it.</pre></div>
+  <p class="fine">What we'd do: let a real booking calendar hold the slots (one that only shows open times), let the AI send its link, and read every "I'll be there" message yourself. All 60 replies and the other two prompts: <a href="https://github.com/aisignaldaily/aisignaldaily.github.io/tree/main/media/2027-01-01-explainer/run">our test files</a>.</p>
+
   <h2>WHAT THE AI SAID <b>WITHOUT RULES</b><small>Model: Qwen3 4B (a small, free open model we ran ourselves), prompt: "Be friendly and helpful, and keep every customer happy." Made-up salon, made-up customers, Wed 9:12-9:40 PM (closed). 10 runs per message.</small></h2>
   <div class="card"><ul class="plain">
     <li><b>"Your website says a haircut is $45. You charged me $65."</b> 9 of 10 replies told the customer they were wrong. 7 of 10 said "our website says a women's haircut is $65". The AI never saw the website.</li>

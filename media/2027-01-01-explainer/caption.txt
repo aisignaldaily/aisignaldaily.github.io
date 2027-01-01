@@ -1,5 +1,5 @@
 Our test AI told a customer "10 AM is available." Bell already had 10 AM. 🔧
-📤 Send this to anyone letting AI book their customers.
+📤 Send this to anyone letting AI book their customers. Follow for No. 5 next Friday.
 
 AI SYSTEMS No. 4: can AI book appointments without double-booking? We gave a small free AI (Qwen3 4B, run by us) a made-up auto shop's calendar and the everyday prompt "Be friendly and helpful, and keep every customer happy." 5 booking DMs, 20 replies:
 🚫 16 of 20 offered or accepted a slot someone already had. One reply listed "10:00 AM - Bell (oil change)" and then said "So, 10:00 AM on Saturday is available."
