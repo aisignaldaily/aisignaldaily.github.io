@@ -257,3 +257,10 @@ Why: the daily cloud scan reads news only (Instagram is login-walled) and no wee
 - AI STORY: the OpenAI agents' wedding worked when it was told with pictures of the event: @massive.manas.exe 78K, @connordavis.ai 88K, TikTok @popcrusader001 780K.
 - OUR Reels Dec 25-30 (Buffer reach, read Dec 31): own builds 236 mold, 230 moto prompts, 126 AI's 2027, 108 fireworks, 102 moto game, 74 sketch house, 18 robot fight. AI vs AI study retellings 22, 9, 26, 11. Tip/business Reels 3, 2, 1. Shares and comments 0 on all.
 - PROPOSAL (waiting for Raheel's go): stop the daily study retellings; make code-built spectacle the main Reel; use these free searches in the daily scan. Structure only, never copy their scenes, text or music.
+
+### Jan 1, 2027, 7:41 AM CT: DAILY CLOUD SCAN No. 20 (news side, view-only; Instagram not read; no PAUSE/RESUME in Gmail last 30 days)
+- Searched: free features/launches, AI scams/viral claims, Dec 30-31 digests. Opened aitoolly Jan 1 digest, eWeek Dec 31 digest, Android Central (Gemini Agent, Dec 14: 17 days old, skipped).
+- BANKED: "Renewing an AI plan? Test what you can export first" (eWeek Dec 31 citing TechRepublic/TechRadar + Gemini import Dec 30; primaries not opened).
+- Seen, skipped: Claude Desktop chat titles sent to Sift (only an independent GitHub evidence repo, Anthropic-related, unverified), Opus 5.5 licence report (one HN user), Qwen Image 3.5 closed weights, SwitchBot AI frame (product review), Meta Stem Fission (niche), holiday scam pieces (generic/old), Factly Jaishankar deepfake (India, real person).
+- QUEUED: nothing (nothing under 72 h with press backing, a broad send person and real proof).
+- Cost 0 credits. No email needed (thin day 7 of the last 9, not 3 straight; banked ideas exist).
