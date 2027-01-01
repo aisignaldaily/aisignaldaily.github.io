@@ -264,3 +264,9 @@ Why: the daily cloud scan reads news only (Instagram is login-walled) and no wee
 - Seen, skipped: Claude Desktop chat titles sent to Sift (only an independent GitHub evidence repo, Anthropic-related, unverified), Opus 5.5 licence report (one HN user), Qwen Image 3.5 closed weights, SwitchBot AI frame (product review), Meta Stem Fission (niche), holiday scam pieces (generic/old), Factly Jaishankar deepfake (India, real person).
 - QUEUED: nothing (nothing under 72 h with press backing, a broad send person and real proof).
 - Cost 0 credits. No email needed (thin day 7 of the last 9, not 3 straight; banked ideas exist).
+
+### Jan 1, 2027, ~9:20 AM CT: 3 viral Reels opened in Raheel's Chrome (view only; parts of each watched, sound off)
+- @bayt.tech.ai tug-of-war (5,463 likes / 57 comments / 145 reposts / 1,603 sends): 12.6 s, one picture explains itself in 1 s, only 2 labels on screen, caption asks "Comment TEAM or SOLO", "Follow for the next AI fight", hashtag #threejs.
+- @aialchemists tiny planet (17.6K / 714 / 149 / 5,052): 48 s, a credited REPOST of @devteamdrew's X video under a 3-line text header; "Comment PROMPT" for the starting prompt. We never repost; the lesson is only the one-sentence wow line over an unbroken shot.
+- @afterglowstudiodev v1 -> v20 (11.6K / 89 / 277 / 1,094): 24 s, counter "VERSION 3 / 20" + what was added + progress bar; something new about every second.
+- COMMON: 2 of 3 are 13-24 s, one idea, almost no reading, nothing to understand first. Ours: ~30-35 s, voiced study stories, many cards. Keep clear distance: our robots idea must not be a rope tug-of-war.
