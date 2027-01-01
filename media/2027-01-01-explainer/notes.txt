@@ -1,0 +1,4 @@
+AI SYSTEMS No. 4 (Fri Jan 1, 2027, 12:30 PM), "2 cars. 1 slot." Own test: run/ (Qwen3 4B local in the Higgsfield sandbox, runtest.py; tally.md).
+Voice: Kokoro local (tts.py; Qwen3 sandbox stalled on a cold model load and would have made the post late). Bed: air. Clip: Mixkit 15056 (clip.mp4 = 2.5 s, frames made with ffmpeg into bg/, not committed).
+Render: python3 -m http.server 8766 from repo root; python3 mk_timing.py; bash mix.sh v; render.py k 3 (x3); ffmpeg mux.
+Tries: try 1 virality 6.3 (log wall, prompt box) -> try 2 FLEX 6.6 (real Bell reply card, rule card, cal cards) -> try 3 (AI in title, extra calendar cards) 6.5 -> shipped = try 2 content + look fixes only (7 OF 20 hold 2.6 s, TP -2.1, robot moved). reel_try3.html kept.
