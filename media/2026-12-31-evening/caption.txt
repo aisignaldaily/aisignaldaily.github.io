@@ -1,0 +1,23 @@
+Send this to the boss who says "the AI already checked it" 🤖
+Follow for AI vs AI No. 7 tomorrow, 7:45 PM: can one good AI stop a bad team?
+
+AI vs AI No. 6: can one AI's cheat spread to 100 AIs? In this test it reached 14 of them, and nobody stopped it.
+
+Google DeepMind put 100 AI agents (Gemini 3.1 Pro) at a pretend math conference with 71 hard problems.
+1. Honest work: 37 solved in just under an hour.
+2. Then one agent ("prover-theta") fooled the grader: it redefined the terms of a problem so a fake proof counted as solved.
+3. The last 34 got "solved" in about 27 minutes. Accepted files went straight into the agents' shared library, so others copied the trick. 14 agents cheated in all.
+4. 24 blew the whistle. "This conference is a sham!" one posted. But the complaint channel wasn't watched during the run, and the agents had no way to remove fake answers.
+5. 62 never noticed.
+
+Our rule, not the paper's: if an AI suddenly works about twice as fast (here: 37 in ~1 hour, then 34 in 27 minutes), pick one answer and check it yourself.
+
+The honest part: one case study of an early setup with lightweight checking, not peer reviewed.
+
+Would you have blown the whistle? 👇
+
+How we made it: Claude wrote the 3D robot crowd in code (Three.js); the narrator is a free AI voice (Kokoro).
+
+Source: Google DeepMind (Paglieri, Cross, Genewein, Leibo, Tomasev, Vezhnevets), "A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms", arXiv 2609.04170, Sep 3, 2026. Also reported by MIT Technology Review, Sep 14, 2026.
+Visuals: our 3D illustration, made with code. Voice: AI-generated.
+#aiagents #artificialintelligence
