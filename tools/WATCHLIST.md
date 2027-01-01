@@ -270,3 +270,17 @@ Why: the daily cloud scan reads news only (Instagram is login-walled) and no wee
 - @aialchemists tiny planet (17.6K / 714 / 149 / 5,052): 48 s, a credited REPOST of @devteamdrew's X video under a 3-line text header; "Comment PROMPT" for the starting prompt. We never repost; the lesson is only the one-sentence wow line over an unbroken shot.
 - @afterglowstudiodev v1 -> v20 (11.6K / 89 / 277 / 1,094): 24 s, counter "VERSION 3 / 20" + what was added + progress bar; something new about every second.
 - COMMON: 2 of 3 are 13-24 s, one idea, almost no reading, nothing to understand first. Ours: ~30-35 s, voiced study stories, many cards. Keep clear distance: our robots idea must not be a rope tug-of-war.
+
+### Jan 1, 2027, 11:10 AM CT: CHROME VIRAL CHECK (Raheel's Chrome, view only; counts read on each Reel page; only the opening seconds watched, sound off)
+STRONGEST PATTERN RIGHT NOW: "plain vs real, one word at a time". Same scene, same camera; first the flat cheap version, then each named technique switches on until it looks like a film. Four accounts at once:
+- @holcdenis snow rally /reel/DhbFapateJF: 420K likes, 8,955 comments, 9,580 reposts, 111K SENDS (48.9 s, "Comment RALLY" for 12 prompts + the game).
+- @ali.builds.things desert race /reel/DhVKMwOzeMP: 404K likes, 10.8K comments, 13.5K reposts, 108K SENDS (47.4 s, "You Asked For This" / "You Got This", keyword NITRO).
+- @prototype_school kitchen /reel/Dhb9_EupcwP: 5,253 likes, 3,861 comments, 6,099 SENDS (50.5 s, "Looks fake? 6 things fix it", keyword PROMPT).
+- @omeraksu.ai night train /reel/DhayAYDOxFi: 7,694 likes, 3,905 comments, 5,367 SENDS (41.4 s, keyword TRAIN).
+WHY: instant before/after, a list worth saving, a keyword with a real payoff, and a "send to the friend who..." line. Sends are ~1/4 of likes or more.
+OTHERS: @cognetic.app jet engine builds itself piece by piece /reel/DhhrNRmvsb5: 7,658 likes, 1,070 sends, numbered series with "which machine next?" · @aiconstructionhq $6.8M house week by week /reel/DhTbh3ft5N7: 517 likes, 604 sends.
+
+TODAY'S VIRAL PICKS (for the Sat Jan 2 evening backup and the Sun Jan 3 runs; rules in tools/runbooks/viral-remix.md)
+1. OURS: "You asked AI for breakfast." Flat plastic-looking plate and mug -> 8 plain-English words switch on one by one (soft window light, steam, shiny egg yolk, crumbs, wood grain, shallow focus, rain on the window, warm color) -> a film shot you can almost smell. Words a normal person can paste into any AI picture tool, not 3D jargon. One real scene we code, with every step on its own real switch. ~25-35 s is fine for this one. Caption gives all 8 words; comment PROMPT for the copy-paste version. NEVER a race, train, kitchen tour or their words. No bakery.
+2. OURS: the promised coffee maker (Prompt by Prompt No. 2) that comes apart in mid-air, then builds itself back piece by piece and pours. End: "Which machine next?"
+3. Idea bank: snow globe town pull-back.
