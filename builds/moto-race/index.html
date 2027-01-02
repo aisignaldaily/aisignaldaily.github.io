@@ -1724,6 +1724,7 @@ function poseHuman(place, lean, rise, r, act, reach, limp) {
     let free = 0; const target = V(0, 0, 0);
     if (mine && act.kind === 'punch') { free = reach; target.set(s * 0.86, 1.24, -0.20); }
     if (mine && act.kind === 'chain') { free = Math.min(1, reach * 1.6); const k = clamp(act.t / (act.windup + 0.34), 0, 1), b = -1.9 + 2.9 * smooth(0, 0.85, k); target.set(s * (0.50 + 0.28 * Math.cos(b)), 1.42 - 0.16 * k, -0.05 - 0.42 * Math.sin(b)); }
+    if (mine && act.kind === 'grab') { free = Math.min(1, reach * 1.25); target.set(s * 0.70, 0.98, -0.36); }
     if (limp) { free = limp; const w = Math.sin(t * 9 + s * 2) * 0.16; target.set(s * 0.62, 1.34 + s * 0.14 + w, -0.28 + w); }
     wr.lerp(target, free);
     const el = joint(sh, wr, L['ua' + S], L['la' + S], V(s * (0.62 + inside * 0.25), 0.80 - rise * 0.05 + free * 0.35, 0.20));
@@ -2216,7 +2217,7 @@ function nearest(r, reach = REACH) {
 }
 // kind: 'punch' or 'kick'. The blow lands a moment after it starts, if the other rider is still there.
 function swing(r, target, side) {
-  if (r.act || !isUp(r)) return;
+  if (r.act && r.act.kind !== 'grab' || !isUp(r)) return;
   const far = target ? Math.abs(target.x - r.x) > 1.15 : true;
   r.act = { t: 0, side, target, kind: far || (r.last === 'punch') ? 'kick' : 'punch', landed: false, windup: r === me ? 0.10 : 0.34 };
   if (r.item === 'chain') { Object.assign(r.act, { kind: 'chain', windup: r === me ? 0.20 : 0.42 }); if (--r.uses <= 0) r.item = null; }
@@ -2481,6 +2482,7 @@ function items(dt) {
     const gap = p.d - me.dist; p.g.visible = on && !p.taken && gap > -12 && gap < 190;
     if (!p.g.visible) continue;
     p.model.rotation.y = game.time * 1.9 + p.d; p.model.position.y = 0.74 + 0.07 * Math.sin(game.time * 2.6 + p.d);
+    for (const r of racers) { const to = p.d - r.dist, side = p.x - r.x; if (!p.taken && !r.item && !r.act && isUp(r) && to > 0.5 && to < 6.5 && Math.abs(side) < 1.25 && (r === me || p.kind === 'chain')) r.act = { t: 0, side: Math.sign(side) || 1, target: null, kind: 'grab', landed: true, windup: 0.17 }; }   // he reaches out for it
     for (const r of racers) if (!p.taken && !r.item && isUp(r) && Math.abs(r.dist - p.d) < 1.5 && Math.abs(r.x - p.x) < 1.25) { if (r !== me && (p.kind !== 'chain' || hash(p.d, r.lane) > 0.5)) continue; p.taken = 30; grab(r, p.kind); }
   }
   for (const r of racers) {
@@ -2882,7 +2884,7 @@ function drawHud() {
   for (const r of racers) { if (r.real) r.real.visible = r.mesh.visible; if (r.human) r.human.mesh.visible = r.mesh.visible; }
   $('health').firstChild.style.width = Math.max(0, me.hp) * 100 + '%'; $('health').firstChild.style.background = me.hp < 0.35 ? '#ff4a3d' : '';
   const foe = s === 'race' && isUp(me) ? nearest(me, me.item === 'chain' ? 4.3 : 3.2) : null, bar = $('foe');
-  $('hit').className = (me.act ? 'on' : foe || me.item ? 'near' : '') + (me.item ? ' item' : ''); const word = me.item ? ITEM_TEXT[me.item] : 'HIT'; if ($('hit').textContent !== word) $('hit').textContent = word;
+  $('hit').className = (me.act && me.act.kind !== 'grab' ? 'on' : foe || me.item ? 'near' : '') + (me.item ? ' item' : ''); const word = me.item ? ITEM_TEXT[me.item] : 'HIT'; if ($('hit').textContent !== word) $('hit').textContent = word;
   if (foe) {
     const v = headAt.copy(foe.bike.position).setY(2.0).project(camera);
     bar.style.opacity = 1; bar.style.transform = `translate(${clamp((v.x * 0.5 + 0.5) * window.innerWidth - 39, 8, window.innerWidth - 90)}px, ${(0.5 - v.y * 0.5) * window.innerHeight}px)`; bar.firstChild.style.width = Math.max(0, foe.hp) * 100 + '%';

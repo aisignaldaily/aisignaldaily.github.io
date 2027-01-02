@@ -23,5 +23,5 @@ The honest part: we filmed at top picture quality and lined up the chain and tir
 
 What should we add next? Comment one thing and we'll have AI build our favorite.
 
-Source: our own game, built Dec 27, 2026 to Jan 1, 2027.
+Source: our own game. First playable version Dec 28, 2026. This version Jan 1, 2027.
 Made with AI.

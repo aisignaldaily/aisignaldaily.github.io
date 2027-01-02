@@ -23,6 +23,7 @@ function poseHuman(place, lean, rise, r, act, reach, limp) {
     let free = 0; const target = V(0, 0, 0);
     if (mine && act.kind === 'punch') { free = reach; target.set(s * 0.86, 1.24, -0.20); }
     if (mine && act.kind === 'chain') { free = Math.min(1, reach * 1.6); const k = clamp(act.t / (act.windup + 0.34), 0, 1), b = -1.9 + 2.9 * smooth(0, 0.85, k); target.set(s * (0.50 + 0.28 * Math.cos(b)), 1.42 - 0.16 * k, -0.05 - 0.42 * Math.sin(b)); }
+    if (mine && act.kind === 'grab') { free = Math.min(1, reach * 1.25); target.set(s * 0.70, 0.98, -0.36); }
     if (limp) { free = limp; const w = Math.sin(t * 9 + s * 2) * 0.16; target.set(s * 0.62, 1.34 + s * 0.14 + w, -0.28 + w); }
     wr.lerp(target, free);
     const el = joint(sh, wr, L['ua' + S], L['la' + S], V(s * (0.62 + inside * 0.25), 0.80 - rise * 0.05 + free * 0.35, 0.20));
@@ -73,7 +74,7 @@ R("15 * (1 - me.speed / top))","(me.boost > 0 ? 30 : 15) * (1 - me.speed / top))
 R("(portrait ? 70 : 54) + 17 * rush;","(portrait ? 70 : 54) + 17 * rush + (game.zip = (game.zip || 0) + ((me.boost > 0 ? 11 : 0) - (game.zip || 0)) * (1 - Math.exp(-5 * dt)));")
 R("calm = 0.5; blur *= 0.42;","calm = 0.5; blur *= 0.34 + 0.03 * game.zip;")
 R("swish: () =>","grab: () => { beep(660, 0.09, 0.16); setTimeout(() => beep(990, 0.14, 0.16), 70); }, nitro: () => { burst(2.2, 3200, 0.30); burst(0.5, 260, 0.6); }, swish: () =>")
-R("  $('hit').className = me.act ? 'on' : foe ? 'near' : '';","  $('hit').className = (me.act ? 'on' : foe || me.item ? 'near' : '') + (me.item ? ' item' : ''); const word = me.item ? ITEM_TEXT[me.item] : 'HIT'; if ($('hit').textContent !== word) $('hit').textContent = word;")
+R("  $('hit').className = me.act ? 'on' : foe ? 'near' : '';","  $('hit').className = (me.act && me.act.kind !== 'grab' ? 'on' : foe || me.item ? 'near' : '') + (me.item ? ' item' : ''); const word = me.item ? ITEM_TEXT[me.item] : 'HIT'; if ($('hit').textContent !== word) $('hit').textContent = word;")
 R("nearest(me, 3.2)","nearest(me, me.item === 'chain' ? 4.3 : 3.2)")
 R("  #hit.on {","  #hit.item { font-size: 21px; background: #3DF5C8; color: #07131a; border-color: #fff; box-shadow: 0 0 0 7px rgba(61, 245, 200, .30); }\n  #hit.on {")
 R("Ride beside a rival and tap HIT to knock them off.","Ride beside a rival and tap HIT to knock them off. Ride over a chain, a tire or a nitro bottle to grab it, then tap the same button to use it.")
@@ -141,5 +142,6 @@ R("  sun.castShadow = !!LEVELS[level][1];\n","  sun.castShadow = !!LEVELS[level]
 R('  <p class="small">Every line of code by AI (Claude Opus 5.6), using the free Three.js library. Made by AI Signal Daily.</p>','  <p class="small"><a href="./coast-to-neon-game.zip" download>Get the whole game, free</a> (all the code, the prompts and how to put it online)</p>\n  <p class="small">Every line of code by AI (Claude Opus 5.6), using the free Three.js library. Sky, road, rocks and plants: free photos and scans from Poly Haven. Rider shape: MakeHuman. Made by AI Signal Daily.</p>')
 R('  <a id="page" href="https://www.instagram','  <a class="get" href="./coast-to-neon-game.zip" download>Get the whole game, free</a>\n  <a id="page" href="https://www.instagram')
 R("  #page { pointer-events","  .small a, a.get { pointer-events: auto; color: #3DF5C8; font-weight: 800; } a.get { font-size: 17px; margin-top: 16px; padding: 6px 0; }\n  #page { pointer-events")
+R("  if (r.act || !isUp(r)) return;\n  const far","  if (r.act && r.act.kind !== 'grab' || !isUp(r)) return;\n  const far")
 open('/home/claude/g3/p2.html','w').write(s)
 open('/home/claude/aisignaldaily.github.io/builds/moto-race/index.html','w').write(s)

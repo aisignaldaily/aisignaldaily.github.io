@@ -83,6 +83,7 @@ function items(dt) {
     const gap = p.d - me.dist; p.g.visible = on && !p.taken && gap > -12 && gap < 190;
     if (!p.g.visible) continue;
     p.model.rotation.y = game.time * 1.9 + p.d; p.model.position.y = 0.74 + 0.07 * Math.sin(game.time * 2.6 + p.d);
+    for (const r of racers) { const to = p.d - r.dist, side = p.x - r.x; if (!p.taken && !r.item && !r.act && isUp(r) && to > 0.5 && to < 6.5 && Math.abs(side) < 1.25 && (r === me || p.kind === 'chain')) r.act = { t: 0, side: Math.sign(side) || 1, target: null, kind: 'grab', landed: true, windup: 0.17 }; }   // he reaches out for it
     for (const r of racers) if (!p.taken && !r.item && isUp(r) && Math.abs(r.dist - p.d) < 1.5 && Math.abs(r.x - p.x) < 1.25) { if (r !== me && (p.kind !== 'chain' || hash(p.d, r.lane) > 0.5)) continue; p.taken = 30; grab(r, p.kind); }
   }
   for (const r of racers) {
