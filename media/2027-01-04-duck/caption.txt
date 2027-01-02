@@ -1,0 +1,20 @@
+"AI can't make it look real." Okay. 🦆
+Send this to the friend who says that every time.
+Follow to see what AI builds next.
+
+Nobody filmed this duck. There's no ocean, and no video generator either.
+
+How we made it:
+1. Claude Opus 5.6 wrote the whole scene as code for Blender, a free 3D program: the waves, the light, the camera moves
+2. The duck is a free 3D model and the sunset is a free sky photo, both from Poly Haven
+3. Blender drew every frame, one by one
+4. The sea, the splashes and the squeak are made with code too
+
+The grey version at the start is the same scene with the light and colors switched off.
+
+Try it: "Write a Blender script with a rubber duck floating on a stormy sea at sunset. Show me one test picture before you animate it."
+
+What should AI make next? Comment one thing.
+
+Built by AI, No. 4. Source: our own 3D scene, January 2, 2027.
+Made with AI.

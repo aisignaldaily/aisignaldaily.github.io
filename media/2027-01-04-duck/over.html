@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+.b{position:absolute;left:60px;top:326px;font:94px/1.18 Anton;color:#fff;letter-spacing:1px;text-shadow:0 2px 4px #0007,0 6px 34px #000a;opacity:0;white-space:nowrap;transform-origin:0 50%}
+.hl{display:inline-block;background:#3DF5C8;color:#06110e;text-shadow:none;padding:0 18px 4px;border-radius:14px;transform:rotate(-1.2deg)}
+#by{position:absolute;left:60px;top:258px;font:34px InterB;color:#fff;background:#070b139e;padding:10px 20px 11px;border-radius:14px}#by b{color:#3DF5C8;font-weight:400}
+#lab{position:absolute;left:60px;top:1436px;font:25px InterM;color:#e9eef5;background:#070b13a8;padding:7px 14px;border-radius:10px}#bit{position:absolute;left:868px;top:246px}
+#c{position:relative;display:inline-block}#x{position:absolute;left:-10px;top:62px;height:13px;width:0;background:#3DF5C8;border-radius:8px;transform:rotate(-3deg);box-shadow:0 2px 14px #0008}
+</style></head><body><div id="by">BUILT BY AI · No. 4 · <b>Claude Opus 5.6</b></div>
+<div class="b" id="a">"AI <span id="c">can't<i id="x"></i></span><br>make it look real"</div><div class="b" id="d">No camera.<br><span class="hl">No video generator.</span></div><div class="b" id="e">What should<br><span class="hl">AI make next?</span></div>
+<svg id="bit" width="76" height="70" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg><div id="lab">Made with AI · Source: our own 3D scene, Jan 2, 2027</div>
+<script>const $=i=>document.getElementById(i),BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];$('bit').innerHTML=BIT.map((r,y)=>[...r].map((c,k)=>c=='X'?`<rect x="${k}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const cl=v=>Math.max(0,Math.min(1,v)),eo=v=>1-Math.pow(1-cl(v),3),T={cut:40/24,B:3.72,E:6.85,D:246/24};
+const show=(i,t,a,b)=>{const on=t>=a&&t<b;$(i).style.opacity=on?1:0;if(on)$(i).style.transform=`scale(${1+.12*(1-eo((t-a)/.16))*(a>0?1:0)}) translateY(${Math.sin(t*2)*3}px)`};
+window.seek=t=>{show('a',t,0,T.B);show('d',t,T.B,T.E);show('e',t,T.E,99);$('x').style.width=104*eo((t-T.cut-.12)/.28)+'%';$('bit').style.transform=`translateY(${Math.sin(t*5)*4}px) rotate(${Math.sin(t*2.6)*6}deg)`};document.fonts.ready.then(()=>{seek(0);window.OK=1})</script></body></html>
