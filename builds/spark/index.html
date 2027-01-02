@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Spark: campfire to space. A free game built by AI</title>
+<meta name="description" content="You are one spark from a campfire. Don't go out. A free one-thumb game for your phone's browser, coded by Claude Opus 5.6.">
+<meta name="theme-color" content="#05080f">
+<style>
+:root{--mint:#3DF5C8;--ink:#07131a}
+html,body{margin:0;height:100%;overflow:hidden;background:#05080f;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.layer{position:fixed;inset:0;pointer-events:none;padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 22px);box-sizing:border-box}.layer[hidden]{display:none}
+#hud{text-shadow:0 1px 12px #000a}
+#alt{font-weight:900;font-size:54px;line-height:.95;letter-spacing:-1px;font-variant-numeric:tabular-nums}#alt small{font-size:22px;font-weight:700;margin-left:5px;letter-spacing:0}
+#place{font-size:17px;font-weight:700;opacity:.9;margin-top:5px}
+#heat{width:150px;height:10px;border-radius:6px;background:#ffffff2e;margin-top:13px;overflow:hidden}#heat i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ff5a1f,#ffd27a)}#heat.low{box-shadow:0 0 0 3px #ff4a3d88}
+#note{position:absolute;left:20px;right:20px;top:25%;text-align:center;font-weight:900;font-size:31px;line-height:1.1;opacity:0;transition:opacity .25s;text-wrap:balance}
+#sound{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 8px);width:46px;height:46px;border:0;background:none;color:#fff;padding:12px;opacity:.85;z-index:3}
+.panel{display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(#05080f66,#05080f00 30%,#05080f00 42%,#05080fe0 80%)}
+.panel h1{font-size:clamp(50px,15vw,92px);line-height:.93;margin:0 0 10px;font-weight:900;letter-spacing:-2px;text-wrap:balance}
+.panel p{font-size:18px;line-height:1.4;margin:0 0 16px;max-width:32em}.panel .small{font-size:14px;opacity:.85;margin:13px 0 0}
+button.go{pointer-events:auto;font:800 21px/1 system-ui,-apple-system,Arial,sans-serif;border:0;border-radius:16px;padding:21px 24px;min-height:60px;background:var(--mint);color:var(--ink);width:100%;max-width:460px;cursor:pointer}
+button.go.alt{background:#07131a8c;color:#fff;box-shadow:inset 0 0 0 2px #ffffffbf;margin-top:10px}
+.small a,#page{pointer-events:auto;color:var(--mint);font-weight:700}#page{color:#fff;font-size:15px;margin-top:16px;padding:8px 0}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#big{font-size:clamp(60px,19vw,120px);font-weight:900;line-height:.9;letter-spacing:-3px;font-variant-numeric:tabular-nums;margin-bottom:12px}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#05080f;font-weight:800;font-size:22px;z-index:5;text-align:center;padding:30px}
+@media(min-width:900px){.panel{padding-left:7vw;padding-bottom:7vh}}
+</style>
+<script type="importmap">{"imports":{"three":"../moto-race/lib/three.module.min.js","three/addons/":"../moto-race/lib/"}}</script></head><body>
+<div id="loading">Lighting the fire...</div>
+<button id="sound" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path id="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+<div id="hud" class="layer" hidden><div id="alt"><span id="an">0</span><small id="au">m</small></div><div id="place">Campfire</div><div id="heat"><i></i></div><div id="note"></div></div>
+<div id="start" class="layer panel"><h1>Don't go out.</h1><p>You are one spark from a campfire. Slide your thumb to ride the wind, catch warm embers and lanterns, and stay lit all the way to space.</p><button class="go" id="play">Fly</button><p class="small" id="best"></p><p class="small">Every line of code by AI (Claude Opus 5.6). Forest and stars from free Poly Haven scans and photos.</p></div>
+<div id="end" class="layer panel" hidden><div id="big"></div><p id="detail"></p><button class="go" id="again">Fly again</button><button class="go alt" id="share">Challenge a friend</button><a id="page" href="https://www.instagram.com/aisignaldaily.news/" target="_blank" rel="noopener">AI built this game. See what it builds next: @aisignaldaily.news</a></div>
+<script type="module" src="game.js"></script></body></html>
