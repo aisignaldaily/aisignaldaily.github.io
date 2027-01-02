@@ -2397,7 +2397,7 @@ function dodge(r) {
 }
 
 // ---------- things to grab: a chain, a loose tyre and a nitro bottle ----------
-const STEEL_LINK = new THREE.MeshStandardMaterial({ color: 0xb9bdc4, metalness: 1, roughness: 0.30 }), RUBBER = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.82 });
+const STEEL_LINK = new THREE.MeshStandardMaterial({ color: 0xd6dae0, metalness: 0.9, roughness: 0.34 }), RUBBER = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.82 });
 const LINK = new THREE.TorusGeometry(0.046, 0.0125, 8, 16).scale(0.72, 1.25, 1);
 const ITEM_MODEL = {
   chain: () => { const parts = []; for (let i = 0; i < 34; i++) { const a = i * 0.42, r = 0.30 - i * 0.0035, m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(i % 2 ? 0.5 : 2.0, 0, 0)).premultiply(new THREE.Matrix4().makeRotationZ(a)).setPosition(Math.cos(a) * r, Math.sin(a) * r, (i - 17) * 0.0045); parts.push(LINK.clone().applyMatrix4(m)); } const g = mergeGeometries(parts); const o = new THREE.Group(); o.add(new THREE.Mesh(g, STEEL_LINK)); return o; },
@@ -2421,7 +2421,7 @@ const KINDS = ['chain', 'nitro', 'tyre'], ITEM_TEXT = { chain: 'CHAIN', nitro: '
 const pickups = [];
 for (let d = START + 120, i = 0; d < RACE_END - 120; d += 92 + (i % 3) * 26, i++) {
   const kind = KINDS[[0, 1, 2, 0, 2, 1, 0][i % 7]], g = new THREE.Group(), model = ITEM_MODEL[kind](), ring = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9).rotateX(-Math.PI / 2), ringMaterial);
-  ring.position.y = 0.06; model.position.y = 0.72; model.scale.setScalar(kind === 'nitro' ? 1.15 : 1.25); model.traverse(o => { o.castShadow = true; });
+  ring.position.y = 0.06; model.position.y = 0.72; model.scale.setScalar(kind === 'nitro' ? 1.25 : kind === 'chain' ? 2.0 : 1.35); model.traverse(o => { o.castShadow = true; });
   ring.layers.set(RAIN_LAYER); g.add(model, ring); g.visible = false; scene.add(g);
   const x = [-2.6, 2.7, 0.2, -1.2, 3.2, 1.4, -3.4][i % 7], h = sampleTrack(d, point());
   g.position.copy(h.pos).addScaledVector(h.right, x).setY(0.02);

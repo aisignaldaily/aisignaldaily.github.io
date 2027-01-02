@@ -1,0 +1,26 @@
+Send this to the friend who never does what the sign says. 🏍️
+Follow for the next thing AI builds.
+
+Don't grab the chain. Don't throw the tire. And definitely don't touch the nitro.
+
+Okay, fine. The game is free. Tap the link in our bio, then "Play the game". It runs in your phone's browser: no app, no sign-up.
+
+How the chain got in: we asked the AI to let riders grab a chain "and other objects". It built the chain, then picked the tire and the nitro bottle itself.
+
+The before is our real game from December 28. The after is the same road on January 1.
+
+How we made it:
+1. Claude Opus 5.6 wrote the code (Three.js, a free 3D toolkit), one request at a time
+2. The sky, road, cliffs, rocks and plants are free photos and 3D scans from Poly Haven
+3. The rider starts from a free human body model (MakeHuman). The AI made his race suit in code
+4. The bike body is one AI-made 3D model from Higgsfield
+5. The sound is made with code too
+
+Try this on your own AI game: "Put three objects on the road that riders can grab and use. Surprise me with two of them."
+
+The honest part: we lined up these shots for the camera and filmed at top picture quality. On an older phone the game looks simpler so it stays smooth.
+
+What should AI build next? Comment one thing. We'll build our favorite.
+
+Source: our own game, built Dec 27, 2026 to Jan 1, 2027.
+Made with AI.

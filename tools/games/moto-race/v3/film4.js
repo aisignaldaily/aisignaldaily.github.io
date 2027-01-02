@@ -1,5 +1,5 @@
 // node film4.js part every [k n]   parts: a0 (tube rider) a1 (human rider) chain tyre city
-const fs=require('fs'),OUT=(process.env.OUT||'/home/claude/aisignaldaily.github.io/media/2027-01-02-moto-real/f/');fs.mkdirSync(OUT,{recursive:true});
+const fs=require('fs'),OUT=(process.env.OUT||'/home/claude/aisignaldaily.github.io/media/'+(process.env.M||'2027-01-02-moto-real')+'/f/');fs.mkdirSync(OUT,{recursive:true});
 const part=process.argv[2],ev=+process.argv[3]||1,K=+process.argv[4]||0,N=+process.argv[5]||1,small=ev>1;
 const T0=1.5,STEP=1.2,stageAt=f=>Math.max(0,Math.min(9,Math.floor((f/30-T0)/STEP)+1));
 const LAY=`window.LAY=n=>{const G=GAME,L=G.LOOK;if(window.LN!==n){window.LN=n;
@@ -9,7 +9,7 @@ const LAY=`window.LAY=n=>{const G=GAME,L=G.LOOK;if(window.LN!==n){window.LN=n;
  const seen=new Set;G.scene.traverse(o=>{const m=o.material;if(m&&m.envMapIntensity!==undefined&&!seen.has(m)){seen.add(m);if(m.userData.env0===undefined)m.userData.env0=m.envMapIntensity;if(n<7){if(m.userData.cc0===undefined)m.userData.cc0=m.clearcoat;m.envMapIntensity=m.userData.env0*0.35}else m.envMapIntensity=m.userData.env0}});}
  if(n<8)G.streaks.uniforms.uAmount.value=0};`;
 (async()=>{const{b,p}=await require('./gt.js')('?film'+(part=='a0'?'&nohuman':''),small?{width:390,height:694}:{width:540,height:960});
-await p.addStyleTag({content:(part=='city'?'.layer{padding-top:128px!important}#sound,#page,#note,#pads,#count{display:none!important}#hit{bottom:212px!important}':'.layer,#sound{display:none!important}')+'*{transition:none!important}'});
+await p.addStyleTag({content:(['gchain','gtire','gnitro'].includes(part)?'#bar,#top,#pads,#foe,#note,#count,#sound{display:none!important}#hit{bottom:216px!important;left:77%!important}':part=='city'?'.layer{padding-top:128px!important}#sound,#page,#note,#pads,#count{display:none!important}#hit{bottom:212px!important}':'.layer,#sound{display:none!important}')+'*{transition:none!important}'});
 await p.evaluate(require('./bot2.js').replace(/let s=11;Math\.random=\(\)=>\{.*?\};/,''));await p.evaluate(LAY);
 await p.evaluate(()=>{window.seed=s=>{window.SD=s;Math.random=()=>{SD=(SD*16807)%2147483647;return SD/2147483647}};seed(7);GAME.setState('grid');window.CAMS=(o)=>{window.CAM=(c,at,fx,fz,rx,rz)=>{const q=a=>[at.x+rx*a[0]+fx*a[2],a[1],at.z+rz*a[0]+fz*a[2]];c.position.set(...q(o.p));c.lookAt(...q(o.t));c.fov=o.f;if(o.r)c.rotateZ(o.r)}}});
 const shot=async(name,i)=>{if(i%ev||Math.floor(i/ev)%N!=K)return;const f=OUT+name+'_'+String(i).padStart(4,'0')+'.jpg';if(fs.existsSync(f)&&!small)return;await p.evaluate(()=>{const k=SD;GAME.draw();SD=k});await p.screenshot({path:f,type:'jpeg',quality:93})};
@@ -23,5 +23,16 @@ if(part[0]=='a'){await p.evaluate(PRE);await p.evaluate(()=>{SETUP(-690,33,-1);w
 if(part=='chain'||part=='tyre'){await p.evaluate(PRE);await p.evaluate(k=>{const G=GAME,m=G.me,C=k=='chain';SETUP(C?-335:-420,37,-1.2);window.R=G.rivals[C?0:2];G.rivals.forEach((r,i)=>{r.dist=m.dist+34+9*i;r.x=r.aim=i%2?2:-1});R.aim=R.x=C?1.0:.6;R.dist=m.dist+(C?1.5:17);G.grab(m,k);
   window.HOLD=()=>{NOCARS();if(R.down<=0){R.hp=Math.min(R.hp,.9);R.x=C?1.0:.6;R.vx=0;R.heading=0;if(C)R.dist=m.dist+1.5;else R.dist=Math.max(R.dist,m.dist+8);R.speed=m.speed}STEER(-1.2)};for(let i=0;i<14;i++){HOLD();G.step(1/60)}},part);
  const L=part=='chain'?78:72;for(let i=0;i<L;i++){await p.evaluate(([i,k])=>{const G=GAME;if(k=='chain')CAMS({p:[-.55,1.75,-4.1],t:[.75,.95,2.2],f:60});else CAMS({p:[.95,1.5,-3.2],t:[.2,.85,5],f:58});if(i==(k=='chain'?20:14))G.hit();for(let j=0;j<2;j++){HOLD();G.step(1/60)}},[i,part]);await shot(part,i)}}
-if(part=='city'){await p.evaluate(()=>{for(let i=0;i<60*(+(window.CT||47));i++)BOT()});for(let i=0;i<156;i++){await p.evaluate(i=>{const G=GAME;if(i==8){G.me.item='nitro'}if(i==14)G.hit();BOT();BOT()},i);await shot('city',i)}}
+if(part[0]=='b'){await p.evaluate(PRE);await p.evaluate(()=>{SETUP(-455,33,-1);window.PK=[{g:4.5,x:2.4},{g:13,x:-1.8},{g:21,x:2},{g:30,x:-.5},{g:38,x:2.6}];GAME.rivals.forEach((r,k)=>{r.dist=GAME.me.dist+PK[k].g;r.x=r.aim=PK[k].x});for(let i=0;i<40;i++){NOCARS();STEER(-1);GAME.me.speed=33;PK.forEach(PACK);GAME.step(1/60)}});
+ for(let i=0;i<138;i++){await p.evaluate(i=>{const t=i/30,e=t/5;CAMS({p:[.9-1.6*e,1.45,-3.5],t:[.05,.98,3.2],f:60,r:-GAME.me.lean*.10});for(let j=0;j<2;j++){NOCARS();STEER(-1+.5*Math.sin(t));GAME.me.speed=33;PK.forEach(PACK);GAME.step(1/60)}},i);await shot(part,i)}}
+if(part[0]=='g'){await p.evaluate(PRE);await p.evaluate(k=>{const G=GAME,m=G.me,kind={gchain:'chain',gtire:'tyre',gnitro:'nitro'}[k];const P=G.pickups.filter(p=>p.kind==kind&&(k=='gnitro'?p.d>760:k=='gtire'?p.d>-420:true))[0];if(k=='gchain'){const c=G.pickups[0],t=G.pickups[2],A={d:c.d,x:c.x,q:c.g.position.clone()};c.d=t.d;c.x=t.x;c.g.position.copy(t.g.position);t.d=A.d;t.x=A.x;t.g.position.copy(A.q)}
+  const P2=k=='gchain'?G.pickups[0]:P;window.P=P2;window.LX=P2.x;
+  SETUP(window.P.d-(k=='gchain'?40:34),k=='gnitro'?33:31,window.P.x-(window.P.x>0?1.2:-1.2));window.R=G.rivals[k=='gchain'?0:2];G.rivals.forEach((r,i)=>{r.dist=m.dist+48+9*i;r.x=r.aim=i%2?2:-1});
+  window.SD0=k=='gnitro'?-1:1;window.V0=m.speed;
+  window.HOLD=(f)=>{NOCARS();if(k!='gnitro'||!(m.boost>0))m.speed=V0+(k=='gnitro'?0:Math.min(6,f*.06));STEER(LX);G.rivals.forEach((r,i)=>{if(r===R&&k!='gnitro')return;if(r.down<=0){r.speed=m.speed;if(k!='gnitro')r.dist=Math.max(r.dist,m.dist+34+8*i)}});
+   if(k!='gnitro'&&R.down<=0){R.hp=.9;R.vx=0;R.heading=0;R.wait=9;R.speed=m.speed;if(k=='gchain'){R.x=LX+SD0*(2.15+1.0*Math.max(0,1-f/40));R.aim=R.x;R.dist=m.dist+1.7+9*Math.max(0,1-f/46)}else{R.x=R.aim=LX+.7;R.dist=m.dist+19}}};
+  for(let i=0;i<16;i++){HOLD(0);G.step(1/60)}},part);
+ const C={gchain:[{p:[-.75,1.9,-4.3],t:[1.15,.95,2.6],f:64},132,62],gtire:[{p:[-.9,1.6,-3.6],t:[.15,.85,6],f:58},96,40],gnitro:[{p:[.7,1.55,-3.9],t:[0,1,4],f:60},84,38]}[part];
+ for(let i=0;i<C[1];i++){const st=await p.evaluate(([i,c,h])=>{const G=GAME,o=JSON.parse(JSON.stringify(c));if(SD0<0){o.p[0]*=-1;o.t[0]*=-1}if(G.me.boost>0){window.zz=(window.zz||0)+(1-(window.zz||0))*.12;o.p[2]-=1.3*zz;o.f+=14*zz}CAMS(o);if(i==h)G.hit();for(let j=0;j<2;j++){HOLD(i);G.step(1/60)}return [i,G.me.item,+(P.d-G.me.dist).toFixed(1),R.down>0,+G.me.x.toFixed(1)]},[i,C[0],C[2]]);if(small)console.log(part,JSON.stringify(st));await shot(part,i)}}
+if(part=='city'){await p.evaluate(()=>{for(let i=0;i<60*(+(window.CT||47));i++)BOT()});for(let i=0;i<204;i++){await p.evaluate(i=>{const G=GAME;if(i==8){G.me.item='nitro'}if(i==14)G.hit();BOT();BOT()},i);await shot('city',i)}}
 await b.close()})();

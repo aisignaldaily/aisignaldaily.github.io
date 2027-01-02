@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+.o{position:absolute;opacity:0;white-space:nowrap}.hl{position:relative;display:inline-block;isolation:isolate;padding:0 18px;color:#06110e;text-shadow:none;text-decoration:none}.hl::before{content:"";position:absolute;inset:-2px;background:var(--mint);z-index:-1;border-radius:14px;transform:rotate(-1.4deg)}
+.big{left:60px;top:330px;font:136px/1.15 Anton;color:#fff;letter-spacing:2px;text-shadow:0 2px 4px rgba(0,0,0,.5),0 6px 30px rgba(0,0,0,.7);transform-origin:0 50%}
+.by{left:60px;top:258px;font:34px InterB;color:#fff;background:rgba(7,11,19,.66);padding:10px 20px 11px;border-radius:14px}.by b{color:var(--mint);font-weight:400}
+.chat{left:60px;top:540px;font:42px/1.3 InterB;color:#07131a;background:#fff;border-radius:30px 30px 30px 6px;padding:18px 28px;box-shadow:0 10px 40px rgba(0,0,0,.35);transform-origin:0 100%}.chat s{display:block;text-decoration:none;font:27px InterM;color:#4b5863;margin-bottom:2px}
+.tag{top:330px;font:64px/1 Anton;letter-spacing:1px;padding:14px 24px;border-radius:14px}#t0{left:60px;background:rgba(7,11,19,.78);color:#fff}#t1{right:150px;background:var(--mint);color:#06110e}
+#line{position:absolute;top:0;width:10px;height:1920px;background:var(--mint);box-shadow:0 0 30px rgba(61,245,200,.8);opacity:0}
+#sub{left:64px;top:648px;font:48px/1.3 InterB;color:#fff;text-shadow:0 3px 20px rgba(0,0,0,.95)}
+#lab{position:absolute;left:60px;top:1504px;font:25px InterM;color:#e9eef5;background:rgba(7,11,19,.66);padding:7px 14px;border-radius:10px}#bit{position:absolute;left:66px;top:1420px}
+</style></head><body><div id="line"></div>
+<div class="o by" id="by">Built with <b>Claude Opus 5.6</b></div>
+<div class="o big" id="h0">DON'T GRAB<br><u class="hl">THE CHAIN</u></div><div class="o big" id="h1"><u class="hl">TOO LATE</u></div>
+<div class="o big" id="h2">OR <u class="hl">THE TIRE</u></div><div class="o big" id="h3">OR <u class="hl">THE NITRO</u></div>
+<div class="o chat" id="c0"><s>We asked the AI</s>Let riders grab a chain</div><div class="o chat" id="c1" style="top:540px"><s>We only said "and other objects"</s>The AI picked this one</div>
+<div class="o tag" id="t0">BEFORE · DEC 28</div><div class="o tag" id="t1">AFTER · JAN 1</div>
+<div class="o big" id="h5" style="top:524px">SO DON'T<br><u class="hl">PLAY IT</u></div><div class="o" id="sub" style="top:852px">It's free. Link in bio.</div>
+<div class="o big" id="h6" style="top:524px;font-size:118px">WHAT SHOULD AI<br><u class="hl">BUILD NEXT?</u></div><div class="o" id="sub2" style="top:812px;left:64px;font:48px/1.3 InterB;color:#fff;text-shadow:0 3px 20px rgba(0,0,0,.95)">Comment it. We'll build our favorite.</div>
+<svg id="bit" width="76" height="70" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg><div id="lab">Made with AI · Source: our own game, Jan 1, 2027</div>
+<script>
+const $=i=>document.getElementById(i),BIT=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"];$('bit').innerHTML=BIT.map((r,y)=>[...r].map((c,k)=>c=='X'?`<rect x="${k}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const A=4.2,B=7.4,C=10.2,D=14.8,E=18.1,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),eo=v=>1-Math.pow(1-cl(v),3),io=v=>{v=cl(v);return v*v*(3-2*v)};
+// wipe position in px, shared with cut.py
+window.wipe=t=>{const u=t-C;let x=1080;if(u>1.35)x=1080-1050*io((u-1.35)/.8);if(u>2.45)x=30+620*io((u-2.45)/.5);if(u>3.2)x=650-700*io((u-3.2)/.6);return x};
+const show=(id,t,a,b,pop=.16)=>{const e=$(id),on=t>=a&&t<b;e.style.opacity=on?cl((b-t)/.10):0;if(on){const k=pop?eo((t-a)/pop):1;e.style.transform=`scale(${1.14-.14*k}) translateY(${Math.sin(t*2.1)*3}px)`}};
+window.seek=t=>{show('h0',t,-1,2.55,0);show('h1',t,2.6,A);show('c0',t,2.75,A+.0);show('h2',t,A,B);show('h3',t,B,C);show('c1',t,A+.35,C,.2);
+ show('by',t,-1,99,0);$('by').style.transform='none';
+ const x=wipe(t),ba=t>=C&&t<D;$('line').style.opacity=ba&&x<1078&&x>-8?1:0;$('line').style.left=x-5+'px';
+ show('t0',t,C,D);show('t1',t,C+1.5,D);if(ba){$('t0').style.opacity=cl((x-200)/250);$('t1').style.opacity=t<C+1.5?0:cl((900-x)/250);$('t1').style.top='330px';$('t0').style.top='330px'}
+ show('h5',t,D+.05,E);show('sub',t,D+.55,E,0);show('h6',t,E+.05,99);show('sub2',t,E+.55,99,0);$('by').style.top=t>=D?'448px':'258px';
+ $('bit').style.transform=`translateY(${Math.sin(t*5)*4}px) rotate(${Math.sin(t*2.6)*6}deg)`};
+document.fonts.ready.then(()=>{seek(0);window.OK=1});
+</script></body></html>
