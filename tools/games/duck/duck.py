@@ -2,7 +2,7 @@
 import bpy,sys,math,os
 from mathutils import Vector
 mode,out,a,b,st=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]);pct=int(sys.argv[6]) if len(sys.argv)>6 else 50;smp=int(sys.argv[7]) if len(sys.argv)>7 else 24
-SHOT=os.environ.get('SHOT','A');HD=os.environ.get('HD','kloppenheim_06_puresky');ROT=float(os.environ.get('ROT','0'));clay=mode=='clay'
+SHOT=os.environ.get('SHOT','A');HD=os.environ.get('HD','kloppenheim_06_puresky');ROT=float(os.environ.get('ROT','0'));clay=mode in('clay','wire');wire=mode=='wire';color=mode=='color'
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;FPS=24;S.render.fps=FPS
 bpy.ops.import_scene.gltf(filepath='a/duck/duck.gltf');duck=[o for o in bpy.data.objects if o.type=='MESH'][0]
 bb=[Vector(c) for c in duck.bound_box];size=max((max(v[i] for v in bb)-min(v[i] for v in bb)) for i in range(3))
@@ -20,6 +20,10 @@ def mat(n):m=bpy.data.materials.new(n);m.use_nodes=True;return m,m.node_tree.nod
 if clay:
     m,N,L=mat('clay');B=N['Principled BSDF'];B.inputs['Base Color'].default_value=(.09,.09,.095,1);B.inputs['Roughness'].default_value=.75
     m2,N2,L2=mat('clay2');B2=N2['Principled BSDF'];B2.inputs['Base Color'].default_value=(.28,.28,.29,1);B2.inputs['Roughness'].default_value=.6
+    if wire:
+        for M_,px,col in((m,1.1,(.09,.42,.36,1)),(m2,1.3,(.24,.96,.78,1))):
+            n_,l_=M_.node_tree.nodes,M_.node_tree.links;b_=n_['Principled BSDF'];b_.inputs['Base Color'].default_value=(.004,.006,.008,1);w_=n_.new('ShaderNodeWireframe');w_.use_pixel_size=True;w_.inputs[0].default_value=px;e_=n_.new('ShaderNodeEmission');e_.inputs[0].default_value=col;e_.inputs[1].default_value=1.5;x_=n_.new('ShaderNodeMixShader');l_.new(w_.outputs[0],x_.inputs[0]);l_.new(b_.outputs[0],x_.inputs[1]);l_.new(e_.outputs[0],x_.inputs[2]);l_.new(x_.outputs[0],n_['Material Output'].inputs[0])
+        sb.levels=sb.render_levels=0
     sea.data.materials.append(m);duck.data.materials.clear();duck.data.materials.append(m2)
 else:
     m,N,L=mat('sea');B=N['Principled BSDF'];B.inputs['Base Color'].default_value=(.004,.022,.03,1);B.inputs['Roughness'].default_value=.045;B.inputs['IOR'].default_value=1.333
@@ -32,12 +36,19 @@ else:
     sea.data.materials.append(m)
     d=duck.data.materials[0];DN,DL=d.node_tree.nodes,d.node_tree.links;P=[n for n in DN if n.type=='BSDF_PRINCIPLED'][0];hs=DN.new('ShaderNodeHueSaturation');hs.inputs['Hue'].default_value=float(os.environ.get('DH','.53'));hs.inputs['Saturation'].default_value=1.45;hs.inputs['Value'].default_value=float(os.environ.get('DV','.7'));lk=P.inputs['Base Color'].links[0].from_socket;DL.new(lk,hs.inputs['Color']);DL.new(hs.outputs[0],P.inputs['Base Color']);P.inputs['Coat Weight'].default_value=.9;P.inputs['Coat Roughness'].default_value=.05;P.inputs['Subsurface Weight'].default_value=.05;P.inputs['Subsurface Radius'].default_value=(.1,.05,.01)
     vo=DN.new('ShaderNodeTexVoronoi');vo.inputs['Scale'].default_value=float(os.environ.get('DS','120'));tc=DN.new('ShaderNodeTexCoord');DL.new(tc.outputs['Object'],vo.inputs['Vector']);r=DN.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=0;r.color_ramp.elements[0].color=(1,1,1,1);r.color_ramp.elements[1].position=.33;r.color_ramp.elements[1].color=(0,0,0,1);DL.new(vo.outputs['Distance'],r.inputs[0]);b2=DN.new('ShaderNodeBump');b2.inputs['Strength'].default_value=.55;b2.inputs['Distance'].default_value=.003;DL.new(r.outputs[0],b2.inputs['Height']);DL.new(b2.outputs[0],P.inputs['Coat Normal'])
+if color:                                                     # flat paint, flat daylight: no shine, no ripples, no foam
+    m3,N3,L3=mat('flatsea');N3['Principled BSDF'].inputs['Base Color'].default_value=(.03,.13,.20,1);N3['Principled BSDF'].inputs['Roughness'].default_value=.9;sea.data.materials.clear();sea.data.materials.append(m3)
+    P.inputs['Coat Weight'].default_value=0;P.inputs['Subsurface Weight'].default_value=0
+    for l_ in list(P.inputs['Roughness'].links):DL.remove(l_)
+    P.inputs['Roughness'].default_value=.85;hs.inputs['Value'].default_value=1.0
 W=bpy.data.worlds.new('w');S.world=W;W.use_nodes=True;wn,wl=W.node_tree.nodes,W.node_tree.links;bg=wn['Background']
-if clay:
+if color:
+    bg.inputs[0].default_value=(.62,.70,.78,1);bg.inputs[1].default_value=.75;l=bpy.data.lights.new('s','SUN');l.energy=1.8;l.angle=.2;lo=bpy.data.objects.new('s',l);lo.rotation_euler=(.9,.2,.6);S.collection.objects.link(lo)
+elif clay:
     bg.inputs[0].default_value=(.05,.05,.05,1);bg.inputs[1].default_value=.9;l=bpy.data.lights.new('s','SUN');l.energy=1.6;l.angle=.3;lo=bpy.data.objects.new('s',l);lo.rotation_euler=(.9,.2,.6);S.collection.objects.link(lo)
 else:
     e=wn.new('ShaderNodeTexEnvironment');e.image=bpy.data.images.load(os.path.abspath(f'a/{HD}.hdr'));mp=wn.new('ShaderNodeMapping');mp.inputs['Rotation'].default_value[2]=math.radians(ROT);c=wn.new('ShaderNodeTexCoord');wl.new(c.outputs['Generated'],mp.inputs[0]);wl.new(mp.outputs[0],e.inputs[0]);wl.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=float(os.environ.get('EX','1'))
-cd=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',cd);S.collection.objects.link(cam);S.camera=cam;cd.sensor_fit='VERTICAL';cd.dof.use_dof=not clay;cd.dof.aperture_fstop=.45 if SHOT=='C' else .7
+cd=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',cd);S.collection.objects.link(cam);S.camera=cam;cd.sensor_fit='VERTICAL';cd.dof.use_dof=not(clay or color);cd.dof.aperture_fstop=.45 if SHOT=='C' else .7
 R=S.render;R.engine='CYCLES';R.resolution_x=1080;R.resolution_y=1920;R.resolution_percentage=pct;C=S.cycles;C.device='CPU';C.samples=smp;C.use_adaptive_sampling=True;C.adaptive_threshold=.04;C.use_denoising=True;C.denoiser='OPENIMAGEDENOISE';C.max_bounces=int(os.environ.get('MB','6'));C.caustics_reflective=C.caustics_refractive=False;R.use_persistent_data=True;R.use_motion_blur=False;R.motion_blur_shutter=.35
 S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast' if not clay else 'None';R.image_settings.file_format='JPEG';R.image_settings.quality=95
 def height(x,y,t,dg):
@@ -92,7 +103,8 @@ except AttributeError:
                     for kp in fc.keyframe_points:kp.interpolation='LINEAR'
 import time
 os.makedirs(out,exist_ok=True)
-for f in fs:
-    p=f'{out}/{f:04d}.jpg'
+STEP=float(os.environ.get('STEP','0'));jobs=[(f,f) for f in fs] if not STEP else [(k,a+k*STEP) for k in range(int(os.environ.get('K0','0')),int(os.environ['K1']))]
+for k_,f in jobs:
+    p=f'{out}/{k_:04d}.jpg'
     if os.path.exists(p) and st==1:continue
-    T=time.time();S.frame_set(f);R.filepath=os.path.abspath(p);bpy.ops.render.render(write_still=True);print('T',f,round(time.time()-T,1),flush=True)
+    T=time.time();S.frame_set(int(f),subframe=f-int(f));R.filepath=os.path.abspath(p);bpy.ops.render.render(write_still=True);print('T',k_,round(time.time()-T,1),flush=True)
