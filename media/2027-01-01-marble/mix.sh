@@ -1,0 +1,2 @@
+# tease (TEASE=1 node shot.js mt 1080 1920 13.55 14.45 30) + main (0.2 to 23.1) linked as /tmp/ms/%04d.jpg
+ffmpeg -v error -y -framerate 30 -i /tmp/ms/%04d.jpg -i foley.wav -filter_complex "[1:a]acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100[a]" -map 0:v -map "[a]" -pix_fmt yuv420p -c:v libx264 -crf 20 -maxrate 12M -bufsize 20M -preset medium -c:a aac -b:a 160k -shortest -movflags +faststart final.mp4

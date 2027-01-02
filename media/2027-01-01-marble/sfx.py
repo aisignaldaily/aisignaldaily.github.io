@@ -36,4 +36,9 @@ x=u(2.0);put(PB,bp(120,1500,rng.standard_normal(len(x)))*np.sin(np.pi*x/2)**2,.3
 x=u(1.5);put(LA,bp(600,4000,rng.standard_normal(len(x)))*np.sin(np.pi*x/1.5)**2,.20)
 for j,f in enumerate([329.6,415.3,493.9,659.3,830.6]):put(PB+1.95+j*.07,tone(f,1.9,2.2),.075)
 e=int(.25*SR);L[-e:]*=np.linspace(1,.0,e)
-R=np.roll(L,int(.007*SR))*.96;y=np.stack([L,R],1);y=np.tanh(y*1.4)/1.4;S.write('foley.wav',y)
+R=np.roll(L,int(.007*SR))*.96;y=np.stack([L,R],1);y=np.tanh(y*1.4)/1.4;k=int(.9*SR);o=np.zeros(k);a0=int(.25*SR)                            # .9 s opening: one landing, a city bursts up, then the run starts
+q=u(.3);o[a0:a0+len(q)]+=np.sin(2*np.pi*(62*q+28*(1-np.exp(-q*26))/26*4))*np.exp(-q*13)*.7
+for g,f in enumerate([659.3,830.6,987.8]):y0=tone(f,.6,5);e0=a0+int(g*.05*SR);y0=y0[:k-e0];o[e0:e0+len(y0)]+=y0*.1
+for j in range(9):y0=tone(900+110*j,.09,40,(1,.2));e0=a0+int((.06+j*.03)*SR);y0=y0[:k-e0];o[e0:e0+len(y0)]+=y0*.05
+o+=bp(300,2600,rng.standard_normal(k))*np.interp(np.arange(k)/SR,[0,.2,.3,.6,.85,.9],[.05,.16,.03,.03,.2,.05])
+y=y[int(.2*SR):];o=np.tanh(o*1.4)/1.4;y=np.concatenate([np.stack([o,o],1),y]);S.write('foley.wav',y)

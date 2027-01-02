@@ -1,27 +1,33 @@
-Send this to the friend who still says "that's just a game". 🏍️
-Follow for the next thing AI builds. We post a new one every week.
+This gets real 9 times. Which step did it for you? 🏍️
+Send it to the friend who still says "that's just a game".
+Follow to see what AI builds next.
 
-Same race the whole way. We switched on 9 upgrades, one at a time. Then play it yourself: tap the link in our bio, then "Play the game". It's free and runs in your phone's browser. No app, no sign-up.
+It's one race in our own game. We switched on one upgrade at a time:
 
-New in this version:
-1. Grab a chain and swing it
-2. Throw a tire at the rider ahead
-3. Hit the nitro and pass everyone
+1. Sunlight
+2. A real photographed sky
+3. Photo textures
+4. Surface relief, so the road has bumps
+5. Plants and rocks
+6. A human rider
+7. Reflections
+8. Motion blur
+9. Film color
 
-Want the whole game? There's a free download on the start screen: all the code, the steps we used as prompts, and how to put your own copy online.
+The rainy city at the end is later in the same race.
+
+Our pick is number 2. Copy this into your own AI project: "Replace the drawn sky with a real photographed sky and light the whole scene from it."
+
+Play it free in your phone's browser: link in our bio, then "Play the game".
 
 How we made it:
-1. Claude Opus 5.6 wrote the code (Three.js, a free 3D toolkit), one request at a time
-2. The sky, road, cliffs, rocks and plants are free photos and 3D scans from Poly Haven
-3. The rider starts from a free human body model (MakeHuman). The AI made his race suit in code
-4. The bike body is one AI-made 3D model from Higgsfield
-5. The sound is made with code too
+• Code by Claude Opus 5.6, using Three.js (a free 3D toolkit)
+• Sky, road, cliffs, rocks and plants: free photos and scans from Poly Haven
+• Rider: a free MakeHuman body, with a race suit the AI made in code
+• Bike body: one AI-made 3D model from Higgsfield
+• Sound: made with code
 
-Try this with your own AI project: "Replace the drawn sky with a real photographed sky and light the whole scene from it." That one line changed the most.
+To be fair: this was recorded at top picture quality. Older phones get a simpler picture so the race stays smooth.
 
-The honest part: we filmed at top picture quality and lined up the chain and tire shots for the camera. On an older phone the game lowers its picture quality to stay smooth.
-
-What should we add next? Comment one thing and we'll have AI build our favorite.
-
-Source: our own game. First playable version Dec 28, 2026. This version Jan 1, 2027.
+Built by AI, No. 3. Source: our own game, version of January 1, 2027.
 Made with AI.

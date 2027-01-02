@@ -1,2 +1,4 @@
-Marble Reel = BUILT BY AI No. 1. Built Jan 1, 2027 in chat. Preview sent to Raheel; WAITS FOR HIS YES. Then: independent checks, upload, schedule. Mechanic from viral "gets better with every step" Reels; scene, words, camera and sounds are ours.
-Rebuild: node shot.js <folder> 1080 1920 0 23.1 30, python3 sfx.py, ffmpeg (see git log).
+# "Every bounce, AI builds a new world" = BUILT BY AI No. 2
+- 23.8 s, 0 credits, no narrator, no music, code only. Raheel's yes Jan 2, 12:44 AM ("Yes" to schedule if it passes). Sunday Jan 3, 12:30 PM.
+- Checks: look PASS 8/10 (cut 2), virality 6.7 w/o save (6.5 with), triple hook PASS; end card moved earlier + shortened after that check (its one must-fix).
+- Rebuild: shot.js (tease + main, see mix.sh), sfx.py, mix.sh.

@@ -4,14 +4,16 @@ html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
 #u>*{position:absolute;left:0;width:1080px}
 .pill{top:236px;font:800 27px Inter;letter-spacing:2px}.pill span{background:#0b1020d9;color:#37f0b8;padding:11px 24px;border-radius:40px}
 #h{top:292px;font:400 104px/1.2 Anton,Impact;letter-spacing:.5px;text-shadow:0 5px 0 #0b102066,0 8px 34px #0b1020b8}#h b{font-weight:400;background:#37f0b8;color:#0b1020;padding:0 20px 6px;border-radius:14px;text-shadow:none;display:inline-block}
-#n{top:1420px}#n span{display:inline-flex;align-items:center;gap:22px;background:#0b1020d9;padding:12px 34px 14px;border-radius:26px;font:800 42px Inter;letter-spacing:1px}#n i{font:400 78px/1 Anton,Impact;color:#37f0b8}#n em{font:800 32px Inter;opacity:.75;margin-left:-14px}
-#m{top:1500px;font:600 25px Inter;opacity:.92;text-shadow:0 2px 10px #000c}
-#q{top:292px;font:400 104px/1.2 Anton,Impact;text-shadow:0 5px 0 #0b102066,0 8px 34px #0b1020b8}#q b{font-weight:400;background:#37f0b8;color:#0b1020;padding:0 20px 6px;border-radius:14px;text-shadow:none;display:inline-block}
-#f{top:1400px;font:800 46px Inter}#f span{background:#0b1020e6;padding:20px 38px;border-radius:50px}
+#n{top:1322px}#n span{display:inline-flex;align-items:center;gap:22px;background:#0b1020d9;padding:12px 34px 14px;border-radius:26px;font:800 42px Inter;letter-spacing:1px}#n i{font:400 78px/1 Anton,Impact;color:#37f0b8}#n em{font:800 32px Inter;opacity:.75;margin-left:-14px}
+#m{top:1440px}#m span{display:inline-flex;align-items:center;gap:16px;background:#0b1020b8;font:600 25px Inter;padding:7px 18px;border-radius:12px}
+#q{top:296px;font:400 92px/1.2 Anton,Impact;text-shadow:0 5px 0 #0b102066,0 8px 34px #0b1020b8}#q b{font-weight:400;background:#37f0b8;color:#0b1020;padding:0 20px 6px;border-radius:14px;text-shadow:none;display:inline-block}
+#f{top:1306px;font:800 46px Inter}#f span{background:#0b1020e6;padding:20px 38px;border-radius:50px}
 </style>
-<script type="importmap">{"imports":{"three":"/builds/moto-race/lib/three.module.min.js","three/addons/":"/builds/moto-race/lib/"}}</script></head><body><div id="u"><div class="pill"><span>BUILT BY AI · No. 1 · MADE WITH CODE</span></div><div id="h">Every bounce, AI<br><b>rebuilds the world.</b></div><div id="n"><span><i></i><em>/12</em><u style="text-decoration:none"></u></span></div><div id="q">Which world<br><b>should AI build next?</b></div><div id="f"><span>Follow to see it built</span></div></div>
+<script type="importmap">{"imports":{"three":"/builds/moto-race/lib/three.module.min.js","three/addons/":"/builds/moto-race/lib/"}}</script></head><body><div id="u"><div class="pill"><span>BUILT BY AI · No. 2 · Claude Opus 5.6</span></div><div id="h">Every bounce, AI<br><b>builds a new world.</b></div><div id="n"><span><i></i><em>/12</em><u style="text-decoration:none"></u></span></div><div id="m"><span><svg id="bit" width="40" height="40" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>Made with AI · Source: our own build, Jan 1, 2027</span></div><div id="q">Which world<br><b>next?</b></div><div id="f"><span>Follow to see it built</span></div></div>
 <script>const $=i=>document.getElementById(i),c1=v=>Math.max(0,Math.min(1,v));$('u').style.transform=`scale(${innerWidth/1080})`;
-window.ui=t=>{const I=INFO,k=Math.max(0,Math.min(11,Math.floor((t-I.T1)/I.DT))),u=t-I.T1-k*I.DT,p=t<I.T1?0:1,e=1-c1((t-I.PB)/.4);
+const BIT=['..XXXX..','.X....X.','X.X..X.X','X......X','.XXXXXX.','..X..X..','XXXXXXXX','X.XXXX.X'];$('bit').innerHTML=BIT.map((r,y)=>[...r].map((c,k)=>c=='X'?`<rect x="${k}" y="${y}" width="1" height="1" fill="#37f0b8"/>`:'').join('')).join('');
+const TZ=location.search.includes('tease');
+window.ui=t=>{if(TZ){$('h').style.opacity=1;for(const k of ['n','q','f'])$(k).style.opacity=0;return}const I=INFO,k=Math.max(0,Math.min(11,Math.floor((t-I.T1)/I.DT))),u=t-I.T1-k*I.DT,p=t<I.T1?0:1,e=1-c1((t-I.PB)/.4);
 $('h').style.opacity=e;$('n').style.opacity=p*e;$('n').querySelector('i').textContent=k+1;$('n').querySelector('u').textContent=I.names[k];$('n').style.transform=`scale(${1+.22*Math.exp(-Math.max(u,0)*9)})`;
-const q=c1((t-I.PB-2.55)/.35),b=q<1?1+.12*Math.sin(q*Math.PI):1;$('q').style.opacity=q;$('q').style.transform=`scale(${(.85+.15*q)*b})`;const f=c1((t-I.PB-3.2)/.35);$('f').style.opacity=f;$('f').style.transform=`translateY(${(1-f)*40}px)`}</script>
+const q=c1((t-I.PB-1.15)/.35),b=q<1?1+.05*Math.sin(q*Math.PI):1;$('q').style.opacity=q;$('q').style.transform=`scale(${(.85+.15*q)*b})`;const f=c1((t-I.PB-1.4)/.35);$('f').style.opacity=f;$('f').style.transform=`translateY(${(1-f)*40}px)`}</script>
 <script type="module" src="scene.js"></script></body></html>

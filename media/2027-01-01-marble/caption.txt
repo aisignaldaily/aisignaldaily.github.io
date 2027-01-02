@@ -1,16 +1,20 @@
-Send this to the friend who says AI can only write emails. 🌍
-Follow to see the next world get built.
+Every bounce, AI builds a new world. 🌍
+Send this to the friend who says AI can only write emails.
+Follow to see the next one get built.
 
-Every time the marble lands, AI builds a new world. 12 bounces, 12 worlds, from grey boxes to the moon.
-
-Which one would you live in? Comment the number. Then tell us which world AI should build next.
+12 landings, 12 little worlds, from plain grey boxes to a robot on the moon.
 
 How we made it:
 1. We described the idea to Claude Opus 5.6: a marble drops from island to island, and each island wakes up when it lands.
 2. Claude wrote all 12 worlds in code with Three.js, a free 3D toolkit. No video generator and no downloaded 3D models.
-3. We looked at test pictures, asked for fixes (brighter islands, slower bounces, a better ending), then recorded the code frame by frame.
+3. We looked at test pictures, asked for fixes (brighter islands, slower bounces, a better ending), then recorded the run frame by frame. So the worlds were coded first, not invented live.
 4. The sounds are made with code too.
 
-Built by AI, No. 1. Our own build, January 1, 2027.
+Want to try it? Start with this: "Use Three.js. Make one small floating island that grows out of the ground when a marble lands on it. Then show me a test picture."
+
+Which world next? Comment one idea. We'll build our favorite.
+
+Built by AI, No. 2. Source: our own build, January 1, 2027.
+Made with AI.
 
 #claude #threejs #madewithai

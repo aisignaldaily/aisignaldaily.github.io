@@ -702,3 +702,11 @@ One line per post: date | slot | title | hook/send/save/follow/clarity/readabili
 - Topic GO with fixes. Full review medium 6.6 (6.75 w/o save). Look FAIL, FAIL, then PASS on cut 3 (appeal 8). Virality w/o save 6.6, 6.7, 6.9 (6.6 with save) on cut 3: stop 7 hook 7 att 7 payoff 7 send 6 save 5 look 8 follow 6 = FLEX PASS; triple hook PASS, readability PASS.
 - voice: no | hashtags: 0 | clip: no | captions: no | credits: 0 | theme: dark | hook type: reverse psychology | REACH | -14.3 LUFS.
 - LESSONS: (1) never claim the AI invented something when the request named a category ("other objects"); "The AI picked this one" is true; (2) blended in-between frames ghost on a hit, hold clean frames; (3) after a hit keep the victim in frame, empty road is the swipe point; (4) next time end on one more hit, not plain riding, and put the send person on screen.
+
+## 2027-01-03 midday (12:30 PM) - BUILT BY AI No. 2 "Every bounce, AI builds a new world" - SCHEDULED
+- Virality 6.5/6.7 w/o save on both cuts: stop 7 hook 7 att 7 payoff 7 send 6 save 5 look 7 follow 6 = FLEX PASS; triple hook PASS (cut 1 FAIL: caption line 1 said something else); end card readability fixed after the check. Look PASS 8/10. voice: no | hashtags: 3 | credits: 0 | REACH | -14.1 LUFS.
+- LESSONS: open on the mechanic happening (ball lands, city grows), not on the finished tower; the same beat 12 times sags at worlds 5-7, break the pattern once; end card text needs the free 1 s before it.
+
+## 2027-01-03 evening (7:45 PM) - BUILT BY AI No. 3 "This gets real 9 times" - SCHEDULED
+- Virality w/o save 6.6 (cut 1, readability FAIL), 6.6 (cut 2): stop 7 hook 7 att 6 payoff 7 send 6 save 5 look 7 follow 6 = FLEX PASS, no margin. Look PASS 7.8/10. voice: no | hashtags: 0 | credits: 0 | REACH | -14.4 LUFS.
+- LESSONS: every counted step must visibly change the picture (reflections on a dry road did not); show the finished look first, then drop to plain; swap OFF/ON words with the wipe itself.
