@@ -1,0 +1,6 @@
+(async()=>{const{b,p}=await require('./gt.js')('?film',{width:540,height:960});await p.addStyleTag({content:'.layer,#sound{display:none!important}'});
+await p.evaluate(require('./bot2.js').replace(/let s=11;Math\.random=\(\)=>\{.*?\};/,'window.SD=3;Math.random=()=>{SD=(SD*16807)%2147483647;return SD/2147483647};'));
+await p.evaluate(()=>{GAME.setState('grid');window.N=0;window.V={};window.CAM=(c,at,fx,fz,rx,rz)=>{const v=V;if(!v.p)return;const q=(a)=>[at.x+rx*a[0]+fx*a[2],a[1],at.z+rz*a[0]+fz*a[2]];c.position.set(...q(v.p));c.lookAt(...q(v.t));c.fov=v.f;}});
+const S=[['front',2.2,{p:[-1.5,.9,3.4],t:[0,.8,0],f:36}],['back',2.6,{p:[.7,1.6,-2.4],t:[0,.9,.2],f:42}],['hand',17.5,{p:[1.3,1.35,1.3],t:[0,1.0,0],f:40}],['c1',31,{}],['c2',36,{}],['c3',45,{p:[1.6,1.3,-3.6],t:[0,1.1,2],f:58}],['c4',52,{p:[0,1.7,2],t:[7,3.6,14],f:60}]];
+for(const[n,t,v,it]of S){await p.evaluate(([t,v,it])=>{V=v;const n=Math.round((t+3)*60);while(N<n){BOT();N++}const G=GAME,m=G.me;if(it){m.item=it;m.uses=2;if(it=='chain'){const r=G.rivals[0];r.dist=m.dist+1.2;r.x=m.x+(m.x>0?-2.4:2.4);r.down=0;G.hit();for(let i=0;i<15;i++){G.step(1/60);N++}}else{G.hit();for(let i=0;i<(it=='tyre'?16:25);i++){G.step(1/60);N++}}}},[t,v,it]);await p.evaluate(()=>GAME.draw());await p.screenshot({path:`/tmp/k_${n}.jpg`,type:'jpeg',quality:92})}
+await b.close()})();

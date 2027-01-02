@@ -1,0 +1,6 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const L=JSON.parse(process.argv[2]);for(const [n,yaw,pick,out,al] of L){const p=await b.newPage({viewport:{width:1024,height:1024}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text().slice(0,200)));
+await p.route('**/*',r=>{const u=decodeURIComponent(new URL(r.request().url()).pathname);const f=u=='/'?'/home/claude/g3/bake.html':u.startsWith('/lib')?'/home/claude/aisignaldaily.github.io/builds/moto-race'+u:'/tmp/ph'+u;return fs.existsSync(f)?r.fulfill({path:f,contentType:f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':undefined}):r.fulfill({status:404})});
+await p.goto('http://s.local/');await p.waitForFunction(()=>window.OK);const i=await p.evaluate(a=>bake(...a),[n,yaw,pick,out,al]);console.log(out,i.W.toFixed(2),i.z.map(x=>x.toFixed(1)).join(),i.info.slice(0,9).join(' ; '));
+const d=await p.evaluate(()=>document.querySelector('canvas').toDataURL('image/png'));fs.writeFileSync('/tmp/ph/imp_'+out+'.png',Buffer.from(d.split(',')[1],'base64'));await p.close()}await b.close()})();

@@ -1,0 +1,5 @@
+// whole races by the bot, no drawing: does it finish, do objects get used, any errors
+(async()=>{const{b,p}=await require('./gt.js')('?film',{width:390,height:844});await p.evaluate(require('./bot2.js'));
+for(const sd of [3,7,19,42]){const r=await p.evaluate(sd=>{let s=sd;Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647};const G=GAME;G.setState('grid');const use={};let w=0,nan=0;const o=G.useItem;for(let i=0;i<60*150&&G.race.state!='done';i++){const it=G.me.item;BOT();if(it&&!G.me.item)use[it]=(use[it]||0)+1;if(!isFinite(G.me.dist+G.me.x))nan++}return{state:G.race.state,res:G.race.result,use,nan}},sd);console.log(sd,JSON.stringify(r))}
+for(const t of [0,1]){await p.evaluate(t=>{GAME.setState('grid');for(let i=0;i<60*(t?40:12);i++)BOT();GAME.renderer.info.autoReset=false;GAME.renderer.info.reset();GAME.draw()},t);console.log(t?'city':'coast',await p.evaluate(()=>JSON.stringify(GAME.renderer.info.render)))}
+await p.evaluate(()=>{GAME.setState('menu');for(let i=0;i<200;i++)GAME.step(1/60);GAME.draw()});await p.screenshot({path:'/tmp/menu.jpg',type:'jpeg'});await b.close()})()
