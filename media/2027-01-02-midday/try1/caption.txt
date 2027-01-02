@@ -1,0 +1,26 @@
+Send this to the friend who says AI can't tell time ⏰
+Follow + comment AI for our exact clock test prompts + the free AI toolkit.
+
+We tested it: AI can't do this (yet) No. 2. Can AI read a clock?
+
+In September 2025, a test called ClockBench found the best AI read its clocks right only 13% of the time. People got 89%.
+
+So today we drew 10 tricky clocks with code: no numbers, no marks at all, Roman numerals, one hung sideways, hands almost touching, a second hand in the way.
+
+✅ Claude Haiku 5.5: 20 of 20
+✅ Claude Sonnet 5.6: 20 of 20
+40 answers. 40 right.
+
+Our exact prompt: "What time does this clock show? Answer HH:MM"
+
+Honest limit: our clocks are cleaner than ClockBench's 180 specially designed clocks, and 40 answers is a small test, not a study. It does show how fast an "AI can't do this" post can go stale. Test it yourself before you share one.
+
+How we made it: every try was a fresh Claude helper session (2 rounds: 4 clocks, then 6 harder ones, 2 tries per model). Each answer was saved to a file and checked with code. Clocks, animation and sound made with code; narration by a free open-source voice model (Kokoro).
+
+Source: ClockBench by Alek Safar, as reported by The Decoder, Sept 14, 2025.
+
+That ends this series. Next: Built by AI.
+Which of these clocks would you get wrong?
+
+Voice: AI-generated.
+#aitools #artificialintelligence

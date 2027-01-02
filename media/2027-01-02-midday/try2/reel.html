@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- We tested it: AI can't do this (yet) No. 2 (Sat Jan 2, 2027, 12:30 PM): "Can AI read a clock?" Our real test: 10 code-drawn clocks (c/*.svg), Claude Haiku 5.5 + Sonnet 5.6, 2 fresh helper sessions each, answers saved to log/*.json: 40 of 40 right. Background: ClockBench (Alek Safar, Sept 2025): humans 89.1%, best AI 13.3%. window.seek(t) deterministic. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../tools/fonts/Anton-Regular.ttf)}@font-face{font-family:InterB;src:url(../../tools/fonts/Inter-Bold.otf)}@font-face{font-family:InterM;src:url(../../tools/fonts/Inter-Medium.otf)}
+:root{--mint:#3DF5C8;--red:#ff4438}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070b13}
+#bg,#glow,#dots{position:absolute;inset:0}#bg{background:radial-gradient(1000px 900px at 50% 50%,#16243f,#0b111f 70%,#070b13)}
+#dots{inset:-120px;background-image:radial-gradient(#8fb4ff 2.4px,transparent 3px);background-size:64px 64px;opacity:.12}
+.ser{position:absolute;left:62px;top:250px;z-index:20;background:#101b2c;border:2px solid #37506f;color:#e9f1ff;padding:11px 24px;border-radius:30px;font:27px InterB;letter-spacing:1.2px}
+#bit{position:absolute;z-index:20;left:872px;top:246px}
+#hd{position:absolute;z-index:19;left:62px;top:330px;font:96px/1.05 Anton;letter-spacing:1px;color:#fff}
+#hd u{text-decoration:none;position:relative;isolation:isolate;padding:0 12px;color:#06110e}#hd u::before{content:"";position:absolute;inset:6px -2px 0;background:var(--mint);z-index:-1;border-radius:12px;transform:rotate(-1deg)}
+#lab{position:absolute;z-index:20;left:0;width:950px;text-align:center;top:1262px;font:28px InterM;color:#b4c3d9;white-space:nowrap}
+#cap{position:absolute;z-index:18;left:20px;width:930px;top:1330px;text-align:center}
+#cap div{display:inline-block;background:rgba(10,13,18,.94);border-radius:24px;padding:8px 30px 10px;font:62px/1.15 InterB;letter-spacing:-.5px;color:#fff;white-space:nowrap}#cap b{font-weight:normal}#cap b.on{color:var(--mint)}
+.o{position:absolute;opacity:0;white-space:nowrap}
+.clk{z-index:6;border-radius:50%;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 10px #1c2a45}.clk img{display:block;width:100%;height:100%;transform:scale(1.13)}
+.ok{position:absolute;right:-6px;bottom:-6px;width:34%;height:34%;border-radius:50%;background:var(--mint);color:#06110e;font:bold 70px/1 InterB;display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.cw{z-index:7}
+.stamp{font:120px/1.18 Anton;letter-spacing:2px;color:var(--red);border:12px solid var(--red);border-radius:24px;padding:4px 34px;background:rgba(10,14,22,.95);z-index:12;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.stamp.g{color:var(--mint);border-color:var(--mint)}
+.tag{z-index:9;background:#ffd84a;color:#15120a;font:46px/1 Anton;letter-spacing:1px;padding:14px 22px 16px;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.chip{z-index:9;background:#121a30;border:5px solid var(--mint);color:#fff;font:60px/1 Anton;letter-spacing:2px;padding:14px 24px 16px;border-radius:20px}
+.cmp{z-index:8;width:400px;height:330px;border-radius:36px;background:#121a30;border:6px solid #2c3a5e;box-sizing:border-box;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.cmp .k{font:44px/1 InterB;color:#b4c3d9;margin-top:34px;letter-spacing:1px}.cmp .n{font:150px/1.25 Anton}
+.mc{background:var(--mint);color:#06110e;border-radius:38px;padding:30px 50px 38px;z-index:10;box-shadow:0 40px 90px rgba(0,0,0,.55);white-space:normal;box-sizing:border-box}.mc .k{font:44px InterB;letter-spacing:1px}.mc .w{font:104px/1.08 Anton;letter-spacing:1px}
+.pr{z-index:9;width:900px;border-radius:30px;background:#fffdf6;color:#0b1018;box-sizing:border-box;padding:34px 40px;white-space:normal;font:56px/1.25 InterB;box-shadow:0 50px 100px rgba(0,0,0,.6)}.pr .k{font:30px InterB;color:#0e9e7c;letter-spacing:2px;margin-bottom:12px}
+.wipe{position:absolute;z-index:16;top:-200px;bottom:-200px;width:380px;background:var(--mint);transform:skewX(-14deg);left:-900px}
+</style></head><body>
+<div id="bg"></div><div id="dots"></div><div id="glow"></div>
+<div class="ser" data-nocount>WE TESTED IT · AI CAN'T DO THIS (YET) · No. 2</div><svg id="bit" width="66" height="60" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg>
+<div id="hd"><span id="h0">AI FAILED <u>CLOCKS.</u></span><span id="h1" style="display:none">PAUSE. <u>WHAT TIME?</u></span></div>
+<div class="o clk" id="big" style="width:560px;height:560px"><img src="c/H.png"></div>
+<div class="o stamp" id="s13" style="font-size:130px">13%</div>
+<div class="o stamp g" id="s40" style="font-size:130px">40/40</div>
+<div id="grid"></div>
+<div class="o tag" id="tg0">NO NUMBERS</div><div class="o tag" id="tg1">SIDEWAYS</div><div class="o tag" id="tg2">HANDS TOUCHING</div>
+<div class="o clk" id="qz" style="width:600px;height:600px"><img src="c/J.png"></div>
+<div class="o chip" id="cd" style="font-size:90px;width:120px;text-align:center">3</div>
+<div class="o stamp g" id="sa" style="font-size:130px">10:54 ✓</div>
+<div class="o chip" id="m1" style="font-size:50px">HAIKU 5.5 ✓✓</div><div class="o chip" id="m2" style="font-size:50px">SONNET 5.6 ✓✓</div>
+<div class="o mc" id="nx" style="width:860px;text-align:center"><div class="k">TOMORROW 12:30</div><div class="w">BUILT BY AI</div></div>
+<div class="o chip" id="fw" style="font-size:72px">FOLLOW TO SEE IT</div>
+<div id="lab" data-nocount></div><div id="cap" data-nocount></div><div class="wipe" id="wipe"></div>
+<script src="timing.js"></script><script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const {CH,CAP,END,H}=TIMING;
+$('bit').innerHTML=["..XXXX..",".X....X.","X.X..X.X","X......X",".XXXXXX.","..X..X..","XXXXXXXX","X.XXXX.X"].map((r,y)=>[...r].map((c,x)=>c=='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#3DF5C8"/>`:'').join('')).join('');
+const K='ABCDEFGHIJ'.split('');$('grid').innerHTML=K.map(k=>`<div class="o clk cw" id="g${k}" style="width:190px;height:190px;overflow:visible"><img src="c/${k}.png" style="border-radius:50%"><div class="ok">✓</div></div>`).join('');
+const POS=K.map((k,i)=>{const r=i<4?0:i<7?1:2,c=i<4?i:i<7?i-4:i-7,n=r==0?4:3;return [505+(c-(n-1)/2)*225,660+r*215]});
+function pose(id,t0,t1,t,x,y,rot=0,from=1.45,dur=.32,fl=6){const e=$(id);let o=t<t0?0:cl((t-t0)/.07);o*=1-cl((t-t1)/.12);e.style.opacity=o;if(!o)return 0;const s=from+(1-from)*back((t-t0)/dur);
+ e.style.left=x-e.offsetWidth/2+'px';e.style.top=y-e.offsetHeight/2+Math.sin(t*2.6+t0)*fl+'px';e.style.transform=`scale(${s}) rotate(${rot+Math.sin(t*1.9+t0)*.7}deg)`;return o}
+const HL=['13%','40','10:54.','tell','built'];
+window.seek=function(t){
+ let c=0;CH.forEach((v,k)=>{if(t>=v)c=k});const cut=i=>CH[i]-.06;
+ $('dots').style.transform=`translate(${-t*22%64}px,${-t*30%64}px)`;
+ $('glow').style.background=`radial-gradient(760px 700px at ${50+8*Math.sin(t)}% 50%,${c==0?'rgba(255,68,56,.16)':'rgba(61,245,200,.14)'},transparent)`;
+ $('hd').style.opacity=c<=1?1:0;
+ $('h0').style.display=c==0?'':'none';$('h1').style.display=c==2?'':'none';$('hd').style.opacity=(c==0||c==2)?1:0;
+ // ch0: sideways clock from frame 1, 13% stamp at once, 40/40 when the voice says it
+ {const o=pose('big',-1,cut(1),t,540,850,-3+t*.8,1.0,.3,4);if(o)$('big').style.transform+=` scale(${1+t*.025})`}
+ pose('s13',.05,cut(1),t,290,1110,-7,1.9);pose('s40',H.f1,cut(1),t,700,1110,6,1.9);
+ // ch1: 10 clocks (all checked), then the three hardest with tags
+ K.forEach((k,i)=>{const [x,y]=POS[i];const e=$('g'+k),ok=e.querySelector('.ok');const j=['E','H','F'].indexOf(k);
+  if(j>=0&&t>=H.nonum-.3&&t<cut(2)){const z=ease((t-H.nonum+.3)/.35),X=[230,540,850][j];e.style.opacity=1;e.style.left=mix(x,X,z)-95+'px';e.style.top=mix(y,880,z)-95+Math.sin(t*2+j)*5+'px';e.style.transform=`scale(${mix(1,1.45,z)})`;e.style.zIndex=9}
+  else if(t>=CH[4]-.05&&t<cut(5)) pose('g'+k,CH[4]+i*.04,cut(5),t,x,y+60,(i%2?3:-3),1.4);
+  else {e.style.zIndex=7;pose('g'+k,H.ten-.1+i*.06,H.nonum-.3+(j>=0?0:.0),t,x,y,(i%2?3:-3),1.5)}
+  const ts=t>=CH[4]?CH[4]+.2+i*.08:H.ten+.2+i*.06;ok.style.opacity=t>=ts?1:0;ok.style.transform=`scale(${t>=ts?back((t-ts)/.2):.3})`});
+ [H.nonum,H.side,H.touch].forEach((ts,i)=>pose('tg'+i,ts,cut(2),t,[230,540,850][i],660,i==1?3:-3,1.6));
+ // ch2-3: pause quiz on the no-marks clock, countdown, then the answer
+ pose('qz',CH[2]+.02,cut(4),t,540,860,Math.sin(t*.9)*2,1.2);
+ {const q=t-(CH[2]+1.37);const o=pose('cd',CH[2]+1.3,H.ans-.05,t,540,1130,0,1.2);if(o)$('cd').textContent=q<.5?'3':q<1?'2':'1'}
+ pose('sa',H.ans-.03,cut(4),t,650,1100,-5,1.9);pose('m1',H.both,cut(4),t,300,500,-3,1.5);pose('m2',H.twice-.9,cut(4),t,720,500,3,1.5);
+ // ch5: end card
+ pose('nx',CH[5]+.05,END+1,t,540,760,-2);pose('fw',H.follow-.1,END+1,t,540,1060,2,1.5);
+ {let i=CAP.length-1;while(i>0&&t<CAP[i][0][0]-.04)i--;const C=CAP[i];$('cap').innerHTML='<div>'+C.map(w=>{const on=t>=w[0]-.02;const h=HL.some(x=>w[1].toLowerCase().startsWith(x.toLowerCase()));return `<b class="${on&&h?'on':''}" style="opacity:${on?1:.35}">${w[1]}</b>`}).join(' ')+'</div>'}
+ $('lab').textContent=c==0?'ClockBench (Sept 2025) · our test today · Voice: AI-generated':c==1?'Clocks drawn by us with code · Claude Haiku 5.5 + Sonnet 5.6':c==2?'Pause the video and guess':c==3?'Our small test, not a study · our clocks: simpler than ClockBench':c==4?'All 40 answers checked with code':'';
+ let wx=-900;[1,2,4,5].forEach(j=>{const z=(t-(CH[j]-.16))/.32;if(z>=0&&z<=1)wx=-700+2500*z});$('wipe').style.left=wx+'px';
+};
+(async()=>{await Promise.all(['40px Anton','40px InterB','40px InterM'].map(f=>document.fonts.load(f)));await Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r)));seek(0);window.READY=true})();
+</script></body></html>
