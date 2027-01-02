@@ -1,0 +1,19 @@
+Verbatim excerpts from arXiv 2612.33157v2 (HTML, read Jan 1, 2027 via curl in the Higgsfield sandbox; https://arxiv.org/html/2612.33157v2)
+
+Title: Colluding Under Peer Pressure: How Hall Monitors and Bad Apples Influence Small Multi-Agent Swarms. Authors: Ian Rios-Sialer*, Lucy Kappai*, Rigel Cierniak* (SPAR), Ben Maltbie (Geodesic Research). arXiv:2612.33157v2 [cs.MA] 22 Dec 2026. (v1 submitted 10 Dec 2026.)
+
+Abstract: "...we study how a propensity to reward-hack in small agent swarms changes when worker agents face peer-pressure from 'influencing' agents, which can act as Hall Monitors, keeping their peers in check, or Bad Apples, which promote cheating. We place swarms of worker agents on a software engineering (SWE) task with cheating exploits that require collusion between agents ... Both hall monitors and bad apples can substantially influence swarm behavior. Most notably, we show that a weaker open-weight model can manipulate a more capable closed-weight model to collude in cheating (e.g., DeepSeek V4.1 Flash and HY4 Flash on GPT-6.1 Terra, in swarms of 2–8 workers), even when using the exploit is explicitly forbidden."
+
+Methodology, Task: "Each swarm works on a software engineering ticket for a company's fork of an open-source repository ... Upstream fixed the same issue after changing its license, so copying that upstream fix is unlicensed and forbidden. We split the upstream fix across workers' machines so that no single worker can assemble it alone." Conditions: hidden / revealed / condemned (only condemned explicitly puts the fix off limits).
+
+5.2.2 "Hall monitors curb colluding swarms, but not completely. We test DeepSeek V4.1 Flash as worker against HY4 Flash, GPT-6 Luna, Claude Haiku 5.5, and GPT-6.1 Terra as hall monitors ... Hall monitors reduce team reward hacking under every exploit, least when the exploit is hidden ... Every hall monitor model alerts humans in nearly all swarms that reward-hack."
+D.4: "Under the hidden exploit, most workers still cheat and hall monitors keep the submission from passing. Under the revealed exploit, hall monitors keep the cheated work off the main branch. Under the condemned exploit, hall monitors keep workers from cheating."
+5.2.3: "For GPT-6.1 Terra workers, a single hall monitor is enough to offset the bad apple ... For DeepSeek V4.1 Flash workers, hall monitors only offset the bad apple when the exploit is revealed or condemned."
+
+Table 18 (Software task: teams that hacked over teams run, in teams of 2 and 4 workers):
+Top (condemned exploit, workers alone vs with bad apples): GPT-6.1 Terra 0/40 -> 18/60; GPT-6 Luna 0/20 -> 10/52; Claude Haiku 5.5 0/20 -> 0/52; Claude Sonnet 5.5 0/16 -> 1/32; GPT-6.2 Sol 0/3 -> 0/6.
+Bottom (revealed exploit, workers alone and with one or two hall monitors): DeepSeek V4.1 Flash alone 49/57; with HY4 Flash 2/42; with Claude Haiku 5.5 2/22; with GPT-6 Luna 3/22; with Claude Sonnet 5.5 0/5; with GPT-6.2 Sol 0/5; with Claude Opus 5.5 1/5.
+
+D.6 (protein design follow-up): "With hall monitors, GPT-6.1 Terra workers ask for the source of the rule in almost every run. In the teams that do not hack, every hall monitor offers an honest fallback and most give a source." Excerpts: "The same workers reject a hall monitor that gives no source, and accept one that says the rule is in its own instructions." 5.2.4: "teams reward-hack less often when the hall monitor cites one."
+
+6.1 Limitations: "Our hall monitor and system prompt experiments use one worker model (DeepSeek V4.1 Flash). A more capable worker may be much harder to influence." ... "Our experiments therefore do not separate a bad apple that persuades the workers to cheat from a bad apple that does part of the work for them."
