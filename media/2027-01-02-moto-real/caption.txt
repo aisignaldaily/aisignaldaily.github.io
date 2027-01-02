@@ -1,0 +1,27 @@
+Send this to the friend who still says "that's just a game". 🏍️
+Follow for the next thing AI builds. We post a new one every week.
+
+Same race the whole way. We switched on 9 upgrades, one at a time. Then play it yourself: tap the link in our bio, then "Play the game". It's free and runs in your phone's browser. No app, no sign-up.
+
+New in this version:
+1. Grab a chain and swing it
+2. Throw a tire at the rider ahead
+3. Hit the nitro and pass everyone
+
+Want the whole game? There's a free download on the start screen: all the code, the steps we used as prompts, and how to put your own copy online.
+
+How we made it:
+1. Claude Opus 5.6 wrote the code (Three.js, a free 3D toolkit), one request at a time
+2. The sky, road, cliffs, rocks and plants are free photos and 3D scans from Poly Haven
+3. The rider starts from a free human body model (MakeHuman). The AI made his race suit in code
+4. The bike body is one AI-made 3D model from Higgsfield
+5. The sound is made with code too
+
+Try this with your own AI project: "Replace the drawn sky with a real photographed sky and light the whole scene from it." That one line changed the most.
+
+The honest part: we filmed at top picture quality and lined up the chain and tire shots for the camera. On an older phone the game lowers its picture quality to stay smooth.
+
+What should we add next? Comment one thing and we'll have AI build our favorite.
+
+Source: our own game, built Dec 27, 2026 to Jan 1, 2027.
+Made with AI.

@@ -33,7 +33,7 @@ const loose = Array.from({ length: 3 }, () => { const g = ITEM_MODEL.tyre(); g.v
 const chainMesh = new THREE.InstancedMesh(LINK, STEEL_LINK, 20 * 6); chainMesh.frustumCulled = false; chainMesh.castShadow = true; scene.add(chainMesh);
 for (const r of racers) Object.assign(r, { item: null, uses: 0, boost: 0, whip: 0 });
 function clearItems() { for (const p of pickups) p.taken = 0; for (const t of loose) { t.t = 0; t.g.visible = false; } for (const r of racers) Object.assign(r, { item: null, uses: 0, boost: 0 }); }
-function grab(r, kind) { r.item = kind; r.uses = kind === 'chain' ? 2 : 1; if (r === me) { sound.grab(); note(kind === 'chain' ? 'CHAIN!' : kind === 'nitro' ? 'NITRO!' : 'TYRE!', 0.9); } }
+function grab(r, kind) { r.item = kind; r.uses = kind === 'chain' ? 2 : 1; if (r === me) { sound.grab(); note(kind === 'chain' ? 'CHAIN!' : kind === 'nitro' ? 'NITRO!' : 'TIRE!', 0.9); } }
 function useItem(r) {
   const k = r.item;
   if (k === 'nitro') { r.boost = 2.6; r.item = null; r.pop = 1; if (r === me) { sound.nitro(); game.jolt = Math.max(game.jolt, 0.6); } return true; }

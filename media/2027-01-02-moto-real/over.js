@@ -1,0 +1,3 @@
+// overlay png frames: node over.js [every]
+const{chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');(async()=>{const ev=+process.argv[2]||1,O='/tmp/ov/';fs.mkdirSync(O,{recursive:true});const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']}),p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/over.html');await p.waitForFunction(()=>window.OK);
+for(let i=0;i<693;i+=ev){await p.evaluate(t=>seek(t),i/30);await p.screenshot({path:O+String(i).padStart(4,'0')+'.png',omitBackground:true})}await b.close()})()

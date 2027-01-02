@@ -65,7 +65,7 @@
 </div>
 <div id="menu" class="layer panel" hidden>
   <h1>Coast to Neon</h1>
-  <p id="how">Hold left or right to steer, both to brake. Ride beside a rival and tap HIT to knock them off. Ride over a chain, a tyre or a nitro bottle to grab it, then tap the same button to use it.</p>
+  <p id="how">Hold left or right to steer, both to brake. Ride beside a rival and tap HIT to knock them off. Ride over a chain, a tire or a nitro bottle to grab it, then tap the same button to use it.</p>
   <button class="go" id="play">Race</button>
   <p class="small" id="bestLine"></p>
   <p class="small"><a href="./coast-to-neon-game.zip" download>Get the whole game, free</a> (all the code, the prompts and how to put it online)</p>
@@ -721,7 +721,7 @@ const rockModel = async file => { let m; const g = await new GLTFLoader().loadAs
   const geo = m.geometry.clone().applyMatrix4(m.matrixWorld); geo.computeBoundingSphere(); const b = geo.boundingSphere; geo.translate(-b.center.x, -b.center.y, -b.center.z); geo.scale(1.25 / b.radius, 1.25 / b.radius, 1.25 / b.radius);
   m.material.metalness = 0; m.material.envMapIntensity = 0.5; m.material.color.setRGB(1.05, 0.98, 0.9); return [geo, m.material]; };
 const ROCKS = await Promise.all([rockModel('rock04.glb'), rockModel('rock05.glb')]);
-for (const [geo, mat] of ROCKS) scatter(geo, mat, 22, i => {
+for (const [geo, mat] of ROCKS) sow(geo, mat, 22, i => {
   const left = rnd() < 0.5, x = left ? -rnd(8.6, 30) : rnd(9.0, 13.5), s = left ? rnd(0.4, 2.4) * (x > -10 ? 0.4 : 1) : rnd(0.2, 1.3);
   dummy.scale.set(s * rnd(0.8, 1.4), s * rnd(0.6, 1.1), s * rnd(0.8, 1.4));
   dummy.rotation.set(rnd(-0.4, 0.4), rnd(0, 6.28), rnd(-0.4, 0.4));
@@ -2431,7 +2431,7 @@ const loose = Array.from({ length: 3 }, () => { const g = ITEM_MODEL.tyre(); g.v
 const chainMesh = new THREE.InstancedMesh(LINK, STEEL_LINK, 20 * 6); chainMesh.frustumCulled = false; chainMesh.castShadow = true; scene.add(chainMesh);
 for (const r of racers) Object.assign(r, { item: null, uses: 0, boost: 0, whip: 0 });
 function clearItems() { for (const p of pickups) p.taken = 0; for (const t of loose) { t.t = 0; t.g.visible = false; } for (const r of racers) Object.assign(r, { item: null, uses: 0, boost: 0 }); }
-function grab(r, kind) { r.item = kind; r.uses = kind === 'chain' ? 2 : 1; if (r === me) { sound.grab(); note(kind === 'chain' ? 'CHAIN!' : kind === 'nitro' ? 'NITRO!' : 'TYRE!', 0.9); } }
+function grab(r, kind) { r.item = kind; r.uses = kind === 'chain' ? 2 : 1; if (r === me) { sound.grab(); note(kind === 'chain' ? 'CHAIN!' : kind === 'nitro' ? 'NITRO!' : 'TIRE!', 0.9); } }
 function useItem(r) {
   const k = r.item;
   if (k === 'nitro') { r.boost = 2.6; r.item = null; r.pop = 1; if (r === me) { sound.nitro(); game.jolt = Math.max(game.jolt, 0.6); } return true; }
@@ -2901,7 +2901,7 @@ function frame(now) {
   if (!FILM) requestAnimationFrame(frame);
 }
 document.addEventListener('visibilitychange', () => { last = null; if (document.hidden && race.state === 'race') race.away = 1; });
-window.GAME = { LOOK, PLANTS, sun, hemi, fill, bloom, pickups, grab, loose, useItem, hit: hitButton, near: () => nearest(me), cars, slowmo, THREE, renderer, camera, scene, race, game, me, rivals, racers, keys, update, frame, setState, setLevel, RACE_END, START, safeSpeed, autoTurn, get level() { return level; }, step(dt) { TIME.value += dt; update(dt); drawHud(); }, draw() { renderMirror(); composer.render(0.016); } };
+window.GAME = { LOOK, under, dustPoints, streaks, PLANTS, sun, hemi, fill, bloom, pickups, grab, loose, useItem, hit: hitButton, near: () => nearest(me), cars, slowmo, THREE, renderer, camera, scene, race, game, me, rivals, racers, keys, update, frame, setState, setLevel, RACE_END, START, safeSpeed, autoTurn, get level() { return level; }, step(dt) { TIME.value += dt; update(dt); drawHud(); }, draw() { renderMirror(); composer.render(0.016); } };
 toStart(false); showState('menu');
 setTimeout(() => {                                         // let the loading text paint, then prepare both worlds
   renderer.setRenderTarget(mirrorTarget);

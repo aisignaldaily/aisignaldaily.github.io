@@ -76,7 +76,7 @@ R("swish: () =>","grab: () => { beep(660, 0.09, 0.16); setTimeout(() => beep(990
 R("  $('hit').className = me.act ? 'on' : foe ? 'near' : '';","  $('hit').className = (me.act ? 'on' : foe || me.item ? 'near' : '') + (me.item ? ' item' : ''); const word = me.item ? ITEM_TEXT[me.item] : 'HIT'; if ($('hit').textContent !== word) $('hit').textContent = word;")
 R("nearest(me, 3.2)","nearest(me, me.item === 'chain' ? 4.3 : 3.2)")
 R("  #hit.on {","  #hit.item { font-size: 21px; background: #3DF5C8; color: #07131a; border-color: #fff; box-shadow: 0 0 0 7px rgba(61, 245, 200, .30); }\n  #hit.on {")
-R("Ride beside a rival and tap HIT to knock them off.","Ride beside a rival and tap HIT to knock them off. Ride over a chain, a tyre or a nitro bottle to grab it, then tap the same button to use it.")
+R("Ride beside a rival and tap HIT to knock them off.","Ride beside a rival and tap HIT to knock them off. Ride over a chain, a tire or a nitro bottle to grab it, then tap the same button to use it.")
 # ===== film look: one finishing step that behaves like a camera =====
 R("composer.addPass(new OutputPass());","""const finish = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, toneMappingExposure: { value: 1 }, uGrade: LOOK.grade, uTime: { value: 0 }, uNight: { value: 0 } },
@@ -134,7 +134,8 @@ R("new THREE.BoxGeometry(0.011, 0.011, 1)","new THREE.BoxGeometry(0.006, 0.006, 
 R("light += vec3(2.4, 0.10, 0.06) * b.w","light += vec3(1.0, 0.045, 0.03) * b.w")
 R("const acrossX = new THREE.Vector3(1, 0, 0);","if (human) rod(chest, GLOVE, V(0, 1.345, -0.225), V(0, 1.215, -0.045), 0.066, 0.080);\nconst acrossX = new THREE.Vector3(1, 0, 0);")
 R("human ? [bike, front, rearWheel, frontWheel, head,","human ? [bike, front, rearWheel, frontWheel, chest, head,")
-R("scatter(geo, mat, 30, i => {","scatter(geo, mat, 22, i => {")
+R("for (const [geo, mat] of ROCKS) scatter(geo, mat, 30, i => {","for (const [geo, mat] of ROCKS) sow(geo, mat, 22, i => {")
+R("window.GAME = { LOOK,","window.GAME = { LOOK, under, dustPoints, streaks,")
 R("const HUMAN = await (async () => {","const HUMAN = /nohuman/.test(location.search) ? null : await (async () => {")
 R("  sun.castShadow = !!LEVELS[level][1];\n","  sun.castShadow = !!LEVELS[level][1];\n  for (const m of PLANTS) { m.userData.all ??= m.count; m.count = level < 3 ? m.userData.all : Math.ceil(m.userData.all * (level < 4 ? 0.6 : 0.3)); m.castShadow = m.castShadow && level < 3; }\n")
 R('  <p class="small">Every line of code by AI (Claude Opus 5.6), using the free Three.js library. Made by AI Signal Daily.</p>','  <p class="small"><a href="./coast-to-neon-game.zip" download>Get the whole game, free</a> (all the code, the prompts and how to put it online)</p>\n  <p class="small">Every line of code by AI (Claude Opus 5.6), using the free Three.js library. Sky, road, rocks and plants: free photos and scans from Poly Haven. Rider shape: MakeHuman. Made by AI Signal Daily.</p>')

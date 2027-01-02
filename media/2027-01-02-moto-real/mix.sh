@@ -1,0 +1,2 @@
+# frames in f/ (not in git), titles from over.js, sound from sfx.py
+ffmpeg -v error -y -framerate 30 -i /tmp/seq/%04d.jpg -framerate 30 -i /tmp/ov/%04d.png -i foley.wav -filter_complex "[0:v][1:v]overlay=format=auto,format=yuv420p[v];[2:a]acompressor=threshold=-18dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=11,volume=-1.7dB,aresample=44100[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 23 -maxrate 12M -bufsize 20M -preset medium -c:a aac -b:a 160k -shortest -movflags +faststart final.mp4
